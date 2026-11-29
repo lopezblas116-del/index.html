@@ -750,3 +750,80 @@ body.wizard-active #mil-chip { display: none !important; }
 @media (max-width: 430px){
   #one-hud .one-hud-stats:not(:has(> div:nth-child(5))){ grid-auto-flow:row; grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
+
+
+/* ═══ V20 · EL PULSO DEL PULGAR: moderno, legible, tocable ═══
+   La audiencia juega en el teléfono, de pie, con una mano. Todo lo que toca
+   se lee de un golpe y responde al toque. */
+
+/* 1 · NAV DEL PULGAR: en móvil, iconos grandes sin etiquetas que se corten */
+@media (max-width: 430px){
+  #bottom-nav{ width:calc(100% - 12px); padding:5px; }
+  #bottom-nav button{ min-width:42px; min-height:50px; }
+  #bottom-nav button span:not(.one-hud-nav-icon):not(.mil-badge){ display:none; }
+  #bottom-nav button .one-hud-nav-icon{ width:22px; height:22px; }
+  #bottom-nav button .one-hud-nav-icon svg{ width:22px; height:22px; }
+}
+
+/* 2 · CHIPS SIN CHOQUE: la marca del capitán compacta a la derecha, el chip
+   del mundo respira a la izquierda — el nombre viaja en el chip del mundo,
+   no dos veces; la marca queda en moneda + bandera, de un golpe de ojo */
+@media (max-width: 600px){
+  #hud-header.one-hud-brand{ left:auto; right:10px; transform:none; width:auto; max-width:50vw; padding:6px 10px; justify-content:flex-end; }
+  #hud-header .one-hud-captain-name, #hud-header .one-hud-captain-fac{ display:none; }
+  #canvas-container .mil-chip{ max-width:52vw; }
+}
+
+/* 2b · los controles del mar no pisan los diálogos: mientras un panel está
+   abierto, el botón de sonido del mar se retira en silencio */
+body:has(.one-hud-backdrop.open) #mar-sonido-btn{ opacity:0 !important; pointer-events:none; }
+
+/* 3 · TABS EN GRILLA: mismas alturas, dos columnas limpias en móvil,
+   cuatro en panel ancho — la taberna deja de parecer un cajón desordenado */
+#one-hud .one-hud-tabs{ display:grid; grid-template-columns:repeat(auto-fit, minmax(138px, 1fr)); gap:8px; }
+#one-hud .one-hud-tabs button{ justify-content:center; min-height:46px; font-size:12px; white-space:normal; }
+
+/* 4 · SUSURROS CON INTENCIÓN: icono en la mano, apuesta en el chip */
+#ft-susurros{ display:grid; grid-template-columns:repeat(auto-fit, minmax(148px, 1fr)); gap:8px; }
+.sus{ display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:9px 12px; text-align:left; }
+.sus .sus-icono{ font-size:16px; flex:0 0 auto; }
+.sus small{ margin-left:auto; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.08);
+  color:#9fb0cc; font:800 10.5px/1 'Manrope', system-ui, sans-serif; font-variant-numeric:tabular-nums; }
+.sus-alto small{ color:#8fd8a4; background:rgba(110,200,140,.13); }
+.sus-medio small{ color:#f4c41a; background:rgba(244,180,26,.11); }
+.sus-bajo small{ color:#e88a8a; background:rgba(228,60,60,.13); }
+/* la ficha del HUD comparte la misma gramática: grilla, icono, chip de apuesta */
+#one-hud .alma-sus-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; margin:10px 0; }
+#one-hud .alma-sus{ justify-content:flex-start; min-height:46px; }
+#one-hud .alma-sus .sus-icono{ font-size:15px; flex:0 0 auto; }
+#one-hud .alma-sus span:nth-child(2){ flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#one-hud .alma-sus small{ margin-left:auto; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.08);
+  color:#9fb0cc; font:800 10.5px/1 'Manrope', system-ui, sans-serif; font-variant-numeric:tabular-nums; }
+
+/* UN SOLO SISTEMA DE ESQUINAS: dentro del HUD, el cromado fino (brackets de 26px)
+   manda — la esquina gruesa base del diálogo se retira para no doblarse */
+#one-hud .one-hud-backdrop .one-hud-dialog::before,
+#one-hud .one-hud-backdrop .one-hud-dialog::after{ display:none; }
+
+/* 5 · CASCADA DEL PANEL: el contenido entra en ola, no en bloque */
+#one-hud .one-hud-content > *{ animation:panelCascada .32s ease backwards; }
+#one-hud .one-hud-content > *:nth-child(1){ animation-delay:.02s; }
+#one-hud .one-hud-content > *:nth-child(2){ animation-delay:.05s; }
+#one-hud .one-hud-content > *:nth-child(3){ animation-delay:.08s; }
+#one-hud .one-hud-content > *:nth-child(4){ animation-delay:.11s; }
+#one-hud .one-hud-content > *:nth-child(5){ animation-delay:.14s; }
+#one-hud .one-hud-content > *:nth-child(6){ animation-delay:.17s; }
+#one-hud .one-hud-content > *:nth-child(n+7){ animation-delay:.2s; }
+@keyframes panelCascada{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ #one-hud .one-hud-content > *{ animation:none; } }
+
+/* 6 · EL ECO: anillo dorado donde tocaste — el juego confirma que te oyó */
+.eco-anillo{ position:fixed; z-index:5000; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%;
+  border:2px solid rgba(244,180,26,.85); box-shadow:0 0 12px rgba(244,180,26,.4); pointer-events:none;
+  animation:ecoPulso .5s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes ecoPulso{ from{ transform:scale(.6); opacity:.95; } to{ transform:scale(3.2); opacity:0; } }
+@media (prefers-reduced-motion:reduce){ .eco-anillo{ display:none; } }
+
+/* 7 · WIZARD: nada se esconde detrás de la barra del Siguiente */
+#wizard-container .wizard-step.active{ padding-bottom:132px; }
+@media (max-width: 600px){ #wizard-container .wizard-step.active{ padding-bottom:150px; } }

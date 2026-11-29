@@ -689,11 +689,18 @@ import { getMapIslands } from '../map.js';
   // ── Atlas del Alma: islas pisadas, momentos y los Cuatro Cubos Rojos ──
   
 
+  // cada susurro lleva su intención en la mano: un icono que se lee de un golpe,
+  // y la obediencia en un chip que colorea la apuesta (verde seguro, ámbar duelo, rojo rebelión)
+  const ICONO_SUSURRO = { quedate: '🕯️', cuidado: '🛡️', descansar: '😴', explorar: '🧭', tesoro: '💰', taberna: '🍺', entrenar: '💪', pelea: '⚔️', zarpar: '⛵', amigos: '🫂' };
+
   UI.renderSusurros = function () {
     const a = $('ficha')._a || sim.user; if (!a) return;
     $('ft-susurros').innerHTML = D.SUSURROS.map(s => {
       const p = sim.probObediencia(a, s.k);
-      return '<button class="sus" data-k="' + s.k + '">' + esc(s.n) + ' <small>' + Math.round(p * 100) + '%</small></button>';
+      const nivel = p >= 0.7 ? 'alto' : p >= 0.55 ? 'medio' : 'bajo';
+      return '<button class="sus sus-' + nivel + '" data-k="' + s.k + '">'
+        + '<span class="sus-icono" aria-hidden="true">' + (ICONO_SUSURRO[s.k] || '⚓') + '</span>'
+        + esc(s.n) + ' <small>' + Math.round(p * 100) + '%</small></button>';
     }).join('');
     $('ft-susurros').querySelectorAll('button.sus').forEach(b => {
       b.addEventListener('click', () => {
@@ -844,9 +851,9 @@ import { getMapIslands } from '../map.js';
       cofre.forEach(o => { const sp = document.createElement('span'); sp.className = 'rar r-' + o.r; sp.textContent = o.n; sp.title = o.d || ''; div.append(sp); });
       caja.append(div);
     } else fila(caja, 'Cofre vacío. A explorar.');
-    // susurros: tu voluntad contra su carácter
+    // susurros: tu voluntad contra su carácter — cada uno con su intención en la mano
     const sus = document.createElement('div');
-    sus.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin:8px 0';
+    sus.className = 'alma-sus-grid';
     // el % de obediencia habla solo cuando aporta: si rige igual a todos,
     // vive una vez arriba; si difiere, es un chip pequeño en cada susurro
     const lineaProb = document.createElement('p');
@@ -859,14 +866,24 @@ import { getMapIslands } from '../map.js';
       const uni = ps.every(p => p === ps[0]) ? ps[0] : null;
       lineaProb.hidden = uni === null;
       if (uni !== null) lineaProb.textContent = 'Obediencia del alma: ' + uni + '% · rige a todos los susurros';
-      ps.forEach((p, i) => { chips[i].textContent = p + '%'; chips[i].hidden = uni !== null; });
+      ps.forEach((p, i) => {
+        chips[i].textContent = p + '%';
+        chips[i].hidden = uni !== null;
+        const b = chips[i].closest('button');
+        if (b) {
+          b.classList.toggle('sus-alto', uni === null && p >= 70);
+          b.classList.toggle('sus-medio', uni === null && p >= 55 && p < 70);
+          b.classList.toggle('sus-bajo', uni === null && p < 55);
+        }
+      });
     };
     D.SUSURROS.forEach(x => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'one-hud-action';
+      b.type = 'button'; b.className = 'one-hud-action alma-sus';
+      const icono = document.createElement('span'); icono.className = 'sus-icono'; icono.setAttribute('aria-hidden', 'true'); icono.textContent = ICONO_SUSURRO[x.k] || '⚓';
       const etiqueta = document.createElement('span'); etiqueta.textContent = x.n;
       const prob = document.createElement('small'); prob.className = 'alma-prob';
-      b.append(etiqueta, prob); chips.push(prob);
+      b.append(icono, etiqueta, prob); chips.push(prob);
       b.addEventListener('click', () => {
         const r = sim.doWhisper(a, x.k);
         UI.toast('«' + a.name + '»: "' + (r.voz || (r.obe ? 'Voy.' : 'Hoy no, capi.')) + '"');

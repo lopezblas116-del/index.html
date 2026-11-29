@@ -134,8 +134,29 @@ function showLoot(item) {
   close.focus();
 }
 
+// EL ECO: toda acción deja su marca — un anillo dorado nace donde tocaste y
+// se disuelve. La pantalla confirma que el juego TE OYÓ, sin romper el ritmo.
+function instalarEco() {
+  if (typeof document === "undefined" || document.__ecoInstalado) return;
+  document.__ecoInstalado = true;
+  document.addEventListener("pointerdown", (event) => {
+    if (document.body?.classList?.contains("reduced-motion")
+        || globalThis.window?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    const objetivo = event.target.closest?.("button, .sus, .filtro, .ritmo, [role='tab'], .bandera-opcion, .orbe");
+    if (!objetivo) return;
+    const rect = objetivo.getBoundingClientRect();
+    const eco = document.createElement("span");
+    eco.className = "eco-anillo";
+    eco.style.left = `${event.clientX || rect.left + rect.width / 2}px`;
+    eco.style.top = `${event.clientY || rect.top + rect.height / 2}px`;
+    document.body.append(eco);
+    eco.addEventListener("animationend", () => eco.remove(), { once: true });
+  }, { passive: true });
+}
+
 export function initVfx() {
   ensureLayer();
+  instalarEco();
 }
 
 export function emitVfx(type, detail = {}) {
