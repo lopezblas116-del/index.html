@@ -643,3 +643,16 @@ body.wizard-active #mil-chip { display: none !important; }
 /* la llegada: la contraparte del zarpe — esquinas y halo dorado */
 #arrival-banner{ border-radius:16px; box-shadow:0 20px 50px #0007, 0 0 40px #f4b41a1f; }
 #arrival-banner::before{ content:""; position:absolute; inset:6px; border-radius:12px; pointer-events:none; opacity:.8; background:linear-gradient(#f4b41a,#f4b41a) top left/22px 2px no-repeat, linear-gradient(#f4b41a,#f4b41a) top left/2px 22px no-repeat, linear-gradient(#f4b41a,#f4b41a) bottom right/22px 2px no-repeat, linear-gradient(#f4b41a,#f4b41a) bottom right/2px 22px no-repeat; }
+
+
+/* ═══ DETALLES FINOS · pósters clavados, obediencia, teclado ═══ */
+/* contratos: alfiler arriba y una inclinación viva; el hover endereza (regla re-declarada después de las rotaciones) */
+#one-hud .one-hud-contract::after{ content:""; position:absolute; top:8px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffd76b, #b8860b 62%, #6e5205); box-shadow:0 1px 3px #000a, 0 0 0 1px #00000040; }
+#one-hud .one-hud-contract:nth-of-type(odd){ transform:rotate(-.35deg); }
+#one-hud .one-hud-contract:nth-of-type(even){ transform:rotate(.4deg); }
+#one-hud .one-hud-contract:hover{ transform:translateY(-2px) rotate(0deg); }
+/* obediencia del alma: chip pequeño y apagado; línea única cuando rige a todos */
+.alma-prob{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px; background:rgba(255,255,255,.08); color:#b9c7e2; font:600 .68rem/1.6 'Manrope', system-ui, sans-serif; vertical-align:middle; }
+.alma-prob-linea{ margin:2px 0 4px; }
+/* teclado: el foco se ve — anillo dorado en pastillas y pestañas */
+#one-hud .one-hud-action:focus-visible, #one-hud .one-hud-tabs button:focus-visible{ outline:2px solid var(--sao-gold); outline-offset:2px; }

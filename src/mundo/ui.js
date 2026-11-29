@@ -831,17 +831,34 @@ import { getMapIslands } from '../map.js';
     // susurros: tu voluntad contra su carácter
     const sus = document.createElement('div');
     sus.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin:8px 0';
+    // el % de obediencia habla solo cuando aporta: si rige igual a todos,
+    // vive una vez arriba; si difiere, es un chip pequeño en cada susurro
+    const lineaProb = document.createElement('p');
+    lineaProb.className = 'one-hud-muted alma-prob-linea';
+    lineaProb.hidden = true;
+    sus.append(lineaProb);
+    const chips = [];
+    const refresca = () => {
+      const ps = D.SUSURROS.map(x => Math.round(sim.probObediencia(a, x.k) * 100));
+      const uni = ps.every(p => p === ps[0]) ? ps[0] : null;
+      lineaProb.hidden = uni === null;
+      if (uni !== null) lineaProb.textContent = 'Obediencia del alma: ' + uni + '% · rige a todos los susurros';
+      ps.forEach((p, i) => { chips[i].textContent = p + '%'; chips[i].hidden = uni !== null; });
+    };
     D.SUSURROS.forEach(x => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'one-hud-action';
-      b.textContent = x.n + ' ' + Math.round(sim.probObediencia(a, x.k) * 100) + '%';
+      const etiqueta = document.createElement('span'); etiqueta.textContent = x.n;
+      const prob = document.createElement('small'); prob.className = 'alma-prob';
+      b.append(etiqueta, prob); chips.push(prob);
       b.addEventListener('click', () => {
         const r = sim.doWhisper(a, x.k);
         UI.toast('«' + a.name + '»: "' + (r.voz || (r.obe ? 'Voy.' : 'Hoy no, capi.')) + '"');
-        b.textContent = x.n + ' ' + Math.round(sim.probObediencia(a, x.k) * 100) + '%';
+        refresca();
       });
       sus.append(b);
     });
+    refresca();
     caja.append(sus);
   };
 
