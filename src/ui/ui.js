@@ -1361,13 +1361,13 @@ function updateTraitButtons() {
       const nombre = hit ? hit[0] : `Rumbo sin mapa · ${selectedTraits[0]} y ${selectedTraits[1]}`;
       const texto = hit ? hit[1] : "Nadie más lleva exactamente este rumbo: el mar lo anotará en tu bitácora.";
       card.innerHTML = `<strong>✦ ${nombre}</strong><p>${texto}</p><small>${ATRIBUCION_RASGO[selectedTraits[0]]} · ${ATRIBUCION_RASGO[selectedTraits[1]]}</small>`;
-      card.hidden = false; card.classList.add("revelada"); card.classList.remove("parcial");
+      card.hidden = false; card.classList.add("revelada"); card.classList.remove("parcial"); card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else if (selectedTraits.length === 1) {
       // tarjeta intermedia: el precio del rasgo elegido, para que el jugador decida sabiendo
       const id = selectedTraits[0];
       const precio = PRECIO_RASGO[id] || {};
       card.innerHTML = `<strong>${id}</strong><p class="rasgo-pros">✔ ${precio.pros || ATRIBUCION_RASGO[id]}</p><p class="rasgo-cons">✘ ${precio.cons || "Toda fortaleza tiene un precio."}</p><small class="rasgo-gancho">${GANCHOS_RASGO[id] || ""} Tocá otro rasgo y la brújula fijará tu constelación.</small>`;
-      card.hidden = false; card.classList.add("revelada", "parcial");
+      card.hidden = false; card.classList.add("revelada", "parcial"); card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else { card.hidden = true; card.classList.remove("revelada", "parcial"); }
   }
   updateWizardSummary();
