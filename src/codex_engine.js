@@ -96,10 +96,16 @@ export function renderCodex(container, character, abrirPanel) {
   heading.textContent = `ENCICLOPEDIA DEL MAR · ${progress.percent}%`;
   const count = document.createElement("p");
   count.textContent = `${progress.unlocked} de ${progress.total} descubrimientos registrados.`;
-  const bar = document.createElement("progress");
-  bar.max = 100;
-  bar.value = progress.percent;
+  const bar = document.createElement("div");
+  bar.className = "one-bar";
+  bar.setAttribute("role", "progressbar");
   bar.setAttribute("aria-label", `Progreso del códice: ${progress.percent}%`);
+  bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", "100");
+  bar.setAttribute("aria-valuenow", String(progress.percent));
+  const fill = document.createElement("i");
+  fill.style.width = `${Math.max(0, Math.min(100, progress.percent))}%`;
+  bar.append(fill);
   summary.append(heading, count, bar);
 
   const body = document.createElement("div");
