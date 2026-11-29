@@ -1034,6 +1034,7 @@ function configureWizardLayout(form) {
     const orbita = document.createElement("button"); orbita.type = "button"; orbita.className = "rasgo-orbita"; orbita.dataset.trait = trait.id;
     orbita.style.setProperty("--ang", `${i * (360 / TRAITS.length)}deg`);
     orbita.innerHTML = `<strong>${trait.id}</strong><small>${ATRIBUCION_RASGO[trait.id]}</small>`;
+    orbita.title = `${trait.id} · ${ATRIBUCION_RASGO[trait.id]}`;
     anilloRasgos.append(orbita);
   });
   const constelacion = document.createElement("div"); constelacion.className = "constelacion-card"; constelacion.id = "constelacion-card"; constelacion.hidden = true;

@@ -818,6 +818,22 @@ import { getMapIslands } from '../map.js';
       '<div><strong>' + esc(rz) + '</strong><span>' + (D.OPRIMIDAS.includes(a.raza) ? 'raza perseguida' : 'raza sin tributo') + '</span></div>' +
       '<div><strong>Nivel ' + a.level + '</strong><span>' + a.xp + '/' + G.Sim.XP_NEED(a.level) + ' XP · ' + esc(D.SUEÑOS.find(x => x.k === a.sueno) ? S.n : '') + '</span></div>' +
       '</div>');
+    // la barra del nivel: progreso con destino conocido — crece, nunca alarma
+    const celdaNivel = caja.querySelector('.one-hud-stats > div:last-child');
+    if (celdaNivel) {
+      const xp = Number(a.xp) || 0, need = Number(G.Sim.XP_NEED(a.level)) || 20;
+      const bar = document.createElement('div');
+      bar.className = 'one-bar one-bar-mini';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-label', 'Progreso al próximo nivel');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', String(need));
+      bar.setAttribute('aria-valuenow', String(xp));
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(0, Math.min(100, xp / need * 100)) + '%';
+      bar.append(fill);
+      celdaNivel.append(bar);
+    }
     caja.insertAdjacentHTML('beforeend', '<p class="soul-motto">«' + esc(S ? S.cita : '') + '»</p>');
     fila(caja, fmtBelis(a.berries) + ' Belis' + (a.bounty > 0 ? ' · Cartel: ' + fmtBelis(a.bounty) : ' · Sin cartel. Todavía.'), 'HP ' + a.hp + ' · ' + (a.state === 'libre' ? (a.act || 'Libre') : a.state));
     if (a.fruta) { const F = D.FRUTAS.find(f => f.k === a.fruta); fila(caja, 'Fruta: ' + (F ? F.n : '?'), 'maestría ' + a.maestria); }

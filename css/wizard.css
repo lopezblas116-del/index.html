@@ -338,3 +338,22 @@ body.wizard-active #wizard-container::after {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ══ EL ANILLO DEL CARÁCTER · un solo diseño ══
+   Antes competían dos: main.css quería orbes absolutos sobre el anillo y
+   wizard.css chips flex debajo — la position:absolute se filtraba y 12 pills
+   de 88px se pisaban en un radio de 104px. Ahora: orbes COMPACTOS (nombre
+   solo) sobre la circunferencia real del compás; la atribución se revela al
+   elegir (carta de constelación) y al volar (tooltip). */
+#wizard-container .anillo-fase{ position:relative; --anillo-r:min(158px,34vw); padding:calc(var(--anillo-r) + 26px) 0; }
+#wizard-container .anillo-rasgos{ position:absolute; inset:0; display:block; width:auto; height:auto; max-width:none; margin:0; pointer-events:none; }
+#wizard-container .rasgo-orbita{ position:absolute; left:50%; top:50%; width:auto; min-width:0; margin:0; padding:5px 11px; border-radius:999px; gap:0; pointer-events:auto; transform:translate(-50%,-50%) rotate(var(--ang)) translateY(calc(var(--anillo-r) * -1)) rotate(calc(-1 * var(--ang))); }
+#wizard-container .rasgo-orbita strong{ font-size:.78rem; }
+#wizard-container .rasgo-orbita small{ display:none; }
+/* el hover no puede arrancar el orbe de su órbita: solo luz y filo */
+#wizard-container .rasgo-orbita:hover{ transform:translate(-50%,-50%) rotate(var(--ang)) translateY(calc(var(--anillo-r) * -1)) rotate(calc(-1 * var(--ang))); border-color:rgba(79,210,255,.55); box-shadow:0 0 16px rgba(79,210,255,.25); }
+#wizard-container .rasgo-orbita.selected{ transform:translate(-50%,-50%) rotate(var(--ang)) translateY(calc(var(--anillo-r) * -1)) rotate(calc(-1 * var(--ang))); }
+/* el compás y su caja deben medir lo mismo: el svg de 220px desbordaba un disco de 110px */
+#wizard-container .anillo-brujula{ width:min(220px,58vw); height:min(220px,58vw); }
+#wizard-container .anillo-brujula .anillo-svg{ width:100%; height:100%; }
