@@ -613,3 +613,33 @@ body.wizard-active #mil-chip { display: none !important; }
 @keyframes zarpe-balanceo{ 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(8deg);} }
 @keyframes zarpe-frase{ 0%{ opacity:0; transform:translateY(16px);} 22%,72%{ opacity:1; transform:none;} 100%{ opacity:0; transform:translateY(-10px);} }
 @media(prefers-reduced-motion:reduce){ #zarpe-cine{ display:none !important; } .coliseo-latido,.coliseo-campana,.coliseo-vs-pulso{ animation:none !important; } }
+
+/* ═══ ESCENAS V2 · cada puerto de la cabina tiene su propio color ═══ */
+/* la identidad entra por el ID del panel (openPanel lo fija en el overlay):
+   el acento tiñe el subrayado del título, el filo de las cartas y su h3,
+   y la pestaña activa — la estructura queda intacta */
+#one-hud #modal-perfil{ --ac:#59d9ff }
+#one-hud #modal-codex{ --ac:#d9b36c }
+#one-hud #modal-chat{ --ac:#4cc9f0 }
+#one-hud #modal-noticias{ --ac:#6fd3a3 }
+#one-hud #modal-cofre{ --ac:#3fd8c7 }
+#one-hud #modal-mundo{ --ac:#6aa8ff }
+#one-hud #modal-navegacion{ --ac:#38d6ff }
+#one-hud #modal-linaje{ --ac:#cfd8e8 }
+#one-hud #modal-mercado{ --ac:#f4b41a }
+#one-hud #modal-ajustes, #one-hud #modal-red, #one-hud #modal-admin-gm{ --ac:#9fb4d8 }
+#one-hud [id^="modal-"] .one-hud-heading::after{ background:linear-gradient(90deg,var(--ac,#f4b41a),transparent 85%); box-shadow:0 0 12px #f4b41a44; }
+#one-hud [id^="modal-"] .one-hud-contract{ border-color:#f4b41a4d; border-color:color-mix(in srgb,var(--ac,#f4b41a) 42%,transparent); }
+#one-hud [id^="modal-"] .one-hud-contract h3{ color:#f4b41a; color:color-mix(in srgb,var(--ac,#f4b41a) 70%,#fff); }
+#one-hud [id^="modal-"] .one-hud-tabs button[aria-selected="true"]{ background:#16223e; background:color-mix(in srgb,var(--ac,#f4b41a) 26%,#121d38); border-color:#f4b41a; border-color:color-mix(in srgb,var(--ac,#f4b41a) 72%,transparent); }
+#one-hud [id^="modal-"] .one-hud-stats strong{ color:#f4b41ab3; color:color-mix(in srgb,var(--ac,#f4b41a) 78%,transparent); }
+
+/* burbujas del chat: cristal con filo propio (el Nexo ya se ve como señal) */
+#one-hud .one-hud-chat-message{ border-radius:12px; background:rgba(10,18,36,.62); box-shadow:0 6px 18px #0004; }
+
+/* toast: entrada cinemática con filo dorado */
+.one-hud-toast{ border-radius:14px; background:linear-gradient(160deg,#111c38f2,#0b1329f2); box-shadow:0 16px 40px #0008, 0 0 30px #f4b41a22; animation:chrome-entra .3s cubic-bezier(.2,.8,.2,1); }
+
+/* la llegada: la contraparte del zarpe — esquinas y halo dorado */
+#arrival-banner{ border-radius:16px; box-shadow:0 20px 50px #0007, 0 0 40px #f4b41a1f; }
+#arrival-banner::before{ content:""; position:absolute; inset:6px; border-radius:12px; pointer-events:none; opacity:.8; background:linear-gradient(#f4b41a,#f4b41a) top left/22px 2px no-repeat, linear-gradient(#f4b41a,#f4b41a) top left/2px 22px no-repeat, linear-gradient(#f4b41a,#f4b41a) bottom right/22px 2px no-repeat, linear-gradient(#f4b41a,#f4b41a) bottom right/2px 22px no-repeat; }
