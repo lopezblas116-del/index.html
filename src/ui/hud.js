@@ -52,6 +52,7 @@ const ICON_PATHS={
   news:'<path d="M5 4h14v16H5zM8 8h8M8 12h8m-8 4h5"/>',
   chat:'<path d="M4 5h16v12h-9l-5 3v-3H4z"/><path d="M8 10h8m-8 3h5"/>',
   boards:'<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>',
+  arena:'<path d="m4 4 16 16M20 4 4 20"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
   chest:'<path d="M4 9h16v11H4zM3 6h18v4H3zM12 10v10m-2-6h4"/>',
   more:'<path d="M12 3 4 7v5c0 5 4 8 8 9 4-1 8-4 8-9V7z"/><path d="M12 8v5m0 3h.01"/>',
   equipment:'<path d="m14 4 6 6-3 3-6-6m-2 2-6 8a2 2 0 0 0 3 3l8-6M5 5l2-2 4 4-2 2z"/>',
@@ -85,7 +86,7 @@ function renderVistaMundial(container,c){
 function stats(content,rows){const grid=document.createElement("div");grid.className="one-hud-stats";for(const [label,value] of rows){const box=document.createElement("div"),strong=document.createElement("strong");strong.textContent=label;box.append(strong,document.createTextNode(esc(value)));grid.append(box)}content.append(grid)}
 function meter(content,label,value){const row=document.createElement("div");row.className="one-hud-meter";const title=document.createElement("strong");title.textContent=`${label}: ${value}%`;const bar=document.createElement("progress");bar.max=100;bar.value=value;row.append(title,bar);content.append(row)}
 function list(content,items,empty){const ul=document.createElement("ul");ul.className="one-hud-list";if(!items.length){const li=document.createElement("li");li.textContent=empty;ul.append(li)}else items.forEach(item=>{const li=document.createElement("li");li.textContent=esc(item);ul.append(li)});content.append(ul)}
-function renderTabs(container,sections,selected,onSelect){const tabs=document.createElement("div");tabs.className="one-hud-tabs";tabs.setAttribute("role","tablist");const body=document.createElement("div");body.className="one-hud-tab-body";sections.forEach((section,index)=>{const active=section.key===selected;const tab=document.createElement("button");tab.type="button";tab.id=`${container.id || currentPanel}-${section.key}-tab`;tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(active));tab.setAttribute("aria-controls",`${tab.id}-panel`);const icon=section.key==="bounty"?"bounty":section.key==="archaeology"?"archaeology":section.key==="commerce"?"boards":section.key==="global"?"chat":section.key==="consciousness"?"radio":section.key==="coliseo"?"bounty":section.key==="equipment"?"equipment":section.key==="supplies"?"chest":section.key==="relics"?"archaeology":section.key==="inheritance"?"chest":null;if(icon)tab.insertAdjacentHTML("afterbegin",svgIcon(icon));tab.append(document.createTextNode(section.label));const panel=document.createElement("section");panel.id=`${tab.id}-panel`;panel.className="one-hud-tab-panel";panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);panel.hidden=!active;section.render(panel);if(currentPanel==="boards"&&section.key==="archaeology"&&activeCharacter)renderArchaeologyBoard(panel,activeCharacter);tab.addEventListener("click",()=>{for(const [i,item]of [...tabs.children].entries()){item.setAttribute("aria-selected",String(i===index));body.children[i].hidden=i!==index}onSelect(section.key)});tabs.append(tab);body.append(panel)});container.append(tabs,body)}
+function renderTabs(container,sections,selected,onSelect){const tabs=document.createElement("div");tabs.className="one-hud-tabs";tabs.setAttribute("role","tablist");const body=document.createElement("div");body.className="one-hud-tab-body";sections.forEach((section,index)=>{const active=section.key===selected;const tab=document.createElement("button");tab.type="button";tab.id=`${container.id || currentPanel}-${section.key}-tab`;tab.setAttribute("role","tab");tab.setAttribute("aria-selected",String(active));tab.setAttribute("aria-controls",`${tab.id}-panel`);const icon=section.key==="bounty"?"bounty":section.key==="archaeology"?"archaeology":section.key==="commerce"?"boards":section.key==="global"?"chat":section.key==="consciousness"?"radio":section.key==="coliseo"?"arena":section.key==="equipment"?"equipment":section.key==="supplies"?"chest":section.key==="relics"?"archaeology":section.key==="inheritance"?"chest":null;if(icon)tab.insertAdjacentHTML("afterbegin",svgIcon(icon));tab.append(document.createTextNode(section.label));const panel=document.createElement("section");panel.id=`${tab.id}-panel`;panel.className="one-hud-tab-panel";panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);panel.hidden=!active;section.render(panel);if(currentPanel==="boards"&&section.key==="archaeology"&&activeCharacter)renderArchaeologyBoard(panel,activeCharacter);tab.addEventListener("click",()=>{for(const [i,item]of [...tabs.children].entries()){item.setAttribute("aria-selected",String(i===index));body.children[i].hidden=i!==index}onSelect(section.key)});tabs.append(tab);body.append(panel)});container.append(tabs,body)}
 function renderArchaeologyBoard(container,character){const state=character.archaeology||{rubbings:[],translations:[]};const heading=document.createElement("h3");heading.textContent="Calcos y traducciones";container.append(heading);if(!state.rubbings.length){const empty=document.createElement("p");empty.className="one-hud-muted";empty.textContent="Explora ruinas y monolitos para obtener calcos.";container.append(empty);return}for(const rubbing of state.rubbings){const card=document.createElement("article");card.className="one-hud-contract";const title=document.createElement("h3");title.textContent=rubbing.title;const location=document.createElement("p");location.textContent=`${rubbing.category||"Historia"} · ${rubbing.islandName} · ${rubbing.sold?"Vendido":rubbing.translated?"Descifrado":"Sin descifrar"}`;const glyphs=document.createElement("p");glyphs.className="one-hud-glyphs";glyphs.dataset.type=rubbing.type||"blue";glyphs.textContent=rubbing.glyphs;card.append(title,location,glyphs);const translation=state.translations.find(entry=>entry.siteId===rubbing.siteId);if(translation){const text=document.createElement("p");text.textContent=translation.text;card.append(text);if(translation.coordinates){const route=document.createElement("p");route.textContent=`Fragmento de ruta: ${translation.coordinates.name} · X:${translation.coordinates.x} Y:${translation.coordinates.y}`;card.append(route)}if(translation.relic){const relic=document.createElement("p");relic.textContent=`Reliquia: ${translation.relic.name} · ${translation.relic.clue}`;card.append(relic)}}const actions=document.createElement("div");actions.className="one-hud-contract-actions";if(!rubbing.translated&&!rubbing.sold){const translate=document.createElement("button");translate.type="button";translate.className="one-hud-action";translate.textContent="Descifrar";translate.disabled=!canReadAncient(character);translate.addEventListener("click",()=>emit("translate-rubbing",{rubbingId:rubbing.id}));actions.append(translate)}if(!rubbing.sold){const sell=document.createElement("button");sell.type="button";sell.className="one-hud-action";sell.textContent=`Vender calco · ฿300`;sell.disabled=character.status==="dead"||Boolean(character.location?.atSea);sell.addEventListener("click",()=>emit("sell-rubbing",{rubbingId:rubbing.id}));actions.append(sell)}if(actions.childElementCount)card.append(actions);container.append(card)}}
 function itemRarity(item){if(item.rarity)return item.rarity;const name=String(item.name||"");return /poneglyph|arma ancestral|akuma|fruta|legendario/i.test(name)?"Legendario":/mapa|log pose|medalla|katana|brújula|reliquia/i.test(name)?"Raro":"Común"}
 function renderFilteredItems(container,items,addSlot){const controls=document.createElement("div");controls.className="one-hud-item-filters";const search=document.createElement("input");search.type="search";search.placeholder="Buscar en el cofre…";search.setAttribute("aria-label","Buscar objetos del cofre");const rarity=document.createElement("select");rarity.setAttribute("aria-label","Filtrar por rareza");for(const value of ["Todas las rarezas","Común","Raro","Legendario"]){const option=document.createElement("option");option.value=value;option.textContent=value;rarity.append(option)}const grid=document.createElement("div");grid.className="one-hud-grid";const empty=document.createElement("p");empty.className="one-hud-muted";const draw=()=>{grid.replaceChildren();const filtered=items.filter(item=>(!search.value||item.name.toLocaleLowerCase("es").includes(search.value.toLocaleLowerCase("es")))&&(rarity.value==="Todas las rarezas"||itemRarity(item)===rarity.value));for(const item of filtered)addSlot(grid,item.name,item.qty>1?`x${item.qty}`:item.type,item);empty.hidden=filtered.length>0;empty.textContent=items.length?"No hay objetos que coincidan con los filtros.":"No hay objetos en esta categoría."};search.addEventListener("input",draw);rarity.addEventListener("change",draw);controls.append(search,rarity);container.append(controls,grid,empty);draw()}
@@ -125,34 +126,43 @@ function renderColiseo(container,character){
   const DN=window.D?.NOMBRES||["Gladiador"],DE=window.D?.EPITETOS||["Sin apodo"];
   const mk=n=>({n:DN[Math.floor(rnd(n)*DN.length)%DN.length],e:DE[Math.floor(rnd(n+3)*DE.length)%DE.length],v:Math.floor(rnd(n+7)*11)+2});
   const f1=mk(1),f2=mk(2);
-  stats(container,[["Arena",isla],["Jornada",`Día ${dia}`],["Pago si aciertas","×2.6 la apuesta"]]);
-  const intro=document.createElement("p");intro.className="one-hud-muted";intro.textContent="Dos gladiadores suben hoy al coliseo. El favorito no siempre gana: la arena es traicionera.";container.append(intro);
-  if(character.coliseo?.resolving){const p=document.createElement("p");p.className="one-hud-warning";p.textContent=`En la arena: apostaste ฿${character.coliseo.resolving.amount} por ${character.coliseo.resolving.fighter}. El resultado llega con la campana…`;container.append(p)}
-  if(character.coliseo?.last){const p=document.createElement("p");p.className="one-hud-muted";p.textContent=character.coliseo.last;container.append(p)}
+  // LA ARENA NO ES UN FORMULARIO: cartel de espectáculo, luz de ring, dos
+  // gladiadores cara a cara y una apuesta que se hace como se hace en la arena.
+  const arena=document.createElement("div");arena.className="coliseo-arena";
+  const cartel=document.createElement("header");cartel.className="coliseo-cartel";
+  cartel.innerHTML=`⚔ COLISEO DE <b>${esc(isla)}</b><span>Jornada ${dia} · la arena paga ×2.6</span>`;
+  arena.append(cartel);
+  if(character.coliseo?.resolving){const espera=document.createElement("p");espera.className="coliseo-esperando";espera.textContent=`🔔 En la arena: apostaste ฿${character.coliseo.resolving.amount} por ${character.coliseo.resolving.fighter}. Suena la campana…`;arena.append(espera)}
+  if(character.coliseo?.last){const r=document.createElement("p");r.className="coliseo-recuerdo";r.textContent=character.coliseo.last;arena.append(r)}
   const peleoHoy=character.coliseo?.fightDay===dia;
   const traits=[...(character.soulCard?.traits?.pros||[]),...(character.soulCard?.traits?.cons||[])].map(t=>String(t).toLowerCase());
-  const temple=traits.some(t=>["agresivo","valiente","ferozo","impulsivo"].includes(t))?"Tu temple (rasgos agresivos) juega a tu favor."
-    :traits.some(t=>["prudente","sereno"].includes(t))?"Tu temple prudente resta, pero evita golpes feos.":"Un temple neutro: la arena es moneda al aire.";
-  const cardFight=document.createElement("article");cardFight.className="one-hud-contract one-hud-coliseo-fight";
+  const temple=traits.some(t=>["agresivo","valiente","ferozo","impulsivo"].includes(t))?"Tu temple agresivo juega a tu favor."
+    :traits.some(t=>["prudente","sereno"].includes(t))?"Tu temple prudente resta, pero evita golpes feos.":"Temple neutro: la arena es moneda al aire.";
+  const inscripcion=document.createElement("article");inscripcion.className="coliseo-inscripcion";
   const hFight=document.createElement("h3");hFight.textContent=`Que pelee ${character.name||"tu avatar"}`;
-  const pFight=document.createElement("p");pFight.className="one-hud-muted";pFight.textContent=`Inscripción ฿15 · Premio ฿70-150 y renombre. ${temple}${peleoHoy?" Ya peleó hoy: la arena espera al próximo día.":""}`;
-  const btnFight=document.createElement("button");btnFight.type="button";btnFight.className="one-hud-action";
-  btnFight.textContent=peleoHoy?"Ya peleó hoy":"Bajar a la arena";
+  const pFight=document.createElement("p");pFight.textContent=`Inscripción ฿15 · Premio ฿70-150 y renombre. ${temple}${peleoHoy?" Ya peleó hoy: la arena espera al próximo día.":""}`;
+  const btnFight=document.createElement("button");btnFight.type="button";btnFight.className="one-hud-action coliseo-btn-inscribir";
+  btnFight.textContent=peleoHoy?"Ya peleó hoy":"🩸 Bajar a la arena";
   btnFight.disabled=peleoHoy||character.status==="dead"||character.location?.atSea||Number(character.berries)<15;
   btnFight.addEventListener("click",()=>emit("coliseo-fight"));
-  cardFight.append(hFight,pFight,btnFight);container.append(cardFight);
-  const betting=character.coliseo?.resolving||character.coliseo?.fightDay===dia;
-  for(const [f,rival] of [[f1,f2.n],[f2,f1.n]]){
-    const card=document.createElement("div");card.className="one-hud-contract";
+  inscripcion.append(hFight,pFight,btnFight);arena.append(inscripcion);
+  const versus=document.createElement("div");versus.className="coliseo-versus";
+  [[f1,f2.n],[f2,f1.n]].forEach(([f,rival],i)=>{
+    const card=document.createElement("div");card.className="coliseo-peleador";
     const h3=document.createElement("h3");h3.textContent=f.n;card.append(h3);
-    const p=document.createElement("p");p.className="one-hud-muted";p.textContent=`${f.e} · ${f.v} victorias este mes`;card.append(p);
-    const row=document.createElement("div");row.className="one-hud-contract-actions";
+    const p=document.createElement("p");p.textContent=`«${f.e}» · ${f.v} victorias`;card.append(p);
+    const chip=document.createElement("span");chip.className="coliseo-odds";chip.textContent="×2.6";card.append(chip);
+    const row=document.createElement("div");row.className="coliseo-apuesta";
     const input=document.createElement("input");input.type="number";input.min="10";input.max=String(Math.max(10,Math.min(500,Number(character.berries)||10)));input.value="20";input.setAttribute("aria-label",`Apuesta por ${f.n}`);row.append(input);
-    const bet=document.createElement("button");bet.type="button";bet.className="one-hud-action";bet.textContent=`Apostar por ${f.n}`;
+    const bet=document.createElement("button");bet.type="button";bet.className="one-hud-action";bet.textContent="Apostar";
     bet.disabled=character.status==="dead"||character.location?.atSea||Number(character.berries)<10;
     bet.addEventListener("click",()=>{emit("coliseo-bet",{fighter:f.n,rival,amount:input.value})});
-    row.append(bet);card.append(row);container.append(card);
-  }
+    row.append(bet);card.append(row);
+    versus.append(card);
+    if(i===0){const vs=document.createElement("div");vs.className="coliseo-vs";vs.textContent="VS";versus.append(vs)}
+  });
+  arena.append(versus);
+  container.append(arena);
 }
 function renderGlobalChat(container,character,sharedEvents){
   const feed=document.createElement("div");feed.className="one-hud-chat-feed";
@@ -188,7 +198,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       ["Barco",c.ship?.acquired?`${c.ship.model||"Carabela"} · Integridad ${c.ship.health??100}%`:"Sin barco aún"]
     ]);
     const intro=document.createElement("p");intro.className="one-hud-muted";
-    intro.textContent="El avatar elige su rumbo con tu consejo: sugerile zarpar a una isla y la evaluará con su carácter. El Log Pose se alinea navegando: 3 tramos por isla. Las coordenadas del mapa no se escriben: se apuntan solas al fijar rumbo.";
+    intro.textContent="Sugerile zarpar a una isla: tu avatar decide con su carácter. El Log Pose se carga navegando: 3 tramos por isla.";
     content.append(intro);
     // el Log Pose del destino: la brújula viva que giró el Grand Line entero
     const carga=Math.round(travel.logPoseCharge||0);
@@ -221,7 +231,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     if(!c.location?.atSea&&c.status!=="dead"){
       const tablon=document.createElement("section");tablon.className="one-hud-tablon";
       const tabH=document.createElement("h3");tabH.textContent="📋 Tablón de Puerto · encargos del día";tablon.append(tabH);
-      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Los encargos se renuevan cada día en ${c.location?.island||"el puerto"}. Sugerí uno: ${c.name||"tu avatar"} caminará al tablón y lo resolverá según su carácter — sugerir no es controlar.`;
+      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Encargos nuevos cada día en ${c.location?.island||"el puerto"}. Sugerí uno: tu avatar lo resuelve según su carácter.`;
       tablon.append(tabIntro);
       const ENCARGOS=tablonDelPuerto(c);
       const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
@@ -517,9 +527,25 @@ export function initHud(){
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.querySelector("dialog[open]"))closePanel();if(event.altKey&&event.shiftKey&&event.code==="KeyG"){event.preventDefault();openPanel("adminGM")}});
   window.addEventListener("popstate",event=>{if(currentPanel&&event.state?.onepieceModal!==modalHistoryId)closePanel(true)});
 }
+// LA CINEMÁTICA DEL ZARPE: la salida del puerto también es un momento —
+// la llegada ya tiene su cartel ("Has llegado a…"); el zarpe merece el suyo.
+function lanzarCineZarpe(){
+  if(document.body.classList.contains("reduced-motion"))return;
+  const cine=document.createElement("div");cine.id="zarpe-cine";cine.setAttribute("role","status");cine.setAttribute("aria-label","Soltando amarras");
+  cine.innerHTML=`<div class="zarpe-ola zarpe-ola1"></div><div class="zarpe-ola zarpe-ola2"></div><div class="zarpe-texto"><span class="zarpe-ancla">⚓</span><strong>SOLTANDO AMARRAS</strong><small>el Log Pose ya apunta — el mar evalúa tu preparación</small></div>`;
+  document.body.append(cine);
+  setTimeout(()=>cine.remove(),2300);
+}
+let zarpeVisto=null;
 export function renderHud(character){
   if(!root)initHud();
   activeCharacter=character;
+  // el tránsito puerto↔mar abre la cinemática solo si el juego lo vivió (una
+  // recarga en medio del mar no repite el zarpe: la cámara ya estaba ahí)
+  const atSeaAhora=Boolean(character?.location?.atSea);
+  if(zarpeVisto===null)zarpeVisto=atSeaAhora;
+  else if(atSeaAhora&&!zarpeVisto){zarpeVisto=true;lanzarCineZarpe()}
+  else if(!atSeaAhora)zarpeVisto=false;
   // la bandera del capitán ondea en el chip: el mismo diseño del wizard, la misma función
   const flagCanvas=root.querySelector(".one-hud-flag");
   if(flagCanvas&&character?.flag){const fctx=flagCanvas.getContext("2d");if(fctx)drawFlag(fctx,character.flag,flagCanvas.width,flagCanvas.height,performance.now())}
