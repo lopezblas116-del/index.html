@@ -688,3 +688,7 @@ body.wizard-active #mil-chip { display: none !important; }
 .psychology-choice::before{ content:attr(data-glifo); font-style:normal; opacity:.9; }
 .psychology-choice b{ font-weight:800; color:#f4c41a; font-variant-numeric:tabular-nums; }
 .psychology-choice[aria-pressed="true"]{ border-color:#f4c41a; background:rgba(244,196,26,.16); box-shadow:0 0 14px #f4b41a2e; }
+
+
+/* cifras tabulares: los números de todas las grillas ocupan el mismo ancho y se alinean solos */
+#one-hud .one-hud-stats div{ font-variant-numeric:tabular-nums; }
