@@ -705,6 +705,42 @@ body.wizard-active #mil-chip { display: none !important; }
 #one-hud .one-hud-stats div .one-bar{ margin-top:6px; }
 
 
+/* ═══ V19 · EL CARTEL WANTED COMPARTIBLE + SUSURROS QUE SUSURRAN ═══ */
+/* el cartel chico del alma ya es puerta: mano y foco visibles */
+.one-hud-wanted-poster.cartel-tocable{ cursor:pointer; transition:transform .18s, box-shadow .18s, border-color .18s; }
+.one-hud-wanted-poster.cartel-tocable:hover, .one-hud-wanted-poster.cartel-tocable:focus-visible{ transform:translateY(-2px) rotate(-.5deg); border-color:#f4b41a; box-shadow:0 10px 26px #0008, 0 0 22px #f4b41a2e; outline:none; }
+/* la escena: el mar en rojo y negro, el pergamino manda */
+#cartel-escena{ position:fixed; inset:0; z-index:3000; display:grid; place-items:center; padding:16px; pointer-events:all;
+  background:radial-gradient(120% 100% at 50% 30%, rgba(64,8,10,.92), rgba(10,2,5,.985) 72%);
+  animation:cartelFondo .4s ease both; }
+@keyframes cartelFondo{ from{ opacity:0; } to{ opacity:1; } }
+.cartel-marco{ position:relative; display:grid; justify-items:center; gap:14px; max-height:100%; }
+#cartel-escena .cartel-lienzo{ display:block; height:min(74vh, 620px); width:auto; max-width:min(92vw, 440px); border-radius:6px;
+  box-shadow:0 30px 80px #000c, 0 0 60px #a3271f33; image-rendering:auto;
+  animation:cartelEstampa .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cartelEstampa{ 0%{ transform:scale(1.7) rotate(2.5deg); opacity:0; } 55%{ transform:scale(.94) rotate(-1deg); opacity:1; } 72%{ transform:scale(1.04); } 100%{ transform:scale(1); } }
+#cartel-escena.sacudon{ animation:cartelSacudon .32s ease .44s; }
+@keyframes cartelSacudon{ 0%,100%{ transform:none; } 30%{ transform:translate(-5px,3px); } 55%{ transform:translate(4px,-2px); } 80%{ transform:translate(-2px,1px); } }
+.cartel-sello{ position:absolute; top:4%; right:2%; width:clamp(76px,18vw,104px); aspect-ratio:1; border:4px double rgba(163,39,31,.92); border-radius:50%;
+  display:grid; place-items:center; text-align:center; padding:8px;
+  color:rgba(163,39,31,.92); background:rgba(163,39,31,.08); box-shadow:0 0 18px rgba(163,39,31,.3);
+  font:800 10px/1.35 'Manrope', system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em;
+  transform:rotate(-14deg); animation:cartelSello .45s cubic-bezier(.2,.8,.2,1) .5s backwards; pointer-events:none; }
+@keyframes cartelSello{ from{ transform:rotate(-14deg) scale(1.9); opacity:0; } to{ transform:rotate(-14deg) scale(1); opacity:1; } }
+.cartel-botones{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+#cartel-escena .one-hud-action{ pointer-events:auto; }
+@media(prefers-reduced-motion:reduce){ #cartel-escena .cartel-lienzo, #cartel-escena .cartel-sello{ animation:none; } #cartel-escena.sacudon{ animation:none; } }
+/* SUSURROS QUE SUSURRAN: cada opción llega borrosa y a su hora, como voces
+   que alcanzan al capitán desde distintas distancias de la taberna */
+.sus{ animation:susurraEntra .5s ease backwards; }
+.sus:nth-child(1){ animation-delay:.06s; } .sus:nth-child(2){ animation-delay:.12s; }
+.sus:nth-child(3){ animation-delay:.18s; } .sus:nth-child(4){ animation-delay:.24s; }
+.sus:nth-child(5){ animation-delay:.3s; }  .sus:nth-child(6){ animation-delay:.36s; }
+.sus:nth-child(7){ animation-delay:.42s; } .sus:nth-child(n+8){ animation-delay:.48s; }
+@keyframes susurraEntra{ from{ opacity:0; filter:blur(5px); transform:translateY(4px); } to{ opacity:1; filter:none; transform:none; } }
+@media(prefers-reduced-motion:reduce){ .sus{ animation:none; } }
+
+
 /* ═══ MINUCIAS · el cauce en columna era para tiras cortas, no para libros ═══ */
 /* ≤4 fichas (identidad, ánimo): una sola fila de tiras — ≥5 (libro de cuentas): envuelve */
 #one-hud .one-hud-stats:not(:has(> div:nth-child(5))){ grid-auto-flow:column; grid-auto-columns:1fr; }

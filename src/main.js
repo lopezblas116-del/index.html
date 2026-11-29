@@ -8,6 +8,7 @@ import {
   renderGame, resetWizard, showSetup, escenaIzada
 } from "./ui/ui.js";
 import { initHud, renderHud, setHudVisible } from "./ui/hud.js";
+import { definirCartelPersonaje } from "./ui/cartel.js";
 import { renderGameStateUI } from "../js/ui.js";
 import { sincronizarEstado } from "../js/state.js";
 import { generateRandomOrigin, isBiographyValid } from "./character_creation.js";
@@ -61,6 +62,7 @@ function paint() {
   Object.defineProperty(character.world, "shared", { value: sharedState, writable: true, configurable: true, enumerable: false });
   renderGame(character);
   renderHud(character);
+  definirCartelPersonaje(character); // el cartel siempre sabe de quién es la cara (paint es el hub: restauración incluida)
   // banner de llegada: anuncia cada isla nueva que pisa el avatar (con su bioma)
   const islaActual = character.location?.atSea ? null : (character.location?.island || null);
   if (islaActual && islaActual !== (window.__islaAnunciada || null)) {
@@ -164,6 +166,8 @@ function publishChanges(before, c, whispered = false) {
   }
   if (before.status !== "dead" && c.status === "dead") {
     network.publish("death", { captain_id: c.id, island, maps: c.systems?.treasureMaps || [], notes: c.ancientLanguage?.fragments || [], fruit_id: c.fruit?.id, cause: c.world.pantheon?.[0]?.cause || "desconocida" }, c);
+    // el cartel vuelve como epítafio: el mundo imprime tu nombre una última vez
+    document.dispatchEvent(new CustomEvent("onepiece:cartel-epitafio", { detail: { causa: c.world?.pantheon?.[0]?.cause || "" } }));
   }
   if (whispered) network.publish("whisper", { island }, c);
 }

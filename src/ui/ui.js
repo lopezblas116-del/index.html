@@ -169,6 +169,16 @@ export function renderNewspaper(container, character, onInvestigate, onSuggest) 
     if (section.key === "personal" && Number(character.bounty) > 0) {
       const poster = document.createElement("article");
       poster.className = "one-hud-wanted-poster";
+      // el cartel chico es la puerta del grande: tocarlo estampa el cartel completo
+      poster.classList.add("cartel-tocable");
+      poster.setAttribute("role", "button");
+      poster.tabIndex = 0;
+      poster.title = "Ver tu cartel WANTED en grande (y guardarlo)";
+      const pideCartel = () => document.dispatchEvent(new CustomEvent("onepiece:cartel-abrir"));
+      poster.addEventListener("click", pideCartel);
+      poster.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pideCartel(); }
+      });
       const portrait = document.createElement("canvas");
       portrait.width = 64;
       portrait.height = 64;
