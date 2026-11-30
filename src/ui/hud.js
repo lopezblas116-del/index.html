@@ -532,8 +532,6 @@ function animateHudPortraits(){
       const character=canvas.avatarCharacter;
       drawPixelAvatar(ctx,character?.appearance||character||{},{size:64,equipment:character?.equipped,time:now,action:avatarAction(character),emotion:avatarEmotion(character)});
     }
-    const bandera=root.querySelector(".one-hud-flag");
-    if(bandera&&activeCharacter?.flag){const bctx=bandera.getContext("2d");if(bctx)drawFlag(bctx,activeCharacter.flag,bandera.width,bandera.height,now)}
     portraitFrame=requestAnimationFrame(draw);
   };
   portraitFrame=requestAnimationFrame(draw);
@@ -544,7 +542,7 @@ export function initHud(){
   const style=document.createElement("style");style.textContent=STYLE;document.head.append(style);
   root=document.createElement("div");root.id="one-hud";
   root.style.setProperty("--color-ocean",PALETTE.ocean);root.style.setProperty("--color-panel",PALETTE.panel);root.style.setProperty("--color-gold",PALETTE.gold);
-  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><div class="one-hud-brand-copy"><span class="one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-captain" data-hud-faction aria-label="Tu capitán"><canvas class="one-hud-flag" width="34" height="21" aria-hidden="true"></canvas><span class="one-hud-captain-name">—</span><span class="one-hud-captain-fac">Pirata</span><span class="one-hud-hp" data-hud-hp aria-hidden="true"><i></i></span></span></div></header><button class="one-hud-settings" type="button" data-hud-panel="codex" data-codex-tab="guia" aria-label="Cómo se juega" title="Cómo se juega">${svgIcon("help")}</button><button class="one-hud-settings" type="button" data-hud-panel="more" aria-label="Ajustes del Sistema" title="Ajustes del Sistema">${svgIcon("gear")}</button><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego">${[["navigation","Navegar"],["tavern","Taberna"],["chest","Barco"],["profile","Alma"],["mundo","Mundo"]].map(([key,label,oculta])=>`<button type="button"${oculta?" hidden":""} data-hud-panel="${key}" aria-expanded="false" title="${(ACTIONS[key]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon((ACTIONS[key]||["globe"])[0])}</span><span>${label}</span></button>`).join("")}</nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
+  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-count" data-hud-berries>฿ 0</span><button class="one-hud-settings" type="button" data-hud-panel="codex" data-codex-tab="guia" aria-label="Cómo se juega" title="Cómo se juega">${svgIcon("help")}</button><button class="one-hud-settings" type="button" data-hud-panel="more" aria-label="Ajustes del Sistema" title="Ajustes del Sistema">${svgIcon("gear")}</button></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego">${[["navigation","Navegar"],["tavern","Taberna"],["chest","Barco"],["profile","Alma"],["mundo","Mundo"]].map(([key,label,oculta])=>`<button type="button"${oculta?" hidden":""} data-hud-panel="${key}" aria-expanded="false" title="${(ACTIONS[key]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon((ACTIONS[key]||["globe"])[0])}</span><span>${label}</span></button>`).join("")}</nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
   document.body.append(root);
   // Navegación/zoom los maneja el puente del mundo vivo (fusion) en captura:
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
@@ -581,9 +579,8 @@ export function renderHud(character){
   if(zarpeVisto===null)zarpeVisto=atSeaAhora;
   else if(atSeaAhora&&!zarpeVisto){zarpeVisto=true;lanzarCineZarpe()}
   else if(!atSeaAhora)zarpeVisto=false;
-  // la bandera del capitán ondea en el chip: el mismo diseño del wizard, la misma función
-  const flagCanvas=root.querySelector(".one-hud-flag");
-  if(flagCanvas&&character?.flag){const fctx=flagCanvas.getContext("2d");if(fctx)drawFlag(fctx,character.flag,flagCanvas.width,flagCanvas.height,performance.now())}
+  // la identidad vive en la Tarjeta del Alma (ALMA): el marco superior queda
+  // limpio — solo el oro que gasta y las dos puertas de ajustes
   if(currentPanel==="adminGM"&&!isLocalGMAvailable(character))closePanel();
   document.body.classList.toggle("reduced-motion",Boolean(readJSON(STORAGE_KEYS.settings,{}).reducedMotion));
   const minute=Number(character?.world?.minuteOfDay)||0;

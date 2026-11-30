@@ -14,18 +14,7 @@ const set = (selector, value) => {
 export function renderGameStateUI(estado = gameState) {
   set("[data-hud-day]", estado.reloj);
   set("[data-hud-berries]", `฿ ${fmt(estado.monedas)}`);
-  // el capitán en persona: su nombre manda, la bandera lo acompaña
-  set(".one-hud-captain-name", estado.nombre);
-  set(".one-hud-captain-fac", estado.clase);
-  // la vida en el chip: el HUD cambia cuando VOS cambiás — cada golpe y cada
-  // cura se ven sin abrir panel alguno (roja cuando la sangre corre fina)
-  const hpFill = document.querySelector("[data-hud-hp] i");
-  if (hpFill) {
-    const salud = Math.max(0, Number(estado.salud) || 0);
-    const saludMax = Math.max(1, Number(estado.saludMax) || 100);
-    hpFill.style.width = Math.min(100, (salud / saludMax) * 100) + "%";
-    hpFill.classList.toggle("herida", salud / saludMax <= 0.25);
-  }
+  // la identidad vive en la Tarjeta del Alma; el marco superior solo refleja oro
 
   // barra de salud / experiencia del HUD
   const vitals = { health: [estado.salud, estado.saludMax], experience: [estado.experiencia, Math.max(100, estado.nivel * 100)] };

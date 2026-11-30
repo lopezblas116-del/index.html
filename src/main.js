@@ -501,7 +501,8 @@ listen(document, "onepiece:hud-sell-rubbing", (event) => {
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result?.message || "No se pudo vender el calco." } }));
 });
 listen(document, "onepiece:hud-open-pantheon", openPantheon);
-listen(document, "onepiece:hud-network-refresh", () => { network.sync(); });
+// (el oyente huérfano de "onepiece:hud-network-refresh" murió: nadie lo emitía;
+// network.sync() corre de verdad al reconectar y al abrir el estado de red)
 listen(document, "onepiece:hud-politics", (event) => {
   if (!character || character.status === "dead") return;
   const action = event.detail?.action;

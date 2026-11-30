@@ -2323,10 +2323,11 @@
     if (alpha <= 0) return;
     ctx.save();
     ctx.globalAlpha = alpha;
-    // chip de etiqueta: fondo azul noche, texto blanco 12px, radio 4px, bandera 🚩 (idioma de la referencia)
+    // chip de etiqueta: fondo azul noche, texto blanco 12px, radio 4px — el
+    // nombre solo: la banderita emoji era ruido que no decía nada
     ctx.font = '600 12px Manrope, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const rotulo = '\ud83d\udea9 ' + i.n;
+    const rotulo = i.n;
     const wCh = ctx.measureText(rotulo).width + 16, hCh = 20;
     const bx = i.x + ox - wCh / 2, by = i.y + i.r + 9;
     ctx.beginPath();

@@ -111,15 +111,6 @@ function installWorldUi() {
   const ui = document.createElement("div");
   ui.id = "mil-almas-ui";
   ui.innerHTML = `
-    <div id="mil-globo-wrap">
-      <button id="mil-globo" type="button" aria-label="Abrir el mundo vivo: tu Atlas, tus almas, tu mar">
-        <span class="mil-globo-ring" aria-hidden="true"></span>
-        <span class="mil-globo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></span>
-      </button>
-      
-            </div>
-    </div>
-    
     <section id="pop-isla" class="mil-panel mil-island-pop oculto" aria-label="Carta de isla">
       <button id="pop-cerrar" type="button" class="mil-close" aria-label="Cerrar isla">×</button>
       <div id="pi-carta">
@@ -162,15 +153,8 @@ function installWorldUi() {
     
     <div id="toast" class="mil-toast oculto" role="status" aria-live="polite"></div>`;
   document.body.append(ui);
-  // EL ORBE ES UNA PUERTA, NO UN MENÚ: un toque abre "El Mundo Vivo" del dock.
-  // Cero menús intermedios, cero destinos que repitan otras puertas.
-  const globo = ui.querySelector("#mil-globo");
-  if (globo) {
-    globo.addEventListener("click", (event) => {
-      event.stopPropagation();
-      document.querySelector('#bottom-nav [data-hud-panel="mundo"]')?.click();
-    });
-  }
+  // El orbe redundante murió: hacía lo mismo que el botón MUNDO del dock (un
+  // clic más un pupitre flotando en la esquina). Una puerta, un nombre.
   // La Bitácora del nav inferior también cuenta como lectura (y ahora la fila
   // «Descubre → Bitácora» del Mundo Vivo también)
   document.addEventListener("click", (event) => {
@@ -230,9 +214,8 @@ function updateChip(character) {
   }
   const island = user?.isl ? window.D.ISLA[user.isl] : null;
   const region = character.location?.region || window.D?.REGIONS?.[island?.reg]?.name;
-  const lugar = `${character.location?.island || island?.n || "Puerto desconocido"} · ${SEA_ES[region] || region || "Mar desconocido"}`;
-  // el chip tiene identidad: TU nombre primero, luego dónde estás
-  chip.textContent = user?.name ? `${user.name} · ${lugar}` : lugar;
+  // el chip dice DÓNDE ESTÁS, no quién sos: tu nombre ya ondea en el barco
+  chip.textContent = `${character.location?.island || island?.n || "Puerto desconocido"} · ${SEA_ES[region] || region || "Mar desconocido"}`;
 }
 
 function originCode(character) {

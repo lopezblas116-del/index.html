@@ -1082,3 +1082,40 @@ button .nautical-icon{ pointer-events:none; }
 .mil-guia-ico{ display: inline-flex; align-items: center; }
 .one-hud-action svg{ margin-right: 6px; }
 .one-hud-stats-libro{ margin-bottom: 10px; }
+
+
+/* ═══ V26 · MARCO ÚNICO: una sola voz de composición ═══
+   Antes: cada chip flotaba a su altura arbitraria (+104px, +158px) y la esquina
+   superior derecha era un basural de pastillas. Ahora: UNA fila superior con
+   el mismo cristal, la misma altura y los mismos bordes; abajo ya respiraba. */
+#one-hud .one-hud-brand {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  left: auto; transform: none;
+  display: flex; align-items: center; gap: 7px;
+  height: 42px; padding: 0 8px 0 16px;
+  border: 1px solid var(--sao-line); border-radius: 999px;
+  background: rgba(9,18,36,.62); backdrop-filter: blur(12px);
+  box-shadow: var(--sao-shadow);
+}
+/* los botones de ajustes viven DENTRO de la barra: nada absolutista */
+#one-hud .one-hud-brand .one-hud-settings { position: static; top: auto; right: auto; }
+#one-hud .one-hud-brand .one-hud-count { font: 800 13.5px/1 'Manrope', system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+/* el lugar donde estás: mismo cristal, misma altura, misma esquina que la barra */
+.mil-chip {
+  position: fixed !important;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  height: 42px; display: inline-flex; align-items: center;
+  padding: 0 16px; border-radius: 999px;
+  background: rgba(9,18,36,.62); backdrop-filter: blur(12px);
+  border: 1px solid var(--sao-line) !important;
+  box-shadow: var(--sao-shadow);
+  font: 700 12px/1 'Manrope', system-ui, sans-serif; letter-spacing: .06em;
+  color: #e9f0f7; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  z-index: 5;
+}
+@media (max-width: 600px) {
+  #one-hud .one-hud-brand { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); height: 40px; padding: 0 6px 0 13px; }
+  .mil-chip { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); height: 40px; padding: 0 13px; font-size: 11px; max-width: 48vw; }
+}
