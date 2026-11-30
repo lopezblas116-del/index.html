@@ -339,6 +339,15 @@ body.wizard-active #wizard-container::after {
   }
 }
 
+/* ── V2 · EL GANCHO PRIMERO Y UNA BARRA QUE NO DEJA VER EL PASADO ── */
+/* la barra del Siguiente pasa a ser opaca: el contenido ya no asoma detrás */
+#wizard-container .wizard-actions{
+  background: linear-gradient(180deg, rgba(9,16,34,0) 0%, #0a1226 34%, #0a1226 100%);
+}
+#wizard-container .sorprende-fila{ display:flex; gap:10px; margin:0 0 16px; }
+#wizard-container .sorprende-fila .button{ flex:1 1 auto; }
+#wizard-container .sorprende-fila .button-secondary{ flex:0 0 auto; }
+
 
 /* ══ EL ANILLO DEL CARÁCTER · un solo diseño ══
    Antes competían dos: main.css quería orbes absolutos sobre el anillo y

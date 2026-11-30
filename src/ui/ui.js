@@ -6,6 +6,7 @@ import { instalarEspejo } from "../espejo_capitan.js";
 import { animateCount } from "../vfx_engine.js";
 import { isBiographyValid } from "../character_creation.js";
 import { getLoreByKey } from "../world_lore.js";
+import { svgIcon } from "./icons.js";
 
 const byId = (id) => document.getElementById(id);
 const number = (value) => new Intl.NumberFormat("es-ES").format(Number(value) || 0);
@@ -105,7 +106,7 @@ export function renderNewspaper(container, character, onInvestigate, onSuggest) 
     if (rumbo) {
       const paso = document.createElement("div");
       paso.className = "mil-rumbo";
-      paso.innerHTML = "<b>🧭 Tu próximo paso</b><span></span>";
+      paso.innerHTML = "<b>" + svgIcon("compass") + "Tu próximo paso</b><span></span>";
       paso.querySelector("span").textContent = rumbo.txt;
       container.append(paso);
     }
@@ -336,7 +337,7 @@ export function showSetup() {
       requestAnimationFrame(() => window.MAPA.volar(window.D.W * 0.62, window.D.H * 0.55, 0.85, 1800));
     }
     // a prueba de cache: ocultar por inline lo que no debe verse durante la creación
-    ["mil-chip", "mil-almas-ui", "mar-sonido-btn"].forEach((id) => {
+    ["mil-chip", "mil-almas-ui"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.style.setProperty("display", "none");
     });
@@ -356,8 +357,8 @@ export function showGame() {
   if (game) { game.hidden = false; game.style.display = "block"; }
   if (reset) reset.hidden = false;
   // zarpar despierta el mundo: lo que la creación ocultó por inline (orbe,
-  // chip del mar, sonido) vuelve a la vista — un solo juego, siempre vivo.
-  ["mil-chip", "mil-almas-ui", "mar-sonido-btn"].forEach((id) => {
+  // chip del mar) vuelve a la vista — un solo juego, siempre vivo.
+  ["mil-chip", "mil-almas-ui"].forEach((id) => {
     document.getElementById(id)?.style.removeProperty("display");
   });
 }
@@ -638,6 +639,11 @@ const GANCHOS_RASGO = {
   Feroz: "Hay hambres que solo el combate calman.",
   Noble: "Tu tripulación será una familia, no una nómina."
 };
+// ── SORPRÉNDEME: el jugador de TikTok no llena formularios ──
+// un toque: el mar decide nombre, cara, pasado y carácter; el gacha queda
+// como único ritual (el destino se sortea delante de vos, no en un clic oculto)
+const NOMBRES_AZAR = ["Roux", "Nail", "Ivette", "Bruno", "Tessa", "Kaito", "Marga", "Dante", "Selene", "Odrik", "Vela", "Camu", "Nadia", "Farrow", "Miel", "Atlas", "Rebeca", "Juno", "Silvestre", "Peregrín"];
+const EPITETOS_AZAR = ["la Brava", "Diente de Sal", "el del Faro", "la Tranquila", "el Torbellino", "Manos de Viento", "la Sobreviviente", "el Cartógrafo", "Sin Norte", "la Honrada", "el Inquieto", "Brasa Viva"];
 // ── trasfondo con dado: el mar te dio un pasado ──
 export const HISTORIAS_DADO = [
   "Crecí en un astillero podrido de sal; sé de madera antes que de letras.",
@@ -953,49 +959,91 @@ function configureWizardLayout(form) {
 
   // ── FASE 1 · Tu cara ante el mar ──
   visual.replaceChildren(stepHeader(1, "Tu cara ante el mar"));
+  // EL GANCHO PRIMERO: Sorpréndeme arriba del pliegue — el que llega del video
+  // juega en un toque; el que quiere autoría, elige abajo con calma.
+  const sorprendeFila = document.createElement("div"); sorprendeFila.className = "sorprende-fila";
   const cara = document.createElement("div"); cara.className = "fase-cara";
   const caraIzq = document.createElement("div"); caraIzq.className = "cara-preview";
   if (preview) caraIzq.append(preview);
   // los selects ocultos vuelven al paso 1 PRIMERO: replaceChildren los sacó del DOM,
   // y form.elements no los ve hasta reinsertarlos (sin esto los swatches no setean nada)
   for (const campo of ocultos) if (campo) { campo.hidden = true; visual.append(campo); }
-  const dado = document.createElement("button"); dado.type = "button"; dado.className = "button button-secondary dado-historia"; dado.textContent = "🎲 El mar te dio un pasado";
+  // UN solo dado: el azar no distingue entre cara y pasado — los dos son el mismo mar
+  const azarSwatch = (key) => {
+    const campo = form.elements.namedItem(key);
+    const grupo = document.querySelector(`[data-swatch="${key}"]`);
+    if (!campo || !grupo) return;
+    const valores = [...grupo.querySelectorAll(".swatch")].map((s) => s.dataset.valor);
+    if (!valores.length) return;
+    campo.value = valores[Math.floor(Math.random() * valores.length)];
+    campo.dispatchEvent(new Event("change", { bubbles: true }));
+    grupo.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("selected", s.dataset.valor === campo.value));
+  };
+  const dado = document.createElement("button");
+  dado.type = "button"; dado.className = "button button-secondary dado-historia";
+  dado.innerHTML = `${svgIcon("dice")}<span>El mar te dio cara y pasado</span>`;
   dado.addEventListener("click", () => {
     const ta = storyField?.querySelector("textarea");
     if (ta) { ta.value = HISTORIAS_DADO[Math.floor(Math.random() * HISTORIAS_DADO.length)]; ta.dispatchEvent(new Event("input", { bubbles: true })); }
-  });
-  caraIzq.append(dado);
-  // el azar también arregla la cara: un dado para la apariencia completa
-  const dadoCara = document.createElement("button");
-  dadoCara.type = "button";
-  dadoCara.className = "button button-secondary dado-historia";
-  dadoCara.textContent = "🎲 El mar también te dio una cara";
-  dadoCara.addEventListener("click", () => {
-    const azarDe = (key) => {
-      const campo = form.elements.namedItem(key);
-      const grupo = document.querySelector(`[data-swatch="${key}"]`);
-      if (!campo) return;
-      const valores = [...grupo.querySelectorAll(".swatch")].map((s) => s.dataset.valor);
-      if (!valores.length) return;
-      campo.value = valores[Math.floor(Math.random() * valores.length)];
-      campo.dispatchEvent(new Event("change", { bubbles: true }));
-      grupo.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("selected", s.dataset.valor === campo.value));
-    };
-    for (const key of ["skin", "eyes", "hair", "outfit", "outfitColor", "accessory", "detail", "coat"]) azarDe(key);
+    for (const key of ["skin", "eyes", "hair", "outfit", "outfitColor", "accessory", "detail", "coat"]) azarSwatch(key);
     updateWizardSummary();
   });
-  caraIzq.append(dadoCara);
+  caraIzq.append(dado);
+  // SORPRÉNDEME: para el que llegó del video y no llena formularios. Un toque
+  // decide TODO lo identitario; el gacha queda como único ritual en vivo.
+  const sorprende = document.createElement("button");
+  sorprende.type = "button"; sorprende.className = "button button-primary sorprende-btn";
+  sorprende.innerHTML = `${svgIcon("dice")}<span>Sorpréndeme: un toque y directo al destino</span>`;
+  sorprende.addEventListener("click", () => {
+    const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+    const nombre = `${azar(NOMBRES_AZAR)} ${azar(EPITETOS_AZAR)}`;
+    const limpio = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "");
+    const poner = (campo, valor) => {
+      const el = form.elements.namedItem(campo);
+      if (!el) return;
+      el.value = valor;
+      el.dispatchEvent(new Event(el.tagName === "TEXTAREA" ? "input" : "change", { bubbles: true }));
+    };
+    poner("name", nombre);
+    poner("handle", "@" + limpio.slice(0, 14) + Math.floor(Math.random() * 90 + 10));
+    const ta = storyField?.querySelector("textarea");
+    if (ta) { ta.value = HISTORIAS_DADO[Math.floor(Math.random() * HISTORIAS_DADO.length)]; ta.dispatchEvent(new Event("input", { bubbles: true })); }
+    for (const key of ["skin", "eyes", "hair", "outfit", "outfitColor", "accessory", "detail", "coat"]) azarSwatch(key);
+    // dos rasgos que no se peleen entre sí: el anillo y la constelación se repintan solos
+    const pool = [...TRAITS];
+    const eleccion = [];
+    while (eleccion.length < 2 && pool.length) {
+      const elegido = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      if (eleccion.some((t) => TRAITS.find((x) => x.id === t)?.opposite === elegido.id)) continue;
+      eleccion.push(elegido.id);
+    }
+    selectedTraits = eleccion;
+    updateTraitButtons();
+    updateWizardSummary();
+    showWizardStep(2); // directo a la fase del destino: el gacha te espera
+  });
+  sorprendeFila.append(sorprende);
+  visual.append(sorprendeFila);
   const caraDer = document.createElement("div"); caraDer.className = "cara-swatches";
+  // apariencia en dos capas: lo esencial a la vista, el resto guardado —
+  // todo es la misma mecánica de elegir, así que no se aparta en ocho cajas
   for (const [key, titulo, valores] of [
     ["skin", "Piel", ["Clara", "Bronceada", "Oscura"]],
     ["eyes", "Mirada", ["Marrón", "Azul", "Verde", "Gris"]],
     ["hair", "Cabello", ["Negro", "Moreno", "Rubio", "Rojo", "Blanco"]],
-    ["outfit", "Vestimenta", ["chaleco-sol", "uniforme-justicia", "chaqueta-viento", "abrigo-travesia", "cuero-loguetown", "kimono-wano", "manto-voluntad", "gabardina-colmillo"]],
+    ["outfit", "Vestimenta", ["chaleco-sol", "uniforme-justicia", "chaqueta-viento", "abrigo-travesia", "cuero-loguetown", "kimono-wano", "manto-voluntad", "gabardina-colmillo"]]
+  ]) caraDer.append(filaSwatches(form, key, titulo, valores));
+  const aparienciaMas = document.createElement("details"); aparienciaMas.className = "apariencia-mas";
+  const resumenMas = document.createElement("summary");
+  resumenMas.innerHTML = `${svgIcon("equipment")}<span>Más capas: color, abrigo, cabeza y detalle</span>`;
+  aparienciaMas.append(resumenMas);
+  for (const [key, titulo, valores] of [
     ["outfitColor", "Color de la ropa", ["", "Escarlata", "Rojo", "Azul", "Celeste", "Turquesa", "Verde", "Amarillo", "Cobre", "Marrón", "Vino", "Rosa", "Violeta", "Negro", "Blanco"]],
     ["coat", "Abrigo · color propio", ["Ninguno", "Rojo", "Azul", "Verde", "Negro", "Blanco", "Amarillo", "Violeta", "Marrón", "Celeste", "Rosa"]],
     ["accessory", "Cabeza", ["Ninguno", "Bandana", "Sombrero de paja", "Tricornio", "Gorra marina", "Capucha"]],
     ["detail", "Detalle extra", ["Ninguno", "Aretes", "Cicatriz", "Collar", "Aro de metal"]]
-  ]) caraDer.append(filaSwatches(form, key, titulo, valores));
+  ]) aparienciaMas.append(filaSwatches(form, key, titulo, valores));
+  caraDer.append(aparienciaMas);
   cara.append(caraIzq, caraDer);
   if (storyField) {
     const ta = storyField.querySelector("textarea");
@@ -1078,7 +1126,7 @@ function configureWizardLayout(form) {
     return `<tr><td><b>${nombre}</b></td><td>${ficha.prob}</td><td class="pos-fuerte">${ficha.fuerte}</td><td class="pos-debil">${ficha.debil}</td></tr>`;
   };
   const posibilidades = document.createElement("details"); posibilidades.className = "gacha-posibilidades";
-  posibilidades.innerHTML = `<summary>🎲 Ver las posibilidades del destino</summary><p class="muted small-text">8 linajes, 4 mares. El humano llega lejos; las demás sangres traen dones. Lo que salga, se siente en el juego.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
+  posibilidades.innerHTML = `<summary>${svgIcon("dice")} Ver las posibilidades del destino</summary><p class="muted small-text">8 linajes, 4 mares. El humano llega lejos; las demás sangres traen dones. Lo que salga, se siente en el juego.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
   const notaGacha = document.createElement("p"); notaGacha.className = "muted"; notaGacha.textContent = "Raza y mar se sortean: tenés 3 monedas.";
   gacha.append(notaGacha, monedas, rueda, invocar, resultado, posibilidades);
   destino.append(gacha);
@@ -1089,14 +1137,14 @@ function configureWizardLayout(form) {
   if (factionList && !factionList.querySelector('[value="Autonomo"]')) {
     const opcion = document.createElement("label"); opcion.className = "option-card selected bandera-autonoma";
     const radio = document.createElement("input"); radio.type = "radio"; radio.name = "faction"; radio.value = "Autonomo"; radio.checked = true;
-    opcion.append(radio, Object.assign(document.createElement("span"), { textContent: "🌫 El avatar elige" }), Object.assign(document.createElement("small"), { textContent: "Sus actos eligen la bandera. Nadie la pone por vos." }));
+    opcion.append(radio, Object.assign(document.createElement("span"), { innerHTML: `${svgIcon("mist")}<span>El avatar elige</span>` }), Object.assign(document.createElement("small"), { textContent: "Sus actos eligen la bandera. Nadie la pone por vos." }));
     factionList.prepend(opcion);
   }
   // la cuarta bandera que faltaba: la del Ejército Revolucionario
   if (factionList && !factionList.querySelector('[value="Revolucionario"]')) {
     const opcion = document.createElement("label"); opcion.className = "option-card";
     const radio = document.createElement("input"); radio.type = "radio"; radio.name = "faction"; radio.value = "Revolucionario";
-    opcion.append(radio, Object.assign(document.createElement("span"), { textContent: "✊ Revolucionario" }), Object.assign(document.createElement("small"), { textContent: "Derriba tiranos; el mundo teme tu bandera." }));
+    opcion.append(radio, Object.assign(document.createElement("span"), { innerHTML: `${svgIcon("fire")}<span>Revolucionario</span>` }), Object.assign(document.createElement("small"), { textContent: "Derriba tiranos; el mundo teme tu bandera." }));
     factionList.append(opcion);
   }
   const motivationDescription = document.createElement("p"); motivationDescription.id = "dream-description"; motivationDescription.className = "muted";
@@ -1120,7 +1168,7 @@ function configureWizardLayout(form) {
   // LA REGLA DEL MUNDO, sembrada en el último paso: la deuda del espejo no
   // sorprende a nadie — se anuncia desde la creación y se cobra en el mar.
   const reglaZarpe = document.createElement("p"); reglaZarpe.className = "wz-regla";
-  reglaZarpe.textContent = "⚔️ El mundo no perdona: si te agarran, tu fuga será historia. Zarpa igual.";
+  reglaZarpe.innerHTML = `${svgIcon("sword")}<span>El mundo no perdona: si te agarran, tu fuga será historia. Zarpa igual.</span>`;
   const lienzoBandera = document.createElement("canvas");
   lienzoBandera.id = "bandera-lienzo"; lienzoBandera.width = 336; lienzoBandera.height = 210;
   lienzoBandera.setAttribute("aria-label", "Vista previa de tu bandera ondeando");
@@ -1130,7 +1178,7 @@ function configureWizardLayout(form) {
   inputCrew.placeholder = "Nombre de tu tripulación…";
   inputCrew.setAttribute("aria-label", "Nombre de la tripulación");
   const dadoBordar = document.createElement("button"); dadoBordar.type = "button"; dadoBordar.className = "button button-secondary";
-  dadoBordar.textContent = "🎲 El mar te bordó una";
+  dadoBordar.innerHTML = `${svgIcon("dice")}<span>El mar te bordó una</span>`;
   filaCrew.append(inputCrew, dadoBordar);
   secTela.append(hTela, notaTela, reglaZarpe, lienzoBandera, filaCrew);
   // filas de capas: campo, patrón, emblema y las dos firmas — píldoras con muestra de color
@@ -1191,7 +1239,7 @@ function configureWizardLayout(form) {
     if (ctx) drawFlagOndeando(ctx, d, lienzoBandera.width, lienzoBandera.height, performance.now());
     const mctx = miniFlag.getContext("2d");
     if (mctx) drawFlagOndeando(mctx, d, miniFlag.width, miniFlag.height, performance.now());
-    if (crewLine) crewLine.textContent = d.tripulacion ? `⚓ ${d.tripulacion}` : "⚓ Sin tripulación aún: ponéle nombre a tu bandera.";
+    if (crewLine) crewLine.textContent = d.tripulacion ? d.tripulacion : "Sin tripulación aún: ponéle nombre a tu bandera.";
     marcarCapas();
   };
   const aplicarBanderaWizard = (diseno) => {
@@ -1236,7 +1284,7 @@ function configureWizardLayout(form) {
     banderaTocada = true;
     const campo = form.elements.namedItem("flagTripulacion");
     if (campo) campo.value = inputCrew.value;
-    if (crewLine) crewLine.textContent = inputCrew.value ? `⚓ ${inputCrew.value}` : "⚓ Sin tripulación aún: ponéle nombre a tu bandera.";
+    if (crewLine) crewLine.textContent = inputCrew.value ? inputCrew.value : "Sin tripulación aún: ponéle nombre a tu bandera.";
   });
   pintaBanderaWizard();
   fase4.append(secTela, secBandera, secSueno, secGuia, secTarjeta);
@@ -1671,7 +1719,7 @@ export function escenaIzada(character) {
   const escena = document.createElement("div");
   escena.id = "izada-escena";
   escena.setAttribute("role", "status");
-  escena.innerHTML = `<div class="izada-mar"><div class="izada-barco"><div class="izada-mastil"><canvas class="izada-tela" width="252" height="150" aria-label="Tu bandera izándose"></canvas></div><div class="izada-casco">⛵</div></div><p class="izada-frase"><strong>${limpiar(flag.tripulacion || "Tu tripulación")} izan por primera vez su bandera</strong><small>El mar ya sabe tu nombre. Buena suerte, ${limpiar(character.name || "capitán")}.</small></p></div>`;
+  escena.innerHTML = `<div class="izada-mar"><div class="izada-barco"><div class="izada-mastil"><canvas class="izada-tela" width="252" height="150" aria-label="Tu bandera izándose"></canvas></div><div class="izada-casco">${svgIcon("ship")}</div></div><p class="izada-frase"><strong>${limpiar(flag.tripulacion || "Tu tripulación")} izan por primera vez su bandera</strong><small>El mar ya sabe tu nombre. Buena suerte, ${limpiar(character.name || "capitán")}.</small></p></div>`;
   document.body.append(escena);
   requestAnimationFrame(() => escena.classList.add("activa"));
   const tela = escena.querySelector(".izada-tela");

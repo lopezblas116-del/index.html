@@ -476,7 +476,6 @@ body.wizard-active #wizard-container {
 body.wizard-active .wizard-card {
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
 }
-body.wizard-active #mar-sonido-btn,
 body.wizard-active #mil-chip { display: none !important; }
 
 
@@ -766,17 +765,12 @@ body.wizard-active #mil-chip { display: none !important; }
 }
 
 /* 2 · CHIPS SIN CHOQUE: la marca del capitán compacta a la derecha, el chip
-   del mundo respira a la izquierda — el nombre viaja en el chip del mundo,
-   no dos veces; la marca queda en moneda + bandera, de un golpe de ojo */
+   del mundo respira a la izquierda — el nombre viaja una vez en el chip del mundo */
 @media (max-width: 600px){
   #hud-header.one-hud-brand{ left:auto; right:10px; transform:none; width:auto; max-width:50vw; padding:6px 10px; justify-content:flex-end; }
   #hud-header .one-hud-captain-name, #hud-header .one-hud-captain-fac{ display:none; }
   #canvas-container .mil-chip{ max-width:52vw; }
 }
-
-/* 2b · los controles del mar no pisan los diálogos: mientras un panel está
-   abierto, el botón de sonido del mar se retira en silencio */
-body:has(.one-hud-backdrop.open) #mar-sonido-btn{ opacity:0 !important; pointer-events:none; }
 
 /* 3 · TABS EN GRILLA: mismas alturas, dos columnas limpias en móvil,
    cuatro en panel ancho — la taberna deja de parecer un cajón desordenado */
@@ -786,7 +780,8 @@ body:has(.one-hud-backdrop.open) #mar-sonido-btn{ opacity:0 !important; pointer-
 /* 4 · SUSURROS CON INTENCIÓN: icono en la mano, apuesta en el chip */
 #ft-susurros{ display:grid; grid-template-columns:repeat(auto-fit, minmax(148px, 1fr)); gap:8px; }
 .sus{ display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:9px 12px; text-align:left; }
-.sus .sus-icono{ font-size:16px; flex:0 0 auto; }
+.sus .sus-icono{ flex:0 0 auto; color:#e9c064; }
+.sus .sus-icono .nautical-icon{ width:16px; height:16px; }
 .sus small{ margin-left:auto; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.08);
   color:#9fb0cc; font:800 10.5px/1 'Manrope', system-ui, sans-serif; font-variant-numeric:tabular-nums; }
 .sus-alto small{ color:#8fd8a4; background:rgba(110,200,140,.13); }
@@ -795,7 +790,8 @@ body:has(.one-hud-backdrop.open) #mar-sonido-btn{ opacity:0 !important; pointer-
 /* la ficha del HUD comparte la misma gramática: grilla, icono, chip de apuesta */
 #one-hud .alma-sus-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; margin:10px 0; }
 #one-hud .alma-sus{ justify-content:flex-start; min-height:46px; }
-#one-hud .alma-sus .sus-icono{ font-size:15px; flex:0 0 auto; }
+#one-hud .alma-sus .sus-icono{ flex:0 0 auto; color:#e9c064; }
+#one-hud .alma-sus .sus-icono .nautical-icon{ width:15px; height:15px; }
 #one-hud .alma-sus span:nth-child(2){ flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #one-hud .alma-sus small{ margin-left:auto; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.08);
   color:#9fb0cc; font:800 10.5px/1 'Manrope', system-ui, sans-serif; font-variant-numeric:tabular-nums; }
@@ -827,3 +823,93 @@ body:has(.one-hud-backdrop.open) #mar-sonido-btn{ opacity:0 !important; pointer-
 /* 7 · WIZARD: nada se esconde detrás de la barra del Siguiente */
 #wizard-container .wizard-step.active{ padding-bottom:132px; }
 @media (max-width: 600px){ #wizard-container .wizard-step.active{ padding-bottom:150px; } }
+
+
+/* ═══ V21 · LA RAZÓN CRÍTICA: cada cosa donde el jugador la busca ═══
+   El sonido vive en Ajustes, los glifos se dibujan (no emojis de celular),
+   la apariencia no separa lo que es lo mismo, y el HUD cambia cuando vos cambiás. */
+
+/* 1 · botones redondos de la cabecera: engranaje y ayuda, trazados como el resto */
+.one-hud-settings .nautical-icon{ width:20px; height:20px; display:block; margin:auto; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+/* 2 · filas de sonido en Ajustes: nombre a la izquierda, estado real a la derecha,
+   cada fila ocupa su renglón — y «Silenciado» jamás se parte a la mitad */
+.one-hud-settings-group{ display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.one-hud-sonido-fila{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:left; }
+.one-hud-sonido-estado{ white-space:nowrap; font:800 12px/1 'Manrope', system-ui, sans-serif; letter-spacing:.04em; color:#8fd8a4; }
+.one-hud-sonido-estado.sordo{ color:#8a94a8; }
+
+/* 3 · el estado del mundo en un punto que respira (CSS, no emoji) */
+.estado-mundo{ display:flex; align-items:baseline; gap:8px; }
+.dot-estado{ flex:0 0 auto; width:9px; height:9px; border-radius:50%; display:inline-block; transform:translateY(1px); }
+.dot-estado.dot-on{ background:#6fd08c; box-shadow:0 0 8px rgba(111,208,140,.6); animation:latidoDot 2.2s ease-in-out infinite; }
+.dot-estado.dot-wait{ background:#f4b41a; }
+.dot-estado.dot-off{ background:#6a768d; }
+@keyframes latidoDot{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+@media (prefers-reduced-motion:reduce){ .dot-estado.dot-on{ animation:none; } }
+
+/* 4 · LA VIDA EN EL CHIP: el capitán cambia cuando vos cambiás */
+.one-hud-hp{ display:block; flex:0 0 auto; width:100%; height:5px; min-width:56px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.35); }
+.one-hud-hp i{ display:block; height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg, #e8a33d, #f4b41a); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+.one-hud-hp i.herida{ background:linear-gradient(90deg, #b23a2f, #e46a5a); animation:latidoDot 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){ .one-hud-hp i.herida{ animation:none; } }
+#one-hud .one-hud-captain{ flex-wrap:wrap; gap:4px 6px; }
+
+/* 5 · glifos SVG en todos los contenedores que antes eran emoji */
+.meta-ico{ display:inline-flex; align-items:center; gap:3px; color:#e9c064; }
+.meta-ico .nautical-icon{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.titulo-glifo{ display:inline-flex; color:var(--sao-gold, #f4b41a); }
+.titulo-glifo .nautical-icon{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.mil-lugar-icono .nautical-icon{ width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.mil-rumbo b{ display:flex; align-items:center; gap:7px; }
+.mil-rumbo b .nautical-icon{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.mil-estoy .nautical-icon{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; vertical-align:-2px; }
+.ab-frente b{ display:inline-flex; align-items:center; gap:7px; }
+.ab-frente b .nautical-icon{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.coliseo-cartel{ display:flex; align-items:center; gap:9px; }
+.coliseo-cartel .nautical-icon{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.one-hud-glyphs{ overflow-wrap:anywhere; } /* los calcos poneglyph son contenido, no decoración */
+
+/* 6 · el dado y Sorpréndeme: dos botones, una familia */
+.dado-historia, .sorprende-btn{ display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+.dado-historia .nautical-icon, .sorprende-btn .nautical-icon{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; flex:0 0 auto; }
+.dado-historia .nautical-icon{ transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+.dado-historia:active .nautical-icon{ transform:rotate(90deg); }
+.sorprende-btn{ width:100%; margin-top:2px; min-height:50px; font-size:1.02rem; letter-spacing:.01em;
+  background:linear-gradient(135deg, #f4b41a, #d99a0c); border:1px solid #f4c45c; color:#231a05;
+  box-shadow:0 10px 26px rgba(244,180,26,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+.sorprende-btn:hover{ filter:brightness(1.06); }
+.sorprende-btn:active{ transform:translateY(1px) scale(.99); }
+button .nautical-icon{ pointer-events:none; }
+
+/* 7 · apariencia en dos capas: lo esencial a la vista, el resto guardado */
+.apariencia-mas{ margin:4px 0 2px; border:1px dashed rgba(244,180,26,.3); border-radius:12px; background:rgba(10,18,38,.4); }
+.apariencia-mas > summary{ list-style:none; display:flex; align-items:center; gap:9px; padding:10px 12px; cursor:pointer;
+  color:#e9ddbb; font:700 13px/1.2 'Manrope', system-ui, sans-serif; }
+.apariencia-mas > summary::-webkit-details-marker{ display:none; }
+.apariencia-mas > summary .nautical-icon{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; color:#e9c064; }
+.apariencia-mas > summary::after{ content:"▸"; margin-left:auto; color:rgba(244,180,26,.8); transition:transform .2s ease; }
+.apariencia-mas[open] > summary::after{ transform:rotate(90deg); }
+.apariencia-mas > summary:hover{ background:rgba(246,196,69,.07); }
+.apariencia-mas[open]{ border-style:solid; border-color:rgba(244,180,26,.5); }
+.apariencia-mas .swatch-group{ padding-top:2px; }
+
+/* 8 · option-cards del wizard: el glifo entra al molde del icono */
+.option-icon{ display:inline-flex; align-items:center; justify-content:center; }
+.option-icon .nautical-icon{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.wz-regla{ display:flex; align-items:center; justify-content:center; gap:9px; }
+.wz-regla .nautical-icon{ width:15px; height:15px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; color:#e46a5a; }
+
+/* 9 · los glifos grandes de las escenas: mismo trazo, escala de escena */
+.izada-casco{ font-size:44px; }
+.izada-casco .nautical-icon{ width:46px; height:46px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.zarpe-ancla{ display:inline-flex; color:#f4b41a; }
+.zarpe-ancla .nautical-icon{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.6; }
+.soul-flag small{ display:inline-flex; align-items:center; gap:6px; }
+.soul-flag small .nautical-icon{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.arranque-marca{ font-size:clamp(2.4rem, 8vw, 3.6rem); display:inline-flex; color:#f4b41a; }
+.arranque-marca .nautical-icon{ width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; }
+#one-hud h3:has(.nautical-icon){ display:flex; align-items:center; gap:8px; }
+#one-hud h3 .nautical-icon{ width:16px; height:16px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.one-hud-action:has(.nautical-icon){ display:inline-flex; align-items:center; gap:8px; }
+.one-hud-action .nautical-icon{ width:15px; height:15px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.7; }

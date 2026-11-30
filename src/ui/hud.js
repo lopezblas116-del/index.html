@@ -7,6 +7,7 @@ import { getMapIslands } from "../map.js";
 import { RACES } from "../race_system.js";
 import { getGlobalChat, getWhisperHistory, postGlobalChat } from "../chat_engine.js";
 import { readJSON, writeJSON } from "../storage_adapter.js";
+import { svgIcon } from "./icons.js";
 import { sincronizarEstado } from "../../js/state.js";
 import { PALETTE, STORAGE_KEYS } from "../config.js";
 import { avatarAction, avatarEmotion, drawPixelAvatar, npcAppearanceFor } from "../island_renderer.js";
@@ -45,22 +46,6 @@ const STYLE = `
 @media(max-width:600px){.one-hud-brand{top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:calc(100% - 16px);padding:7px 10px}.one-hud-brand-copy{gap:6px}.one-hud-brand span{font-size:11px}.one-hud-settings{top:calc(max(8px,env(safe-area-inset-top)) + 158px);right:10px;width:42px;height:42px}.one-hud-controls{right:10px;bottom:calc(96px + env(safe-area-inset-bottom))}.one-hud-nav{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));min-height:56px}.one-hud-nav button{font-size:11.5px}.one-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 `;
-const ICON_PATHS={
-  captain:'<circle cx="12" cy="7" r="3.2"/><path d="M5 20v-1.6a7 7 0 0 1 14 0V20z"/>',
-  radio:'<rect x="4" y="7" width="16" height="12" rx="2"/><path d="m7 7 10-4M7 11h6m-6 4h3m8-3v4"/><circle cx="17.5" cy="15" r=".7"/>',
-  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M5.5 6.5h13m-13 11h13"/>',
-  news:'<path d="M5 4h14v16H5zM8 8h8M8 12h8m-8 4h5"/>',
-  chat:'<path d="M4 5h16v12h-9l-5 3v-3H4z"/><path d="M8 10h8m-8 3h5"/>',
-  boards:'<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>',
-  arena:'<path d="m4 4 16 16M20 4 4 20"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-  chest:'<path d="M4 9h16v11H4zM3 6h18v4H3zM12 10v10m-2-6h4"/>',
-  more:'<path d="M12 3 4 7v5c0 5 4 8 8 9 4-1 8-4 8-9V7z"/><path d="M12 8v5m0 3h.01"/>',
-  equipment:'<path d="m14 4 6 6-3 3-6-6m-2 2-6 8a2 2 0 0 0 3 3l8-6M5 5l2-2 4 4-2 2z"/>',
-  bounty:'<path d="M12 3 4 7v5c0 5 4 8 8 9 4-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-5"/>',
-  archaeology:'<path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/>',
-  codex:'<path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM8 3v16m12-8H8"/>'
-};
-const svgIcon=(name)=>`<svg class="nautical-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[name]||ICON_PATHS.more}</svg>`;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["globe","Navegación / Isla"],tavern:["chat","Taberna de Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion"};
 let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="atlas";let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
@@ -76,9 +61,9 @@ function renderVistaMundial(container,c){
   // EL PULSO DEL ABISMO: rankings vivos del mundo simulado — mercados calientes,
   // frentes abiertos, el evento en curso, los más buscados y las tripulaciones fuertes.
   ;try{const AB=window.AB,sim=window.JUEGO&&window.JUEGO.sim;if(AB&&sim&&sim.mercados){const t=AB.top(sim);const pul=document.createElement("div");pul.className="ab-pulso";const linea=(titulo,items)=>{const p=document.createElement("p");p.innerHTML=`<strong>${titulo}</strong> ${items}`;return p};
-  pul.append(linea("🔥 Mercados calientes:",t.hot.length?t.hot.map(h=>`${esc(h.isl)}: ${esc(h.bien)} ${h.delta>0?"+":""}${Math.round(h.delta*100)}%`).join(" · "):"mares en calma"));
-  pul.append(linea("⚔ Frentes de guerra:",t.frentes.length?t.frentes.map(f=>esc(f.nom||f.isl)).join(" · "):"ninguno abierto"));
-  if(t.evento)pul.append(linea("✦ Evento de mundo:",esc(t.evento.nom)));
+  pul.append(linea("Mercados calientes:",t.hot.length?t.hot.map(h=>`${esc(h.isl)}: ${esc(h.bien)} ${h.delta>0?"+":""}${Math.round(h.delta*100)}%`).join(" · "):"mares en calma"));
+  pul.append(linea("Frentes de guerra:",t.frentes.length?t.frentes.map(f=>esc(f.nom||f.isl)).join(" · "):"ninguno abierto"));
+  if(t.evento)pul.append(linea("Evento de mundo:",esc(t.evento.nom)));
   pul.append(linea("☠ Más buscados:",t.buscados.length?t.buscados.slice(0,3).map(b=>`${esc(b.n)} (฿${fmt(b.bounty)})`).join(" · "):"nadie con cartel grande"));
   pul.append(linea("🚢 Tripulaciones fuertes:",t.crews.slice(0,3).map(c=>`${esc(c.n)} (${fmt(c.poder)})`).join(" · ")));
   container.append(pul)}else{const p=document.createElement("p");p.className="one-hud-muted";p.textContent="El pulso del mundo se verá al zarpar: mercados, guerra y eventos.";container.append(p)}}catch(e){/* el pulso no tumba la vista */}
@@ -94,7 +79,7 @@ function itemRarity(item){if(item.rarity)return item.rarity;const name=String(it
 function renderFilteredItems(container,items,addSlot){const controls=document.createElement("div");controls.className="one-hud-item-filters";const search=document.createElement("input");search.type="search";search.placeholder="Buscar en el cofre…";search.setAttribute("aria-label","Buscar objetos del cofre");const rarity=document.createElement("select");rarity.setAttribute("aria-label","Filtrar por rareza");for(const value of ["Todas las rarezas","Común","Raro","Legendario"]){const option=document.createElement("option");option.value=value;option.textContent=value;rarity.append(option)}const grid=document.createElement("div");grid.className="one-hud-grid";const empty=document.createElement("p");empty.className="one-hud-muted";const draw=()=>{grid.replaceChildren();const filtered=items.filter(item=>(!search.value||item.name.toLocaleLowerCase("es").includes(search.value.toLocaleLowerCase("es")))&&(rarity.value==="Todas las rarezas"||itemRarity(item)===rarity.value));for(const item of filtered)addSlot(grid,item.name,item.qty>1?`x${item.qty}`:item.type,item);empty.hidden=filtered.length>0;empty.textContent=items.length?"No hay objetos que coincidan con los filtros.":"No hay objetos en esta categoría."};search.addEventListener("input",draw);rarity.addEventListener("change",draw);controls.append(search,rarity);container.append(controls,grid,empty);draw()}
 function renderSoulCard(container,character,lineage){const registration=document.createElement("p");registration.className="one-hud-soul-registration";registration.textContent=`TARJETA DEL ALMA · ${(character.id||"SIN REGISTRO").slice(0,8).toUpperCase()}`;container.append(registration);const portrait=document.createElement("div");portrait.className="soul-portrait";portrait.setAttribute("role","img");portrait.setAttribute("aria-label",`Retrato de ${character.name||"aventurero"}`);portrait.append(portraitCanvas("soul-pixels",character));
   // tu bandera ondea junto a tu alma: mismo diseño del wizard
-  if(character.flag){const flagBox=document.createElement("div");flagBox.className="soul-flag";const flagCv=document.createElement("canvas");flagCv.width=126;flagCv.height=78;flagCv.setAttribute("aria-label","Bandera de tu tripulación");const fctx=flagCv.getContext("2d");if(fctx)drawFlag(fctx,character.flag,flagCv.width,flagCv.height,performance.now());flagBox.append(flagCv);if(character.flag.tripulacion){const crew=document.createElement("small");crew.textContent=`⚓ ${character.flag.tripulacion}`;flagBox.append(crew)}container.append(flagBox)}container.append(portrait);const title=document.createElement("h3");title.textContent=character.name||"Aventurero";container.append(title);const motto=document.createElement("p");motto.className="soul-motto";motto.textContent=`«${character.story||character.soulCard?.dream||"El mar guarda mi historia"}»`;container.append(motto);const objective=document.createElement("p");objective.className="one-hud-objective";objective.textContent=`BUSCA: ${String(character.soulCard?.dream||"Libertad").toLocaleUpperCase("es")}`;container.append(objective);const traits=[...(character.soulCard?.traits?.pros||[]),...(character.soulCard?.traits?.cons||[])].join(" · ")||"Sin rasgos";stats(container,[["Facción",character.faction||"Pirata"],["Raza",RACES[character.race]?.name||"Humano"],["Mar de origen",character.originSea||"—"],["Rasgos",traits],["Profesión",character.profession||"Navegante"],["Generación",lineage.generation||1],["Berries",`฿${fmt(character.berries)}`],["Recompensa",`฿${fmt(character.bounty)}`]]);
+  if(character.flag){const flagBox=document.createElement("div");flagBox.className="soul-flag";const flagCv=document.createElement("canvas");flagCv.width=126;flagCv.height=78;flagCv.setAttribute("aria-label","Bandera de tu tripulación");const fctx=flagCv.getContext("2d");if(fctx)drawFlag(fctx,character.flag,flagCv.width,flagCv.height,performance.now());flagBox.append(flagCv);if(character.flag.tripulacion){const crew=document.createElement("small");crew.innerHTML=svgIcon("anchor")+" "+character.flag.tripulacion;flagBox.append(crew)}container.append(flagBox)}container.append(portrait);const title=document.createElement("h3");title.textContent=character.name||"Aventurero";container.append(title);const motto=document.createElement("p");motto.className="soul-motto";motto.textContent=`«${character.story||character.soulCard?.dream||"El mar guarda mi historia"}»`;container.append(motto);const objective=document.createElement("p");objective.className="one-hud-objective";objective.textContent=`BUSCA: ${String(character.soulCard?.dream||"Libertad").toLocaleUpperCase("es")}`;container.append(objective);const traits=[...(character.soulCard?.traits?.pros||[]),...(character.soulCard?.traits?.cons||[])].join(" · ")||"Sin rasgos";stats(container,[["Facción",character.faction||"Pirata"],["Raza",RACES[character.race]?.name||"Humano"],["Mar de origen",character.originSea||"—"],["Rasgos",traits],["Profesión",character.profession||"Navegante"],["Generación",lineage.generation||1],["Berries",`฿${fmt(character.berries)}`],["Recompensa",`฿${fmt(character.bounty)}`]]);
 }
 function contractCategory(contract){if(contract.category)return contract.category;if(/arch|relic|poneglyph|reliquia/i.test(`${contract.id} ${contract.title}`))return"archaeology";return contract.id==="bounty"?"bounty":"commerce"}
 function renderFugitiveContracts(container,character){const bosses=(character.world?.shared?.world?.bosses||[]).filter(boss=>boss.status==="fugitive"&&boss.secret_location);for(const boss of bosses){const card=document.createElement("article");card.className="one-hud-contract one-hud-fugitive-contract";const title=document.createElement("h3");title.textContent=`Recaptura: ${boss.name}`;const detail=document.createElement("p");detail.textContent=`Escapó y reúne ${boss.troops||2} combatientes en ${boss.hideout||"una guarida desconocida"}. Recompensa: ฿${fmt(boss.reward||500000)}.`;const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent="Perseguir la fuga";button.disabled=character.status==="dead";button.addEventListener("click",()=>emit("redirect",{location:{...boss.secret_location,name:boss.hideout||boss.name}}));card.append(title,detail,button);container.append(card)}}
@@ -132,9 +117,9 @@ function renderColiseo(container,character){
   // gladiadores cara a cara y una apuesta que se hace como se hace en la arena.
   const arena=document.createElement("div");arena.className="coliseo-arena";
   const cartel=document.createElement("header");cartel.className="coliseo-cartel";
-  cartel.innerHTML=`⚔ COLISEO DE <b>${esc(isla)}</b><span>Jornada ${dia} · la arena paga ×2.6</span>`;
+  cartel.innerHTML=`${svgIcon("arena")} COLISEO DE <b>${esc(isla)}</b><span>Jornada ${dia} · la arena paga ×2.6</span>`;
   arena.append(cartel);
-  if(character.coliseo?.resolving){const espera=document.createElement("p");espera.className="coliseo-esperando";espera.textContent=`🔔 En la arena: apostaste ฿${character.coliseo.resolving.amount} por ${character.coliseo.resolving.fighter}. Suena la campana…`;arena.append(espera)}
+  if(character.coliseo?.resolving){const espera=document.createElement("p");espera.className="coliseo-esperando";espera.textContent=`En la arena: apostaste ฿${character.coliseo.resolving.amount} por ${character.coliseo.resolving.fighter}. Suena la campana…`;arena.append(espera)}
   if(character.coliseo?.last){const r=document.createElement("p");r.className="coliseo-recuerdo";r.textContent=character.coliseo.last;arena.append(r)}
   const peleoHoy=character.coliseo?.fightDay===dia;
   const traits=[...(character.soulCard?.traits?.pros||[]),...(character.soulCard?.traits?.cons||[])].map(t=>String(t).toLowerCase());
@@ -232,7 +217,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // ── Tablón de Puerto: encargos por riesgo; el jugador sugiere, el avatar decide ──
     if(!c.location?.atSea&&c.status!=="dead"){
       const tablon=document.createElement("section");tablon.className="one-hud-tablon";
-      const tabH=document.createElement("h3");tabH.textContent="📋 Tablón de Puerto · encargos del día";tablon.append(tabH);
+      const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
       const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Encargos nuevos cada día en ${c.location?.island||"el puerto"}. Sugerí uno: tu avatar lo resuelve según su carácter.`;
       tablon.append(tabIntro);
       const ENCARGOS=tablonDelPuerto(c);
@@ -251,7 +236,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         fila.append(info,btn);
         tablon.append(fila);
       }
-      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`📋 Encargo en curso: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} va camino del tablón.`;tablon.append(pendiente)}
+      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo en curso: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} va camino del tablón.`;tablon.append(pendiente)}
       content.append(tablon);
     }
     // ── El Gobierno Mundial: decretos de los Cinco Ancianos, nobles, CP9 y la conspiración del Arquitecto ──
@@ -262,7 +247,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       // el desfile celestial: pagar el tributo o desafiar al noble
       if(c.desfilePendiente){
         const noble=document.createElement("div");noble.className="one-hud-noble";
-        const nobleInfo=document.createElement("span");nobleInfo.textContent=`👑 ${c.desfilePendiente.noble} exige ฿${c.desfilePendiente.tributo}`;
+        const nobleInfo=document.createElement("span");nobleInfo.innerHTML=svgIcon("crown")+" "+c.desfilePendiente.noble+" exige ฿"+fmt(c.desfilePendiente.tributo);
         const nobleBtns=document.createElement("div");nobleBtns.className="one-hud-noble-btns";
         const pagar=document.createElement("button");pagar.type="button";pagar.className="one-hud-action";pagar.textContent="Pagar tributo";
         pagar.disabled=(Number(c.berries)||0)<c.desfilePendiente.tributo;
@@ -301,7 +286,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // (pop de isla → ⛵ Viajar aquí). Este panel ya no copia una lista de islas
     // ni repite el botón "ver mi isla": la cámara ya vive en el mapa.
     const rumbo=document.createElement("p");rumbo.className="one-hud-muted";
-    rumbo.textContent="El mapa vivo es tu carta de navegación: tocá una isla y elegí ⛵ Viajar aquí.";
+    rumbo.textContent="El mapa vivo es tu carta de navegación: tocá una isla y elegí Viajar aquí.";
     content.append(rumbo);
   }
   else if(panel==="chest"){
@@ -368,11 +353,11 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     if(lineage.generation>1&&lineage.inheritedReputation>0){const memory=document.createElement("p");memory.className="one-hud-muted";memory.textContent=`Los bardos recuerdan al linaje ${lineage.family}: renombre ancestral ฿${fmt(lineage.inheritedReputation)}.`;content.append(memory)}
     const renderReclutar=(panelContent)=>{
       const visitors=getTavernCandidates(c);const roster=document.createElement("div");roster.className="one-hud-tavern-roster";
-      visitors.forEach(visitor=>{const card=document.createElement("article");card.className="one-hud-contract one-hud-tavern-card";const heading=document.createElement("h3");heading.textContent=visitor.name;const detail=document.createElement("p");detail.textContent=`${visitor.role} · ${visitor.trait} · ⚔${visitor.attributes.strength} 🏃${visitor.attributes.agility} 🧠${visitor.attributes.ingenuity}`;const loyalty=document.createElement("div");loyalty.className="one-hud-loyalty";const loyaltyLabel=document.createElement("span");loyaltyLabel.textContent="Lealtad";const loyaltyNum=document.createElement("b");loyaltyNum.textContent=`${visitor.loyalty}%`;loyalty.append(loyaltyLabel,barViva(visitor.loyalty,"Lealtad",Number(visitor.loyalty)<40),loyaltyNum);const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["round","Invitar una Ronda · ฿25"],["recruit","Reclutar · ฿75"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=action==="recruit"&&visitor.loyalty<60;button.addEventListener("click",()=>emit("tavern-action",{visitorId:visitor.id,action}));actions.append(button)}card.append(heading,detail,loyalty,actions);roster.append(card)});
+      visitors.forEach(visitor=>{const card=document.createElement("article");card.className="one-hud-contract one-hud-tavern-card";const heading=document.createElement("h3");heading.textContent=visitor.name;const detail=document.createElement("p");detail.className="one-hud-card-meta";detail.innerHTML=`${visitor.role} · ${visitor.trait} · <span class="meta-ico" title="Fuerza">${svgIcon("sword")}</span>${visitor.attributes.strength} <span class="meta-ico" title="Agilidad">${svgIcon("walk")}</span>${visitor.attributes.agility} <span class="meta-ico" title="Ingenio">${svgIcon("compass")}</span>${visitor.attributes.ingenuity}`;const loyalty=document.createElement("div");loyalty.className="one-hud-loyalty";const loyaltyLabel=document.createElement("span");loyaltyLabel.textContent="Lealtad";const loyaltyNum=document.createElement("b");loyaltyNum.textContent=`${visitor.loyalty}%`;loyalty.append(loyaltyLabel,barViva(visitor.loyalty,"Lealtad",Number(visitor.loyalty)<40),loyaltyNum);const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["round","Invitar una Ronda · ฿25"],["recruit","Reclutar · ฿75"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=action==="recruit"&&visitor.loyalty<60;button.addEventListener("click",()=>emit("tavern-action",{visitorId:visitor.id,action}));actions.append(button)}card.append(heading,detail,loyalty,actions);roster.append(card)});
       if(!visitors.length){const empty=document.createElement("p");empty.className="one-hud-muted";empty.textContent="No quedan mercenarios disponibles en este puerto.";roster.append(empty)}panelContent.append(roster);
       // la lista de tripulación vive SOLO en Barco (única, con despedir)
       const mercado=document.createElement("button");mercado.type="button";mercado.className="one-hud-action";mercado.textContent="Mercado del puerto";mercado.addEventListener("click",()=>openPanel("market"));panelContent.append(mercado);
-      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.textContent="📋 Tablón de encargos";tablonBtn.addEventListener("click",()=>openPanel("navigation"));panelContent.append(tablonBtn);
+      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.innerHTML=svgIcon("boards")+"<span>Tablón de encargos</span>";tablonBtn.addEventListener("click",()=>openPanel("navigation"));panelContent.append(tablonBtn);
     };
     renderTabs(content,[
       {key:"reclutar",label:"Reclutar",render:renderReclutar},
@@ -403,7 +388,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     stats(content,[["Nombre",c.name||"Aventurero"],["Raza",RACES[c.race]?.name||"Humano"],["Nivel / generación",`${c.level||1} / ${lineage.generation||1}`],["Facción",c.faction||"Pirata"],["Brújula ideológica",c.soulCard?.alignment||"Libertad"],["Haki",haki.join(", ")||"Sin despertar"],["Akuma no Mi",c.fruit?.name||"Ninguna"]]);meter(content,"Salud",Math.round((c.stats?.health??0)/(c.stats?.maxHealth||100)*100),"baja",`${c.stats?.health??0}/${c.stats?.maxHealth||100}`);const profileActions=document.createElement("div");profileActions.className="one-hud-profile-actions";for(const [label,panel]of [["Árbol de linaje","lineage"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.addEventListener("click",()=>openPanel(panel));profileActions.append(button)}content.append(profileActions);
     
     const choices=document.createElement("div");choices.className="psychology-choices";
-    for(const [attribute,label,glifo] of [["strength","Fuerza","⚔"],["agility","Agilidad","🏃"],["ingenuity","Ingenio","🧠"]]){const button=document.createElement("button");button.type="button";button.className="psychology-choice";button.dataset.glifo=glifo;const l=document.createElement("span");l.textContent=label;const v=document.createElement("b");v.textContent=c.stats?.[attribute]??0;button.append(l,v);button.setAttribute("aria-pressed",String(selectedPsych?.attribute===attribute));button.addEventListener("click",()=>{selectedPsych={label,attribute};openPanel("profile")});choices.append(button)}
+    for(const [attribute,label] of [["strength","Fuerza"],["agility","Agilidad"],["ingenuity","Ingenio"]]){const button=document.createElement("button");button.type="button";button.className="psychology-choice";const icon=document.createElement("span");icon.className="meta-ico";icon.setAttribute("aria-hidden","true");icon.innerHTML=svgIcon(attribute==="strength"?"sword":attribute==="agility"?"walk":"compass");const l=document.createElement("span");l.textContent=label;const v=document.createElement("b");v.textContent=c.stats?.[attribute]??0;button.append(icon,l,v);button.setAttribute("aria-pressed",String(selectedPsych?.attribute===attribute));button.addEventListener("click",()=>{selectedPsych={label,attribute};openPanel("profile")});choices.append(button)}
     for(const trait of traits){const button=document.createElement("button");button.type="button";button.className="psychology-choice";button.dataset.glifo="✦";const l=document.createElement("span");l.textContent=trait;button.append(l);button.setAttribute("aria-pressed",String(selectedPsych?.label===trait));button.addEventListener("click",()=>{selectedPsych={label:trait};openPanel("profile")});choices.append(button)}content.append(choices);
     if(selectedPsych)renderPsychology(content,c,selectedPsych,(attribute)=>{selectedPsych={...selectedPsych,attribute};emit("training-suggestion",{attribute})});
     meter(content,"Estrés Náutico",c.nauticalStress?.value||0,"alta");meter(content,"Brújula Moral",c.nauticalStress?.moralCompass??50,"neutro");meter(content,"Conocimiento de la Lengua Antigua",c.ancientLanguage?.knowledge||0,"neutro");if(c.ancientLanguage?.finalCoordinates){const clue=document.createElement("p");const p=c.ancientLanguage.finalCoordinates;clue.textContent=`La última ruta: ${p.name} · X:${p.x} Y:${p.y}`;content.append(clue)}}
@@ -428,15 +413,33 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       // Lo que no le sirve al jugador, no está (adiós Vista mundial duplicada y sub-panels de diagnóstico).
       const statusGroup=document.createElement("section");statusGroup.className="one-hud-settings-group";const statusHeading=document.createElement("h3");statusHeading.textContent="El mundo";statusGroup.append(statusHeading);
       const shared=world.shared||{};
-      const estadoRed=document.createElement("p");estadoRed.className="one-hud-muted";
-      estadoRed.textContent=shared.status==="online"?"🔴 Conectado al mundo compartido: tus actos se publican y otros capitanes existen.":shared.status==="connecting"?"🟡 Conectando al mundo compartido…":"⚪ Simulación local: tu mundo vive en este navegador.";
+      const estadoRed=document.createElement("p");estadoRed.className="one-hud-muted estado-mundo";
+      const puntoRed=document.createElement("i");puntoRed.className="dot-estado "+(shared.status==="online"?"dot-on":shared.status==="connecting"?"dot-wait":"dot-off");
+      estadoRed.append(puntoRed,document.createTextNode(shared.status==="online"?"Conectado al mundo compartido: tus actos se publican y otros capitanes existen.":shared.status==="connecting"?"Conectando al mundo compartido…":"Simulación local: tu mundo vive en este navegador."));
       statusGroup.append(estadoRed);
       const pendientes=Number(shared.pending)||0;
       if(pendientes>0){const pend=document.createElement("p");pend.className="one-hud-muted";pend.textContent=`${pendientes} eventos esperando sincronización.`;statusGroup.append(pend)}
       const pantalla=document.createElement("button");pantalla.type="button";pantalla.className="one-hud-setting-link";pantalla.textContent="Ajustes de pantalla";pantalla.addEventListener("click",()=>openPanel("settings"));statusGroup.append(pantalla);
-      // una puerta por destino: la Enciclopedia vive en el dock; aquí van los controles del mundo
-      const sonido=document.createElement("button");sonido.type="button";sonido.className="one-hud-setting-link";sonido.textContent="Sonido · activar o silenciar";sonido.addEventListener("click",()=>{const s=window.SFX?.toggle();showToast(s?"Sonido silenciado.":"Sonido activado.")});statusGroup.append(sonido);       // guardar/exportar/importar viven SOLO en el panel Mundo → tab Sistema              
+      // guardar/exportar/importar viven SOLO en el panel Mundo → tab Sistema
       wrap.append(statusGroup);
+      // el sonido es una decisión de una vez y se olvida: vive en Ajustes, no en
+      // botones flotando sobre el mar. Dos filas con su estado real, no iconitos.
+      const grupoSonido=document.createElement("section");grupoSonido.className="one-hud-settings-group";const sonidoHeading=document.createElement("h3");sonidoHeading.textContent="Sonido";grupoSonido.append(sonidoHeading);
+      const filaSonido=(nombre,leeEstado,alternar)=>{
+        const fila=document.createElement("button");fila.type="button";fila.className="one-hud-setting-link one-hud-sonido-fila";
+        const etiqueta=document.createElement("span");etiqueta.textContent=nombre;
+        const valor=document.createElement("b");valor.className="one-hud-sonido-estado";
+        const repinta=()=>{const activo=Boolean(leeEstado());valor.textContent=activo?"Activado":"Silenciado";valor.classList.toggle("sordo",!activo)};
+        repinta();
+        fila.append(etiqueta,valor);
+        fila.addEventListener("click",()=>{alternar();repinta()});
+        return fila;
+      };
+      grupoSonido.append(
+        filaSonido("Efectos del juego",()=>!(globalThis.SFX?.mudo?.()||globalThis.SONIDO?.mudo?.()),()=>{globalThis.SFX?.toggle?.();globalThis.SONIDO?.toggle?.()}),
+        filaSonido("El mar: olas y gaviotas",()=>globalThis.MARSON?.activo===true,()=>globalThis.MARSON?.alternar?.())
+      );
+      wrap.append(grupoSonido);
       if(isLocalGMAvailable(c)){const gmGroup=document.createElement("section");gmGroup.className="one-hud-settings-group";const gmHeading=document.createElement("h3");gmHeading.textContent="Herramientas de dirección";const gm=document.createElement("button");gm.type="button";gm.className="one-hud-setting-link";gm.textContent="Panel Admin GM";gm.addEventListener("click",()=>openPanel("adminGM"));gmGroup.append(gmHeading,gm);wrap.append(gmGroup)}
       const resetGroup=document.createElement("section");resetGroup.className="one-hud-settings-group";const resetHeading=document.createElement("h3");resetHeading.textContent="Partida";const reset=document.createElement("button");reset.type="button";reset.className="one-hud-setting-link one-hud-reset-link";reset.textContent="Reiniciar Avatar";reset.addEventListener("click",()=>{confirmingReset=true;openPanel("more")});resetGroup.append(resetHeading,reset);wrap.append(resetGroup);
     }content.append(wrap)
@@ -468,11 +471,13 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
   if(panel==="world"&&Number.isFinite(c.navigationTarget?.x)&&Number.isFinite(c.navigationTarget?.y)&&c.status!=="dead"){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=`Sugerir rumbo: ${c.navigationTarget.name||"zona seleccionada"}`;button.addEventListener("click",()=>emit("redirect",{location:c.navigationTarget}));content.append(button)}
   overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");root.querySelectorAll("[data-hud-panel]").forEach(button=>button.setAttribute("aria-expanded",String(({tavern:"chat"}[button.dataset.hudPanel]||button.dataset.hudPanel)===panel)));animateHudPortraits()
 }
-function showToast(text){const toast=root?.querySelector("[data-hud-toast]");if(!toast)return;toast.textContent=text;
-  // ventana del sistema con idioma: cada mensaje se viste según lo que anuncia
-  const variant=String(text).startsWith("🐌")||String(text).startsWith("📡")||String(text).startsWith("🗣️")?"denden"
-    :String(text).startsWith("📜")?"wanted"
-    :String(text).startsWith("🔔")?"bell":null;
+function showToast(text){const toast=root?.querySelector("[data-hud-toast]");if(!toast)return;const crudo=String(text);
+  // los sistemas marcan sus mensajes con un prefijo interno; el jugador lo
+  // recibe LIMPIO: la variante se clasifica por el prefijo, se muestra sin él
+  const variante=crudo.startsWith("🐌")||crudo.startsWith("📡")||crudo.startsWith("🗣️")?"denden"
+    :crudo.startsWith("📜")?"wanted"
+    :crudo.startsWith("🔔")?"bell":null;
+  toast.textContent=crudo.replace(/^(?:🐌|📡|🗣️|📜|🔔)\s*/,"");
   toast.className="one-hud-toast"+(variant?" is-"+variant:"");
   toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true},3500)}
 function renderBranch(character){
@@ -509,20 +514,18 @@ export function initHud(){
   const style=document.createElement("style");style.textContent=STYLE;document.head.append(style);
   root=document.createElement("div");root.id="one-hud";
   root.style.setProperty("--color-ocean",PALETTE.ocean);root.style.setProperty("--color-panel",PALETTE.panel);root.style.setProperty("--color-gold",PALETTE.gold);
-  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><div class="one-hud-brand-copy"><span class="one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-captain" data-hud-faction aria-label="Tu capitán"><canvas class="one-hud-flag" width="34" height="21" aria-hidden="true"></canvas><span class="one-hud-captain-name">—</span><span class="one-hud-captain-fac">Pirata</span></span></div></header><button class="one-hud-settings" type="button" id="hud-sonido" aria-label="Sonido del mundo" title="Sonido del mundo">🔊</button><button class="one-hud-settings" type="button" data-hud-panel="codex" data-codex-tab="guia" aria-label="Cómo se juega" title="Cómo se juega">?</button><button class="one-hud-settings" type="button" data-hud-panel="more" aria-label="Ajustes del Sistema" title="Ajustes del Sistema">⚙️</button><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego">${[["news","Bitácora"],["navigation","Navegar"],["tavern","Taberna"],["chest","Barco"],["profile","Alma"],["mundo","Mundo"],["codex","Enciclopedia"]].map(([key,label,oculta])=>`<button type="button"${oculta?" hidden":""} data-hud-panel="${key}" aria-expanded="false" title="${(ACTIONS[key]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon((ACTIONS[key]||["globe"])[0])}</span><span>${label}</span></button>`).join("")}</nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
+  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><div class="one-hud-brand-copy"><span class="one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-captain" data-hud-faction aria-label="Tu capitán"><canvas class="one-hud-flag" width="34" height="21" aria-hidden="true"></canvas><span class="one-hud-captain-name">—</span><span class="one-hud-captain-fac">Pirata</span><span class="one-hud-hp" data-hud-hp aria-hidden="true"><i></i></span></span></div></header><button class="one-hud-settings" type="button" data-hud-panel="codex" data-codex-tab="guia" aria-label="Cómo se juega" title="Cómo se juega">${svgIcon("help")}</button><button class="one-hud-settings" type="button" data-hud-panel="more" aria-label="Ajustes del Sistema" title="Ajustes del Sistema">${svgIcon("gear")}</button><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego">${[["news","Bitácora"],["navigation","Navegar"],["tavern","Taberna"],["chest","Barco"],["profile","Alma"],["mundo","Mundo"],["codex","Enciclopedia"]].map(([key,label,oculta])=>`<button type="button"${oculta?" hidden":""} data-hud-panel="${key}" aria-expanded="false" title="${(ACTIONS[key]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon((ACTIONS[key]||["globe"])[0])}</span><span>${label}</span></button>`).join("")}</nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
   document.body.append(root);
   // Navegación/zoom los maneja el puente del mundo vivo (fusion) en captura:
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
   // el hint del mundo: un click te lleva a donde está pasando la cosa
-  const sonido=root.querySelector("#hud-sonido");
-  if(sonido){const S=globalThis.SONIDO;if(S&&S.mudo&&S.mudo())sonido.textContent="🔇";sonido.addEventListener("click",()=>{const S2=globalThis.SONIDO;if(!S2||!S2.toggle)return;sonido.textContent=S2.toggle()?"🔇":"🔊"})}
   const hint=root.querySelector("#hud-hint");
   if(hint)hint.addEventListener("click",()=>{globalThis.__codexTab=null;openPanel("mundo")});
   root.hidden=true;
   window.addEventListener("onepiece:block1-render",event=>{if(event.detail?.toast)showToast(event.detail.toast)});
   // el cartel WANTED se estampa solo cuando la recompensa da un salto que el mundo tiene que ver
-  window.addEventListener("onepiece:hud-wanted",event=>{const bounty=Number(event.detail?.bounty)||0;if(bounty>0)showToast(`📜 SE BUSCA · MUERTO O VIVO — ฿${fmt(bounty)}`)});
+  window.addEventListener("onepiece:hud-wanted",event=>{const bounty=Number(event.detail?.bounty)||0;if(bounty>0)showToast(`SE BUSCA · MUERTO O VIVO — ฿${fmt(bounty)}`)});
   document.addEventListener("onepiece:systems-toast",event=>showToast(event.detail?.message));
   root.querySelector(".one-hud-close").addEventListener("click",()=>closePanel());
   root.querySelector(".one-hud-backdrop").addEventListener("click",event=>{if(event.target===event.currentTarget)closePanel()});
@@ -534,7 +537,7 @@ export function initHud(){
 function lanzarCineZarpe(){
   if(document.body.classList.contains("reduced-motion"))return;
   const cine=document.createElement("div");cine.id="zarpe-cine";cine.setAttribute("role","status");cine.setAttribute("aria-label","Soltando amarras");
-  cine.innerHTML=`<div class="zarpe-ola zarpe-ola1"></div><div class="zarpe-ola zarpe-ola2"></div><div class="zarpe-texto"><span class="zarpe-ancla">⚓</span><strong>SOLTANDO AMARRAS</strong><small>el Log Pose ya apunta — el mar evalúa tu preparación</small></div>`;
+  cine.innerHTML=`<div class="zarpe-ola zarpe-ola1"></div><div class="zarpe-ola zarpe-ola2"></div><div class="zarpe-texto"><span class="zarpe-ancla">${svgIcon("anchor")}</span><strong>SOLTANDO AMARRAS</strong><small>el Log Pose ya apunta — el mar evalúa tu preparación</small></div>`;
   document.body.append(cine);
   setTimeout(()=>cine.remove(),2300);
 }

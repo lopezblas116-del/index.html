@@ -2,6 +2,7 @@
 // Los encuentros conectan el mundo vivo con la política del juego raíz (main.js).
 import { islandEncountersFor } from '../island_encounters.js';
 import { getMapIslands } from '../map.js';
+import { svgIcon } from '../ui/icons.js';
 (function (G) {
   const { esc, fmtBelis, hhmm, esNoche } = G.U;
   const D = G.D;
@@ -153,7 +154,7 @@ import { getMapIslands } from '../map.js';
         const caja = document.createElement('div');
         caja.id = 'pi-poneglyph';
         caja.className = 'mil-encuentro';
-        caja.innerHTML = '<b>📜 Monolito Poneglyph · ' + tipo + '</b><p>Glifos antiguos tallados en piedra viva. Los que saben leer la historia oculta pueden tomar un calco.</p>';
+        caja.innerHTML = '<b>' + svgIcon('scroll') + ' Monolito Poneglyph · ' + tipo + '</b><p>Glifos antiguos tallados en piedra viva. Los que saben leer la historia oculta pueden tomar un calco.</p>';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = 'Examinar el monolito';
@@ -184,9 +185,9 @@ import { getMapIslands } from '../map.js';
       }
       let pj = document.getElementById('pi-jefe');
       if (!pj) { pj = document.createElement('p'); pj.id = 'pi-jefe'; pj.className = 'one-hud-muted'; pj.style.margin = '4px 0'; $('pi-region').insertAdjacentElement('afterend', pj); }
-      pj.textContent = !jefe ? '👑 Sin amo conocido: tierra libre.'
-        : vive ? '👑 Manda aquí: ' + jefe.nombre + ' · nivel ' + jefe.nivel + (jefe.recompensa ? ' · cabeza por ฿' + (jefe.recompensa >= 1e9 ? (jefe.recompensa / 1e9) + 'B' : (jefe.recompensa / 1e6) + 'M') : ' · ' + (jefe.fac === 'mar' ? 'rango de la Marina' : 'corona sin precio')) + ' — ' + jefe.d
-        : '👑 ' + jefe.nombre + ' ya no manda: la isla respira libre.';
+      pj.textContent = !jefe ? 'Tierra libre: sin amo conocido.'
+        : vive ? 'Manda aquí: ' + jefe.nombre + ' · nivel ' + jefe.nivel + (jefe.recompensa ? ' · cabeza por ฿' + (jefe.recompensa >= 1e9 ? (jefe.recompensa / 1e9) + 'B' : (jefe.recompensa / 1e6) + 'M') : ' · ' + (jefe.fac === 'mar' ? 'rango de la Marina' : 'corona sin precio')) + ' — ' + jefe.d
+        : jefe.nombre + ' ya no manda: la isla respira libre.';
       $('pi-region').textContent = (D.REGIONS[i.reg] ? D.REGIONS[i.reg].name : i.reg === 'RL' ? 'Línea Roja' : i.reg === 'CB' ? 'Franja de Calma' : 'Bajo el Mar') +
         (i.noNav ? ' · aguas sin viento (no navegable)' : '') + (i.oculta ? ' · Isla oculta' : '');
       // encuentros jugables: crisis narrativa, tributo, sabotaje, comitiva noble
@@ -231,7 +232,7 @@ import { getMapIslands } from '../map.js';
         const aqui = u && !sim._fusionAtSea && u.isl === i.id;
         viajar.classList.toggle('oculto', !i.juego || aqui);
         viajar.disabled = Boolean(sim._fusionAtSea);
-        viajar.textContent = sim._fusionAtSea ? '⛵ En alta mar: primero hay que llegar a puerto' : '⛵ Pedir a tu avatar zarpar aquí';
+        viajar.textContent = sim._fusionAtSea ? 'En alta mar: primero hay que llegar a puerto' : 'Pedir a tu avatar zarpar aquí';
         viajar.title = 'El avatar evalúa el rumbo con su carácter; si acepta, el viaje toma tiempo y el mar cobra';
         // EL ZARPE ES DEL AVATAR: pedís, él evalúa (suggestSail), el mar decide.
         // El viaje corre en el motor y la cámara sigue la ruta dorada.
@@ -303,14 +304,14 @@ import { getMapIslands } from '../map.js';
     // control político: ley / tirano / libre (la cadena raza→opresión→revuelta vive aquí)
     const ctrl = sim.control && sim.control[i.id];
     const ctrlEl = $('pi-control');
-    if (ctrlEl) ctrlEl.innerHTML = ctrl ? '<span class="mil-ctrl c-' + ctrl + '">' + (ctrl === 'ley' ? '⚖ Bajo la ley de la Marina' : ctrl === 'tirano' ? '⛓ Gobernador tirano · el tributo sangra' : '🕊 Libre') + '</span>' : '';
+    if (ctrlEl) ctrlEl.innerHTML = ctrl ? '<span class="mil-ctrl c-' + ctrl + '">' + (ctrl === 'ley' ? 'Bajo la ley de la Marina' : ctrl === 'tirano' ? 'Gobernador tirano · el tributo sangra' : 'Libre') + '</span>' : '';
     // LA VISTA DE LEJOS: papeles públicos de la isla mientras tu avatar no esté en ella
     const u = sim.user;
     const aqui = u && !sim._fusionAtSea && u.isl === i.id;
     const dis = $('pi-distante');
     if (dis) {
       if (aqui) {
-        dis.innerHTML = '<p class="mil-estoy">⚓ Tu avatar está en este puerto: entrá a los lugares de la isla.</p>';
+        dis.innerHTML = '<p class="mil-estoy">' + svgIcon('anchor') + ' Tu avatar está en este puerto: entrá a los lugares de la isla.</p>';
       } else {
         const AB = globalThis.AB;
         const filas = AB ? AB.precioFila(sim, i.id).slice(0, 3) : [];
@@ -336,10 +337,10 @@ import { getMapIslands } from '../map.js';
     // frente de guerra: barra de moral y el botón de lanzarse
     const fr = (sim.guerra && sim.guerra.frentes || []).find((f) => f.isl === i.id);
     cajaF.innerHTML = fr
-      ? '<div class="ab-frente"><b>⚔ ' + esc(fr.nom || 'Frente abierto') + '</b>' +
+      ? '<div class="ab-frente"><b>' + svgIcon('sword') + ' ' + esc(fr.nom || 'Frente abierto') + '</b>' +
         '<span class="ab-barra" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, fr.moral)) + '%"></i></span>' +
         '<small>' + esc(fr.desc || '') + '</small>' +
-        '<button type="button" class="ab-btn ab-btn-grande" data-ab="frente">⚔ Lanzarse al frente</button></div>'
+        '<button type="button" class="ab-btn ab-btn-grande" data-ab="frente">Lanzarse al frente</button></div>'
       : '';
     // evento de mundo: se puede unir si tu isla (o tu mar) es el escenario
     const ev = sim.evento;
@@ -355,12 +356,12 @@ import { getMapIslands } from '../map.js';
   // cada lugar es un builder que llena #pi-lugar-cuerpo y delega en los sistemas
   // que ya existían (mercado del abismo, coliseo, astillero, tablón del raíz).
   const LUGARES = [
-    ['mercado', '🏪', 'Mercado del puerto', 'Los precios que respiran con el mar', 'oro'],
-    ['taberna', '🍺', 'Taberna del puerto', 'Rumores que se cuentan hoy', 'vida'],
-    ['tablón', '📋', 'Tablón de encargos', 'El puerto paga por hacer', 'tierra'],
-    ['coliseo', '⚔️', 'Coliseo', 'La arena paga al que aguantó', 'peligro'],
-    ['astillero', '⚓', 'Astillero', 'El casco que te salva el viaje', 'mar'],
-    ['almas', '👻', 'Almas presentes', 'Quien anda por el puerto ahora', 'arcano']
+    ['mercado', 'coin', 'Mercado del puerto', 'Los precios que respiran con el mar', 'oro'],
+    ['taberna', 'mug', 'Taberna del puerto', 'Rumores que se cuentan hoy', 'vida'],
+    ['tablón', 'news', 'Tablón de encargos', 'El puerto paga por hacer', 'tierra'],
+    ['coliseo', 'arena', 'Coliseo', 'La arena paga al que aguantó', 'peligro'],
+    ['astillero', 'anchor', 'Astillero', 'El casco que te salva el viaje', 'mar'],
+    ['almas', 'captain', 'Almas presentes', 'Quien anda por el puerto ahora', 'arcano']
   ];
   UI.renderLugares = function (i) {
     const caja = $('pi-lugares');
@@ -377,7 +378,7 @@ import { getMapIslands } from '../map.js';
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'mil-lugar tono-' + tono + (aqui ? ' abierto' : ' a-distancia');
-      chip.innerHTML = '<span class="mil-lugar-icono">' + icono + '</span><span class="mil-lugar-nombre">' + nom + '</span><small>' + (aqui ? desc : 'de lejos solo se mira') + '</small>';
+      chip.innerHTML = '<span class="mil-lugar-icono">' + svgIcon(icono) + '</span><span class="mil-lugar-nombre">' + nom + '</span><small>' + (aqui ? desc : 'de lejos solo se mira') + '</small>';
       if (aqui) {
         chip.addEventListener('click', () => UI.abrirLugar(i, key));
       } else {
@@ -413,7 +414,7 @@ import { getMapIslands } from '../map.js';
     caja.dataset.key = i.id;
     caja.dataset.lugar = clave;
     const lugar = LUGARES.find((l) => l[0] === clave);
-    $('pi-lugar-titulo').textContent = (lugar ? lugar[1] + ' ' : '') + (lugar ? lugar[2] : clave);
+    $('pi-lugar-titulo').textContent = (lugar ? lugar[2] : clave);
     caja.classList.remove('oculto');
     carta.classList.add('oculto');
     UI.pintaLugar(i);
@@ -521,12 +522,12 @@ import { getMapIslands } from '../map.js';
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
     const hoy = Number(car?.world?.day) || 0;
     const peleoHoy = car?.coliseo?.fightDay === hoy;
-    cuerpo.innerHTML = '<p class="mil-rumor">⚔ El coliseo abre al alba: ฿15 la entrada. Los rasgos de tu avatar deciden el temple en la arena — la multitud lo recuerda si gana con estilo.</p>' +
+    cuerpo.innerHTML = '<p class="mil-rumor">El coliseo abre al alba: ฿15 la entrada. Los rasgos de tu avatar deciden el temple en la arena — la multitud lo recuerda si gana con estilo.</p>' +
       '<p class="mil-muted">Récord de hoy: ' + (peleoHoy ? 'ya peleó hoy — la arena da una función por día.' : 'aún no bajó hoy.') + '</p>';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ab-btn ab-btn-grande';
-    btn.textContent = peleoHoy ? 'Ya bajó hoy' : '⚔ Bajar a la arena (฿15)';
+    btn.textContent = peleoHoy ? 'Ya bajó hoy' : 'Bajar a la arena (฿15)';
     btn.disabled = peleoHoy;
     btn.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('onepiece:hud-coliseo-fight'));
@@ -553,7 +554,7 @@ import { getMapIslands } from '../map.js';
       const b2 = document.createElement('button');
       b2.type = 'button';
       b2.className = 'mil-lugar tono-mar abierto';
-      b2.innerHTML = '<span class="mil-lugar-icono">💰</span><span class="mil-lugar-nombre">Comprar la carabela</span><small>฿90 · tu primer zarpe</small>';
+      b2.innerHTML = '<span class="mil-lugar-icono">' + svgIcon('coin') + '</span><span class="mil-lugar-nombre">Comprar la carabela</span><small>฿90 · tu primer zarpe</small>';
       b2.addEventListener('click', () => {
         document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action: 'purchase' } }));
       });
@@ -612,11 +613,11 @@ import { getMapIslands } from '../map.js';
       if (ev) {
         txt = '✦ ' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
       } else if (frente) {
-        txt = '⚔ Frente abierto en tu isla (' + (D.ISLA[frente.isl] ? D.ISLA[frente.isl].n : '') + '): lánzate desde el pop del puerto';
+        txt = 'Frente abierto en tu isla (' + (D.ISLA[frente.isl] ? D.ISLA[frente.isl].n : '') + '): lánzate desde el pop del puerto';
       } else if (u && u.cargo && Object.keys(u.cargo).length && AB) {
         const k = Object.keys(u.cargo)[0];
         const p = AB.precio(sim, u.isl, k);
-        if (p && p > u.cargo[k].costo) txt = '💰 Tu ' + k + ' vale ฿' + p.toLocaleString('es') + ' en este puerto (pagaste ฿' + Math.round(u.cargo[k].costo).toLocaleString('es') + '): vendé en el pop de la isla';
+        if (p && p > u.cargo[k].costo) txt = 'Oportunidad: tu ' + k + ' vale ฿' + p.toLocaleString('es') + ' en este puerto (pagaste ฿' + Math.round(u.cargo[k].costo).toLocaleString('es') + '): vendé en el pop de la isla';
       }
       // LOS PRIMEROS MINUTOS: el cerebro-TikTok se va si la pantalla no le dice
       // qué hacer YA. Mientras la partida es recién nacida (pocos latidos del
@@ -689,9 +690,10 @@ import { getMapIslands } from '../map.js';
   // ── Atlas del Alma: islas pisadas, momentos y los Cuatro Cubos Rojos ──
   
 
-  // cada susurro lleva su intención en la mano: un icono que se lee de un golpe,
-  // y la obediencia en un chip que colorea la apuesta (verde seguro, ámbar duelo, rojo rebelión)
-  const ICONO_SUSURRO = { quedate: '🕯️', cuidado: '🛡️', descansar: '😴', explorar: '🧭', tesoro: '💰', taberna: '🍺', entrenar: '💪', pelea: '⚔️', zarpar: '⛵', amigos: '🫂' };
+  // cada susurro lleva su intención en la mano: un glifo del set propio que se
+  // lee de un golpe, y la obediencia en un chip que colorea la apuesta
+  // (verde seguro, ámbar duelo, rojo rebelión) — nada de emojis de celular
+  const ICONO_SUSURRO = { quedate: 'candle', cuidado: 'shield', descansar: 'moon', explorar: 'compass', tesoro: 'chest', taberna: 'mug', entrenar: 'flex', pelea: 'sword', zarpar: 'ship', amigos: 'rings' };
 
   UI.renderSusurros = function () {
     const a = $('ficha')._a || sim.user; if (!a) return;
@@ -699,7 +701,7 @@ import { getMapIslands } from '../map.js';
       const p = sim.probObediencia(a, s.k);
       const nivel = p >= 0.7 ? 'alto' : p >= 0.55 ? 'medio' : 'bajo';
       return '<button class="sus sus-' + nivel + '" data-k="' + s.k + '">'
-        + '<span class="sus-icono" aria-hidden="true">' + (ICONO_SUSURRO[s.k] || '⚓') + '</span>'
+        + '<span class="sus-icono" aria-hidden="true">' + svgIcon(ICONO_SUSURRO[s.k] || 'anchor') + '</span>'
         + esc(s.n) + ' <small>' + Math.round(p * 100) + '%</small></button>';
     }).join('');
     $('ft-susurros').querySelectorAll('button.sus').forEach(b => {
@@ -754,9 +756,11 @@ import { getMapIslands } from '../map.js';
   // El mundo deja de tener paneles flotantes propios: estos renderizadores
   // escriben en una <section> que el HUD le pasa. Una puerta, un destino,
   // un diseño. (Los modales antiguos siguen existiendo pero ya no se abren.)
-  const seccion = (caja, titulo) => {
+  const seccion = (caja, titulo, glifo) => {
     const h = document.createElement('h3');
-    h.textContent = titulo; h.style.cssText = 'margin:2px 0 8px';
+    h.style.cssText = 'margin:2px 0 8px;display:flex;align-items:center;gap:8px';
+    if (glifo) { const i = document.createElement('span'); i.className = 'titulo-glifo'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = svgIcon(glifo); h.append(i); }
+    h.append(document.createTextNode(titulo));
     caja.append(h);
   };
   const fila = (caja, b, s2) => caja.insertAdjacentHTML('beforeend', '<p class="one-hud-muted" style="margin:2px 0">' + esc(b) + (s2 ? ' <small>' + esc(s2) + '</small>' : '') + '</p>');
@@ -769,7 +773,7 @@ import { getMapIslands } from '../map.js';
 
   // ── Última hora: el feed del mar vivo, con sus filtros canónicos ──
   UI.pintaFeedEn = function (caja) {
-    seccion(caja, '🐌 Última hora del mar');
+    seccion(caja, 'Última hora del mar', 'wave');
     if (!sim || !sim.user) { fila(caja, 'El mundo aún no despierta.'); return; }
     const usuario = sim.user;
     const marDelUsuario = D.ISLA[usuario.isl] ? D.ISLA[usuario.isl].reg : null;
@@ -789,7 +793,7 @@ import { getMapIslands } from '../map.js';
     // TU PRÓXIMO PASO: el mundo lee la situación y propone UNA cosa concreta
     try {
       const rumbo = sim && sim.rumboDelDia && sim.rumboDelDia();
-      if (rumbo) caja.insertAdjacentHTML('beforeend', '<div class="mil-rumbo"><b>🧭 Tu próximo paso</b><span>' + esc(rumbo.txt) + '</span></div>');
+      if (rumbo) caja.insertAdjacentHTML('beforeend', '<div class="mil-rumbo"><b>' + svgIcon('compass') + 'Tu próximo paso</b><span>' + esc(rumbo.txt) + '</span></div>');
     } catch (e) { /* un rumbo perdido no tumba la bitácora */ }
     const html = lista.map(e => {
       const cls = e.imp >= 6 ? 'imp-alta' : e.imp >= 4 ? 'imp-media' : '';
@@ -803,7 +807,7 @@ import { getMapIslands } from '../map.js';
 
   // ── Hemeroteca: todo lo que el mundo vivió ──
   UI.pintaHemerotecaEn = function (caja) {
-    seccion(caja, '📰 Hemeroteca');
+    seccion(caja, 'Hemeroteca', 'news');
     if (!sim) { fila(caja, 'El mundo aún no despierta.'); return; }
     const lista = sim.archive.slice(-30).reverse();
     caja.insertAdjacentHTML('beforeend', lista.length
@@ -813,7 +817,7 @@ import { getMapIslands } from '../map.js';
 
   // ── Tu alma en el mundo: la ficha viva, dentro del panel Alma del HUD ──
   UI.pintaFichaEn = function (caja) {
-    seccion(caja, '👤 Tu alma en el mundo');
+    seccion(caja, 'Tu alma en el mundo', 'captain');
     const a = sim && sim.user;
     if (!a) { fila(caja, 'Tu alma aún no existe: creala desde la portada.'); return; }
     const S = D.SUEÑOS.find(x => x.k === a.sueno);
@@ -880,7 +884,7 @@ import { getMapIslands } from '../map.js';
     D.SUSURROS.forEach(x => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'one-hud-action alma-sus';
-      const icono = document.createElement('span'); icono.className = 'sus-icono'; icono.setAttribute('aria-hidden', 'true'); icono.textContent = ICONO_SUSURRO[x.k] || '⚓';
+      const icono = document.createElement('span'); icono.className = 'sus-icono'; icono.setAttribute('aria-hidden', 'true'); icono.innerHTML = svgIcon(ICONO_SUSURRO[x.k] || 'anchor');
       const etiqueta = document.createElement('span'); etiqueta.textContent = x.n;
       const prob = document.createElement('small'); prob.className = 'alma-prob';
       b.append(icono, etiqueta, prob); chips.push(prob);
@@ -897,7 +901,7 @@ import { getMapIslands } from '../map.js';
 
   // ── Atlas del Alma: progreso, momentos, Cubos ──
   UI.pintaAtlasEn = function (caja) {
-    seccion(caja, '🗺️ Atlas del Alma');
+    seccion(caja, 'Atlas del Alma', 'compass');
     const a = sim && sim.user;
     if (!a) { fila(caja, 'Tu alma aún no existe.'); return; }
     const total = D.ISLAS.filter(i => !i.oculta && !i.noNav && i.reg !== 'RL' && i.reg !== 'BM').length;
@@ -936,7 +940,7 @@ import { getMapIslands } from '../map.js';
 
   // ── Sistema del mundo: ritmo, sonido, guardado — dentro del panel Mundo ──
   UI.pintaAjustesEn = function (caja) {
-    seccion(caja, '⚙️ Sistema del mundo');
+    seccion(caja, 'Sistema del mundo', 'gear');
     const J = window.JUEGO || {};
     const fil = document.createElement('div');
     fil.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin:8px 0';
@@ -985,6 +989,6 @@ import { getMapIslands } from '../map.js';
     accion(caja, '🗑️ Empezar un mundo nuevo', () => {
       if (confirm('¿Empezar un mundo nuevo? Se borra la partida actual.')) { if (J.borrar) J.borrar(); location.reload(); }
     });
-    fila(caja, 'El Panel GM y los Ajustes del Sistema raíz siguen en el engranaje ⚙️ de la cabecera.');
+    fila(caja, 'El Panel GM y los Ajustes del Sistema raíz siguen en el engranaje de la cabecera.');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

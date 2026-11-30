@@ -106,34 +106,11 @@
     } else if (SON._master) {
       SON._master.gain.value = 0;
     }
-    pintaBoton();
     return SON.activo;
   };
 
-  // el toggle: un chip flotante, hermano del engranaje, vivo solo en el modo mundo
-  function pintaBoton() {
-    let b = document.getElementById('mar-sonido-btn');
-    if (!b) {
-      b = document.createElement('button');
-      b.id = 'mar-sonido-btn';
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Sonido del mar');
-      b.title = 'Sonido del mar (olas, gaviotas, campana)';
-      b.style.cssText = 'position:fixed;top:64px;right:14px;z-index:2100;width:44px;height:44px;border-radius:12px;' +
-        'border:1px solid rgba(244,180,26,.35);background:rgba(11,19,41,.9);color:#f4b41a;font-size:17px;' +
-        'line-height:1;cursor:pointer;transition:background .2s,color .2s,opacity .3s';
-      b.addEventListener('click', SON.alternar);
-      const pegar = () => { if (document.body) document.body.append(b); else setTimeout(pegar, 400); };
-      pegar();
-    }
-    b.textContent = SON.activo ? '🔊' : '🔇';
-    const vivo = document.body && document.body.classList.contains('mil-live-mode');
-    b.style.opacity = vivo ? '1' : '0';
-    b.style.pointerEvents = vivo ? 'auto' : 'none';
-  }
-
+  // nada de botón flotante: el sonido es una decisión que se toma una vez y se
+  // olvida — vive en Ajustes del Sistema (hud.js), no flotando sobre el mar
   if (SON.activo) { SON.activo = false; } // nunca arrancar sonido sin gesto: el toggle lo enciende
   try { if (localStorage.getItem('mar-sonido') === '1') SON.activo = false; } catch (e) { /* privado */ }
-  pintaBoton();
-  setInterval(pintaBoton, 1200);
 })(typeof window !== 'undefined' ? window : globalThis);
