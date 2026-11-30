@@ -1035,7 +1035,10 @@ import { rollLineageRace } from '../races.js';
     const sesgo = (S && S.sesgo) || {};
     const fx = (a.wh && a.wh.until > this.t) ? (a.wh.fx || {}) : {};
     const opts = [
-      ['pasear', 0.35 * (fx.pasear || 1)],
+      // EL MUNDO ES AUTÓNOMO, TU ALMA OBedece: el user no «pasea» solo — su pie
+      // se mueve cuando el capitán lo manda (tap-to-walk), no por el dado. La vida
+      // autónoma sigue entera: taberna, explorar, entrenar, tesoros, zarpar.
+      ...(a.user ? [] : [['pasear', 0.35 * (fx.pasear || 1)]]),
       ['taberna', (0.12 + 0.35 * a.ocultos.social + (noche ? 0.4 : 0)) * (fx.taberna || 1) * (sesgo.taberna || 1)],
       ['explorar', (0.10 + 0.5 * a.ocultos.curios) * (fx.explorar || 1) * (sesgo.explorar || 1)],
       ['entrenar', (0.08 + 0.35 * a.ocultos.ambicion) * (fx.entrenar || 1) * (sesgo.entrenar || 1)],
@@ -1052,7 +1055,7 @@ import { rollLineageRace } from '../races.js';
     if (a.crew < 0 && a.fac === 'pir') opts.push(['fundar', 0.03 * (sesgo.lazos ? 0.5 : 1)]);
     if (a.crew >= 0 && this.crewOf(a).mem.length < 10) opts.push(['recluta', 0.05 * (fx.recluta || 1) * (sesgo.recluta || 1)]);
     if (this.pozo && !this.pozo.fin && a.isl === 'arabasta') opts.push(['cavar', 0.25]);
-    const k = this.rng.weighted(opts) || 'pasear';
+    const k = this.rng.weighted(opts) || (a.user ? 'descansar' : 'pasear');
     this.hacer(a, k);
   };
 

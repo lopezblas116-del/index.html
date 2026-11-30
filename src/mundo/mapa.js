@@ -87,17 +87,19 @@
       MAPA._cineNombre = nombre;
     }
     // ── VER o CAMINAR: el interruptor del capitán (desarmado = mirar) ──
+    // glifo dibujado, no emoji de celular — misma familia que la mira del minimapa
+    const GLIFO_CAMINAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg>';
     if (cv.parentElement && !cv.parentElement.querySelector('#mil-caminar')) {
       const caminar = document.createElement('button');
       caminar.type = 'button';
       caminar.id = 'mil-caminar';
-      caminar.textContent = '🚶 Caminar';
+      caminar.innerHTML = GLIFO_CAMINAR + '<span>Caminar</span>';
       caminar.setAttribute('aria-pressed', 'false');
-      caminar.setAttribute('aria-label', 'Modo caminar: con este modo armado, tocar tu isla mueve a tu capitán; desarmado, tocar abre tu carta');
+      caminar.setAttribute('aria-label', 'Modo caminar: con este modo armado, tocar tu isla mueve a tu capitán UNA vez; desarmado, tocar abre tu carta');
       caminar.addEventListener('click', (e) => {
         e.stopPropagation();
         MAPA._modoCaminar = !MAPA._modoCaminar;
-        caminar.textContent = MAPA._modoCaminar ? '🚶 Caminando — tocá tu isla' : '🚶 Caminar';
+        caminar.innerHTML = GLIFO_CAMINAR + '<span>' + (MAPA._modoCaminar ? 'Caminando · tocá tu isla' : 'Caminar') + '</span>';
         caminar.setAttribute('aria-pressed', String(!!MAPA._modoCaminar));
         caminar.classList.toggle('armado', !!MAPA._modoCaminar);
       });
@@ -254,6 +256,15 @@
             x: clamp((wx - propia.x) / (propia.r * 0.7), -1, 1),
             y: clamp((wy - propia.y) / (propia.r * 0.5), -1, 1)
           };
+          // UN SOLO PASO POR ARMAZO: caminar es una ORDEN, no un modo que queda
+          // pegado — después de caminar, el mundo vuelve a «mirar» y el tap
+          // siguiente abre tu carta. Así «quiero ver» es el estado de reposo.
+          MAPA._modoCaminar = false;
+          if (MAPA._btnCaminar) {
+            MAPA._btnCaminar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg><span>Caminar</span>';
+            MAPA._btnCaminar.setAttribute('aria-pressed', 'false');
+            MAPA._btnCaminar.classList.remove('armado');
+          }
           return;
         }
         selIsl = propia; onSel && onSel(propia); // mirar: tu carta abre, tu pie no se mueve
@@ -1195,19 +1206,22 @@
       // ojos y sonrisa — proporción de héroe (algo más alto que una casa, nunca gigante)
       // TU apariencia del wizard manda — y ahora de VERDAD: la raza cambia el cuerpo,
       // la vestimenta elegida dibuja su propia silueta, el abrigo va encima.
+      // UNA SOLA PALETA: los tonos son EXACTAMENTE las muestras que elegiste en el
+      // creador (island_renderer / COLORES_SWATCH) — antes cada mapa tenía sus
+      // propios hexes y tu capitán «no se parecía al que creé».
       const AP = u._apariencia || {};
       const RAZA = AP.race || 'human';
       const s = 1.15 * clamp(cam.z / 2.6, 1, 2.0) * (RAZA === 'giant' ? 1.32 : RAZA === 'tontatta' ? 0.72 : 1);
       const O = 'rgba(30,22,12,0.55)';
-      const PIEL = { 'Clara': '#f2d5b8', 'Bronceada': '#d4a97f', 'Oscura': '#9c6b42' };
-      const piel = (RAZA === 'fishman') ? '#7fb3c9' : (PIEL[AP.skin] || '#e8c8a0');
-      const ROPA = { 'Escarlata': '#c0392b', 'Rojo': '#b03a3a', 'Azul': '#2c5f9e', 'Celeste': '#5a9bd4', 'Turquesa': '#2e9e8f', 'Verde': '#3e8e4f', 'Amarillo': '#d9b451', 'Cobre': '#b06a3b', 'Marrón': '#7a4a2a', 'Vino': '#7a2a3a', 'Rosa': '#d478a0', 'Violeta': '#7a4a9e', 'Negro': '#2b2b33', 'Blanco': '#e8e4da' };
-      const DEFECTO_OUTFIT = { 'chaleco-sol': '#c0392b', 'uniforme-justicia': '#2c5f9e', 'chaqueta-viento': '#3e8e4f', 'abrigo-travesia': '#2b2b33', 'cuero-loguetown': '#7a4a2a', 'kimono-wano': '#b03a3a', 'manto-voluntad': '#2c5f9e', 'gabardina-colmillo': '#1c1c22' };
-      const ropa = ROPA[AP.outfitColor] || DEFECTO_OUTFIT[AP.outfit] || '#c0392b';
-      const coatC = (AP.coat && AP.coat !== 'Ninguno') ? (ROPA[AP.coat] || '#2b2b33') : null;
-      const PELO = { 'Negro': '#1c1c22', 'Moreno': '#4a2c17', 'Rubio': '#d9b451', 'Rojo': '#a03520', 'Blanco': '#dcdcd4' };
+      const PIEL = { 'Clara': '#e4b991', 'Bronceada': '#b77a4b', 'Oscura': '#754b35' };
+      const piel = (RAZA === 'fishman') ? '#7fb3c9' : (PIEL[AP.skin] || '#e4b991');
+      const ROPA = { 'Escarlata': '#c23b2e', 'Rojo': '#a43d2e', 'Azul': '#2585a5', 'Celeste': '#5b8fa8', 'Turquesa': '#3fa896', 'Verde': '#4b8c55', 'Amarillo': '#d6a53c', 'Cobre': '#b06a3c', 'Marrón': '#483126', 'Vino': '#7a2f4a', 'Rosa': '#c26b8a', 'Violeta': '#6b4a7a', 'Negro': '#1c1b22', 'Blanco': '#e8e6e0' };
+      const DEFECTO_OUTFIT = { 'chaleco-sol': '#a43d2e', 'uniforme-justicia': '#2585a5', 'chaqueta-viento': '#4b8c55', 'abrigo-travesia': '#1c1b22', 'cuero-loguetown': '#483126', 'kimono-wano': '#a43d2e', 'manto-voluntad': '#2585a5', 'gabardina-colmillo': '#1c1b22' };
+      const ropa = ROPA[AP.outfitColor] || DEFECTO_OUTFIT[AP.outfit] || '#a43d2e';
+      const coatC = (AP.coat && AP.coat !== 'Ninguno') ? (ROPA[AP.coat] || '#1c1b22') : null;
+      const PELO = { 'Negro': '#1c1b22', 'Moreno': '#543320', 'Rubio': '#d6a53c', 'Rojo': '#a43d2e', 'Blanco': '#e8e6e0', 'Gris': '#b9c9c8', 'Verde': '#3d7a5c' };
       const pelo = PELO[AP.hair] || null;
-      const OJOS = { 'Marrón': '#5a3a20', 'Azul': '#2c5f9e', 'Verde': '#3e8e4f', 'Gris': '#8f9aa8' };
+      const OJOS = { 'Marrón': '#483126', 'Azul': '#2585a5', 'Verde': '#4b8c55', 'Gris': '#aab7bf' };
       const ojosC = OJOS[AP.eyes] || '#2b1c10';
       ctx.save();
       ctx.beginPath();

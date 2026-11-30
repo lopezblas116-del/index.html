@@ -1063,3 +1063,8 @@ button .nautical-icon{ pointer-events:none; }
   box-shadow:0 6px 16px rgba(0,0,0,.5); cursor:pointer; z-index:8; }
 #mil-ubicar svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 #mil-ubicar:hover{ background:rgba(244,180,26,.18); }
+
+
+/* ═══ V24 · TU ALMA OBedece: caminar es una orden, no un modo que se pega ═══ */
+#mil-caminar svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:inline-block; vertical-align:-2px; margin-right:7px; }
+#mil-caminar span{ font:800 11px/1 'Manrope', system-ui, sans-serif; letter-spacing:.05em; }
