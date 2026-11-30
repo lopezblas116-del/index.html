@@ -1011,3 +1011,55 @@ button .nautical-icon{ pointer-events:none; }
   background:rgba(150,185,255,.14); border-radius:2px;
 }
 #wizard-container .fase-paso{ position:relative; background:none; }
+
+
+/* ═══ V23 · LA CARTA + EL MUNDO ORDENADO + EL MINIMAPA CON CASA ═══ */
+
+/* la Tarjeta del Alma: una carta, no un recibo duplicado */
+.alma-carta{
+  position:relative; padding:18px 16px 16px; border-radius:14px; overflow:hidden;
+  background:linear-gradient(165deg, rgba(20,32,62,.92), rgba(10,18,38,.96));
+  border:1px solid rgba(150,185,255,.16);
+  box-shadow:0 18px 44px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.alma-carta::before{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(90% 55% at 50% 0%, rgba(244,180,26,.10), transparent 62%); }
+.alma-bandera{ display:flex; justify-content:center; }
+.alma-bandera canvas{ width:min(190px,62%); aspect-ratio:8/5; height:auto; border-radius:9px;
+  border:1px solid rgba(244,180,26,.32); box-shadow:0 10px 24px rgba(0,0,0,.45); }
+.alma-carta .soul-portrait{ display:flex; justify-content:center; margin:10px 0 2px; }
+.alma-cuerpo{ display:grid; justify-items:center; text-align:center; gap:3px; }
+.alma-nombre{ margin:2px 0 0; font:800 1.35rem/1.1 'Anton', sans-serif; letter-spacing:.03em; color:#f4f6fb; }
+.alma-cuerpo .soul-motto{ margin:0; color:#b9c6dc; font-size:.92rem; }
+.alma-cuerpo .one-hud-objective{ margin:3px 0 2px; }
+.alma-chips{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:9px; }
+.alma-chip{ display:inline-flex; flex-direction:column; align-items:center; gap:2px; padding:5px 10px;
+  border-radius:9px; border:1px solid rgba(150,185,255,.18); background:rgba(255,255,255,.05); }
+.alma-chip small{ font:800 8.5px/1 'Manrope', system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#8fa2c0; }
+.alma-chip b{ font:700 12.5px/1.2 'Manrope', system-ui, sans-serif; color:#eef2fa; }
+.alma-riqueza{ display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+.alma-moneda{ display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
+  border:1px solid rgba(244,180,26,.4); background:rgba(244,180,26,.09); font-variant-numeric:tabular-nums; }
+.alma-moneda .nautical-icon{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; color:#f4b41a; }
+.alma-moneda b{ font:800 13px/1 'Manrope', system-ui, sans-serif; color:#f4c64f; }
+.alma-moneda small{ font:700 9px/1 'Manrope', system-ui, sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#a08a4d; }
+
+/* el mundo ordenado: filas «Descubre» para lo secundario */
+.one-hud-mundo-fila{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; margin:0 0 8px;
+  padding:12px 14px; border-radius:11px; border:1px solid rgba(150,185,255,.14); background:rgba(255,255,255,.04);
+  transition:border-color .18s var(--luz-paso), background .18s var(--luz-paso), transform .18s var(--luz-paso); }
+.one-hud-mundo-fila:hover{ border-color:rgba(244,180,26,.5); background:rgba(246,196,69,.06); }
+.one-hud-mundo-fila:active{ transform:translateY(1px) scale(.99); }
+.one-hud-mundo-fila .meta-ico{ width:30px; height:30px; display:grid; place-items:center; border-radius:9px;
+  background:rgba(244,180,26,.12); color:#f4b41a; flex:0 0 auto; }
+.one-hud-mundo-fila .meta-ico .nautical-icon{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; }
+.one-hud-mundo-fila b{ display:block; color:#f0f4fa; font:700 14px/1.3 'Manrope', system-ui, sans-serif; }
+.one-hud-mundo-fila small{ display:block; color:#93a3bd; font:600 11.5px/1.4 'Manrope', system-ui, sans-serif; }
+.one-hud-mundo-fila .one-hud-chev{ margin-left:auto; color:#f4b41a; font:800 16px/1 'Manrope', system-ui, sans-serif; }
+
+/* el minimapa tiene casa: sobre el dock, vidrio frío, y su mira de capitán dibujada */
+#mil-ubicar{ width:30px; height:30px; min-width:30px; padding:0; display:grid; place-items:center;
+  border-radius:50%; border:1px solid rgba(244,180,26,.55); background:rgba(9,16,34,.88); color:#f4b41a;
+  box-shadow:0 6px 16px rgba(0,0,0,.5); cursor:pointer; z-index:8; }
+#mil-ubicar svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+#mil-ubicar:hover{ background:rgba(244,180,26,.18); }

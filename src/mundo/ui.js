@@ -48,11 +48,13 @@ import { svgIcon } from '../ui/icons.js';
       if (!b) { b = document.createElement('span'); b.className = clase; el.append(b); }
       b.textContent = n > 9 ? '9+' : String(n);
     };
-    document.querySelectorAll('#bottom-nav [data-hud-panel="news"]').forEach((el) => {
+    // Bitácora ya no tiene botón propio en el dock: su pulso de avisos sin leer
+    // vive en la puerta MUNDO (la Bitácora se abre dentro, en «Descubre»)
+    document.querySelectorAll('#bottom-nav [data-hud-panel="mundo"]').forEach((el) => {
       marca(el, 'mil-badge');
       if (n > 0) {
-        el.setAttribute('aria-label', `Bitácora: ${n} avisos sin leer`);
-        el.title = `${n} avisos del mundo sin leer`;
+        el.setAttribute('aria-label', `El Mundo Vivo: ${n} avisos sin leer`);
+        el.title = `${n} avisos del mundo sin leer (la Bitácora vive dentro)`;
       }
     });
     // el teleportador también grita: el ítem del menú y el propio orbe

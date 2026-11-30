@@ -171,9 +171,10 @@ function installWorldUi() {
       document.querySelector('#bottom-nav [data-hud-panel="mundo"]')?.click();
     });
   }
-  // La Bitácora del nav inferior también cuenta como lectura
+  // La Bitácora del nav inferior también cuenta como lectura (y ahora la fila
+  // «Descubre → Bitácora» del Mundo Vivo también)
   document.addEventListener("click", (event) => {
-    if (event.target.closest('[data-hud-panel="news"]')) window.UI?.marcarLeidas?.();
+    if (event.target.closest('[data-hud-panel="news"], [data-abre-panel="news"]')) window.UI?.marcarLeidas?.();
   });
     document.addEventListener("click", (event) => {
     // NOTA: el botón "Navegación / Isla" del nav YA NO se secuestra aquí (stopPropagation

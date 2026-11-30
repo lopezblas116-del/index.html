@@ -684,11 +684,13 @@
     const etiqueta = document.createElement('span');
     etiqueta.className = 'mil-minimapa-etiqueta';
     etiqueta.textContent = 'MUNDO';
-    etiqueta.style.cssText = 'position:absolute;left:14px;bottom:16px;z-index:7;pointer-events:none;font:800 8px/1 system-ui,sans-serif;letter-spacing:.22em;color:rgba(244,193,26,.85);text-shadow:0 1px 3px rgba(0,0,0,.8);';
+    etiqueta.style.cssText = 'position:absolute;left:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:800 8px/1 system-ui,sans-serif;letter-spacing:.22em;color:rgba(244,193,26,.85);text-shadow:0 1px 3px rgba(0,0,0,.8);';
     cvDe().parentElement.appendChild(etiqueta);
     mini._etiqueta = etiqueta;
-    mini.style.cssText = 'position:absolute;left:12px;bottom:12px;width:' + MINI_W + 'px;height:' + MINI_H +
-      'px;z-index:6;border-radius:10px;cursor:pointer;transition:opacity .4s ease;box-shadow:0 10px 26px rgba(0,0,0,0.45);border:1px solid rgba(244,193,26,0.45);';
+    // el minimapa tiene CASA: flota sobre el dock, no pisándolo — el pulgar
+    // siempre ve el mundo entero sin que la barra se lo tape
+    mini.style.cssText = 'position:absolute;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));width:' + MINI_W + 'px;height:' + MINI_H +
+      'px;z-index:6;border-radius:10px;cursor:pointer;transition:opacity .4s ease;box-shadow:0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(150,185,255,0.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);';
     mini.addEventListener('click', (e) => {
       const MAPA = G.MAPA, D = G.D, simAhora = G.JUEGO && G.JUEGO.sim;
       const r = mini.getBoundingClientRect();
@@ -709,10 +711,12 @@
       const ubicar = document.createElement('button');
       ubicar.type = 'button';
       ubicar.id = 'mil-ubicar';
-      ubicar.textContent = '🎯';
-      // anclado a la GEOMETRÍA de la brújula (la misma esquina del minimapa):
+      // glifo dibujado, no emoji de celular: la mira del capitán, misma familia
+      // que el resto del sistema
+      ubicar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>';
+      // anclado a la GEOMETRÍA del minimapa (misma esquina, nueva casa sobre el dock):
       // position:absolute resuelve contra el contenedor del lienzo, no contra el mini
-      ubicar.style.cssText = 'position:absolute;left:' + (12 + MINI_W - 18) + 'px;bottom:' + (12 + MINI_H - 18) + 'px;';
+      ubicar.style.cssText = 'position:absolute;left:' + (12 + MINI_W - 18) + 'px;bottom:calc(88px + env(safe-area-inset-bottom) + ' + (MINI_H - 18) + 'px);';
       ubicar.setAttribute('aria-label', 'Encontrar a tu capitán: vuela hasta él y lo señala con un ping dorado');
       ubicar.title = 'Encontrar a tu capitán (tecla L)';
       ubicar.addEventListener('click', (e) => { e.stopPropagation(); ATM.ubicarCapitan(); });
