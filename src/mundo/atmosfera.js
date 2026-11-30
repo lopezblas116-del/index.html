@@ -872,8 +872,10 @@
     const arranca = () => {
       const t0 = Date.now();
       const sondeo = setInterval(() => {
+        // GFX murió (cargaba sprites que nunca existieron): si algún día hay otra
+        // capa que sustituya el render, aquí se respeta su bandera; sin ella, luz YA.
         const gfxListo = G.GFX && G.GFX.instalado;
-        if (gfxListo || Date.now() - t0 > 5000) { clearInterval(sondeo); instalar(); }
+        if (gfxListo || !G.GFX || Date.now() - t0 > 5000) { clearInterval(sondeo); instalar(); }
       }, 120);
     };
     if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', arranca);

@@ -51,12 +51,12 @@ import { getMapIslands } from '../map.js';
     I('quebrada', 'Isla Quebrada', 'SB', 1935, 1215, 30, 'rocosa'),
     // Franja de Calma (no se puede navegar hasta allí)
     I('lily', 'Amazon Lily', 'CB', 1060, 520, 36, 'jungla', { noNav: 1, kuja: 1 }),
-    I('impel', 'Impel Down', 'CB', 1240, 520, 39, 'prision', { noNav: 1, prision: 1 }),
+    I('impel', 'Impel Down', 'CB', 1205, 512, 39, 'prision', { noNav: 1, prision: 1 }),
     I('rusukaina', 'Rusukaina', 'CB', 1580, 520, 33, 'jungla', { noNav: 1 }),
     // Línea Roja
     I('reverse', 'Monte Contracorriente', 'RL', 1321, 600, 41, 'rocosa', { entrada: 1 }),
     I('redport', 'Puerto Rojo', 'RL', 1300, 935, 30, 'ciudad', { ferryl: 1 }),
-    I('geoise', 'Mary Geoise', 'RL', 1300, 120, 33, 'ciudad', { noNav: 1, gobierno: 1 }),
+    I('geoise', 'Mary Geoise', 'RL', 1300, 520, 33, 'ciudad', { noNav: 1, gobierno: 1 }), // en la cima del muro, JUSTO sobre el cruce: el paso por arriba queda vedado; el único paso es el túnel de la Isla Gyojin, debajo
     // Paraíso (Gran Ruta, mitad este)
     I('cactus', 'Isla Cactus', 'PAR', 1412, 634, 30, 'desierto'),
     I('karakuri', 'Isla Karakuri', 'PAR', 1490, 845, 30, 'industrial'),

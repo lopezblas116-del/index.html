@@ -20,7 +20,6 @@
   // ── Globo ──
   let rotLon = -0.35;                 // rotación horizontal actual (radianes)
   const envuelveX = (x) => ((x % D.W) + D.W) % D.W; // el mapa es un anillo: la costura se cruza sin salto
-  let TEX = null;                     // textura del mundo para la esfera
   const nubes = [];
   for (let i = 0; i < 26; i++) {
     nubes.push({ x: Math.random() * D.W, y: Math.random() * D.H, r: 16 + Math.random() * 30, v: 1.0 + Math.random() * 1.8 });
@@ -55,12 +54,14 @@
       cv.style.width = ancho + 'px'; cv.style.height = alto + 'px';
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.imageSmoothingEnabled = false; // pixel art nítido: ningún escalado borroso
-      base = null; TEX = null; estrellado = null;
+      base = null; estrellado = null;
     };
     MAPA.resize = fit;
     fit();
     window.addEventListener('resize', fit);
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(cv.parentElement);
+    // NIVEL 1: el globo terráqueo vive en CSS (MAR.esfera) bajo este canvas; en órbita el canvas se vuelve transparente y dibuja encima la capa viva
+    if (G.MAR && G.MAR.esfera) G.MAR.esfera.instalar(cv.parentElement, cv);
     // pista de interacción (como la referencia): visible con el globo, se apaga al bajar al mar
     if (cv.parentElement && !cv.parentElement.querySelector('.pista-globo')) {
       const p = document.createElement('div');
@@ -860,12 +861,8 @@
       for (let q = 0; q < 4; q++) { g.rotate(Math.PI / 2); rc(1.2, -1.2, r * 0.42, 2.2, '#f0e6d2'); }
       g.restore();
     }
-    if (i.entrada) { // Monte Contracorriente: la montaña invertida con cascada ascendente
-      tri(0, r * 0.4, r * 1.1, r * 1.5, '#5d6a76');
-      tri(r * 0.4, r * 0.4, r * 0.7, r * 1.3, 'rgba(255,255,255,0.14)');
-      rc(-2.2, -r * 1.1, 4.4, r * 1.3, 'rgba(150,205,238,0.75)');
-      for (let q = 0; q < 5; q++) el(-1.6 + q, -r * 1.1 - q * 4, 1.6, 1, 'rgba(200,230,250,0.6)');
-    }
+    // el Monte Contracorriente ya no se dibuja chico: MAR.preIslas lo yergue
+    // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
     // ── LANDMARKS CANÓNICOS: cada isla icónica con su hito propio de One Piece ──
     // (misma mano que el resto del arte: bloques planos, luz del norte, sombra del este)
     if (i.id === 'arabasta') { // el palacio de Alubarna: cúpula dorada sobre el desierto
@@ -1405,9 +1402,9 @@
       hc.width = hc.height = H * 2;
       const hg = hc.getContext('2d');
       const grad = hg.createRadialGradient(H, H, H * 0.42, H, H, H);
-      grad.addColorStop(0, 'rgba(150,220,255,0.55)');
-      grad.addColorStop(0.55, 'rgba(150,220,255,0.22)');
-      grad.addColorStop(1, 'rgba(150,220,255,0)');
+      grad.addColorStop(0, 'rgba(130,225,255,0.62)');
+      grad.addColorStop(0.55, 'rgba(110,205,255,0.26)');
+      grad.addColorStop(1, 'rgba(110,205,255,0)');
       hg.fillStyle = grad; hg.fillRect(0, 0, H * 2, H * 2);
       MAPA._haloSprite = hc;
     }
@@ -1775,6 +1772,7 @@
     c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1.5;
     c.fillStyle = 'rgba(255,255,255,0.12)';
     for (let y = 24; y < D.H; y += 40) {
+      if ((y >= D.CB_T && y <= D.GL_Y0) || (y >= D.GL_Y1 && y <= D.CB_B)) continue; // las Franjas de Calma no tienen olas: agua estancada
       const dent = 1 + (Math.floor(y / 40) % 2); // filas alternadas: densidad variable
       for (let x = 18; x < D.W; x += 74 * dent) {
         const n = ruido(x * 0.013 + y * 0.031), n2 = ruido(x * 0.007 + y * 0.017);
@@ -1824,8 +1822,14 @@
     // ── Gran Ruta: corredor más claro con retícula tenue de navegación ──
     c.fillStyle = 'rgba(255,255,255,0.05)';
     c.fillRect(0, D.GL_Y0, D.W, D.GL_Y1 - D.GL_Y0);
-    c.strokeStyle = 'rgba(255,255,255,0.05)'; c.lineWidth = 1;
-    for (let x = 130; x < D.W; x += 260) { c.beginPath(); c.moveTo(x, D.GL_Y0); c.lineTo(x, D.GL_Y1); c.stroke(); }
+    // dos caracteres, una ruta: el Nuevo Mundo corre más bravo y oscuro; el Paraíso
+    // trae luz cálida de aguas navegables (sin retícula: el mar no es una planilla)
+    const caosG = c.createLinearGradient(0, 0, D.RL_X - 60, 0);
+    caosG.addColorStop(0, 'rgba(6,20,42,0.20)'); caosG.addColorStop(1, 'rgba(6,20,42,0)');
+    c.fillStyle = caosG; c.fillRect(0, D.GL_Y0, D.RL_X - 60, D.GL_Y1 - D.GL_Y0);
+    const parG = c.createLinearGradient(D.RL_X + 60, 0, D.W, 0);
+    parG.addColorStop(0, 'rgba(255,242,204,0)'); parG.addColorStop(1, 'rgba(255,242,204,0.06)');
+    c.fillStyle = parG; c.fillRect(D.RL_X + 60, D.GL_Y0, D.W - D.RL_X - 60, D.GL_Y1 - D.GL_Y0);
     // ── rótulos: sellos de los océanos — LOS MISMOS del globo (canon One Piece) ──
     c.textAlign = 'center';
     c.font = '600 34px system-ui, sans-serif'; c.fillStyle = 'rgba(220,240,255,0.34)';
@@ -1969,153 +1973,14 @@
     return cb;
   }
 
-  // ── GLOBO 16-bit: el mundo entero como esfera girable; con el zoom te bajas al mar ──
+  // ── NIVEL 1: ÓRBITA. La esfera vive en CSS (MAR.esfera, instalada bajo este
+  //    canvas): estrellas, océano profundo, la Muralla Roja girando como banda
+  //    vertical y los sellos de los seis mares. Este canvas se vuelve
+  //    transparente en órbita y dibuja ENCIMA la capa viva proyectada: islas del
+  //    tema, barcos, avisos y etiquetas — la misma proyección esférica de siempre. ──
   let estrellado = null;
   function radioGlobo(g) {
     return Math.min(ancho, alto) * 0.48 * (0.58 + 0.42 * (1 - g));
-  }
-
-  // ── Textura del globo: océano pintado con bandas de calma, islas como sprites pixel
-  //    con arena y terreno temático, y la Muralla Roja como cordillera rugosa ──
-  function crearTextura() {
-    const tw = 2048, th = 1024;
-    const t = document.createElement('canvas');
-    t.width = tw; t.height = th;
-    const g2 = t.getContext('2d');
-    const escX = tw / D.W, escY = th / D.H;
-    // océano: profundo en los polos, vivo y saturado en el ecuador
-    g2.fillStyle = '#154584'; g2.fillRect(0, 0, tw, th);
-    g2.fillStyle = 'rgba(255,255,255,0.05)';
-    for (let y = 0; y < th; y += Math.max(8, Math.round(30 * escY))) g2.fillRect(0, y, tw, 1);
-    // Franjas de Calma: bandas claras al norte y al sur de la Gran Ruta
-    const bandaCalma = (y0, y1) => {
-      g2.fillStyle = 'rgba(74,124,126,0.5)';
-      g2.fillRect(0, y0, tw, y1 - y0);
-      g2.fillStyle = 'rgba(198,228,246,0.20)';
-      for (let x = 0; x < tw; x += 24) {
-        g2.fillRect(x + ((y0 / 24) % 1) * 12, y0 + 6 + ruido(x * 0.7 + y0) * (y1 - y0 - 14), 13, 2);
-      }
-    };
-    bandaCalma(D.GL_Y0 * escY - 64, D.GL_Y0 * escY);
-    bandaCalma(D.GL_Y1 * escY, D.GL_Y1 * escY + 64);
-    // rótulos de mares grabados en la textura (van girando con el globo)
-    g2.fillStyle = 'rgba(220,240,255,0.34)';
-    g2.font = '600 34px system-ui, sans-serif';
-    g2.textAlign = 'center';
-    const sellos = [
-      ['E A S T  B L U E', 0.16, 0.62], ['N O R T H  B L U E', 0.22, 0.3],
-      ['W E S T  B L U E', 0.62, 0.3], ['S O U T H  B L U E', 0.68, 0.74],
-      ['P A R A Í S O', 0.78, 0.46], ['N U E V O  M U N D O', 0.9, 0.52]
-    ];
-    for (const [txt, fx, fy] of sellos) g2.fillText(txt, fx * tw, fy * th);
-    g2.fillStyle = 'rgba(215,235,250,0.30)';
-    g2.font = '600 20px system-ui, sans-serif';
-    for (const fy of [D.GL_Y0 * escY - 26, D.GL_Y1 * escY + 34]) {
-      for (const fx of [0.12, 0.42, 0.72]) g2.fillText('F R A N J A  D E  C A L M A', fx * tw, fy);
-    }
-    // Muralla Roja: cordillera rugosa de polo a polo con vetas y cumbres
-    const rx = D.RL_X * escX, paso = 30;
-    const muroGrad = g2.createLinearGradient(0, 0, 0, th);
-    muroGrad.addColorStop(0, '#7f2d22'); muroGrad.addColorStop(0.5, '#a33b2b'); muroGrad.addColorStop(1, '#7f2d22');
-    const borde = (dir) => {
-      const pts = [];
-      for (let y = -paso; y <= th + paso; y += paso) {
-        const w = (26 + ruido(y * 0.07 + (dir > 0 ? 5 : 9)) * 30) * (1 + 0.25 * Math.sin((y / th) * 6));
-        pts.push([rx + dir * w + Math.sin((y / th) * 9 + 1.7) * 22 + (ruido(y * 0.11) - 0.5) * 26, y]);
-      }
-      return pts;
-    };
-    const izq = borde(-1), der = borde(1);
-    g2.beginPath();
-    izq.forEach(([X, y], k) => { if (k) g2.lineTo(X, y); else g2.moveTo(X, y); });
-    der.reverse().forEach(([X, y]) => g2.lineTo(X, y));
-    g2.closePath();
-    g2.fillStyle = muroGrad; g2.fill();
-    // vetas rocosas: trazos curvos oscuros y cumbres iluminadas (orgánicas, no rectas)
-    for (let q = 0; q < 150; q++) {
-      const y = ruido(q * 3.3) * th;
-      const X = rx + (ruido(q * 7.7) - 0.5) * 90 + Math.sin((y / th) * 9 + 1.7) * 22;
-      const an = 3 + ruido(q * 9.1) * 9;
-      g2.strokeStyle = q % 3 ? 'rgba(70,26,18,0.5)' : 'rgba(230,150,120,0.4)';
-      g2.lineWidth = 1.6 + ruido(q) * 2;
-      g2.beginPath();
-      g2.moveTo(X - an, y - 4 + ruido(q * 2) * 7);
-      g2.quadraticCurveTo(X + (ruido(q * 5.5) - 0.5) * 10, y + (ruido(q * 6.1) - 0.5) * 8, X + an * 0.8, y + 3 + ruido(q * 4.4) * 6);
-      g2.stroke();
-    }
-    // pliegues secundarios: dos crestas oscuras paralelas le dan volumen de cordillera
-    for (const desp of [-16, 13]) {
-      g2.strokeStyle = 'rgba(58,20,14,0.32)';
-      g2.lineWidth = 3;
-      g2.beginPath();
-      for (let y = 0; y <= th; y += 26) {
-        const X = rx + desp + Math.sin((y / th) * 9 + 1.7) * 20 + (ruido(y * 0.13 + desp) - 0.5) * 18;
-        if (y) g2.lineTo(X, y); else g2.moveTo(X, y);
-      }
-      g2.stroke();
-    }
-    // rótulo vertical de la muralla
-    g2.save();
-    g2.translate(rx + 92, th * 0.24);
-    g2.rotate(Math.PI / 2);
-    g2.fillStyle = 'rgba(255,220,205,0.55)';
-    g2.font = '700 30px Georgia, serif';
-    g2.textAlign = 'center';
-    g2.fillText('M U R A L L A   R O J A', 0, 0);
-    g2.restore();
-    // islas como sprites pixel: arena irregular, terreno temático y detalles
-    for (const i of D.ISLAS) {
-      if (i.oculta) continue;
-      const T = D.TEMAS[i.tema] || D.TEMAS.verde;
-      const px = i.x * escX, py = i.y * escY;
-      const rp = clamp(i.r * 0.56 * escX + 4.5, 7, 32);
-      const K = 10, pts = [];
-      for (let k = 0; k < K; k++) {
-        const a = (k / K) * 6.2832, w = 0.62 + ruido(i.x * 0.13 + k * 3.1) * 0.55;
-        pts.push([Math.cos(a) * rp * w, Math.sin(a) * rp * w * 0.76]);
-      }
-      const blob = (escF, color) => {
-        g2.fillStyle = color;
-        g2.beginPath();
-        pts.forEach(([dx, dy], k) => {
-          const X = px + dx * escF, Y = py + dy * escF;
-          if (k) g2.lineTo(X, Y); else g2.moveTo(X, Y);
-        });
-        g2.closePath(); g2.fill();
-      };
-      const blobStroke = (escF, color, lw) => {
-        g2.strokeStyle = color; g2.lineWidth = lw;
-        g2.beginPath();
-        pts.forEach(([dx, dy], k) => {
-          const X = px + dx * escF, Y = py + dy * escF;
-          if (k) g2.lineTo(X, Y); else g2.moveTo(X, Y);
-        });
-        g2.closePath(); g2.stroke();
-      };
-      const envuelve = (px - rp < 0 || px + rp > tw) ? [0, -tw, tw] : [0];
-      for (const off of envuelve) {
-        g2.save(); g2.translate(off, 0);
-        blob(1.18, 'rgba(236,218,152,0.92)'); // arena perimetral
-        blobStroke(1.18, 'rgba(92,72,36,0.42)', 1.4); // contorno: definición pixel-art contra el mar
-        blob(0.84, rgb(T.land));
-        blob(0.52, rgb(T.land2));
-        const nArboles = Math.round(2 + (T.trees || 0.3) * 6);
-        for (let q = 0; q < nArboles; q++) {
-          const a = ruido(i.y * 0.7 + q * 7.7) * 6.2832;
-          const rr = rp * 0.42 * (0.3 + ruido(q * 13.1 + i.x * 0.11) * 0.7);
-          g2.fillStyle = rgb(T.tree);
-          g2.fillRect(px + Math.cos(a) * rr - 1.5, py + Math.sin(a) * rr - 1.5, 3, 3);
-        }
-        if (rp > 13 && (T.dense || (T.roof && T.roof.length > 1))) {
-          g2.fillStyle = rgb(T.roof[0]);
-          g2.fillRect(px - rp * 0.26, py - rp * 0.3, 4, 3);
-          g2.fillStyle = rgb(T.roof[1 % T.roof.length] || T.roof[0]);
-          g2.fillRect(px + rp * 0.14, py + rp * 0.12, 3, 3);
-        }
-        g2.restore();
-      }
-    }
-    return t;
   }
 
   function dibujaEstrellas(t, alpha) {
@@ -2127,8 +1992,15 @@
     }
     ctx.save();
     ctx.globalAlpha = alpha;
+    // el espacio se pinta SOLO fuera de la esfera (agujero even-odd): la esfera
+    // vive en CSS debajo del canvas — taparla sería apagar el planeta
+    const RAg = radioGlobo(globoF()) + 5;
     ctx.fillStyle = '#060d1f';
-    ctx.fillRect(0, 0, ancho, alto);
+    ctx.beginPath();
+    ctx.rect(0, 0, ancho, alto);
+    ctx.moveTo(ancho / 2 + RAg, alto / 2); // subruta propia: sin esta línea, el rect se conecta al arco y la paridad even-odd abre una cuña por la esquina
+    ctx.arc(ancho / 2, alto / 2, RAg, 0, 7, true);
+    ctx.fill('evenodd');
     for (const s of estrellado) {
       ctx.globalAlpha = alpha * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 900 + s.tw)));
       ctx.fillStyle = '#cfe2ff';
@@ -2137,111 +2009,51 @@
     ctx.restore();
   }
 
-  // Esfera en caché: se repinta solo cuando giró o cambió el tamaño; el resto de frames es un blit.
-  let esferaCache = null, esferaRot = 1e9, esferaR = -1;
-
-  function pintaEsfera(Rs, texW, texH) {
-    const S = Math.round(Rs * 2);
-    esferaCache.width = S; esferaCache.height = S;
-    const e2 = esferaCache.getContext('2d');
-    const cc = Rs;
-    e2.save();
-    e2.beginPath(); e2.arc(cc, cc, Rs, 0, 7); e2.clip();
-    // proyección ortográfica por celdas: franjas de longitud × bandas de latitud.
-    // La anchura se escala con cos(latitud): compresión polar real, como el referente.
-    const N = 72, M = 16;
-    for (let k = 0; k < N; k++) {
-      const l1 = -Math.PI / 2 + (k / N) * Math.PI, l2 = l1 + Math.PI / N;
-      const s1 = Math.sin(l1), s2 = Math.sin(l2);
-      if (s2 - s1 < 0.0015) continue;
-      for (let j = 0; j < M; j++) {
-        const f1 = -Math.PI / 2 + (j / M) * Math.PI, f2 = f1 + Math.PI / M;
-        const cf = Math.cos((f1 + f2) / 2);
-        const dw = (s2 - s1) * Rs * cf + 0.8, dx = cc + s1 * Rs * cf;
-        if (dw < 0.4) continue;
-        const dy = cc + Math.sin(f1) * Rs, dh = (Math.sin(f2) - Math.sin(f1)) * Rs + 0.8;
-        let sxT = (((rotLon + (l1 + l2) / 2 + Math.PI) / (2 * Math.PI)) % 1) * texW - texW / (4 * N);
-        if (sxT < 0) sxT += texW;
-        const swT = texW / (2 * N), syT = ((f1 + Math.PI / 2) / Math.PI) * texH, shT = texH / M;
-        if (sxT + swT <= texW) {
-          e2.drawImage(TEX, sxT, syT, swT, shT, dx, dy, dw, dh);
-        } else { // la franja cruza el borde del mundo: dos trozos
-          const w1 = texW - sxT, w2 = swT - w1;
-          e2.drawImage(TEX, sxT, syT, w1, shT, dx, dy, dw * (w1 / swT), dh);
-          e2.drawImage(TEX, 0, syT, w2, shT, dx + dw * (w1 / swT), dy, dw * (w2 / swT), dh);
-        }
-      }
-    }
-    e2.restore();
+  // proyección mundo→esfera: la MISMA convención que la textura del globo viejo
+  // y el clic desproyectado (antes quedaba espejado 180°; esta es la correcta)
+  function proyectaGlobo(wx, wy, R, cx, cy) {
+    let lam = (wx / D.W) * 2 * Math.PI - rotLon - Math.PI;
+    lam = ((lam + Math.PI * 3) % (2 * Math.PI)) - Math.PI;
+    if (Math.abs(lam) > 1.45) return null;
+    const phi = (wy / D.H) * Math.PI - Math.PI / 2;
+    const frente = Math.cos(lam) * Math.cos(phi);
+    if (frente < 0.15) return null; // de perfil o al otro lado
+    return { x: cx + Math.sin(lam) * Math.cos(phi) * R, y: cy + Math.sin(phi) * R, k: frente };
   }
 
-  function dibujaEsfera(t, alpha) {
-    if (!TEX) TEX = crearTextura();
-    const g = globoF();
-    const cx = ancho / 2, cy = alto / 2;
-    const R = radioGlobo(g);
-    if (!esferaCache) esferaCache = document.createElement('canvas');
-    if (Math.abs(rotLon - esferaRot) > 0.008 || Math.abs(R - esferaR) > 1.2) {
-      pintaEsfera(R * devicePixelRatio, TEX.width, TEX.height);
-      esferaRot = rotLon; esferaR = R;
+  function posBarcoGlobo(s, t) {
+    if (s.plan && Number.isFinite(s.plan.x1)) {
+      const kk = clamp(((t - s.plan.t0) / Math.max(1, s.plan.dur)), 0, 1);
+      return { x: s.plan.x0 + (s.plan.x1 - s.plan.x0) * kk, y: s.plan.y0 + (s.plan.y1 - s.plan.y0) * kk };
     }
+    const isl = D.ISLA[s.isl];
+    return isl ? { x: isl.x, y: isl.y } : null;
+  }
+
+  function dibujaCapaVivaGlobo(t, alpha) {
+    const cx = ancho / 2, cy = alto / 2;
+    const R = radioGlobo(globoF());
+    const proyecta = (wx, wy) => proyectaGlobo(wx, wy, R, cx, cy);
     ctx.save();
     ctx.globalAlpha = alpha;
-    // doble halo atmosférico: el globo respira en el espacio
-    ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, 7);
-    ctx.fillStyle = 'rgba(90,150,230,0.10)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, R + 6, 0, 7);
-    ctx.fillStyle = 'rgba(110,170,255,0.18)'; ctx.fill();
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
-    ctx.drawImage(esferaCache, cx - R, cy - R, 2 * R, 2 * R);
-    ctx.restore();
-    // sombreado esférico: luz arriba-izquierda, limbo oscuro
-    const som = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    som.addColorStop(0, 'rgba(255,255,255,0.12)');
-    som.addColorStop(0.55, 'rgba(0,0,0,0)');
-    som.addColorStop(0.82, 'rgba(4,8,20,0.26)');
-    som.addColorStop(1, 'rgba(3,6,16,0.66)');
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7);
-    ctx.fillStyle = som; ctx.fill();
-    ctx.strokeStyle = 'rgba(140,190,255,0.35)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
-
-    // proyección mundo→esfera (compartida por nubes, barcos, avisos y etiquetas)
-    const proyecta = (wx, wy) => {
-      let lam = (wx / D.W) * 2 * Math.PI - rotLon - Math.PI; // MISMA convención que la textura y el clic (antes quedaba espejado 180°)
-      lam = ((lam + Math.PI * 3) % (2 * Math.PI)) - Math.PI;
-      if (Math.abs(lam) > 1.45) return null;
-      const phi = (wy / D.H) * Math.PI - Math.PI / 2;
-      const frente = Math.cos(lam) * Math.cos(phi);
-      if (frente < 0.15) return null; // de perfil o al otro lado
-      return { x: cx + Math.sin(lam) * Math.cos(phi) * R, y: cy + Math.sin(phi) * R, k: frente };
-    };
-
-    // nubes sobre la esfera: parches suaves que derivan y se comprimen hacia el limbo
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
-    for (const nc of nubesGlobo) {
-      nc.lx += nc.v; if (nc.lx >= D.W) nc.lx -= D.W;
-      const p = proyecta(nc.lx, nc.fy * D.H);
-      if (!p || p.k < 0.2) continue;
-      const esc = 0.45 + 0.55 * p.k;
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.10 + 0.12 * p.k).toFixed(3) + ')';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, nc.r * esc, nc.r * esc * 0.36, 0, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(p.x + nc.r * 0.5 * esc, p.y + nc.r * 0.14, nc.r * 0.55 * esc, nc.r * 0.28 * esc, 0, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(p.x - nc.r * 0.45 * esc, p.y + nc.r * 0.1, nc.r * 0.42 * esc, nc.r * 0.24 * esc, 0, 0, 7); ctx.fill();
-    }
-    ctx.restore();
-
-    // ── capa viva proyectada: islas con nombre, barcos y avisos del mundo ──
-    const posBarco = (s) => {
-      if (s.plan) {
-        const kk = clamp(((t - s.plan.t0) / Math.max(1, s.plan.dur)), 0, 1);
-        return { x: s.plan.x0 + (s.plan.x1 - s.plan.x0) * kk, y: s.plan.y0 + (s.plan.y1 - s.plan.y0) * kk };
+    // las islas del mundo, en miniatura temática: arena, tierra y arbolado
+    for (const i of D.ISLAS) {
+      if (i.oculta) continue;
+      const p = proyecta(i.x, i.y); if (!p) continue;
+      const T = D.TEMAS[i.tema] || D.TEMAS.verde;
+      const rp = clamp(i.r * 0.5 * p.k + 3, 4, 24);
+      const col = (c3) => 'rgb(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ')';
+      ctx.fillStyle = 'rgba(236,218,152,0.92)';
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rp * 1.18, rp * 0.92, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = col(T.land);
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rp * 0.8, rp * 0.62, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = col(T.tree);
+      for (let q = 0; q < 3; q++) ctx.fillRect(p.x - rp * 0.4 + q * rp * 0.34, p.y - rp * 0.16, rp * 0.15, rp * 0.15);
+      if (selIsl === i) {
+        ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rp + 5, 0, 7); ctx.stroke();
       }
-      const isl = D.ISLA[s.isl];
-      return isl ? { x: isl.x, y: isl.y } : null;
-    };
+    }
     // avisos: crisis o tormenta sobre una isla (pulso dorado)
     for (const id of eventoIsl) {
       const i = D.ISLA[id]; if (!i) continue;
@@ -2252,7 +2064,7 @@
     }
     // barcos navegando: velitas doradas que cuentan que el mundo se mueve
     if (MAPA._sim) for (const s of MAPA._sim.ships || []) {
-      const pos = posBarco(s); if (!pos) continue;
+      const pos = posBarcoGlobo(s, t); if (!pos) continue;
       const p = proyecta(pos.x, pos.y); if (!p) continue;
       ctx.fillStyle = 'rgba(255,232,150,' + (0.55 + 0.35 * p.k).toFixed(3) + ')';
       ctx.beginPath();
@@ -2260,7 +2072,6 @@
       ctx.closePath(); ctx.fill();
     }
     // etiquetas de las islas mayores, sin amontonarse: se prioriza por tamaño
-    // y una etiqueta que chocaría con otra ya dibujada se deja para el acercamiento
     ctx.textAlign = 'center';
     const puestas = [];
     const grandes = D.ISLAS.filter(i => !i.oculta && i.r >= 20).sort((a, b) => b.r - a.r);
@@ -2277,10 +2088,6 @@
       ctx.strokeText(i.n, p.x, p.y + 15);
       ctx.fillStyle = 'rgba(255,255,255,0.94)';
       ctx.fillText(i.n, p.x, p.y + 15);
-      if (selIsl === i) {
-        ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, 7); ctx.stroke();
-      }
     }
     ctx.restore();
   }
@@ -2328,14 +2135,20 @@
     ctx.font = '600 12px Manrope, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const rotulo = i.n;
-    const wCh = ctx.measureText(rotulo).width + 16, hCh = 20;
+    const wPen = 12; // banderín de carta: asta + triángulo dibujados (la tinta propia)
+    const wCh = ctx.measureText(rotulo).width + 16 + wPen, hCh = 20;
     const bx = i.x + ox - wCh / 2, by = i.y + i.r + 9;
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(bx, by, wCh, hCh, 4); else ctx.rect(bx, by, wCh, hCh);
     ctx.fillStyle = '#0b1329'; ctx.fill();
     ctx.strokeStyle = 'rgba(244,180,26,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#e8e2d2'; ctx.fillRect(bx + 8, by + 4.5, 1.4, 11);
+    ctx.fillStyle = '#c9302c';
+    ctx.beginPath();
+    ctx.moveTo(bx + 9.4, by + 4.8); ctx.lineTo(bx + 16.6, by + 7.6); ctx.lineTo(bx + 9.4, by + 10.4);
+    ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(rotulo, bx + wCh / 2, by + hCh / 2 + 0.5);
+    ctx.fillText(rotulo, bx + wPen + 8 + (wCh - wPen - 16) / 2, by + hCh / 2 + 0.5);
     if (selIsl === i) {
       ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(i.x + ox, i.y, i.r + 7, 0, 7); ctx.stroke();
@@ -2432,6 +2245,7 @@
   MAPA.render = function (sim, t) {
     if (!ctx || !ancho || !alto) return; // el mapa puede iniciar oculto (canvas sin medir): no pintar hasta el refit
     MAPA._sim = sim; // las marcas de isla (secretos, cubos) leen el estado del mundo
+    ctx.clearRect(0, 0, ancho, alto); // lienzo limpio SIEMPRE: en órbita el interior del agujero es transparencia sobre la esfera CSS — sin esto, cada frame se acumula sobre el anterior
     // al zarpar el modo caminar se desarma solo (la condición fina vive en avatarMundo)
     if (MAPA._btnCaminar && MAPA._btnCaminar.hidden && MAPA._modoCaminar) {
       MAPA._modoCaminar = false;
@@ -2442,21 +2256,30 @@
     pasaZoom(t); // la lupa persigue su objetivo ANTES de calcular la mezcla del globo
     actualizaCine(); // el HUD se retira solo al acercar (modo inmersión), antes de cualquier retorno
     const g = globoF();
+    if (G.MAR && G.MAR.esfera) G.MAR.esfera.sincronizar(g, rotLon, ancho, alto, radioGlobo(g)); // NIVEL 1: la esfera CSS respira con la órbita
     ctx.imageSmoothingEnabled = g < 0.5; // en el mar, píxeles nítidos; en el globo, mezcla suave de celdas
     if (g >= 0.999) {
-      // vista globo: espacio + esfera. Sin capas de mundo (rendimiento).
+      // vista globo: estrellas + la cara del planeta (muro, franjas, sellos) en el
+      // canvas, con la esfera CSS debajo aportando océano y sombreado
       dibujaEstrellas(t, 1);
-      dibujaEsfera(t, 1);
+      if (G.MAR) G.MAR.caraGlobo(ctx, ancho / 2, alto / 2, radioGlobo(g), rotLon, ancho, alto);
+      dibujaCapaVivaGlobo(t, 1);
       return;
     }
     // capa base estática (mar, franjas, muralla, rótulos): se pre-renderiza una vez por refit/resize
     // azul profundo tipo UMP: sin cuadrícula, el brillo lo ponen las olas y la espuma
+    // el fondo azul acompaña la disolución del mar: en órbita deja ver la esfera CSS
+    ctx.globalAlpha = 1 - g;
     ctx.fillStyle = '#1a4f8b'; ctx.fillRect(0, 0, ancho, alto);
+    ctx.globalAlpha = 1;
     if (!base) base = crearBase();
     actualizaEventos(sim, t);
     ctx.save();
     ctx.translate(ancho / 2, alto / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
+    if (g > 0.001) ctx.globalAlpha = 1 - g; // al subir a órbita el mar se disuelve y deja ver la esfera CSS
     for (const off of [-D.W, 0, D.W]) ctx.drawImage(base, off, 0, D.W, D.H);
+    // MAR GRANDE bajo las islas: agua viva, el túnel de la Isla Gyojin y el Monte Contracorriente
+    if (G.MAR) G.MAR.preIslas(ctx, cam, ancho, alto, t);
     // los Reyes del Mar patrullan las Franjas de Calma: el mapa cuenta la historia
     MAPA.pintaReyesMar(t);
     // tormentas: espiral de viento girando + destello eléctrico ocasional
@@ -2497,15 +2320,19 @@
       return mejor;
     };
     const dibujadas = [];
-    for (const i of visibles) {
-      const off = mejorEnvoltura(i);
-      if (off === null) continue;
-      pintaIslaConVida(i, off, t); // flotación + hover: la isla se mece y responde al cursor
-      dibujadas.push([i, off]);
+    // en la banda alta de la transición (g > 0.6) las islas del mar se retiran:
+    // las pinta la proyección esférica — nunca las dos a la vez (visión doble)
+    if (g < 0.6) {
+      for (const i of visibles) {
+        const off = mejorEnvoltura(i);
+        if (off === null) continue;
+        pintaIslaConVida(i, off, t); // flotación + hover: la isla se mece y responde al cursor
+        dibujadas.push([i, off]);
+      }
+      // barcos y luego etiquetas: ningún barco tapa un rótulo
+      for (const s of sim.ships) dibujaBarco(s, sim, t);
+      for (const [i, off] of dibujadas) MAPA.etiquetaIsla(i, off);
     }
-    // barcos y luego etiquetas: ningún barco tapa un rótulo
-    for (const s of sim.ships) dibujaBarco(s, sim, t);
-    for (const [i, off] of dibujadas) MAPA.etiquetaIsla(i, off);
     // nubes: puffs suaves de tres lóbulos, nunca elipses duras
     for (const n of nubes) {
       n.x += n.v / 60; if (n.x > D.W + 60) n.x = -60;
@@ -2516,11 +2343,20 @@
     }
     // tu capitán: figura pixel con sombrero de paja a zoom cercano, cubo y anillo a lo lejos
     avatarMundo(sim, t);
+    // MAR GRANDE sobre las islas: el palacio de Mary Geoise y el sello del paso
+    // prohibido — heredan el desvanecimiento del mar: en órbita se van con él
+    if (G.MAR && g < 0.6) G.MAR.sobreIslas(ctx, cam, ancho, alto, t);
     ctx.restore();
-    // aterrizaje/despegue: la esfera se superpone mientras el zoom cruza el umbral
-    if (g > 0.001) {
-      dibujaEstrellas(t, clamp((g - 0.7) / 0.3, 0, 1));
-      dibujaEsfera(t, g);
+    // aterrizaje/despegue: el globo se superpone por ENCIMA del mar que se disuelve.
+    // La lupa converge asintóticamente (cam.z nunca toca Z_MIN exacto): el umbral
+    // del overlay es 0.5 — jamás una rama que el zoom no pueda alcanzar.
+    if (g > 0.5) {
+      dibujaEstrellas(t, clamp((g - 0.5) / 0.45, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = clamp((g - 0.5) / 0.5, 0, 1);
+      if (G.MAR) G.MAR.caraGlobo(ctx, ancho / 2, alto / 2, radioGlobo(g), rotLon, ancho, alto);
+      ctx.restore();
+      dibujaCapaVivaGlobo(t, g);
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,10 +6,10 @@ import './datos_mundo.js';
 import './datos_textos.js';
 import './simulacion.js';
 import './abismo.js';
+import './mar_grande.js'; // el motor visual del mundo: agua viva, cruce canónico y esfera CSS
 import './mapa.js';
 import './ui.js';
 import './main.js';
-import './graficos_mejorados.js';
 import './atmosfera.js';
 import './sonido_mar.js';
 import './puente.js';
