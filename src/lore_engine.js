@@ -48,27 +48,27 @@ const ECHOES = {
     patrolDays: 3,
     news: (island) => ({
       type: "politics",
-      text: `🏴‍☠️ Sin el tributo de ${island}, la guarnición abandona el puerto y la Marina fija un patrón de vigilancia. Los Dragones Celestiales exigieron cabeza: quien esté cerca del mar será revisado.`
+      text: `Sin el tributo de ${island}, la guarnición abandona el puerto y la Marina fija un patrón de vigilancia. Los Dragones Celestiales exigieron cabeza: quien esté cerca del mar será revisado.`
     }),
-    log: (island) => `⚖️ Eco político: el vacío del tributo en ${island} enciende a la Revolución (+8) y la Marina te vigila 3 días.`
+    log: (island) => `Eco político: el vacío del tributo en ${island} enciende a la Revolución (+8) y la Marina te vigila 3 días.`
   },
   sabotage: {
     shifts: { revolutionarySympathy: 12, underworldRenown: 3 },
     patrolDays: 0,
     news: (island) => ({
       type: "revolutionary",
-      text: `🕊 El Ejército Revolucionario distribuye un panfleto con tu nombre tras el sabotaje en ${island}: "quien rompe cadenas encuentra puertas abiertas".`
+      text: `El Ejército Revolucionario distribuye un panfleto con tu nombre tras el sabotaje en ${island}: "quien rompe cadenas encuentra puertas abiertas".`
     }),
-    log: () => `🕊 Eco político: la Revolución registra tu sabotaje (+12 confianza). Sus contactos tratarán tu carga con buen precio.`
+    log: () => `Eco político: la Revolución registra tu sabotaje (+12 confianza). Sus contactos tratarán tu carga con buen precio.`
   },
   noble: {
     shifts: { marineFavor: -40, revolutionarySympathy: 4, underworldRenown: 15 },
     patrolDays: 5,
     news: (island) => ({
       type: "world-noble",
-      text: `🚨 Tras el ataque a la comitiva de ${island}, el Gobierno Mundial movilizó un Buster Call preventivo. Los muelles revisan cada casco y los precios portuarios suben para los buscados.`
+      text: `Tras el ataque a la comitiva de ${island}, el Gobierno Mundial movilizó un Buster Call preventivo. Los muelles revisan cada casco y los precios portuarios suben para los buscados.`
     }),
-    log: () => `🚨 Eco político: alerta roja mundial (-40 favor de la Marina). Patrón naval severo durante 5 días.`
+    log: () => `Eco político: alerta roja mundial (-40 favor de la Marina). Patrón naval severo durante 5 días.`
   }
 };
 

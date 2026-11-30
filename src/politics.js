@@ -25,8 +25,8 @@ export function lootCelestialTribute(character, world) {
   const earned = awardBerries(character, berries);
   character.world.lastTributeDay = day;
   recordPoliticalEcho(character, "tribute", island.name);
-  character.world.news.unshift({ type: "politics", text: `🏴‍☠️ ${character.name} saquea el tributo celestial de ${island.name}; la Marina retira sus tropas y el puerto cae en anarquía.`, day: character.world.day, location: island.name });
-  log(character, `💰 Tributo celestial saqueado en ${island.name}: +฿${earned}. La guarnición se retira.`);
+  character.world.news.unshift({ type: "politics", text: `${character.name} saquea el tributo celestial de ${island.name}; la Marina retira sus tropas y el puerto cae en anarquía.`, day: character.world.day, location: island.name });
+  log(character, `Tributo celestial saqueado en ${island.name}: +฿${earned}. La guarnición se retira.`);
   return { ok: true, type: "tribute_theft", island: island.name, berries: earned, message: `Tributo saqueado: +฿${earned}. La Marina abandona el puerto.` };
 }
 
@@ -50,8 +50,8 @@ export function sabotageTyrantPort(character, world) {
   character.revolutionarySupport.sabotagedIslands.push(island.id);
   character.inventory.items.push("Suministro revolucionario");
   recordPoliticalEcho(character, "sabotage", island.name);
-  character.world.news.unshift({ type: "revolutionary", text: `🕊 La resistencia clandestina abre un refugio en ${island.name}.`, day: character.world.day, location: island.name });
-  log(character, `🕊 Sabotaje en ${island.name}: el Ejército Revolucionario ofrece un refugio y suministros.`);
+  character.world.news.unshift({ type: "revolutionary", text: `La resistencia clandestina abre un refugio en ${island.name}.`, day: character.world.day, location: island.name });
+  log(character, `Sabotaje en ${island.name}: el Ejército Revolucionario ofrece un refugio y suministros.`);
   return { ok: true, type: "port_sabotage", island: island.name, message: "Refugio revolucionario desbloqueado; recibes suministros." };
 }
 
@@ -63,8 +63,8 @@ export function attackWorldNoble(character, world) {
   character.world.nobleAlert = true;
   character.bounty = Math.max(0, Number(character.bounty) || 0) + 10_000_000;
   recordPoliticalEcho(character, "noble", island.name);
-  character.world.news.unshift({ type: "world-noble", text: `🚨 ALERTA ROJA GLOBAL: ${character.name} atacó a la comitiva noble en ${island.name}. Un Almirante y una flota Buster Call han sido movilizados.`, day: character.world.day, location: island.name });
-  log(character, `🚨 Ataque a la comitiva noble: alerta global, +฿10.000.000 de recompensa y respuesta inmediata de la Marina.`);
+  character.world.news.unshift({ type: "world-noble", text: `ALERTA ROJA GLOBAL: ${character.name} atacó a la comitiva noble en ${island.name}. Un Almirante y una flota Buster Call han sido movilizados.`, day: character.world.day, location: island.name });
+  log(character, `Ataque a la comitiva noble: alerta global, +฿10.000.000 de recompensa y respuesta inmediata de la Marina.`);
   return { ok: true, type: "noble_attack", island: island.name, message: "Alerta roja global: un Almirante y un Buster Call responden al ataque." };
 }
 
@@ -78,7 +78,7 @@ export function maybeCaptureAtAuction(character, random = Math.random) {
   character.captured = { island: island.name, ransom, day: character.world.day };
   // EL ESPEJO DEL CAPITÁN: la subasta clandestina se cuenta en el mar
   globalThis.JUEGO?.sim?.encarcelarUsuario?.(island.name, ransom);
-  log(character, `⛓️ ${character.name} es capturado en ${island.name} y vendido en una subasta clandestina. Rescate: ฿${ransom} o infiltración de la tripulación.`);
+  log(character, `${character.name} es capturado en ${island.name} y vendido en una subasta clandestina. Rescate: ฿${ransom} o infiltración de la tripulación.`);
   return true;
 }
 
@@ -93,12 +93,12 @@ export function resolveCapture(character, method, random = Math.random) {
     const chance = Math.min(0.9, 0.4 + character.crew.length * 0.1 + (character.stats.ingenuity || 0) * 0.01);
     if (random() >= chance) {
       character.crew[0].loyalty = Math.max(0, character.crew[0].loyalty - 10);
-      log(character, `🕵️ La infiltración falla; ${character.crew[0].name} queda bajo sospecha.`);
+      log(character, `La infiltración falla; ${character.crew[0].name} queda bajo sospecha.`);
       return { ok: false, message: "La infiltración falla; la tripulación tendrá que volver a intentarlo." };
     }
   } else return { ok: false, message: "Método de rescate desconocido." };
   delete character.captured;
   character.autonomy.lastPulseAt = Date.now();
-  log(character, `🛟 ${character.name} es liberado de la subasta clandestina mediante ${method === "ransom" ? "el pago del rescate" : "una infiltración"}.`);
+  log(character, `${character.name} es liberado de la subasta clandestina mediante ${method === "ransom" ? "el pago del rescate" : "una infiltración"}.`);
   return { ok: true, message: "¡Rescate completado! El avatar vuelve a la aventura." };
 }

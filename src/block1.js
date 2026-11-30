@@ -68,7 +68,7 @@ export function processChestItem(character, item = {}) {
   }
   if (traits.includes("impulsivo") && item.type !== "provision") security.raidRisk = Math.min(100, security.raidRisk + 6);
   character.lastChestDecision = response;
-  log(character, `📦 ${response}`);
+  log(character, `${response}`);
   addNotice(character, "chest", "Movimiento en el cofre", response);
   return response;
 }
@@ -86,11 +86,11 @@ export function evaluateContract(character, contract, decision) {
   else if (accepted) {
     if (!character.activeContracts.some((entry) => entry.id === contract.id && entry.status === "accepted")) character.activeContracts.unshift({ ...contract, acceptedAt: new Date().toISOString(), fromIsland: character.location?.island, status: "accepted" });
     character.objective = `Objetivo activo: ${objective}`;
-    log(character, `📌 ${character.objective}`);
+    log(character, `${character.objective}`);
     response = `${character.name} acepta «${contract.title}»; sus rasgos encajan con el contrato.`;
   } else response = `${character.name} rechaza «${contract.title}»: su perfil evita ese riesgo.`;
   character.contractNotice = response;
-  log(character, `📜 ${response}`);
+  log(character, `${response}`);
   addNotice(character, "contract", "Tablón del puerto", response);
   return accepted;
 }
@@ -108,7 +108,7 @@ export function resolvePortContracts(character, previousIsland, localWorld = cha
     const tax = localWorld ? assessPortTax(localWorld, island?.id, gross, character.id) : { net: gross, tax: 0 };
     awardBerries(character, tax.net);
     const text = `${character.name} completa «${contract.title}» en ${character.location.island}${tax.tax ? `; ฿${tax.tax} se destina al impuesto portuario` : ""}.`;
-    log(character, `📜 ${text}`);
+    log(character, `${text}`);
     addNotice(character, "contract", "Contrato completado", text);
   }
   if (!character.activeContracts.some((contract) => contract.status === "accepted")) delete character.objective;
@@ -165,7 +165,7 @@ export function suggestTraining(character, attribute) {
   if (character.whisper.energy < 1) return { ok: false, message: "No queda Energía de Susurro. Recuperarás una al llegar al próximo puerto." };
   character.whisper.energy -= 1;
   character.whisper.trainingSuggestion = { attribute, fromIsland: character.location?.island };
-  const message = `🗣️ Sugieres entrenar ${ATTRIBUTE_LABELS[attribute]} en el próximo puerto.`;
+  const message = `Sugieres entrenar ${ATTRIBUTE_LABELS[attribute]} en el próximo puerto.`;
   log(character, message);
   return { ok: true, message };
 }
@@ -192,11 +192,11 @@ export function suggestChestItem(character, ref, action) {
     return { ok: false, message: "Acción no disponible para este objeto." };
   }
   const message = action === "sell"
-    ? `🗣️ Sugieres vender ${entry.name} en el próximo puerto.`
-    : `⭐ Sugieres conservar ${entry.name} como objeto prioritario.`;
+    ? `Sugieres vender ${entry.name} en el próximo puerto.`
+    : `Sugieres conservar ${entry.name} como objeto prioritario.`;
   log(character, message);
   if (character.whisper.rebellion > 60) {
-    log(character, `⚠️ ${distrustWarning}.`);
+    log(character, `Ojo — ${distrustWarning}.`);
     return { ok: true, message: distrustWarning };
   }
   return { ok: true, message };
@@ -211,8 +211,8 @@ export function resolvePortSuggestions(character, previousIsland, random = Math.
   if (training && training.fromIsland !== character.location.island) {
     if (Object.hasOwn(ATTRIBUTE_LABELS, training.attribute) && obeys()) {
       character.stats[training.attribute] += 1;
-      log(character, `🏋️ ${character.name} sigue el consejo y entrena ${ATTRIBUTE_LABELS[training.attribute]} en ${character.location.island}.`);
-    } else log(character, `🗣️ ${character.name} decide no seguir la sugerencia de entrenamiento.`);
+      log(character, `${character.name} sigue el consejo y entrena ${ATTRIBUTE_LABELS[training.attribute]} en ${character.location.island}.`);
+    } else log(character, `${character.name} decide no seguir la sugerencia de entrenamiento.`);
     delete character.whisper.trainingSuggestion;
   }
   const pending = character.whisper.itemSuggestions;
@@ -224,11 +224,11 @@ export function resolvePortSuggestions(character, previousIsland, random = Math.
     }
     const entry = listChestItems(character).find((item) => sameItem(item, suggestion));
     if (!entry || character.whisper.priorityItems.some((item) => sameItem(item, suggestion))) {
-      log(character, `📦 ${suggestion.name} no se vende: ya no está disponible o es prioritario.`);
+      log(character, `${suggestion.name} no se vende: ya no está disponible o es prioritario.`);
       continue;
     }
     if (!obeys()) {
-      log(character, `🗣️ ${character.name} decide conservar ${entry.name} en lugar de venderlo.`);
+      log(character, `${character.name} decide conservar ${entry.name} en lugar de venderlo.`);
       continue;
     }
     if (entry.kind === "provision") character.inventory.provisions -= 1;
@@ -237,7 +237,7 @@ export function resolvePortSuggestions(character, previousIsland, random = Math.
       items.splice(items.indexOf(entry.name), 1);
     }
     awardBerries(character, 25);
-    log(character, `🏷️ ${character.name} vende ${entry.name} en ${character.location.island} por ฿25.`);
+    log(character, `${character.name} vende ${entry.name} en ${character.location.island} por ฿25.`);
   }
 }
 export function useChestItem(character, ref, action) {
@@ -266,7 +266,7 @@ export function useChestItem(character, ref, action) {
     const advice = whisperAdviceFor(character, entry);
     character.whisper ??= { affinity: 55, rebellion: 45 };
     character.whisper.affinity = clamp(character.whisper.affinity + 1, 0, 100);
-    message = `🗣️ Susurro sobre ${entry.name}: «${advice}»`;
+    message = `Susurro sobre ${entry.name}: «${advice}»`;
   } else return { ok: false, message: "Acción no disponible para este objeto." };
   log(character, message);
   addNotice(character, "chest", "Cofre", message);

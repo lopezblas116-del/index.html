@@ -115,8 +115,10 @@
     const ahora = performance.now();
     const pings = sim._pings || [];
     const ICONOS = {
-      tesoro: ['💰', '255,214,120'], combate: ['⚔️', '255,130,100'],
-      social: ['✨', '195,155,255'], fama: ['🏴', '255,214,120'], aviso: ['📰', '225,238,250'], capitan: ['🎯', '246,224,94'], nemesis: ['🏴', '255,110,80'], nemesisGana: ['👑', '246,224,94']
+      // glifos TINTABLES (el fillStyle les da el color del evento — antes eran
+      // emojis, que ignoran el color y se ven distintos en cada celular)
+      tesoro: ['◆', '255,214,120'], combate: ['✕', '255,130,100'],
+      social: ['●', '195,155,255'], fama: ['▲', '255,214,120'], aviso: ['■', '225,238,250'], capitan: ['◎', '246,224,94'], nemesis: ['▼', '255,110,80'], nemesisGana: ['✦', '246,224,94']
     };
     const tipoDe = { monedas: 'tesoro', reliquia: 'tesoro', hallazgo: 'tesoro', secreto: 'tesoro', cava: 'tesoro', cuboHallado: 'tesoro', cuboAzul: 'tesoro', cuboDorado: 'tesoro', cubosFin: 'tesoro', rutaFinal: 'tesoro', hito: 'tesoro', pozoFin: 'tesoro', derrota: 'combate', robo: 'combate', robo_pilla: 'combate', arresto: 'combate', arresto_gran: 'combate', naufragio: 'combate', fuga: 'combate', rescate: 'combate', funda: 'social', recluta: 'social', abandona: 'social', nuevoCap: 'social', amistad: 'social', rivalidad: 'social', heredero: 'social', despierta: 'social', nivel: 'social', habilidad: 'social', festival: 'social', cartel: 'fama', sube: 'fama', supernova: 'fama', emperador: 'fama', reymar: 'fama', flota: 'fama', primera: 'fama', fruta: 'social' };
     for (const p of pings) {
@@ -133,9 +135,10 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, 5 + k * 30, 0, 7); ctx.stroke();
       ctx.globalAlpha = alfa * 0.35;
       ctx.beginPath(); ctx.arc(p.x, p.y, 5 + k * 52, 0, 7); ctx.stroke();
-      // icono que asciende y se apaga
+      // icono que asciende y se apaga — teñido con el color del evento
       ctx.globalAlpha = alfa;
-      ctx.font = (13 / cam.z).toFixed(1) + 'px sans-serif';
+      ctx.font = 'bold ' + (13 / cam.z).toFixed(1) + 'px sans-serif';
+      ctx.fillStyle = 'rgba(' + par[1] + ',1)';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(par[0], p.x, p.y - 10 / cam.z - k * 16 / cam.z);
       // pelea o saqueo: humo que sube de la isla

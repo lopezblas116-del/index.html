@@ -64,10 +64,10 @@ test("smart feed deduplicates identical notices and honors its result limit", ()
 test("maritime headlines use themed rotating templates", () => {
   const first = maritimeHeadline({ type: "bounty" }, 0);
   const second = maritimeHeadline({ type: "bounty" }, 1);
-  assert.equal(first.icon, "📜");
+  assert.match(first.icon, /<svg/); // glifo dibujado, no emoji
   assert.equal(first.category, "bounty");
   assert.notEqual(first.headline, second.headline);
-  assert.equal(maritimeHeadline({ type: "poneglyph_translated" }).icon, "🪨");
+  assert.equal(maritimeHeadline({ type: "poneglyph_translated" }).category, "poneglyph");
 });
 
 test("maritime feed timestamps use the simulation day, location, and zero-padded time", () => {

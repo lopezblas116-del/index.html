@@ -57,7 +57,7 @@ export function trade(character, id, action, localWorld) {
     if (good.kind === "ship") character.ship.reinforced = true;
     else if (good.kind === "water") inv.water = (Number(inv.water) || 0) + 1;
     else inv[good.kind].push(good.label);
-    log(character, `⚓ Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.`);
+    log(character, `Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.`);
     return { ok: true, message: `Compraste ${good.label} por ฿${total}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
   }
   const ref = { kind: good.kind === "equipment" ? "equipment" : "item", name: good.label };
@@ -74,7 +74,7 @@ export function trade(character, id, action, localWorld) {
   }
   const tax = localWorld ? assessPortTax(localWorld, island?.id, good.sell, character.id) : { net: good.sell, tax: 0 };
   const earned = awardBerries(character, tax.net);
-  log(character, `⚓ Vende ${good.label} por ฿${earned} en ${character.location.island}.`);
+  log(character, `Vende ${good.label} por ฿${earned} en ${character.location.island}.`);
   return { ok: true, message: `Vendiste ${good.label} por ฿${earned}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
 }
 
@@ -119,7 +119,7 @@ export function seaEncounter(character, random = Math.random) {
       character.avatarActivity = "prisoner";
       // EL ESPEJO DEL CAPITÁN: tu captura es noticia — el mundo ve tu cadena
       globalThis.JUEGO?.sim?.encarcelarUsuario?.("Impel Down", ransom);
-      log(character, `⛓️ ${character.name} cae ante la Marina y despierta encadenado en el Nivel 4 de Impel Down. Rescate: ฿${ransom}; la fuga, tarde o temprano, se intenta sola.`);
+      log(character, `${character.name} cae ante la Marina y despierta encadenado en el Nivel 4 de Impel Down. Rescate: ฿${ransom}; la fuga, tarde o temprano, se intenta sola.`);
       return { enemy, captured: true };
     }
     log(character, `[COMBATE] ${character.name} cae ante ${enemy}.`);
@@ -137,7 +137,7 @@ export function seaEncounter(character, random = Math.random) {
   if (character.faction === "Pirata") character.bounty = Math.max(0, before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500));
   log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}.`);
   if (character.bounty !== before) {
-    const text = `📜 SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`;
+    const text = `SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`;
     character.world.news.unshift({ type: "bounty", text, day: character.world.day, location: character.location?.atSea ? undefined : character.location?.island, coordinates: character.location?.atSea ? character.mapPosition : undefined });
     character.world.news = character.world.news.slice(0, 60);
     log(character, text);

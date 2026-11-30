@@ -2434,7 +2434,7 @@
     // al zarpar el modo caminar se desarma solo (la condición fina vive en avatarMundo)
     if (MAPA._btnCaminar && MAPA._btnCaminar.hidden && MAPA._modoCaminar) {
       MAPA._modoCaminar = false;
-      MAPA._btnCaminar.textContent = '🚶 Caminar';
+      MAPA._btnCaminar.textContent = 'Caminar';
       MAPA._btnCaminar.setAttribute('aria-pressed', 'false');
       MAPA._btnCaminar.classList.remove('armado');
     }

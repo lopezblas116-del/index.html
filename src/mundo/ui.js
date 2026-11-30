@@ -540,7 +540,7 @@ import { svgIcon } from '../ui/icons.js';
   // ── ASTILLERO: el muelle paga, el casco se cuida — acciones reales del raíz ──
   UI.lugarAstillero = function (cuerpo, i) {
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
-    const casco = car?.ship?.acquired ? '🚢 Casco de tu carabela: ' + Math.round(car.ship.health) + '%' : 'Sin barco propio: la faena del muelle financia el primero (฿90).';
+    const casco = car?.ship?.acquired ? 'Casco de tu carabela: ' + Math.round(car.ship.health) + '%' : 'Sin barco propio: la faena del muelle financia el primero (฿90).';
     cuerpo.innerHTML = '<p class="mil-rumor">' + casco + '</p>';
     const acciones = document.createElement('div');
     acciones.className = 'mil-lugares';
@@ -613,7 +613,7 @@ import { svgIcon } from '../ui/icons.js';
       // evento vivo, el frente abierto en tu isla o la carga que ya vale más.
       let txt = null;
       if (ev) {
-        txt = '✦ ' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
+        txt = '' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
       } else if (frente) {
         txt = 'Frente abierto en tu isla (' + (D.ISLA[frente.isl] ? D.ISLA[frente.isl].n : '') + '): lánzate desde el pop del puerto';
       } else if (u && u.cargo && Object.keys(u.cargo).length && AB) {
@@ -627,7 +627,7 @@ import { svgIcon } from '../ui/icons.js';
       // lo accionable (retención: no molestar sin motivo).
       if (!txt && sim.user?.user && (globalThis.JUEGO?.character?.autonomy?.tickCount ?? 99) < 6) {
         const r = sim.rumboDelDia ? sim.rumboDelDia() : null;
-        if (r && r.txt) txt = '✦ ' + r.txt;
+        if (r && r.txt) txt = '' + r.txt;
       }
       if (txt) { el.textContent = txt; el.hidden = false; }
       else el.hidden = true;
@@ -956,8 +956,8 @@ import { svgIcon } from '../ui/icons.js';
     });
     caja.append(fil);
     // el sonido vive en SU puerta (el chip flotante del mar y el engranaje): aquí no se repite
-    accion(caja, '💾 Guardar el mundo', () => J.guardar && J.guardar(false));
-    accion(caja, '📂 Importar partida', () => {
+    accion(caja, 'Guardar el mundo', () => J.guardar && J.guardar(false));
+    accion(caja, 'Importar partida', () => {
       // el importar vive aquí: su única puerta es este panel (el modal viejo se retiró)
       const inp = document.createElement('input');
       inp.type = 'file'; inp.accept = 'application/json';
@@ -976,7 +976,7 @@ import { svgIcon } from '../ui/icons.js';
       });
       inp.click();
     });
-    accion(caja, '⬇️ Exportar partida', () => {
+    accion(caja, 'Exportar partida', () => {
       if (!J.guardar) return;
       J.guardar(true);
       try {
@@ -988,7 +988,7 @@ import { svgIcon } from '../ui/icons.js';
         a.click();
       } catch (e) { UI.toast('No se pudo exportar.'); }
     });
-    accion(caja, '🗑️ Empezar un mundo nuevo', () => {
+    accion(caja, 'Empezar un mundo nuevo', () => {
       if (confirm('¿Empezar un mundo nuevo? Se borra la partida actual.')) { if (J.borrar) J.borrar(); location.reload(); }
     });
     fila(caja, 'El Panel GM y los Ajustes del Sistema raíz siguen en el engranaje de la cabecera.');

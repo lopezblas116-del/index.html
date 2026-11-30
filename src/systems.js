@@ -70,19 +70,19 @@ export function performDockyardAction(character, action, random = Math.random) {
     if (character.ship.acquired) {
       const earned = 45;
       character.berries += earned;
-      character.log.unshift({ time: new Date().toISOString(), message: `🛠️ Jornada portuaria con tu propio barco amarrado al lado: +฿${earned}. El capataz ya sabe que sos fiable.` });
+      character.log.unshift({ time: new Date().toISOString(), message: `Jornada portuaria con tu propio barco amarrado al lado: +฿${earned}. El capataz ya sabe que sos fiable.` });
       return { ok: true, message: `Jornada portuaria: +฿${earned}.` };
     }
     const earned = 90;
     character.berries += earned;
-    character.log.unshift({ time: new Date().toISOString(), message: `🛠️ Trabajas en el muelle y ganas ฿${earned} para tu primer barco.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `Trabajas en el muelle y ganas ฿${earned} para tu primer barco.` });
     return { ok: true, message: `Trabajo completado: +฿${earned}.` };
   }
   if (character.ship.acquired && action !== "gather") return { ok: false, message: "Ya tienes un barco; el astillero solo ofrece trabajo y reparaciones." };
   if (action === "gather") {
     const timber = 1 + (random() < 0.35 ? 1 : 0);
     character.inventory.timber += timber;
-    character.log.unshift({ time: new Date().toISOString(), message: `🪵 Reúnes ${timber} tablón(es) recuperable(s) para construir un barco.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `Reúnes ${timber} tablón(es) recuperable(s) para construir un barco.` });
     return { ok: true, message: `Materiales reunidos: +${timber} tablón(es).` };
   }
   if (action === "purchase") {
@@ -104,7 +104,7 @@ export function performDockyardAction(character, action, random = Math.random) {
       const damage = Math.min(12, Math.max(0, character.stats.health - 1));
       character.stats.health -= damage;
       character.bounty = (Number(character.bounty) || 0) + 5000;
-      character.log.unshift({ time: new Date().toISOString(), message: `🚨 Falla el robo del barco: recibes ${damage} de daño y la Marina suma ฿5.000 a tu recompensa.` });
+      character.log.unshift({ time: new Date().toISOString(), message: `Falla el robo del barco: recibes ${damage} de daño y la Marina suma ฿5.000 a tu recompensa.` });
       return { ok: false, message: "El robo fracasa; recibiste daño y la Marina te busca." };
     }
   } else {
@@ -114,7 +114,7 @@ export function performDockyardAction(character, action, random = Math.random) {
   character.ship.acquired = true;
   character.ship.model ||= "carabela";
   character.ship.health = character.ship.maxHealth;
-  character.log.unshift({ time: new Date().toISOString(), message: `⛵ Consigues el barco «${character.ship.model}». Puedes zarpar solo desde Navegación… pero sin navegante, el mar cobra caro.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Consigues el barco «${character.ship.model}». Puedes zarpar solo desde Navegación… pero sin navegante, el mar cobra caro.` });
   return { ok: true, message: `¡Ya tienes un barco: ${character.ship.model}! Zarpá desde Navegación; sin navegante el mar cobra caro.` };
 }
 
@@ -129,8 +129,8 @@ export function suggestNavigation(character, target, random = Math.random) {
   const chance = clamp(affinity - Math.max(0, rebellion - 50) + (traits.includes("astuto") ? 10 : 0) - (traits.includes("rebelde") ? 15 : 0), 5, 95);
   const accepted = random() * 100 < chance;
   const message = accepted
-    ? `🗣️ ${character.name} acepta desviar el rumbo hacia ${target.name || "mar abierto"}.`
-    : `🗣️ ${character.name} rechaza el cambio de rumbo y sigue su viaje.`;
+    ? `${character.name} acepta desviar el rumbo hacia ${target.name || "mar abierto"}.`
+    : `${character.name} rechaza el cambio de rumbo y sigue su viaje.`;
   if (accepted) character.redirectTarget = { ...target };
   character.log.unshift({ time: new Date().toISOString(), message });
   return { ok: true, accepted, message };
@@ -176,7 +176,7 @@ export function updateCrewLoyalty(character, arrived, random = Math.random) {
   if (!arrived) return;
   character.crew = character.crew.filter((member) => {
     if (member.loyalty >= 30 || random() >= 0.5) return true;
-    character.log.unshift({ time: new Date().toISOString(), message: `⚠️ ${member.name} abandona la tripulación en ${character.location.island} por falta de lealtad.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `${member.name} abandona la tripulación en ${character.location.island} por falta de lealtad.` });
     return false;
   });
   attemptMutiny(character, random);
@@ -196,7 +196,7 @@ export function attemptMutiny(character, random = Math.random) {
   character.usurpedBy = rebelde.name;
   character.distrust = true;
   for (const member of character.crew) member.loyalty = clamp((member.loyalty || 0) - 12);
-  character.log.unshift({ time: new Date().toISOString(), message: `🏴‍☠️ MOTÍN: ${rebelde.name} usurpó el mando del barco. Capitanea de facto; la desconfianza queda sembrada. Desafialo en la taberna para recuperar tu puesto.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `MOTÍN: ${rebelde.name} usurpó el mando del barco. Capitanea de facto; la desconfianza queda sembrada. Desafialo en la taberna para recuperar tu puesto.` });
   character.whisper ??= {};
   character.whisper.mutiny = { leader: rebelde.name, time: Date.now() };
 }
@@ -241,7 +241,7 @@ export function sugerirEncargo(character, encargo) {
   character.location.localVenue = null;
   character.location.localTarget = null;
   character.autonomy.paused = false; // la sugerencia vuelve a ponerlo en modo autónomo
-  character.log.unshift({ time: new Date().toISOString(), message: `📋 Le sugerís a ${character.name}: «${encargo.nombre}» (riesgo ${encargo.riesgo}). Camina hacia el Tablón de Puerto cuando el mar lo deje.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Le sugerís a ${character.name}: «${encargo.nombre}» (riesgo ${encargo.riesgo}). Camina hacia el Tablón de Puerto cuando el mar lo deje.` });
   return { ok: true, message: `Sugerencia enviada: ${character.name} irá al tablón por «${encargo.nombre}».` };
 }
 
@@ -255,14 +255,14 @@ export function resolverEncargo(character, random = Math.random) {
   if (!exito) {
     const danio = { 1: 5, 2: 12, 3: 22 }[encargo.riesgo] || 8;
     character.stats.health = Math.max(1, character.stats.health - danio);
-    character.log.unshift({ time: new Date().toISOString(), message: `🩹 «${encargo.nombre}» terminó mal: ${danio} HP menos. El encargo volvió al tablón con sal salada.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `«${encargo.nombre}» terminó mal: ${danio} HP menos. El encargo volvió al tablón con sal salada.` });
     return { message: `«${encargo.nombre}» salió mal (-${danio} HP).` };
   }
   character.berries = (Number(character.berries) || 0) + encargo.pago;
   const experiencia = { 1: 8, 2: 18, 3: 32 }[encargo.riesgo] || 10;
   character.experience = (Number(character.experience) || 0) + experiencia;
   character.avatarActivity = "victory";
-  character.log.unshift({ time: new Date().toISOString(), message: `📜 Encargo cumplido: «${encargo.nombre}» (+฿${encargo.pago}, +${experiencia} XP). El tablón anota tu nombre.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Encargo cumplido: «${encargo.nombre}» (+฿${encargo.pago}, +${experiencia} XP). El tablón anota tu nombre.` });
   return { message: `Encargo cumplido: +฿${encargo.pago}.` };
 }
 // en los Cuatro Blues cualquiera baja del barco. En la Grand Line la gente que
@@ -281,8 +281,8 @@ export function desertarEnGrandLine(character, random = Math.random) {
   const sobrevive = random() >= severidad;
   const danio = Math.round(10 + severidad * 40);
   const mensaje = sobrevive
-    ? `🩸 Dejaste la tripulación en la Grand Line: la furia del barco cayó sobre vos y sobreviviste de milagro (-${danio} HP). Nunca más se te olvida.`
-    : `☠ Dejaste la tripulación en la Grand Line y el capitán respondió como responden los severos: la espada cayó. ${character.name} no vuelve a contarla.`;
+    ? `Dejaste la tripulación en la Grand Line: la furia del barco cayó sobre vos y sobreviviste de milagro (-${danio} HP). Nunca más se te olvida.`
+    : `Dejaste la tripulación en la Grand Line y el capitán respondió como responden los severos: la espada cayó. ${character.name} no vuelve a contarla.`;
   return { riesgo: severidad, sobrevive, mensaje, danio };
 }
 
@@ -311,7 +311,7 @@ export function setClimateZone(character, zone) {
   character.climateZone = zone;
   character.travel.climate = zone;
   character.travel.speedMultiplier = zone === "calm-belt" ? 0.5 : 1;
-  character.log.unshift({ time: new Date().toISOString(), message: `🧭 Ruta fijada: ${climateLabel(zone)}.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Ruta fijada: ${climateLabel(zone)}.` });
   return true;
 }
 
@@ -354,12 +354,12 @@ export function tavernAction(character, visitorId, action, random = Math.random)
       character.usurpedBy = null;
       character.distrust = false;
       for (const member of character.crew) member.loyalty = clamp((member.loyalty || 0) + 18);
-      character.log.unshift({ time: new Date().toISOString(), message: `⚔ Derrotaste a ${rebelde?.name || "el usurpador"} ante la tripulación: el mando vuelve a tu mano y la lealtad se rinde.` });
+      character.log.unshift({ time: new Date().toISOString(), message: `Derrotaste a ${rebelde?.name || "el usurpador"} ante la tripulación: el mando vuelve a tu mano y la lealtad se rinde.` });
       character.avatarActivity = "victory";
       return { ok: true, message: "El mando vuelve a tu mano. La desconfianza se disuelve en ron." };
     }
     character.stats.health = Math.max(1, character.stats.health - 15);
-    character.log.unshift({ time: new Date().toISOString(), message: `⚔ El desafío falló: ${rebelde?.name || "el usurpador"} te dominó ante la tripulación. La desconfianza crece.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `El desafío falló: ${rebelde?.name || "el usurpador"} te dominó ante la tripulación. La desconfianza crece.` });
     return { ok: false, message: "El desafío falló. El usurpador sigue al timón y tu orgullo sangra." };
   }
   const visitor = getTavernCandidates(character).find((candidate) => candidate.id === visitorId);
@@ -383,7 +383,7 @@ export function tavernAction(character, visitorId, action, random = Math.random)
       character.distrust = true;
     }
     const [saliente] = character.crew.splice(idx, 1);
-    character.log.unshift({ time: new Date().toISOString(), message: `✋ ${saliente.name} (${saliente.role}) queda en ${character.location?.island || "el puerto"}. El barco sigue su rumbo.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `${saliente.name} (${saliente.role}) queda en ${character.location?.island || "el puerto"}. El barco sigue su rumbo.` });
     return { ok: true, message: `${saliente.name} se queda en el puerto.` };
   }
   if (action === "round") {
@@ -392,14 +392,14 @@ export function tavernAction(character, visitorId, action, random = Math.random)
     character.berries -= cost;
     visitor.loyalty = clamp(visitor.loyalty + 20);
     character.avatarActivity = "tavern";
-    character.log.unshift({ time: new Date().toISOString(), message: `🍻 Invitas una ronda a ${visitor.name}; su lealtad sube a ${visitor.loyalty}%.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `Invitas una ronda a ${visitor.name}; su lealtad sube a ${visitor.loyalty}%.` });
     return { ok: true, message: `${visitor.name} agradece la ronda. Lealtad: ${visitor.loyalty}%.` };
   }
   if (action === "recruit") {
     // La segregación cierra la taberna para razas no humanas... salvo que la
     // Revolución confíe en ti: sus redes reclutan sin mirar la sangre.
     if (treatment.tavernPolicy === "denied" && revolutionaryTrust(character).discount >= 1) {
-      character.log.unshift({ time: new Date().toISOString(), message: `⛓️ La taberna de ${character.location?.island} rechaza tu raza. Quien rompe cadenas para la Revolución encuentra puertas abiertas.` });
+      character.log.unshift({ time: new Date().toISOString(), message: `La taberna de ${character.location?.island} rechaza tu raza. Quien rompe cadenas para la Revolución encuentra puertas abiertas.` });
       return { ok: false, message: `La taberna de ${character.location?.island} no sirve a tu raza. Gana la confianza de la Revolución (sabotea puertos tiránicos) y sus redes te ayudarán a reclutar.` };
     }
     const cost = 75;
@@ -408,9 +408,9 @@ export function tavernAction(character, visitorId, action, random = Math.random)
     character.berries -= cost;
     character.crew.push({ visitorId: visitor.id, name: visitor.name, role: visitor.role, trait: visitor.trait, loyalty: visitor.loyalty, attributes: visitor.attributes, port: character.tavern.port });
     character.avatarActivity = "tavern";
-    character.log.unshift({ time: new Date().toISOString(), message: `⚓ ${visitor.name} se une a la tripulación como ${visitor.role}.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `${visitor.name} se une a la tripulación como ${visitor.role}.` });
     if (treatment.tavernPolicy === "watched") {
-      character.log.unshift({ time: new Date().toISOString(), message: `👁 El reclutamiento quedó registrado: la sangre perseguida atrae ojos del Gobierno en este puerto.` });
+      character.log.unshift({ time: new Date().toISOString(), message: `El reclutamiento quedó registrado: la sangre perseguida atrae ojos del Gobierno en este puerto.` });
     }
     return { ok: true, message: `¡${visitor.name} se unió a la tripulación!` };
   }
@@ -445,25 +445,25 @@ export function advanceAdvancedSystems(character, { action = "", previousIsland 
       if (travel.weather === "storm" && character.ship.health <= character.ship.maxHealth * 0.7) {
         const damage = (4 + Math.floor(Math.random() * 8)) * (character.race === "giant" && !character.ship.reinforced ? 2 : 1);
         character.ship.health = Math.max(0, character.ship.health - damage);
-        character.log.unshift({ time: new Date().toISOString(), message: `🌩 La tormenta daña la carabela (-${damage} integridad; ${character.ship.health}% restante).` });
+        character.log.unshift({ time: new Date().toISOString(), message: `La tormenta daña la carabela (-${damage} integridad; ${character.ship.health}% restante).` });
       }
     }
 
     if (character.race === "mink" && (/Whiskey Peak|desierto|árido/i.test(character.location?.island || "") || character.climateZone === "dry")) {
       character.stats.health = Math.max(0, character.stats.health - 3);
-      character.log.unshift({ time: new Date().toISOString(), message: "🏜 El clima seco agota a la Mink (-3 HP)." });
+      character.log.unshift({ time: new Date().toISOString(), message: "El clima seco agota a la Mink (-3 HP)." });
     }
     if (character.race === "sky" && character.originSea !== "Grand Line" && Math.random() < 0.08) {
       character.stats.health = Math.max(0, character.stats.health - 2);
-      character.log.unshift({ time: new Date().toISOString(), message: "🌊 La densidad del Mar Azul causa malestar al habitante del Cielo (-2 HP)." });
+      character.log.unshift({ time: new Date().toISOString(), message: "La densidad del Mar Azul causa malestar al habitante del Cielo (-2 HP)." });
     }
     if (character.location?.atSea && character.fruit) {
       const rescued = character.crew.length > 0 && Math.random() < 0.7;
       if (rescued) {
-        character.log.unshift({ time: new Date().toISOString(), message: `🛟 La tripulación rescata a ${character.name}; una Akuma no Mi le impide nadar.` });
+        character.log.unshift({ time: new Date().toISOString(), message: `La tripulación rescata a ${character.name}; una Akuma no Mi le impide nadar.` });
       } else {
         character.stats.health = 0;
-        character.log.unshift({ time: new Date().toISOString(), message: `🌊 ${character.name} cae al mar y no logra nadar por el poder de su Akuma no Mi.` });
+        character.log.unshift({ time: new Date().toISOString(), message: `${character.name} cae al mar y no logra nadar por el poder de su Akuma no Mi.` });
       }
     }
   }
@@ -495,7 +495,7 @@ function transformTraitsUnderStress(character) {
   if (/impulsivo/i.test(pros[1])) {
     pros[1] = "Prudente";
     stress.transformationRecorded = true;
-    const message = `🧭 El estrés náutico transforma el rasgo secundario de ${character.name}: Impulsivo → Prudente.`;
+    const message = `El estrés náutico transforma el rasgo secundario de ${character.name}: Impulsivo → Prudente.`;
     character.log.unshift({ time: new Date().toISOString(), message });
     character.world.news.unshift({ type: "personality", text: message, day: character.world.day || 0 });
   }
@@ -508,7 +508,7 @@ export function draftTestament(character) {
   const discoveries = [...character.systems.discoveries];
   const text = `Yo, ${character.name}, dejo mi cofre y sus mapas a ${crew}. Que mi linaje continúe el viaje desde ${character.location?.island ?? "el último puerto"}.${discoveries.map((entry) => ` Pista heredada: ${entry.clue}`).join("")}`;
   character.systems.testament = { text, writtenAt, beneficiary: crew, discoveries, ancientLanguage: structuredClone(ensureAncientLanguage(character)) };
-  character.log.unshift({ time: writtenAt, message: `📜 ${character.name} redacta su testamento.` });
+  character.log.unshift({ time: writtenAt, message: `${character.name} redacta su testamento.` });
   return character.systems.testament;
 }
 
@@ -533,8 +533,8 @@ export function generateTreasureMap(character, reason = "herencia") {
   character.systems.dangerMapCreated = true;
   if (reason === "muerte") character.systems.deathMapCreated = true;
   character.systems.treasureMaps.unshift(map);
-  character.world.news.unshift({ type: "treasure-map", text: `🗺 ${map.clue}`, coordinates: { x: map.x, y: map.y }, location: map.island, day: character.world.day || 0 });
+  character.world.news.unshift({ type: "treasure-map", text: `${map.clue}`, coordinates: { x: map.x, y: map.y }, location: map.island, day: character.world.day || 0 });
   character.world.news = character.world.news.slice(0, 30);
-  character.log.unshift({ time: map.createdAt, message: `🗺 ${map.clue} (${reason}).` });
+  character.log.unshift({ time: map.createdAt, message: `${map.clue} (${reason}).` });
   return map;
 }

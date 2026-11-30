@@ -217,7 +217,7 @@ export function renderNewspaper(container, character, onInvestigate, onSuggest) 
       const icon = document.createElement("span");
       icon.className = `news-card-icon news-card-icon-${press.category}`;
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = press.icon;
+      icon.innerHTML = press.icon; // glifo dibujado por categoría, no emoji
       const timestamp = document.createElement("time");
       timestamp.className = "news-card-time";
       timestamp.textContent = formatMaritimeTimestamp(entry, {
@@ -1509,7 +1509,7 @@ function girarDestino() {
         || (raceId === "fishman" && dream === "Libertad")
         || (raceId === "giant" && dream === "Poder");
       resultado.hidden = false;
-      resultado.innerHTML = `<strong>${raceNombre}</strong><p>${raceTexto}</p><small>Mar de origen: <b>${seaNombre}</b> — ${seaTexto}</small>${especial ? `<em class="destino-especial">🌟 El destino guarda algo especial para esta combinación… los mares lo revelarán a su tiempo.</em>` : ""}${monedasRestantes === 0 ? `<em class="destino-final">El destino no cambia tres veces: zarpá con lo que te dio.</em>` : ""}`;
+      resultado.innerHTML = `<strong>${raceNombre}</strong><p>${raceTexto}</p><small>Mar de origen: <b>${seaNombre}</b> — ${seaTexto}</small>${especial ? `<em class="destino-especial">El destino guarda algo especial para esta combinación… los mares lo revelarán a su tiempo.</em>` : ""}${monedasRestantes === 0 ? `<em class="destino-final">El destino no cambia tres veces: zarpá con lo que te dio.</em>` : ""}`;
     }
     updateWizardSummary();
   };

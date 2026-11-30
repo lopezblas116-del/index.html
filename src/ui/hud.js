@@ -64,8 +64,8 @@ function renderVistaMundial(container,c){
   pul.append(linea("Mercados calientes:",t.hot.length?t.hot.map(h=>`${esc(h.isl)}: ${esc(h.bien)} ${h.delta>0?"+":""}${Math.round(h.delta*100)}%`).join(" · "):"mares en calma"));
   pul.append(linea("Frentes de guerra:",t.frentes.length?t.frentes.map(f=>esc(f.nom||f.isl)).join(" · "):"ninguno abierto"));
   if(t.evento)pul.append(linea("Evento de mundo:",esc(t.evento.nom)));
-  pul.append(linea("☠ Más buscados:",t.buscados.length?t.buscados.slice(0,3).map(b=>`${esc(b.n)} (฿${fmt(b.bounty)})`).join(" · "):"nadie con cartel grande"));
-  pul.append(linea("🚢 Tripulaciones fuertes:",t.crews.slice(0,3).map(c=>`${esc(c.n)} (${fmt(c.poder)})`).join(" · ")));
+  pul.append(linea("Más buscados:",t.buscados.length?t.buscados.slice(0,3).map(b=>`${esc(b.n)} (฿${fmt(b.bounty)})`).join(" · "):"nadie con cartel grande"));
+  pul.append(linea("Tripulaciones fuertes:",t.crews.slice(0,3).map(c=>`${esc(c.n)} (${fmt(c.poder)})`).join(" · ")));
   container.append(pul)}else{const p=document.createElement("p");p.className="one-hud-muted";p.textContent="El pulso del mundo se verá al zarpar: mercados, guerra y eventos.";container.append(p)}}catch(e){/* el pulso no tumba la vista */}
 }
 function stats(content,rows){const grid=document.createElement("div");grid.className="one-hud-stats one-hud-stats-libro";for(const [label,value] of rows){const box=document.createElement("div"),strong=document.createElement("strong");strong.textContent=label;box.append(strong,document.createTextNode(esc(value)));grid.append(box)}content.append(grid)}
@@ -129,7 +129,7 @@ function renderColiseo(container,character){
   const hFight=document.createElement("h3");hFight.textContent=`Que pelee ${character.name||"tu avatar"}`;
   const pFight=document.createElement("p");pFight.textContent=`Inscripción ฿15 · Premio ฿70-150 y renombre. ${temple}${peleoHoy?" Ya peleó hoy: la arena espera al próximo día.":""}`;
   const btnFight=document.createElement("button");btnFight.type="button";btnFight.className="one-hud-action coliseo-btn-inscribir";
-  btnFight.textContent=peleoHoy?"Ya peleó hoy":"🩸 Bajar a la arena";
+  btnFight.innerHTML=peleoHoy?"Ya peleó hoy":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l12.5 12.5M20 4L7.5 16.5M13 19l6-6M11 19l-6-6M16 16l4 4M8 16l-4 4"/></svg><span>Bajar a la arena</span>';
   btnFight.disabled=peleoHoy||character.status==="dead"||character.location?.atSea||Number(character.berries)<15;
   btnFight.addEventListener("click",()=>emit("coliseo-fight"));
   inscripcion.append(hFight,pFight,btnFight);arena.append(inscripcion);
@@ -209,9 +209,9 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       const provisos=Number(c.inventory?.provisions)||0;
       const chips=document.createElement("div");chips.className="one-hud-preparacion";
       const chip=(texto,ok)=>{const s=document.createElement("span");s.className=ok?"prep-ok":"prep-riesgo";s.textContent=texto;chips.append(s)};
-      chip(conNavegante?"✔ Navegante a bordo":"⚠ Sin navegante: riesgo de deriva",conNavegante);
-      chip(provisos>0?"✔ Provisiones suficientes":"⚠ Sin provisiones: hambre en alta mar",provisos>0);
-      if(Number(c.ship?.health)<50)chip(`⚠ Casco al ${c.ship.health}%`,false);
+      chip(conNavegante?"Navegante a bordo":"Sin navegante: riesgo de deriva",conNavegante);
+      chip(provisos>0?"Provisiones suficientes":"Sin provisiones: hambre en alta mar",provisos>0);
+      if(Number(c.ship?.health)<50)chip(`Casco al ${c.ship.health}%`,false);
       content.append(chips);
     }
     // ── Tablón de Puerto: encargos por riesgo; el jugador sugiere, el avatar decide ──
@@ -242,7 +242,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // ── El Gobierno Mundial: decretos de los Cinco Ancianos, nobles, CP9 y la conspiración del Arquitecto ──
     if(!c.location?.atSea&&c.status!=="dead"){
       const gobierno=document.createElement("section");gobierno.className="one-hud-gobierno";
-      const govH=document.createElement("h3");govH.textContent="🏛 El Gobierno Mundial";gobierno.append(govH);
+      const govH=document.createElement("h3");govH.textContent="El Gobierno Mundial";gobierno.append(govH);
       const decreto=document.createElement("p");decreto.className="one-hud-muted";decreto.textContent=resumenGobierno(c);gobierno.append(decreto);
       // el desfile celestial: pagar el tributo o desafiar al noble
       if(c.desfilePendiente){
@@ -256,7 +256,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         desoir.addEventListener("click",()=>emit("tributo-action",{action:"desoir"}));
         nobleBtns.append(pagar,desoir);noble.append(nobleInfo,nobleBtns);gobierno.append(noble);
       }
-      if(c.cp9?.vigilando){const cp9=document.createElement("p");cp9.className="one-hud-warning";cp9.textContent=`👁 CP9 te vigila desde ${c.cp9.isla}: ${c.cp9.agente}, "${c.cp9.apodo}". Zarpar puede costarte una emboscada.`;gobierno.append(cp9)}
+      if(c.cp9?.vigilando){const cp9=document.createElement("p");cp9.className="one-hud-warning";cp9.textContent=`CP9 te vigila desde ${c.cp9.isla}: ${c.cp9.agente}, "${c.cp9.apodo}". Zarpar puede costarte una emboscada.`;gobierno.append(cp9)}
       // el filósofo del puerto: teoría del Vacío y, a veces, un plano del Arquitecto
       const filosofo=filosofoDeIsla(c);
       const filaFilosofo=document.createElement("div");filaFilosofo.className="one-hud-encargo";
@@ -275,7 +275,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       const planos=planosDeArquitecto(c);
       if(planos.some((p)=>p.tenido)){
         const planosBox=document.createElement("div");planosBox.className="one-hud-planos";
-        const planosH=document.createElement("strong");planosH.textContent=`📐 Los planos del Arquitecto · ${planos.filter((p)=>p.tenido).length}/${planos.length}`;
+        const planosH=document.createElement("strong");planosH.textContent=`Los planos del Arquitecto · ${planos.filter((p)=>p.tenido).length}/${planos.length}`;
         planosBox.append(planosH);
         for(const plano of planos.filter((p)=>p.tenido)){const linea=document.createElement("small");linea.textContent=`${plano.nombre}: ${plano.texto}`;planosBox.append(linea)}
         gobierno.append(planosBox);
@@ -313,7 +313,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     if(Number(c.ship?.health) < 60 && !c.ship?.reinforced){const hull=document.createElement("p");hull.className="one-hud-warning";hull.textContent=`Casco al ${c.ship?.health}%: repara o refuerza antes de la Reverse Mountain.`;crewSection.append(hull)}
     if(!(c.crew||[]).length){const vacia=document.createElement("p");vacia.className="one-hud-muted";vacia.textContent="Sin tripulación: recluta en la taberna de cada puerto.";crewSection.append(vacia)}
     for(const member of (c.crew||[])){const row=document.createElement("div");row.className="one-hud-crew-member";const info=document.createElement("span");info.textContent=`${member.name} · ${member.role}`;const dismiss=document.createElement("button");dismiss.type="button";dismiss.className="one-hud-action";dismiss.textContent=enGL?"Dejar atrás · costo real":"Despedir";dismiss.title=enGL?"En la Grand Line dejar a alguien de la tripulación puede costar la vida: depende de la severidad del capitán":"Se despide en el puerto sin drama";dismiss.addEventListener("click",()=>emit("tavern-action",{visitorId:member.visitorId||member.id||member.name,action:"dismiss"}));const loyalty=barViva(member.loyalty??50,"Lealtad",Number(member.loyalty??50)<40);loyalty.classList.add("one-bar-mini");const loyaltyNum=document.createElement("b");loyaltyNum.className="one-hud-crew-loyalty";loyaltyNum.textContent=`${member.loyalty??50}%`;row.append(info,loyalty,loyaltyNum,dismiss);crewSection.append(row)}
-    if(c.usurpedBy){const mutiny=document.createElement("p");mutiny.className="one-hud-warning";mutiny.textContent=`🏴‍☠️ ${c.usurpedBy} usurpó el mando del barco: la desconfianza corre por la cubierta.`;const challenge=document.createElement("button");challenge.type="button";challenge.className="one-hud-action";challenge.textContent="Desafiar al usurpador en la taberna";challenge.addEventListener("click",()=>emit("tavern-action",{visitorId:null,action:"challenge"}));crewSection.append(mutiny,challenge)}
+    if(c.usurpedBy){const mutiny=document.createElement("p");mutiny.className="one-hud-warning";mutiny.textContent=`${c.usurpedBy} usurpó el mando del barco: la desconfianza corre por la cubierta.`;const challenge=document.createElement("button");challenge.type="button";challenge.className="one-hud-action";challenge.textContent="Desafiar al usurpador en la taberna";challenge.addEventListener("click",()=>emit("tavern-action",{visitorId:null,action:"challenge"}));crewSection.append(mutiny,challenge)}
     else if(c.distrust){const distrust=document.createElement("p");distrust.className="one-hud-muted";distrust.textContent="La desconfianza sigue viva: los reclutas llegarán mirando de reojo.";crewSection.append(distrust)}
     content.append(crewSection);
     if(c.captured){const rescue=document.createElement("section");rescue.className="one-hud-contract one-hud-rescue-card";const heading=document.createElement("h3");heading.textContent="Rescate en curso";const notice=document.createElement("p");notice.textContent=`Cautivo en ${c.captured.island} · Rescate: ฿${fmt(c.captured.ransom)}.`;rescue.append(heading,notice);const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label]of [["ransom","Pagar rescate"],["infiltrate","Infiltrar la subasta"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=action==="infiltrate"&&!c.crew?.length;button.addEventListener("click",()=>emit("politics",{action}));actions.append(button)}rescue.append(actions);content.append(rescue)}
@@ -397,7 +397,12 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     cuerpo.append(nombre,lema,busca,chips);
     carta.append(flagBox,retrato,cuerpo,riqueza);content.append(carta);
     meter(content,"Salud",Math.round((c.stats?.health??0)/(c.stats?.maxHealth||100)*100),"baja",`${c.stats?.health??0}/${c.stats?.maxHealth||100}`);
-    stats(content,[["Ánimo",c.psyche?.mood||"Eufórico"],["Honor",c.psyche?.morality?.honor??50],["Codicia",c.psyche?.morality?.greed??50],["Libertad",c.psyche?.morality?.liberty??50]]);
+    // las brújulas morales también con su barra: números desnudos no se leen
+    stats(content,[["Ánimo",c.psyche?.mood||"Eufórico"]]);
+    const honorVal=c.psyche?.morality?.honor??50,codiciaVal=c.psyche?.morality?.greed??50,libertadVal=c.psyche?.morality?.liberty??50;
+    meter(content,"Honor",honorVal,"neutro",String(honorVal));
+    meter(content,"Codicia",codiciaVal,"neutro",String(codiciaVal));
+    meter(content,"Libertad",libertadVal,"neutro",String(libertadVal));
     const profileActions=document.createElement("div");profileActions.className="one-hud-profile-actions";for(const [label,panel]of [["Árbol de linaje","lineage"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.addEventListener("click",()=>openPanel(panel));profileActions.append(button)}content.append(profileActions);
     
     const choices=document.createElement("div");choices.className="psychology-choices";

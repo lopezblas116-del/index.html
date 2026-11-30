@@ -104,7 +104,7 @@ function claimPendingFruit(actor) {
       network.releaseFruit(fruit.id, actor.id);
     } else {
       actor.fruit = { ...fruit, swimming: false };
-      actor.log.unshift({ time: new Date().toISOString(), message: `🍈 ${fruit.name} queda vinculada a ${actor.name}. Ya no puede nadar.` });
+      actor.log.unshift({ time: new Date().toISOString(), message: `${fruit.name} queda vinculada a ${actor.name}. Ya no puede nadar.` });
     }
     saveGame(actor);
     paint();
@@ -154,11 +154,11 @@ function publishChanges(before, c, whispered = false) {
   }
   const newLogs = [];
   for (const entry of c.log || []) { if (entry === before.firstLog) break; newLogs.push(entry); }
-  if (newLogs.some((entry) => /^⚔ Victoria/.test(entry.message))) {
+  if (newLogs.some((entry) => /^Victoria/.test(entry.message))) {
     celebrateAvatar(c);
     emitVfx("victory");
   }
-  if (newLogs.some((entry) => /^\[COMBATE\] Encuentro|^⚔ Victoria|^Derrota contra/.test(entry.message))) {
+  if (newLogs.some((entry) => /^\[COMBATE\] Encuentro|^Victoria|^Derrota contra/.test(entry.message))) {
     network.publish("battle", { island, reward: Math.max(0, (Number(c.berries) || 0) - before.berries) }, c);
   }
   if (c.bounty !== before.bounty || (c.mission?.completed || 0) > before.completed) {
@@ -429,7 +429,7 @@ listen(document, "onepiece:hud-coliseo-bet", (event) => {
   if (!fighter || !Number.isFinite(amount) || amount < 10 || amount > 500 || amount > Number(character.berries)) return;
   character.berries = Number(character.berries) - amount;
   character.coliseo = { last: character.coliseo?.last, resolving: { fighter, rival, amount, deadline: Date.now() + 9000 + Math.floor(Math.random() * 6000) } };
-  character.log.unshift({ time: new Date().toISOString(), message: `🥊 Coliseo de ${character.location?.island || "puerto"}: apostaste ฿${amount} por ${fighter}. La arena se llena de gritos…` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Coliseo de ${character.location?.island || "puerto"}: apostaste ฿${amount} por ${fighter}. La arena se llena de gritos…` });
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `Apuesta aceptada: ฿${amount} por ${fighter}` } }));
 });
@@ -442,12 +442,12 @@ setInterval(() => {
   if (Math.random() < 0.42) {
     const premio = Math.round(amount * 2.6);
     character.berries = Number(character.berries) + premio;
-    character.coliseo.last = `🥊 ${fighter} ganó la jornada: cobraste ฿${premio}.`;
-    character.log.unshift({ time: new Date().toISOString(), message: `🥊 Coliseo: ¡${fighter} levanta la copa! Cobras ฿${premio}.` });
+    character.coliseo.last = `${fighter} ganó la jornada: cobraste ฿${premio}.`;
+    character.log.unshift({ time: new Date().toISOString(), message: `Coliseo: ¡${fighter} levanta la copa! Cobras ฿${premio}.` });
     document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `¡Ganaste el Coliseo! +฿${premio}` } }));
   } else {
-    character.coliseo.last = `🥊 ${rival} noqueó a ${fighter}: perdiste ฿${amount}.`;
-    character.log.unshift({ time: new Date().toISOString(), message: `🥊 Coliseo: ${rival} noqueó a ${fighter}. Perdiste ฿${amount}.` });
+    character.coliseo.last = `${rival} noqueó a ${fighter}: perdiste ฿${amount}.`;
+    character.log.unshift({ time: new Date().toISOString(), message: `Coliseo: ${rival} noqueó a ${fighter}. Perdiste ฿${amount}.` });
     document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `El Coliseo no perdona: -฿${amount}` } }));
   }
   delete character.coliseo.resolving;

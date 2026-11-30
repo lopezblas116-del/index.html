@@ -21,7 +21,16 @@ const PRESS_TEMPLATES = Object.freeze({
   gm: ["Edición extraordinaria de la Gaceta del Mar", "Comunicado especial para los navegantes", "El mar cambia tras un anuncio inesperado"],
   default: ["Crónica de los mares", "Noticias desde la Grand Line", "La Gaceta del Mar informa"]
 });
-const PRESS_ICONS = Object.freeze({ bounty: "📜", escape: "🚨", invasion: "⚓", poneglyph: "🪨", battle: "⚔️", gm: "🗞️", default: "🌊" });
+// glifos dibujados por categoría: el badge del noticiero no usa emojis de celular
+const PRESS_ICONS = Object.freeze({
+  bounty: '<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="17" rx="1"/><circle cx="12" cy="9.5" r="2.8"/><path d="M8.5 17.5h7M10 20h4"/></svg>',
+  escape: '<svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 1 5 5v4l1.5 3h-13L7 13V9a5 5 0 0 1 5-5zM10 19a2 2 0 0 0 4 0"/></svg>',
+  invasion: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 13a7 7 0 0 0 14 0M3 13h4m10 0h4"/></svg>',
+  poneglyph: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="17" rx="1"/><path d="M10 7h4M10 10h4M10 13h2.5M5 23h14"/></svg>',
+  battle: '<svg viewBox="0 0 24 24"><path d="M4 4l12.5 12.5M20 4L7.5 16.5M13 19l6-6M11 19l-6-6M16 16l4 4M8 16l-4 4M19 21l2-2M5 21l-2-2"/></svg>',
+  gm: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M7 9h6M7 12.5h10M7 16h10"/></svg>',
+  default: '<svg viewBox="0 0 24 24"><path d="M3 15c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M3 19.5c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/></svg>'
+});
 
 function validDetail(type, detail) {
   if (!detail || typeof detail !== "object") return false;
@@ -111,20 +120,20 @@ export function aggregateSmartFeed(entries, { location = "", name = "", limit = 
     if (key.startsWith("battle:")) {
       const captain = item.captainName || item.actor || name || "La tripulación";
       item.message = item.count > 1
-        ? `⚔️ ÚLTIMA HORA: ${captain} dominó el puerto de ${item.location || location || "mar abierto"} tras ${item.count} batallas consecutivas${item.totalBerries ? ` y acumuló ${item.totalBerries} Berries` : ""}.`
-        : `⚔️ ÚLTIMA HORA: ${captain} libra un encarnizado combate en ${item.location || location || "mar abierto"}${item.totalBerries ? ` y consigue ฿${item.totalBerries}` : ""}.`;
+        ? `ÚLTIMA HORA: ${captain} dominó el puerto de ${item.location || location || "mar abierto"} tras ${item.count} batallas consecutivas${item.totalBerries ? ` y acumuló ${item.totalBerries} Berries` : ""}.`
+        : `ÚLTIMA HORA: ${captain} libra un encarnizado combate en ${item.location || location || "mar abierto"}${item.totalBerries ? ` y consigue ฿${item.totalBerries}` : ""}.`;
     }
     aggregated.push(item);
     previousKey = key;
   }
   for (const item of aggregated) {
-    if (item.count > 1 && !String(item.message || "").startsWith("⚔️ ÚLTIMA HORA:")) {
+    if (item.count > 1 && !String(item.message || "").startsWith("ÚLTIMA HORA:")) {
       item.message = `${item.message || item.text || "Aviso del mar"} · repetido ${item.count} veces`;
-    } else if (item.count > 1 && String(item.message || "").startsWith("⚔️ ÚLTIMA HORA:")) {
+    } else if (item.count > 1 && String(item.message || "").startsWith("ÚLTIMA HORA:")) {
       const captain = item.captainName || item.actor || name || "La tripulación";
-      item.message = `⚔️ ÚLTIMA HORA: ${captain} dominó el puerto de ${item.location || location || "mar abierto"} tras ${item.count} batallas consecutivas${item.totalBerries ? ` y acumuló ${item.totalBerries} Berries` : ""}.`;
+      item.message = `ÚLTIMA HORA: ${captain} dominó el puerto de ${item.location || location || "mar abierto"} tras ${item.count} batallas consecutivas${item.totalBerries ? ` y acumuló ${item.totalBerries} Berries` : ""}.`;
     }
-    if (item.count > 1 || String(item.message || "").startsWith("⚔️ ÚLTIMA HORA:")) item.text = item.message;
+    if (item.count > 1 || String(item.message || "").startsWith("ÚLTIMA HORA:")) item.text = item.message;
   }
   return aggregated.slice(0, Math.max(0, limit));
 }

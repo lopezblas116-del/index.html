@@ -47,7 +47,7 @@ function registrarSenalOficio(character, key) {
   character.profSignals[oficio] = (character.profSignals[oficio] || 0) + 1;
   if (character.profSignals[oficio] >= UMBALES_OFICIO) {
     character.profession = oficio;
-    addLog(character, `✨ El mar ha encontrado tu oficio: ${oficio.toUpperCase()}. Lo descubrió en vos, no en un papel.`);
+    addLog(character, `El mar ha encontrado tu oficio: ${oficio.toUpperCase()}. Lo descubrió en vos, no en un papel.`);
   }
 }
 export { PULSE_MS };
@@ -252,11 +252,11 @@ function addReputation(character, base, reason = "acción destacada") {
     const oldBounty = character.bounty;
     character.bounty += amount;
     if (character.bounty !== oldBounty) {
-      character.world.news.unshift({ type: "bounty", text: `📜 SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`, day: character.world.day, location: character.location.atSea ? undefined : character.location.island });
+      character.world.news.unshift({ type: "bounty", text: `SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`, day: character.world.day, location: character.location.atSea ? undefined : character.location.island });
       character.world.news = character.world.news.slice(0, 60);
     }
     if (Math.floor(oldBounty / 100000) < Math.floor(character.bounty / 100000)) {
-      addLog(character, `📜 ¡Nuevo cartel SE BUSCA! La recompensa de ${character.name} sube a ฿${formatNum(character.bounty)} por ${reason}.`);
+      addLog(character, `¡Nuevo cartel SE BUSCA! La recompensa de ${character.name} sube a ฿${formatNum(character.bounty)} por ${reason}.`);
       if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("onepiece:hud-wanted", { detail: { bounty: character.bounty } }));
     }
   }
@@ -273,7 +273,7 @@ function checkDeath(character, cause) {
   if ((character.systems.discoveries?.length || character.ancientLanguage?.fragments?.length) && !character.systems.testament) draftTestament(character);
   character.world.pantheon.unshift({ id: character.id, name: character.name, username: character.username, family: character.lineage.family, generation: character.lineage.generation, faction: character.faction, level: character.level, bounty: character.bounty, reputation: character.reputation, dream: character.soulCard.dream, cause, location: character.location.atSea ? undefined : character.location.island, achievements: [`Nivel ${character.level}`, character.location.island, ...(character.fruit ? [`Portador de ${character.fruit.name}`] : [])], time: new Date().toISOString() });
   character.world.pantheon = character.world.pantheon.slice(0, 30);
-  addLog(character, `☠ ${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
+  addLog(character, `${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
   return true;
 }
 function learnCombatTechnique(character) {
@@ -338,12 +338,12 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
       fruit.masteryPoints -= 2;
       fruit.masteryLevel += 1;
       fruit.bonus = (Number(fruit.bonus) || 0) + 2;
-      addLog(character, `🍈 ${fruit.name} alcanza maestría ${fruit.masteryLevel}; su poder de combate aumenta.`);
+      addLog(character, `${fruit.name} alcanza maestría ${fruit.masteryLevel}; su poder de combate aumenta.`);
     } else if (fruit.masteryLevel >= 5) {
       fruit.masteryPoints = 0;
-      addLog(character, `🍈 ${fruit.name} ya domina su potencial; la batalla al límite no puede elevar más su maestría.`);
+      addLog(character, `${fruit.name} ya domina su potencial; la batalla al límite no puede elevar más su maestría.`);
     } else {
-      addLog(character, `🍈 Sobrevivir al límite fortalece el vínculo con ${fruit.name} (+1 punto de maestría).`);
+      addLog(character, `Sobrevivir al límite fortalece el vínculo con ${fruit.name} (+1 punto de maestría).`);
     }
   }
   if (dangerous && atGrandLine && character.stats.health > 0 &&
@@ -370,7 +370,7 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
       awardBerries(character, 30 + rivalLevel * 10 + (mission ? 100 : 0));
       updateRank(character);
     } else awardBerries(character, 20 + rivalLevel * 15 + (mission ? 120 : 0));
-    addLog(character, `⚔ Victoria contra ${rivalType} nivel ${rivalLevel}${style ? ` usando ${style}` : ""}. +${formatNum(reward)} de renombre${character.faction === "Marine" ? ` · captura ${character.captures} · rango ${character.rank}` : ""}.`);
+    addLog(character, `Victoria contra ${rivalType} nivel ${rivalLevel}${style ? ` usando ${style}` : ""}. +${formatNum(reward)} de renombre${character.faction === "Marine" ? ` · captura ${character.captures} · rango ${character.rank}` : ""}.`);
     if (Math.random() < 0.1) character.lineage.legacyChest.push(pick(["Log Pose antiguo", "Brújula de la Grand Line", "Medalla de la Marina", "Mapa del Calm Belt"]));
   } else {
     addLog(character, `Derrota contra ${rivalType} nivel ${rivalLevel}${style ? `; intentó ${style}` : ""}. Pierde ${damage} HP${dangerous ? " en aguas peligrosas" : ""}.`);
@@ -388,7 +388,7 @@ export function confrontFugitive(character, name) {
     const reward = Math.max(0, Number(boss.reward) || 0);
     const earned = awardBerries(character, reward);
     character.captures = (Number(character.captures) || 0) + 1;
-    addLog(character, `⚓ ${name} vuelve a presidio. Recompensa de recaptura: ฿${formatNum(earned)}.`);
+    addLog(character, `${name} vuelve a presidio. Recompensa de recaptura: ฿${formatNum(earned)}.`);
   }
   return result;
 }
@@ -409,7 +409,7 @@ function completeMission(character) {
     mission.completed = (mission.completed || 0) + 1;
     const berries = 100 + character.location.routeIndex * 50;
     const earned = awardBerries(character, berries);
-    addLog(character, `🏴‍☠️ Misión completada en ${mission.island}: «${mission.title}». +฿${formatNum(mission.reward)} de reputación y +฿${formatNum(earned)} de provisiones.`);
+    addLog(character, `Misión completada en ${mission.island}: «${mission.title}». +฿${formatNum(mission.reward)} de reputación y +฿${formatNum(earned)} de provisiones.`);
     if (character.faction === "Marine") character.captures += 1;
   } else if (!result.dead) addLog(character, `La misión «${mission.title}» sigue pendiente; recupera fuerzas o vuelve a intentarlo en ${mission.island}.`);
 }
@@ -422,18 +422,18 @@ function applySailRisks(character, random = Math.random) {
   if (!conNavegante && random() < 0.3) {
     character.nauticalStress ??= { value: 15 };
     character.nauticalStress.value = clamp(character.nauticalStress.value + 12, 0, 100);
-    addLog(character, `🌊 Deriva: sin Navegante ni Carpintero a bordo, la corriente arrastra la ${character.ship?.model || "carabela"} y el rumbo se pierde un día entero.`);
+    addLog(character, `Deriva: sin Navegante ni Carpintero a bordo, la corriente arrastra la ${character.ship?.model || "carabela"} y el rumbo se pierde un día entero.`);
     return { drifted: true };
   }
   if (Number(character.ship?.health) < 40 && random() < 0.35) {
     const damage = 8 + rand(9);
     character.ship.health = Math.max(1, character.ship.health - damage);
-    addLog(character, `🪵 El casco castigado (${character.ship.health}% antes) cede en alta mar: -$${damage} de integridad. Reparar en un astillero cuesta menos que hundirse.`);
+    addLog(character, `El casco castigado (${character.ship.health}% antes) cede en alta mar: -$${damage} de integridad. Reparar en un astillero cuesta menos que hundirse.`);
   }
   if (provisions < 1) {
     const hambre = 8 + rand(5);
     character.stats.health = Math.max(1, character.stats.health - hambre);
-    addLog(character, `🍖 Sin provisiones a bordo: ${character.name} zarpa con el estómago vacío (-${hambre} HP). Comprar comida en el puerto era más barato que la hambre.`);
+    addLog(character, `Sin provisiones a bordo: ${character.name} zarpa con el estómago vacío (-${hambre} HP). Comprar comida en el puerto era más barato que la hambre.`);
   }
   return { drifted: false };
 }
@@ -528,7 +528,7 @@ function navigate(character, random = Math.random) {
       const destino = chooseNextLeg(character, route);
       if (destino) {
         character.redirectTarget = { name: destino.name, x: destino.x, y: destino.y };
-        addLog(character, `🧭 La ruta canónica terminó en ${character.location.island}: el Log Pose apunta ahora a ${destino.name}. ${character.name} zarpa por voluntad propia.`);
+        addLog(character, `La ruta canónica terminó en ${character.location.island}: el Log Pose apunta ahora a ${destino.name}. ${character.name} zarpa por voluntad propia.`);
         return `El Log Pose apunta a ${destino.name}: nueva pierna elegida por el carácter del avatar.`;
       }
     }
@@ -540,7 +540,7 @@ function navigate(character, random = Math.random) {
     character.logPose.alignment += character.travel?.speedMultiplier === 0.5 ? 0.5 : 1;
     if (character.logPose.alignment < character.logPose.required) return `El Log Pose se alinea ${character.logPose.alignment}/${character.logPose.required} rumbo a ${mission.island}.`;
     character.logPose.alignment = 0;
-    addLog(character, `🧭 Log Pose alineado: comienza la misión «${mission.title}» en ${mission.island}.`);
+    addLog(character, `Log Pose alineado: comienza la misión «${mission.title}» en ${mission.island}.`);
     completeMission(character);
     return `Misión en ${mission.island}: ${mission.title}.`;
   }
@@ -553,7 +553,7 @@ function navigate(character, random = Math.random) {
   }
   character.location.region = next < route.indexOf("Reverse Mountain") || route.indexOf("Reverse Mountain") < 0 ? character.originSea : next <= route.indexOf("Reverse Mountain") ? "Grand Line — Reverse Mountain" : next === route.length - 1 ? "Grand Line — Nuevo Mundo" : "Grand Line — Paraíso";
   character.mission = { ...missionFor(character, next), completed: mission?.completed || 0 };
-  addLog(character, `⛵ Llegada a ${character.location.island}. Nueva misión: «${character.mission.title}».`);
+  addLog(character, `Llegada a ${character.location.island}. Nueva misión: «${character.mission.title}».`);
   if (Math.random() < 0.3) resolveCombat(character, pick(ENEMIES), next >= 5, false);
   return `Arribas a ${character.location.island}. Misión disponible: ${character.mission.title}.`;
 }
@@ -578,7 +578,7 @@ function searchFruit(character, availableFruitIds = []) {
     const fruit = fruitNear(character.mapPosition, availableFruitIds);
     if (fruit) {
       character.pendingFruit = { fruitId: fruit.id, position: { x: character.mapPosition.x, y: character.mapPosition.y } };
-      return "🌊 Un naufragio abisal revela una fruta extraña; su destino aún no está sellado.";
+      return "Un naufragio abisal revela una fruta extraña; su destino aún no está sellado.";
     }
   }
   const berries = 10 + rand(35);
@@ -679,7 +679,7 @@ export function suggestSail(character, target, random = Math.random) {
       `${character.name} niega con la cabeza: "este puerto aún me debe una historia".`,
       `${character.name} no está de ánimo para zarpar ahora mismo.`
     ]);
-    addLog(character, `🗣️ Sugerencia de zarpe a ${target.name || "mar abierto"}: rechazada. ${rechazo}`);
+    addLog(character, `Sugerencia de zarpe a ${target.name || "mar abierto"}: rechazada. ${rechazo}`);
     return { ok: true, accepted: false, message: rechazo };
   }
   character.redirectTarget = { ...target };
@@ -687,11 +687,11 @@ export function suggestSail(character, target, random = Math.random) {
   const conNavegante = hasNauticalCrew(character);
   const provisions = Number(character.inventory?.provisions) || 0;
   const preparacion = [
-    conNavegante ? "✔ navegante a bordo" : "⚠ sin navegante: riesgo de deriva",
-    provisions > 0 ? "✔ provisiones suficientes" : "⚠ sin provisiones: hambre en alta mar",
-    character.ship.health < 50 ? `⚠ casco al ${character.ship.health}%` : null
+    conNavegante ? "navegante a bordo" : "sin navegante: riesgo de deriva",
+    provisions > 0 ? "provisiones suficientes" : "sin provisiones: hambre en alta mar",
+    character.ship.health < 50 ? `casco al ${character.ship.health}%` : null
   ].filter(Boolean).join(" · ");
-  addLog(character, `⚽ ${character.name} acepta el zarpe: «${target.name || "mar abierto"} nos espera». Suelta amarras en el próximo latido del mar. Preparación: ${preparacion}.`);
+  addLog(character, `${character.name} acepta el zarpe: «${target.name || "mar abierto"} nos espera». Suelta amarras en el próximo latido del mar. Preparación: ${preparacion}.`);
   return { ok: true, accepted: true, message: `${character.name} suelta amarras rumbo a ${target.name || "mar abierto"}. ${conNavegante ? "Buena preparación." : "Sin navegante el mar cobrará caro."}` };
 }
 // ── Coliseo: el propio avatar baja a la arena. Los rasgos deciden el temple. ──
@@ -716,22 +716,22 @@ export function coliseoFight(character, random = Math.random) {
     gainExperience(character, 30);
     for (const member of character.crew || []) member.loyalty = clamp((Number(member.loyalty) || 50) + 5, 0, 100);
     character.avatarActivity = "victory";
-    addLog(character, `🥊 ¡${character.name} gana en la arena de ${character.location?.island || "el puerto"}! Premio: ฿${formatNum(premio)}. La taberna cantará esto toda la semana.`);
+    addLog(character, `¡${character.name} gana en la arena de ${character.location?.island || "el puerto"}! Premio: ฿${formatNum(premio)}. La taberna cantará esto toda la semana.`);
     return { ok: true, won: true, message: `¡Victoria en el coliseo! +฿${formatNum(premio)} y renombre en el puerto.` };
   }
   const daño = Math.max(1, 10 + rand(14));
   character.stats.health = Math.max(1, character.stats.health - daño);
   character.avatarActivity = "combat";
-  addLog(character, `🥊 El gladiador rival noquea a ${character.name} en el segundo round (-${daño} HP). La entrada salió ฿15; la lección salió gratis.`);
+  addLog(character, `El gladiador rival noquea a ${character.name} en el segundo round (-${daño} HP). La entrada salió ฿15; la lección salió gratis.`);
   return { ok: true, won: false, message: `Derrota en la arena: -${daño} HP. El coliseo también enseña.` };
 }
 function factionEvent(character) {
   const events = [
-    "⚓ Evento de facción: una patrulla Marine bloquea a los piratas en la ruta; los Cazarrecompensas siguen el conflicto.",
-    "☠ Evento de facción: piratas rivales atacan un puesto de la Marina; el incidente aparece en los periódicos.",
-    "💰 Evento de facción: Cazarrecompensas aceptan el contrato de un capitán buscado.",
-    "🗞 Evento de facción: la Marina y los piratas disputan el control del puerto; los civiles piden ayuda.",
-    "✊ Evento de facción: una célula revolucionaria derrama el tributo del Gobierno; los puertos murmuran quién fue."
+    "Evento de facción: una patrulla Marine bloquea a los piratas en la ruta; los Cazarrecompensas siguen el conflicto.",
+    "Evento de facción: piratas rivales atacan un puesto de la Marina; el incidente aparece en los periódicos.",
+    "Evento de facción: Cazarrecompensas aceptan el contrato de un capitán buscado.",
+    "Evento de facción: la Marina y los piratas disputan el control del puerto; los civiles piden ayuda.",
+    "Evento de facción: una célula revolucionaria derrama el tributo del Gobierno; los puertos murmuran quién fue."
   ];
   const event = pick(events);
   character.world.news.unshift({ day: character.world.day, era: character.world.era, text: event });
@@ -742,7 +742,7 @@ function factionEvent(character) {
   else if (character.faction === "Revolucionario" && Math.random() < 0.4) {
     const stance = ensurePoliticalStance(character);
     stance.revolutionarySympathy = clamp(stance.revolutionarySympathy + 6);
-    addLog(character, "✊ La red del Ejército toma nota de tu presencia: tu confianza revolucionaria crece.");
+    addLog(character, "La red del Ejército toma nota de tu presencia: tu confianza revolucionaria crece.");
   }
 }
 export function resolveBranch(character, choice, source = "jugador") {
@@ -752,8 +752,8 @@ export function resolveBranch(character, choice, source = "jugador") {
   if (choice === "help") {
     const cost = Math.min(1, character.inventory.water);
     character.inventory.water -= cost;
-    addLog(character, `📓 ${source === "jugador" ? "Tu decisión" : "Su instinto"}: ${character.name} comparte ${cost} ración de agua con unos náufragos.`);
-  } else addLog(character, `📓 ${source === "jugador" ? "Tu decisión" : "Su instinto"}: ${character.name} mantiene el rumbo y reserva sus provisiones.`);
+    addLog(character, `${source === "jugador" ? "Tu decisión" : "Su instinto"}: ${character.name} comparte ${cost} ración de agua con unos náufragos.`);
+  } else addLog(character, `${source === "jugador" ? "Tu decisión" : "Su instinto"}: ${character.name} mantiene el rumbo y reserva sus provisiones.`);
   return true;
 }
 export function resolveAutonomousBranch(character) {
@@ -774,7 +774,7 @@ function resolverBandera(character) {
   if (bounty > 30000 || dream === "Poder" || dream === "Destrucción") bandera = "Pirata";
   else if (dream === "Justicia" || (character.crew?.length && dream === "Lazos" && bounty <= 30000 && Math.random() < 0.4)) bandera = "Marina";
   character.faction = bandera;
-  addLog(character, `🏴 La bandera por fin ondea sola: ${bandera.toUpperCase()}. La pintaron tus actos; nadie la eligió por vos.`);
+  addLog(character, `La bandera por fin ondea sola: ${bandera.toUpperCase()}. La pintaron tus actos; nadie la eligió por vos.`);
 }
 // ── EL INFIERNO TIENE UN ALCAIDE: el latido del cautivo es intentar la fuga ──
 // La prisión no pausa la autonomía: cada latido el carácter pelea contra las
@@ -793,13 +793,13 @@ function prisonTick(character) {
     character.stats.health = Math.max(12, Math.round(character.stats.maxHealth * 0.2));
     character.avatarActivity = "idle";
     addReputation(character, 15000, "fuga del infierno de Impel Down");
-    addLog(character, `🌀 ¡FUGA! ${character.name} sale de ${capture.island} tras ${capture.intentos} intento(s). El alcaide contará una historia que nadie creerá entera.`);
+    addLog(character, `¡FUGA! ${character.name} sale de ${capture.island} tras ${capture.intentos} intento(s). El alcaide contará una historia que nadie creerá entera.`);
     return { action: "prision", message: `¡Fuga de ${capture.island} lograda!` };
   }
   if (Math.random() < 0.5) {
     const costo = Math.max(1, Math.round(character.stats.maxHealth * 0.02));
     character.stats.health = Math.max(1, character.stats.health - costo);
-    addLog(character, `⛓️ Intento ${capture.intentos} de fuga en ${capture.island}: el alcaide sonríe y las cadenas pesan (-${costo} HP). Rescate disponible: ฿${capture.ransom}.`);
+    addLog(character, `Intento ${capture.intentos} de fuga en ${capture.island}: el alcaide sonríe y las cadenas pesan (-${costo} HP). Rescate disponible: ฿${capture.ransom}.`);
   }
   return { action: "prision", message: `Cautivo en ${capture.island}: intento de fuga número ${capture.intentos}.` };
 }
@@ -814,11 +814,11 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
   advanceGM(character);
   governmentPulse(character, Math.random); // el Gobierno Mundial decide una vez por día: decretos, desfiles, CP9 y planos
   const news = (newDay && character.world.day % 7 === 0) || Math.random() < 0.06 ? `Día ${character.world.day}, ${character.world.era}: ${pick(WORLD_NEWS)}` : null;
-  if (news) { character.world.news.unshift({ day: character.world.day, era: character.world.era, text: news }); character.world.news = character.world.news.slice(0, 30); addLog(character, `🗞 ${news}`); }
+  if (news) { character.world.news.unshift({ day: character.world.day, era: character.world.era, text: news }); character.world.news = character.world.news.slice(0, 30); addLog(character, `${news}`); }
   if (character.autonomy.tickCount % 3 === 0 && Math.random() < 0.55) factionEvent(character);
   const localActivity = character.sailOrder ? null : resolveLocalActivity(character, Math.random, { advanceNeeds: true });
   const action = character.sailOrder ? "navigate" : localActivity ? "local" : chooseAutonomousAction(character);
-  if (character.sailOrder) addLog(character, `⛵ Orden de zarpe pendiente: ${character.name} deja los encantos del puerto para el próximo latido del mar.`);
+  if (character.sailOrder) addLog(character, `Orden de zarpe pendiente: ${character.name} deja los encantos del puerto para el próximo latido del mar.`);
   else if (localActivity) addLog(character, `Decisión autónoma local: ${localActivity.message}`);
   else addLog(character, `Decisión autónoma: ${({ navigate: "navegar y cumplir misión", train: "entrenar", searchFruit: "buscar fruta/tesoro", rest: "descansar" })[action]}.`);
   const message = localActivity?.message ?? performAction(character, action, { availableFruitIds });
@@ -834,7 +834,7 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
     const member = pick(character.crew);
     const change = character.nauticalStress?.value > 70 ? -2 : 1;
     member.loyalty = clamp((Number(member.loyalty) || 0) + change, 0, 100);
-    addLog(character, `📓 ${member.name} ${change < 0 ? "se inquieta por la tensión a bordo" : "comparte una guardia tranquila"}; lealtad ${member.loyalty}%.`);
+    addLog(character, `${member.name} ${change < 0 ? "se inquieta por la tensión a bordo" : "comparte una guardia tranquila"}; lealtad ${member.loyalty}%.`);
   }
   // ── voluntad propia de la tripulación NPC ──
   // zarpar sin navegante: permitido, pero el mar cobra caro y los NPC tienen criterio
@@ -845,17 +845,17 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
       character.nauticalStress.value = clamp(character.nauticalStress.value + 4, 0, 100);
       if (character.crew?.length && Math.random() < 0.18) {
         const npc = pick(character.crew);
-        if ((Number(npc.loyalty) || 0) < 40) addLog(character, `⚓ ${npc.name} no entiende el rumbo que llevás: sin navegante, cada día a la deriva le pesa (lealtad ${npc.loyalty}%).`);
-        else addLog(character, `⚓ ${npc.name} tomó el timón esta guardia: "yo sé hacia dónde, capitán".`);
+        if ((Number(npc.loyalty) || 0) < 40) addLog(character, `${npc.name} no entiende el rumbo que llevás: sin navegante, cada día a la deriva le pesa (lealtad ${npc.loyalty}%).`);
+        else addLog(character, `${npc.name} tomó el timón esta guardia: "yo sé hacia dónde, capitán".`);
       }
     }
     if (!character.location?.atSea && character.crew?.length) {
       for (const npc of [...character.crew]) {
         if ((Number(npc.loyalty) || 0) < 22 && Math.random() < 0.3) {
           character.crew = character.crew.filter((m) => m !== npc);
-          addLog(character, `🌊 ${npc.name} eligió su propio rumbo y desembarcó en ${character.location?.island || "un puerto lejano"}: nadie lo ató a esta bandera.`);
+          addLog(character, `${npc.name} eligió su propio rumbo y desembarcó en ${character.location?.island || "un puerto lejano"}: nadie lo ató a esta bandera.`);
         } else if ((Number(npc.loyalty) || 0) < 35 && Math.random() < 0.1) {
-          addLog(character, `🌊 ${npc.name} habla de irse en el próximo puerto si las cosas no cambian.`);
+          addLog(character, `${npc.name} habla de irse en el próximo puerto si las cosas no cambian.`);
         }
       }
     }
@@ -869,7 +869,7 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
   if (character.status !== "dead" && character.faction === "Autonomo") resolverBandera(character);
   if (character.status !== "dead" && !character.autonomy.pendingBranch && Math.random() < 0.025) {
     character.autonomy.pendingBranch = { kind: "castaways", deadline: now + 60_000 };
-    addLog(character, "📓 Una señal de náufragos aparece en el horizonte.");
+    addLog(character, "Una señal de náufragos aparece en el horizonte.");
     if (!interactive) resolveAutonomousBranch(character);
   }
   if (character.status !== "dead" && Math.random() < 0.12) addReputation(character, 1000, "rumores en el periódico");

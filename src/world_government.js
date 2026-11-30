@@ -41,7 +41,7 @@ export function pagarTributo(character, desfile) {
     return { ok: false, message: `No tienes ฿${desfile.tributo} para el tributo de ${desfile.noble}. Mirará hacia otro lado… o no.` };
   }
   character.berries -= desfile.tributo;
-  character.log.unshift({ time: new Date().toISOString(), message: `👑 Pagaste el tributo celestial a ${desfile.noble} (฿${desfile.tributo}). La gente desvía la mirada: mejor así.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Pagaste el tributo celestial a ${desfile.noble} (฿${desfile.tributo}). La gente desvía la mirada: mejor así.` });
   return { ok: true, message: `Tributo pagado. ${desfile.noble} sigue su camino.` };
 }
 
@@ -49,7 +49,7 @@ export function desoibirTributo(character, desfile, random = Math.random) {
   if (!desfile) return { ok: false, message: "No hay desfile que desoír." };
   const sube = Math.max(3000, Math.round(desfile.tributo * 12));
   character.bounty = (Number(character.bounty) || 0) + sube;
-  character.log.unshift({ time: new Date().toISOString(), message: `👑 Ignoraste el tributo de ${desfile.noble}. Un héroe para los pobres; una mancha para el Gobierno (+฿${sube} de recompensa).` });
+  character.log.unshift({ time: new Date().toISOString(), message: `Ignoraste el tributo de ${desfile.noble}. Un héroe para los pobres; una mancha para el Gobierno (+฿${sube} de recompensa).` });
   return { ok: true, message: `Desafiar a un noble te puso precio: +฿${sube}.` };
 }
 
@@ -74,7 +74,7 @@ export function vigilanciaCP9(character) {
   const agente = AGENTES_CP9[hash(`cp9:${isla}:${bounty}`) % AGENTES_CP9.length];
   const estado = { vigilando: true, isla, agente: agente.nombre, apodo: agente.apodo, fuerza: agente.fuerza, desde: Number(character.world?.day) || 1 };
   character.cp9 = estado;
-  character.log.unshift({ time: new Date().toISOString(), message: `👁 CP9 te tiene en la lista: ${agente.nombre}, "${agente.apodo}", te observa desde ${isla}. No es paranoia si te siguen de verdad.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `CP9 te tiene en la lista: ${agente.nombre}, "${agente.apodo}", te observa desde ${isla}. No es paranoia si te siguen de verdad.` });
   return estado;
 }
 
@@ -91,13 +91,13 @@ export function emboscadaCP9(character, random = Math.random) {
     character.bounty = (Number(character.bounty) || 0) + Math.round(recompensa / 3);
     character.experience = (Number(character.experience) || 0) + 45;
     character.avatarActivity = "victory";
-    character.log.unshift({ time: new Date().toISOString(), message: `🥋 EMBOSCADA CP9: ${vigilancia.agente} cayó tras un combate limpio de Rokushiki. Se fue con respeto y con tus ฿${recompensa} de premio. El Gobierno no olvida.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `EMBOSCADA CP9: ${vigilancia.agente} cayó tras un combate limpio de Rokushiki. Se fue con respeto y con tus ฿${recompensa} de premio. El Gobierno no olvida.` });
     character.cp9 = { vigilando: false, derrotadoPor: character.location?.island, agente: vigilancia.agente };
     return { ok: true, message: `Derrotaste a ${vigilancia.agente}: +฿${recompensa}.` };
   }
   const danio = Math.round(18 * (vigilancia.fuerza || 1));
   character.stats.health = Math.max(1, character.stats.health - danio);
-  character.log.unshift({ time: new Date().toISOString(), message: `🥋 ${vigilancia.agente} te sorprendió con Shigan de noche (-${danio} HP) y se esfumó. La próxima vez tú lo esperas.` });
+  character.log.unshift({ time: new Date().toISOString(), message: `${vigilancia.agente} te sorprendió con Shigan de noche (-${danio} HP) y se esfumó. La próxima vez tú lo esperas.` });
   return { ok: false, message: `${vigilancia.agente} te golpeó y desapareció (-${danio} HP).` };
 }
 
@@ -125,7 +125,7 @@ export function consultarFilosofo(character, random = Math.random) {
   if ((Number(character.berries) || 0) < filosofo.precio) return { ok: false, message: `El precio de la verdad es ฿${filosofo.precio}. ${filosofo.nombre} no regala su tiempo.` };
   character.berries -= filosofo.precio;
   const fragmento = dejarFragmento(character, random);
-  character.log.unshift({ time: new Date().toISOString(), message: `📚 ${filosofo.nombre} habla bajo la linterna: «${filosofo.teoria}»${fragmento ? ` Te deja un papel doblado: ${fragmento.nombre}.` : ""}` });
+  character.log.unshift({ time: new Date().toISOString(), message: `${filosofo.nombre} habla bajo la linterna: «${filosofo.teoria}»${fragmento ? ` Te deja un papel doblado: ${fragmento.nombre}.` : ""}` });
   character.experience = (Number(character.experience) || 0) + 8;
   return { ok: true, message: `${filosofo.nombre}: «${filosofo.teoria}»${fragmento ? ` (+${fragmento.nombre})` : ""}` };
 }
@@ -161,7 +161,7 @@ export function revelarArquitecto(character) {
   if (character.arquitecto?.revelado || !arquitectoCompleto(character)) return null;
   character.arquitecto.revelado = true;
   character.experience = (Number(character.experience) || 0) + 120;
-  character.log.unshift({ time: new Date().toISOString(), message: "🏛 LOS SEIS PLANOS: sobre la mesa, el Arquitecto cuenta la verdad. No hay conspiración por el poder: la hay por el MAPA. El Gobierno no teme a los piratas — teme que el mundo se vuelva a dibujar." });
+  character.log.unshift({ time: new Date().toISOString(), message: "LOS SEIS PLANOS: sobre la mesa, el Arquitecto cuenta la verdad. No hay conspiración por el poder: la hay por el MAPA. El Gobierno no teme a los piratas — teme que el mundo se vuelva a dibujar." });
   return { message: "La conspiración del Arquitecto se reveló: el Gobierno no teme piratas, teme mapas nuevos." };
 }
 
@@ -174,12 +174,12 @@ export function governmentPulse(character, random = Math.random) {
   character.gobierno.ultimoDia = dia;
   const decreto = decretoDelDia(dia);
   if (hash(`anuncio:${dia}`) % 2 === 0) {
-    character.log.unshift({ time: new Date().toISOString(), message: `📰 GOROSEI · ${decreto.texto}` });
+    character.log.unshift({ time: new Date().toISOString(), message: `GOROSEI · ${decreto.texto}` });
   }
   const desfile = desfileTenryuubito(character, random);
   if (desfile) {
     character.desfilePendiente = desfile;
-    character.log.unshift({ time: new Date().toISOString(), message: `👑 DESFILE CELESTIAL: ${desfile.noble} cruza ${desfile.isla} bajo burbuja. Exige ฿${desfile.tributo} de tributo a cada capitán presente.` });
+    character.log.unshift({ time: new Date().toISOString(), message: `DESFILE CELESTIAL: ${desfile.noble} cruza ${desfile.isla} bajo burbuja. Exige ฿${desfile.tributo} de tributo a cada capitán presente.` });
   }
   vigilanciaCP9(character);
   // la emboscada llega si la vigilancia lleva dos días encima
@@ -211,9 +211,9 @@ export function noticiasGobierno(character, day = 1) {
 export function resumenGobierno(character) {
   const decreto = decretoDelDia(Number(character?.world?.day) || 1);
   const bits = [`Decreto: ${decreto.id}`];
-  if (character?.cp9?.vigilando) bits.push(`👁 CP9: ${character.cp9.agente} te vigila`);
-  if (character?.desfilePendiente) bits.push(`👑 ${character.desfilePendiente.noble} exige tributo`);
+  if (character?.cp9?.vigilando) bits.push(`CP9: ${character.cp9.agente} te vigila`);
+  if (character?.desfilePendiente) bits.push(`${character.desfilePendiente.noble} exige tributo`);
   const planos = character?.arquitecto?.fragmentos?.length || 0;
-  if (planos) bits.push(`📐 Planos del Arquitecto: ${planos}/${FRAGMENTOS.length}`);
+  if (planos) bits.push(`Planos del Arquitecto: ${planos}/${FRAGMENTOS.length}`);
   return bits.join(" · ");
 }

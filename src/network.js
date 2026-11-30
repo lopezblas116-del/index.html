@@ -182,7 +182,7 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
       const changed = advanceLocalWorld(world, day);
       const reborn = advanceFruitCycle(world.devil_fruits, day);
       if (reborn) {
-        world.global_events.unshift({ event_id: `fruit-rebirth-${day}`, type: "fruit", text: "🌊 Una Akuma no Mi reencarnó en algún punto remoto del mar.", created_at: new Date().toISOString() });
+        world.global_events.unshift({ event_id: `fruit-rebirth-${day}`, type: "fruit", text: "Una Akuma no Mi reencarnó en algún punto remoto del mar.", created_at: new Date().toISOString() });
       }
       if (changed || reborn) { saveLocalWorld(); notify(); }
     },

@@ -13,7 +13,7 @@ const categories = [
   ["ships", "Modelos de barcos"],
   ["gobierno", "El Gobierno Mundial"]
 ];
-const silhouettes = Object.freeze({ islands: "◼", fruits: "●", races: "♟", poneglyphs: "▮", ships: "◆", gobierno: "🏛" });
+const silhouettes = Object.freeze({ islands: "◼", fruits: "●", races: "♟", poneglyphs: "▮", ships: "◆", gobierno: "⌂" });
 
 // los rostros del poder: lo que el Gobierno no pone en ningún libro
 const GOBIERNO_CATALOGO = [
@@ -133,7 +133,7 @@ export function renderCodex(container, character, abrirPanel) {
         const lock = document.createElement("span");
         lock.className = "one-hud-codex-lock";
         lock.setAttribute("aria-hidden", "true");
-        lock.textContent = entry.unlocked ? "✦" : "🔒";
+        lock.textContent = entry.unlocked ? "✦" : "◇";
         item.append(silhouette, name, lock);
         // el lore que el Gobierno no pone en libros: se lee al descubrir
         if (entry.unlocked && entry.texto) {
@@ -224,7 +224,7 @@ export function renderCodex(container, character, abrirPanel) {
       const item = document.createElement("article");
       const activo = sim?.evento?.k === e.k;
       item.className = `one-hud-codex-item ${activo ? "discovered" : "locked"}`;
-      item.innerHTML = `<strong>${activo ? "✦ " : ""}${e.nom}</strong><small class="one-hud-codex-lore">${evDesc[e.k] || ""}${activo ? " · EN CURSO AHORA." : ""}</small>`;
+      item.innerHTML = `<strong>${activo ? "" : ""}${e.nom}</strong><small class="one-hud-codex-lore">${evDesc[e.k] || ""}${activo ? " · EN CURSO AHORA." : ""}</small>`;
       listaEv.append(item);
     });
     if (!ABv?.EVENTOS) listaEv.append(Object.assign(document.createElement("p"), { textContent: "Los eventos se revelan al zarpar." }));
@@ -296,17 +296,30 @@ export function renderCodex(container, character, abrirPanel) {
     caja.append(intro);
     // RETENCIÓN PRIMERO: lista colapsada — el título promete, el cuerpo entrega
     // SOLO cuando se toca. Antes era un muro de texto que nadie leía.
+    // glifos dibujados: la guía del mar no usa emojis de celular — misma tinta náutica del HUD
+    const GLIFOS_GUIA = {
+      almadecision: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M5 20c1.4-4 3.9-6 7-6s5.6 2 7 6"/></svg>',
+      mira: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+      bitacora: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 10.5h8M8 14h5"/></svg>',
+      brujula: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.1 5.5-5.5 2.1 2.1-5.5z"/></svg>',
+      taverna: '<svg viewBox="0 0 24 24"><path d="M6 5h9v6a4.5 4.5 0 0 1-9 0zM15 7h2.5a2.5 2.5 0 0 1 0 5H15M9 15v5m3-5v5"/></svg>',
+      ancla: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 13a7 7 0 0 0 14 0M3 13h4m10 0h4"/></svg>',
+      alma: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l1.7 4.8 4.8 1.7-4.8 1.7L12 18.5l-1.7-4.8-4.8-1.7 4.8-1.7z"/></svg>',
+      tablon: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1"/><path d="M12 17v4M8 21h8M8.5 8.5h7M8.5 11.5h5"/></svg>',
+      mundo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>',
+      ciclo: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M17.7 2.5v4h-4M6.3 21.5v-4h4"/></svg>'
+    };
     const filas = [
-      ["🧠", "Tu capitán decide solo — y a veces desobedece", "Tiene rasgos y sueño propios. Evalúa cada sugerencia tuya. Si desobedece, no es error: es personalidad.", null],
-      ["🎯", "¿Perdiste a tu capitán en el mapa?", "Toqué el 🎯 (o tecla L): la cámara vuela hasta él.", null],
-      ["📰", "Bitácora del Mar", "La última hora del mundo: lo que pasó mientras no mirabas, y el chat de tripulaciones.", "news"],
-      ["🧭", "Navegar: el Log Pose manda", "Tu rumbo, la carga del Log Pose y el tablón de encargos del puerto. Sin carga no zarpa.", "navigation"],
-      ["🥂", "La Taverna: contratos y rumores", "El corazón del puerto: conversaciones, contratos y el mercado donde especular.", "tavern"],
-      ["⚓", "Tu Barco: la bodega decide si llegás vivo", "Provisiones, agua, equipo y reliquias para el viaje.", "chest"],
-      ["👻", "Tu Alma: haki, fruta y linaje", "Tu tarjeta: nivel, haki, fruta del diablo, linaje y panteón de tu sangre.", "profile"],
-      ["📋", "Tablón: contratos del puerto", "Comercio, caza de recompensas y arqueología: cada contrato cambia el mundo.", "boards"],
-      ["🌍", "~300 almas viven este mapa sin pedirte permiso", "El Mundo Vivo: el pop de cada isla. El pulso del mundo.", "mundo"],
-      ["🔁", "El ciclo en 6 latidos", "1) Mirá la Bitácora: el mundo ya pasó cosas.\n2) Sugerí un encargo en Navegar: tu avatar decide.\n3) Zarpá cuando el Log Pose cargue.\n4) Puerto: comprá barato, vendé caro.\n5) Frente abierto: entrá y cobrá fama.\n6) Tus descubrimientos escriben la Enciclopedia.", null]
+      ["almadecision", "Tu capitán decide solo — y a veces desobedece", "Tiene rasgos y sueño propios. Evalúa cada sugerencia tuya. Si desobedece, no es error: es personalidad.", null],
+      ["mira", "¿Perdiste a tu capitán en el mapa?", "Tocá la mira (o tecla L): la cámara vuela hasta él.", null],
+      ["bitacora", "Bitácora del Mar", "La última hora del mundo: lo que pasó mientras no mirabas, y el chat de tripulaciones.", "news"],
+      ["brujula", "Navegar: el Log Pose manda", "Tu rumbo, la carga del Log Pose y el tablón de encargos del puerto. Sin carga no zarpa.", "navigation"],
+      ["taverna", "La Taverna: contratos y rumores", "El corazón del puerto: conversaciones, contratos y el mercado donde especular.", "tavern"],
+      ["ancla", "Tu Barco: la bodega decide si llegás vivo", "Provisiones, agua, equipo y reliquias para el viaje.", "chest"],
+      ["alma", "Tu Alma: haki, fruta y linaje", "Tu tarjeta: nivel, haki, fruta del diablo, linaje y panteón de tu sangre.", "profile"],
+      ["tablon", "Tablón: contratos del puerto", "Comercio, caza de recompensas y arqueología: cada contrato cambia el mundo.", "boards"],
+      ["mundo", "~300 almas viven este mapa sin pedirte permiso", "El Mundo Vivo: el pop de cada isla. El pulso del mundo.", "mundo"],
+      ["ciclo", "El ciclo en 6 latidos", "1) Mirá la Bitácora: el mundo ya pasó cosas.\n2) Sugerí un encargo en Navegar: tu avatar decide.\n3) Zarpá cuando el Log Pose cargue.\n4) Puerto: comprá barato, vendé caro.\n5) Frente abierto: entrá y cobrá fama.\n6) Tus descubrimientos escriben la Enciclopedia.", null]
     ];
     const lista = document.createElement("div");
     lista.className = "mil-guia";
@@ -316,7 +329,7 @@ export function renderCodex(container, character, abrirPanel) {
       const sum = document.createElement("summary");
       const icoEl = document.createElement("span");
       icoEl.className = "mil-guia-ico";
-      icoEl.textContent = ico;
+      icoEl.innerHTML = GLIFOS_GUIA[ico] || "";
       const titEl = document.createElement("span");
       titEl.className = "mil-guia-tit";
       titEl.textContent = titulo;

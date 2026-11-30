@@ -152,7 +152,7 @@ export function dibujaCartel(canvas, data = {}) {
     if (data.tripulacion) {
       ctx.fillStyle = TINTA;
       ctx.font = "800 40px Manrope, sans-serif";
-      ctx.fillText("⚓ " + String(data.tripulacion).slice(0, 26), centro, banderaY + 204);
+      ctx.fillText("" + String(data.tripulacion).slice(0, 26), centro, banderaY + 204);
     }
   }
   return true;
@@ -221,7 +221,7 @@ export async function abrirCartel(opts = {}) {
   const guardar = document.createElement("button");
   guardar.type = "button";
   guardar.className = "one-hud-action sao-primary";
-  guardar.textContent = epitafio ? "📸 Guardar memoria" : "📸 Guardar cartel";
+  guardar.textContent = epitafio ? "Guardar memoria" : "Guardar cartel";
   guardar.addEventListener("click", () => guardarPng(lienzo, c, epitafio));
   const seguir = document.createElement("button");
   seguir.type = "button";

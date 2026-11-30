@@ -114,7 +114,7 @@ function installWorldUi() {
     <div id="mil-globo-wrap">
       <button id="mil-globo" type="button" aria-label="Abrir el mundo vivo: tu Atlas, tus almas, tu mar">
         <span class="mil-globo-ring" aria-hidden="true"></span>
-        <span class="mil-globo-icon" aria-hidden="true">🌍</span>
+        <span class="mil-globo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></span>
       </button>
       
             </div>
@@ -127,8 +127,8 @@ function installWorldUi() {
           <h2 id="pi-titulo"></h2><p id="pi-region"></p><div id="pi-control"></div>
           <p id="pi-hook" class="mil-hook"></p>
           <div id="pi-cta">
-            <button id="pi-ver" type="button" class="mil-cta-ver">🔍 Ver Isla</button>
-            <button id="pi-viajar" type="button" class="oculto">⛵ Pedir a tu avatar zarpar aquí</button>
+            <button id="pi-ver" type="button" class="mil-cta-ver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.8 14.8 4.7 4.7"/></svg> Ver Isla</button>
+            <button id="pi-viajar" type="button" class="oculto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h13l-2.2 3H7.2z"/><path d="M11.5 15.5V3.5l6.5 12z"/><path d="M9.5 15.5V6l-3.5 9.5"/></svg> Pedir a tu avatar zarpar aquí</button>
           </div>
         </div>
         <div id="pi-llena" class="oculto">
@@ -225,12 +225,12 @@ function updateChip(character) {
     return;
   }
   if (character.location?.atSea) {
-    chip.textContent = "📍 En alta mar";
+    chip.textContent = "En alta mar";
     return;
   }
   const island = user?.isl ? window.D.ISLA[user.isl] : null;
   const region = character.location?.region || window.D?.REGIONS?.[island?.reg]?.name;
-  const lugar = `📍 ${character.location?.island || island?.n || "Puerto desconocido"} · ${SEA_ES[region] || region || "Mar desconocido"}`;
+  const lugar = `${character.location?.island || island?.n || "Puerto desconocido"} · ${SEA_ES[region] || region || "Mar desconocido"}`;
   // el chip tiene identidad: TU nombre primero, luego dónde estás
   chip.textContent = user?.name ? `${user.name} · ${lugar}` : lugar;
 }
@@ -276,7 +276,7 @@ function syncLocation(character) {
           const sabor = ctrl === "tirano" ? " Se nota el peso del tributo en las caras del muelle."
             : ctrl === "ley" ? " Una patrulla de la Marina ya registró tu bandera."
             : " Hay olor a ruta y a ron en el aire.";
-          window.UI?.toast?.("⚓ " + (user.name || "Tu avatar") + " atraca en " + isla.n + "." + sabor);
+          window.UI?.toast?.("" + (user.name || "Tu avatar") + " atraca en " + isla.n + "." + sabor);
         }
       }
     }
@@ -376,7 +376,7 @@ function importEvents(character) {
   const lastId = Number(sim._fusionLastEventId) || 0;
   for (const event of sim.feed) {
     if (event.i <= lastId || event.imp < 6) continue;
-    const message = `🌍 ${event.txt}`;
+    const message = `${event.txt}`;
     character.log.unshift({ time: new Date().toISOString(), message });
     character.world.news.unshift({ type: "living-world", text: message, day: character.world.day, location: character.location?.island });
     changed = true;

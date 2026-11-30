@@ -75,7 +75,9 @@ function avatarLayers(appearance, options) {
   };
   // saves viejos: los atuendos por color se mapean a su silueta equivalente
   const VESTIMENTA_LEGACY = { Rojo: "chaleco-sol", Azul: "uniforme-justicia", Verde: "chaqueta-viento", Negro: "abrigo-travesia", Marrón: "cuero-loguetown", Kimono: "kimono-wano", Manto: "manto-voluntad", Gabardina: "gabardina-colmillo" };
-  const v = VESTIMENTA[appearance.outfit] || VESTIMENTA[VESTIMENTA_LEGACY[appearance.outfit]] || VESTIMENTA["chaleco-sol"];
+  // copia OWNED: mutar la entrada compartida de VESTIMENTA teñía la silueta
+  // para TODOS los avatares siguientes (el color de uno se pegaba al de otros)
+  const v = { ...VESTIMENTA[appearance.outfit] || VESTIMENTA[VESTIMENTA_LEGACY[appearance.outfit]] || VESTIMENTA["chaleco-sol"] };
   // el color de la ropa elegido manda sobre el tono base de la silueta
   const outfitColor = COAT_COLOR[appearance.outfitColor];
   if (outfitColor) { v.base = outfitColor; }
@@ -182,8 +184,8 @@ function avatarLayers(appearance, options) {
     if (hat.includes("tricornio")) { pixel(8, 3, 16, 2, "#2b2f38"); pixel(10, 0, 12, 3, "#3a4048"); pixel(10, 3, 12, 1, "#e1c46d"); }
     else if (hat.includes("gorra marina")) { pixel(10, 2, 12, 3, "#e8e6e0"); pixel(9, 5, 14, 2, "#3a5578"); pixel(15, 1, 3, 1, "#3a5578"); }
     else if (hat.includes("sombrero") || hat.includes("hat")) { pixel(6, 5, 20, 2, "#8b6038"); pixel(6, 6, 20, 1, "#6d4a2b"); pixel(10, 1, 12, 4, "#c79a54"); pixel(10, 4, 12, 1, "#b03a3a"); }
-    else if (appearance.accessory === "Bandana") { pixel(9, 5, 14, 3, "#c84237"); pixel(22, 6, 4, 2, "#c84237"); pixel(9, 5, 14, 1, "#e0655a"); }
-    else if (appearance.accessory === "Capucha") { pixel(9, 4, 14, 4, coat); pixel(8, 8, 2, 5, coat); pixel(22, 8, 2, 5, coat); }
+    else if (hat.includes("bandana")) { pixel(9, 5, 14, 3, "#c84237"); pixel(22, 6, 4, 2, "#c84237"); pixel(9, 5, 14, 1, "#e0655a"); }
+    else if (hat.includes("capucha")) { pixel(9, 4, 14, 4, coat); pixel(8, 8, 2, 5, coat); pixel(22, 8, 2, 5, coat); }
     else if (appearance.accessory === "Aro de metal") pixel(22, 13, 2, 3, "#e1c46d");
     else if (appearance.accessory === "Collar") { pixel(14, 16, 6, 2, "#e1c46d"); pixel(16, 18, 2, 3, "#f4b41a"); }
     else if (appearance.accessory === "Aretes") { pixel(10, 14, 1, 1, "#e1c46d"); pixel(10, 16, 1, 1, "#e1c46d"); pixel(21, 14, 1, 1, "#e1c46d"); pixel(21, 16, 1, 1, "#e1c46d"); }

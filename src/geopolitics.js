@@ -139,7 +139,7 @@ export function advanceLocalWorld(world, day, random = Math.random) {
         island.chaos = Math.min(100, (Number(island.chaos) || 0) + (rate - 10));
         if (island.chaos >= 45 && (island.unrest_reported_day ?? -999) < cycle - 3) {
           island.unrest_reported_day = cycle;
-          recordWorldEvent(world, { event_id: `unrest-${island.island_id}-${cycle}`, type: "unrest", text: `🔥 El puerto de ${island.name} hierve: el impuesto del ${rate}% de ${island.owner_name || "la flota"} agota al pueblo. Si nada cambia, habrá revuelta.`, location: island.name, created_at: new Date().toISOString() });
+          recordWorldEvent(world, { event_id: `unrest-${island.island_id}-${cycle}`, type: "unrest", text: `El puerto de ${island.name} hierve: el impuesto del ${rate}% de ${island.owner_name || "la flota"} agota al pueblo. Si nada cambia, habrá revuelta.`, location: island.name, created_at: new Date().toISOString() });
         }
         if (island.chaos >= 70) {
           const formerOwner = island.owner_name || "la flota";
@@ -149,7 +149,7 @@ export function advanceLocalWorld(world, day, random = Math.random) {
           island.tax_rate = 0;
           island.defense_level = 0;
           island.chaos = 40;
-          recordWorldEvent(world, { event_id: `revolt-${island.island_id}-${cycle}`, type: "revolt", text: `⚔ REVUELTA en ${island.name}: el pueblo derrocó a ${formerOwner} por sus impuestos del ${rate}%; los explotadores locales tomaron el puerto.`, location: island.name, created_at: new Date().toISOString() });
+          recordWorldEvent(world, { event_id: `revolt-${island.island_id}-${cycle}`, type: "revolt", text: `REVUELTA en ${island.name}: el pueblo derrocó a ${formerOwner} por sus impuestos del ${rate}%; los explotadores locales tomaron el puerto.`, location: island.name, created_at: new Date().toISOString() });
         }
       } else if ((Number(island.chaos) || 0) > 0) {
         island.chaos = Math.max(0, island.chaos - 2);
@@ -178,7 +178,7 @@ export function advanceLocalWorld(world, day, random = Math.random) {
       if (progress === 1) {
         voyage.arrived = true;
         voyage.arrivedDay = cycle;
-        recordWorldEvent(world, { event_id: `boss-arrival-${boss.island_id}-${cycle}`, type: "boss_arrival", text: `🚨 ${boss.name} llegó a ${boss.hideout} con ${boss.troops} combatientes; el puerto está bajo amenaza de asedio.`, location: boss.hideout, created_at: new Date().toISOString() });
+        recordWorldEvent(world, { event_id: `boss-arrival-${boss.island_id}-${cycle}`, type: "boss_arrival", text: `${boss.name} llegó a ${boss.hideout} con ${boss.troops} combatientes; el puerto está bajo amenaza de asedio.`, location: boss.hideout, created_at: new Date().toISOString() });
       }
     }
     for (const island of world.islands_control || []) {
@@ -235,16 +235,16 @@ export function applyLocalAction(world, action, actor) {
       island.chaos = data.faction === "Marine" ? 0 : Math.min(100, island.chaos + 35);
       if (island.chaos >= 70) {
         island.faction = "Marina"; island.owner_id = null; island.owner_name = null; island.tax_rate = 0; island.defense_level = 0; island.chaos = 0;
-        text = `⚓ Buster Call: la Marina recupera ${island.name}.`;
+        text = `Buster Call: la Marina recupera ${island.name}.`;
         dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name });
       }
     }
     if (island) {
       const boss = world.bosses.find((entry) => entry.island_id === island.island_id && entry.status === "active");
-      if (boss) { boss.status = "imprisoned"; boss.troops = 0; delete boss.secret_location; text = `⚓ ${boss.name} fue capturado y ${island.name} quedó bajo control de ${actor.name}.`; }
+      if (boss) { boss.status = "imprisoned"; boss.troops = 0; delete boss.secret_location; text = `${boss.name} fue capturado y ${island.name} quedó bajo control de ${actor.name}.`; }
       if (island.owner_id === actor.id) dispatchTypedEvent(EVENT_TYPES.islandConquered, { islandId: island.island_id, ownerId: actor.id });
     }
-    text ||= `⚓ ${actor.name} completa una misión en ${data.island}.`;
+    text ||= `${actor.name} completa una misión en ${data.island}.`;
   } else if (action.type === "bounty") {
     let entry = world.bounties_leaderboard.find((item) => item.captain_id === data.captain_id);
     if (!entry) { entry = { captain_id: data.captain_id, owner_id: actor.id }; world.bounties_leaderboard.push(entry); }
@@ -252,7 +252,7 @@ export function applyLocalAction(world, action, actor) {
     const islands = world.islands_control.filter((item) => item.owner_id === actor.id).length;
     if (!entry.yonkou && data.bounty > 1_000_000_000 && islands >= 2) {
       entry.yonkou = true;
-      text = `👑 ${actor.name} es declarado YONKOU por el Gobierno.`;
+      text = `${actor.name} es declarado YONKOU por el Gobierno.`;
       dispatchTypedEvent(EVENT_TYPES.yonkouDeclared, { captainId: actor.id, captainName: actor.name });
     }
   } else if (action.type === "boss_defeated") {
@@ -263,7 +263,7 @@ export function applyLocalAction(world, action, actor) {
       boss.troops = 0;
       delete boss.secret_location;
       delete boss.travel;
-      text = `⚓ ${boss.name} vuelve a presidio tras enfrentarse a ${actor.name}.`;
+      text = `${boss.name} vuelve a presidio tras enfrentarse a ${actor.name}.`;
     }
   } else if (action.type === "death") {
     if (!world.fallen_captains.some((entry) => entry.captain_id === data.captain_id)) {
@@ -273,22 +273,22 @@ export function applyLocalAction(world, action, actor) {
       const fruit = world.devil_fruits?.find((entry) => entry.id === data.fruit_id && entry.state === "owned" && (!entry.owner_id || entry.owner_id === data.captain_id));
       if (fruit) { fruit.state = "reincarnating"; fruit.owner_id = null; fruit.rebirth_cycle = (world.last_cycle_day || 0) + 1; }
     }
-    text = `☠ ${actor.name} ha caído. Su legado permanece en el Panteón.`;
+    text = `${actor.name} ha caído. Su legado permanece en el Panteón.`;
   } else if (action.type === "tribute_theft") {
     const island = world.islands_control.find((entry) => entry.name === data.island);
     if (island) { island.faction = "Tripulación"; island.owner_id = actor.id; island.owner_name = actor.name; island.chaos = 100; }
-    text = `🏴‍☠️ ${actor.name} saquea el tributo en ${data.island}; la Marina retira sus tropas y el puerto cae en anarquía.`;
+    text = `${actor.name} saquea el tributo en ${data.island}; la Marina retira sus tropas y el puerto cae en anarquía.`;
   } else if (action.type === "port_sabotage") {
     const island = world.islands_control.find((entry) => entry.name === data.island);
     if (island) island.chaos = Math.min(100, island.chaos + 70);
-    text = `🕊 La resistencia clandestina abre un refugio en ${data.island}.`;
+    text = `La resistencia clandestina abre un refugio en ${data.island}.`;
   } else if (action.type === "noble_attack") {
     const island = world.islands_control.find((entry) => entry.name === data.island);
     if (island) { island.faction = "Marina"; island.owner_id = null; island.owner_name = null; island.chaos = 0; }
-    text = `🚨 ALERTA ROJA GLOBAL: ${actor.name} atacó a la comitiva noble; un Almirante y un Buster Call fueron movilizados.`;
-  } else if (action.type === "battle") text = `⚔ ${actor.name} protagoniza un combate en ${data.island || "alta mar"}.`;
-  else if (action.type === "contract") text = `📜 ${actor.name} ${data.completed ? "completa" : "acepta"} un contrato en ${data.island}.`;
-  else if (action.type === "whisper") text = `🗣️ ${actor.name} escucha un susurro.`;
+    text = `ALERTA ROJA GLOBAL: ${actor.name} atacó a la comitiva noble; un Almirante y un Buster Call fueron movilizados.`;
+  } else if (action.type === "battle") text = `${actor.name} protagoniza un combate en ${data.island || "alta mar"}.`;
+  else if (action.type === "contract") text = `${actor.name} ${data.completed ? "completa" : "acepta"} un contrato en ${data.island}.`;
+  else if (action.type === "whisper") text = `${actor.name} escucha un susurro.`;
   else if (action.type === "global_chat") text = `${actor.name}: ${String(data.text || "").slice(0, 280)}`;
   if (text) world.global_events.unshift({
     event_id: action.event_id,
