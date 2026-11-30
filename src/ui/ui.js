@@ -887,7 +887,7 @@ function animateWizardPreview() {
   const draw = (timestamp) => {
     previewFrame = 0;
     if (byId("wizard-container")?.hidden || document.hidden) return;
-    if (timestamp - lastDraw >= 250) {
+    if (timestamp - lastDraw >= 90) {
       lastDraw = timestamp;
       updateWizardSummary();
     }
@@ -923,11 +923,15 @@ function filaSwatches(form, key, titulo, valores) {
   const label = document.createElement("span"); label.className = "swatch-titulo"; label.textContent = titulo;
   const grupo = document.createElement("div"); grupo.className = "swatch-grupo"; grupo.dataset.swatch = key;
   const select = form.elements.namedItem(key);
+  // la traducción legado (color → atuendo) es SOLO de la fila de vestimenta:
+  // en mirada o cabello convertía «Marrón» en «Cuero de Loguetown» (bug del V19)
+  const legado = key === "outfit";
   for (const valor of valores) {
     const boton = document.createElement("button"); boton.type = "button"; boton.className = "swatch"; boton.dataset.valor = valor;
-    boton.title = NOMBRES_VESTIMENTA[valor] || NOMBRES_DETALLE[valor] || valor;
+    const etiqueta = legado ? (NOMBRES_VESTIMENTA[valor] || valor) : (NOMBRES_DETALLE[valor] || valor);
+    boton.title = etiqueta;
     if (COLORES_SWATCH[valor]) { const chip = document.createElement("span"); chip.className = "swatch-chip"; chip.style.background = COLORES_SWATCH[valor]; boton.append(chip); }
-    const texto = document.createElement("small"); texto.textContent = NOMBRES_VESTIMENTA[valor] || NOMBRES_DETALLE[valor] || valor;
+    const texto = document.createElement("small"); texto.textContent = etiqueta;
     boton.append(texto);
     if (select && select.value === valor) boton.classList.add("selected");
     boton.addEventListener("click", () => {
@@ -1131,8 +1135,11 @@ function configureWizardLayout(form) {
   gacha.append(notaGacha, monedas, rueda, invocar, resultado, posibilidades);
   destino.append(gacha);
 
-  // ── FASE 4 · La Bandera del Alma (bando + sueños + tarjeta) ──
-  bandera.replaceChildren(stepHeader(4, "La Bandera del Alma"));
+  // ── FASE 4 · Tu bandera te nace (ceremonia, no formulario) ──
+  // La tela NO es la primera pregunta: es la CONSECUENCIA. Primero sos vos
+  // (constelación, bando, sueño); la bandera se borda sola con eso y el
+  // diseñador manual queda guardado para quien quiera moldear.
+  bandera.replaceChildren(stepHeader(4, "Tu bandera te nace"));
   const fase4 = document.createElement("div"); fase4.className = "fase-bandera";
   if (factionList && !factionList.querySelector('[value="Autonomo"]')) {
     const opcion = document.createElement("label"); opcion.className = "option-card selected bandera-autonoma";
@@ -1160,27 +1167,33 @@ function configureWizardLayout(form) {
   const secTarjeta = document.createElement("section"); secTarjeta.className = "wizard-choice-section";
   const hTarjeta = document.createElement("h4"); hTarjeta.textContent = "Tu Tarjeta del Alma";
   secTarjeta.append(hTarjeta, ...[...summary.children]);
-  // ── LA BANDERA SE BORDA: diseñador por capas — la tela que te nombra ──
-  const secTela = document.createElement("section"); secTela.className = "wizard-choice-section bandera-seccion";
-  const hTela = document.createElement("h4"); hTela.textContent = "Bordá tu bandera";
-  const notaTela = document.createElement("p"); notaTela.className = "muted";
-  notaTela.textContent = "Cuatro capas y un nombre: esa tela cuenta tu historia. Tocá para cambiarla.";
-  // LA REGLA DEL MUNDO, sembrada en el último paso: la deuda del espejo no
-  // sorprende a nadie — se anuncia desde la creación y se cobra en el mar.
-  const reglaZarpe = document.createElement("p"); reglaZarpe.className = "wz-regla";
-  reglaZarpe.innerHTML = `${svgIcon("sword")}<span>El mundo no perdona: si te agarran, tu fuga será historia. Zarpa igual.</span>`;
+  // ── LA CEREMONIA: la tela nace de tus elecciones y ondea arriba de todo ──
+  const secCeremonia = document.createElement("section"); secCeremonia.className = "wizard-choice-section bandera-ceremonia";
+  const hCeremonia = document.createElement("h4"); hCeremonia.textContent = "La tela ya sabe quién sos";
+  const notaCeremonia = document.createElement("p"); notaCeremonia.className = "muted ceremonia-nota";
+  notaCeremonia.textContent = "Tu constelación, tu bando y la firma de tu ropa la bordaron solos. Seguí eligiendo y mirala cambiar.";
+  const ceremoniaLinea = document.createElement("p"); ceremoniaLinea.className = "ceremonia-linea";
   const lienzoBandera = document.createElement("canvas");
   lienzoBandera.id = "bandera-lienzo"; lienzoBandera.width = 336; lienzoBandera.height = 210;
-  lienzoBandera.setAttribute("aria-label", "Vista previa de tu bandera ondeando");
+  lienzoBandera.setAttribute("aria-label", "Tu bandera ondeando, bordada con lo que elegiste");
   const filaCrew = document.createElement("div"); filaCrew.className = "bandera-crew";
   const inputCrew = document.createElement("input");
   inputCrew.id = "flag-tripulacion"; inputCrew.maxLength = 28;
-  inputCrew.placeholder = "Nombre de tu tripulación…";
+  inputCrew.placeholder = "Ponéle nombre a tu tripulación…";
   inputCrew.setAttribute("aria-label", "Nombre de la tripulación");
+  filaCrew.append(inputCrew);
+  secCeremonia.append(hCeremonia, notaCeremonia, lienzoBandera, ceremoniaLinea, filaCrew);
+  // ── EL TALLER GUARDADO: diseñador manual por capas, solo para quien quiera ──
+  const taller = document.createElement("details"); taller.className = "bandera-taller";
+  const resumenTaller = document.createElement("summary");
+  resumenTaller.innerHTML = `${svgIcon("equipment")}<span>Bordar a mano — solo si querés</span>`;
+  const secTela = document.createElement("section"); secTela.className = "wizard-choice-section bandera-seccion";
+  const hTela = document.createElement("h4"); hTela.textContent = "Cinco capas y un dado";
+  const notaTela = document.createElement("p"); notaTela.className = "muted";
+  notaTela.textContent = "Nada de esto es obligatorio: la bandera ya está izada. Tocá para cambiarla, o dejá que el mar te bordé una.";
   const dadoBordar = document.createElement("button"); dadoBordar.type = "button"; dadoBordar.className = "button button-secondary";
   dadoBordar.innerHTML = `${svgIcon("dice")}<span>El mar te bordó una</span>`;
-  filaCrew.append(inputCrew, dadoBordar);
-  secTela.append(hTela, notaTela, reglaZarpe, lienzoBandera, filaCrew);
+  secTela.append(hTela, notaTela, dadoBordar);
   // filas de capas: campo, patrón, emblema y las dos firmas — píldoras con muestra de color
   const capaFila = (nombre, capa, opciones, conChip) => {
     const fila = document.createElement("div"); fila.className = "bandera-capa";
@@ -1240,8 +1253,22 @@ function configureWizardLayout(form) {
     const mctx = miniFlag.getContext("2d");
     if (mctx) drawFlagOndeando(mctx, d, miniFlag.width, miniFlag.height, performance.now());
     if (crewLine) crewLine.textContent = d.tripulacion ? d.tripulacion : "Sin tripulación aún: ponéle nombre a tu bandera.";
+    // la línea de la ceremonia: de dónde NACIÓ la tela (constelación, bando, firma)
+    if (ceremoniaLinea) {
+      const buscar = (a, b) => CONSTELACIONES[`${a}|${b}`] || CONSTELACIONES[`${b}|${a}`];
+      const constel = selectedTraits.length === 2 ? buscar(selectedTraits[0], selectedTraits[1])?.[0] : null;
+      const faccion = form.querySelector('[name="faction"]:checked')?.value;
+      // el nacimiento se nombra con lo más personal que haya: constelación,
+      // o los dos rasgos crudos, o el bando — nunca un "varios" anónimo
+      const origen = constel
+        || (selectedTraits.length === 2 ? `${selectedTraits[0]} y ${selectedTraits[1]}` : null)
+        || (faccion && faccion !== "Autonomo" ? `bando ${faccion}` : "sus actos");
+      const firma = BANDERA_FIRMAS.find(([id]) => id === d.acentoA);
+      ceremoniaLinea.textContent = `Nace de: ${origen} · firma ${firma ? firma[1] : d.acentoA}${d.tripulacion ? ` · «${d.tripulacion}»` : ""}`;
+    }
     marcarCapas();
   };
+  pintaBandera = pintaBanderaWizard; // el gancho estaba muerto: la tela no ondeaba en el ciclo
   const aplicarBanderaWizard = (diseno) => {
     for (const [clave, valor] of Object.entries(diseno)) {
       const name = clave === "tripulacion" ? "flagTripulacion" : `flag${clave.charAt(0).toUpperCase()}${clave.slice(1)}`;
@@ -1287,7 +1314,13 @@ function configureWizardLayout(form) {
     if (crewLine) crewLine.textContent = inputCrew.value ? inputCrew.value : "Sin tripulación aún: ponéle nombre a tu bandera.";
   });
   pintaBanderaWizard();
-  fase4.append(secTela, secBandera, secSueno, secGuia, secTarjeta);
+  taller.append(resumenTaller, secTela);
+  // LA REGLA DEL MUNDO cierra la creación: la deuda del espejo se anuncia
+  // desde acá y se cobra en el mar.
+  const reglaZarpe = document.createElement("p"); reglaZarpe.className = "wz-regla";
+  reglaZarpe.innerHTML = `${svgIcon("sword")}<span>El mundo no perdona: si te agarran, tu fuga será historia. Zarpa igual.</span>`;
+  // orden de la ceremonia: la tela nace arriba → quién sos → el taller guardado → tu tarjeta
+  fase4.append(secCeremonia, secBandera, secSueno, secGuia, taller, secTarjeta, reglaZarpe);
   bandera.append(fase4);
   summary.remove();
   destino.hidden = false; rasgosStep.hidden = false; bandera.hidden = false;
