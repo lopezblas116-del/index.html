@@ -1366,6 +1366,32 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(nombre, px, by + fh / 2);
       ctx.restore();
+      // LA NUBE DE ACCIONES: qué está haciendo el capitán AHORA. El sim lo narra
+      // de verdad («En la taberna», «Navegando a Wano», «Descansa») y la nube
+      // flota sobre el nombre con colita apuntando a su dueño — saber qué hace
+      // tu avatar sin abrir un solo panel
+      const act = u.act || (MAPA._caminar ? 'Caminando por la isla' : '');
+      if (act) {
+        const txt = act.length > 26 ? act.slice(0, 25) + '…' : act;
+        ctx.font = `600 ${(11 / cam.z).toFixed(1)}px Manrope, sans-serif`;
+        const aw = ctx.measureText(txt).width + 14 / cam.z, ah = 17 / cam.z;
+        const abx = px - aw / 2, aby = by - ah - 7 / cam.z;
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(abx, aby, aw, ah, 6 / cam.z); else ctx.rect(abx, aby, aw, ah);
+        ctx.fillStyle = 'rgba(244,246,250,0.93)'; // nube de papel claro: responde a la tinta oscura del chip de nombre
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(30,44,70,0.45)'; ctx.lineWidth = 0.8 / cam.z; ctx.stroke();
+        ctx.beginPath(); // la colita de la nube, hacia el capitán
+        ctx.moveTo(px - 3.5 / cam.z, aby + ah);
+        ctx.lineTo(px, aby + ah + 5 / cam.z);
+        ctx.lineTo(px + 3.5 / cam.z, aby + ah);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#1d2c44';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(txt, px, aby + ah / 2 + 0.5 / cam.z);
+        ctx.restore();
+      }
     } else {
       dibujaCubo(px, py);
       ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 1.2;

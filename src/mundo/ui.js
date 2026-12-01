@@ -2,6 +2,7 @@
 // Los encuentros conectan el mundo vivo con la política del juego raíz (main.js).
 import { islandEncountersFor } from '../island_encounters.js';
 import { getMapIslands } from '../map.js';
+import { getTavernCandidates } from '../systems.js';
 import { svgIcon } from '../ui/icons.js';
 (function (G) {
   const { esc, fmtBelis, hhmm, esNoche } = G.U;
@@ -490,6 +491,48 @@ import { svgIcon } from '../ui/icons.js';
       '<h4>Quien anda por el puerto</h4><div id="pi-taberna-gente"></div>';
     const gente = $('pi-taberna-gente');
     UI.htmlPresentes(gente, i);
+    // UNA SOLA TABERNA en todo el juego: aquí también se recluta con las MISMAS
+    // reglas que el HUD (ronda ฿25, firma con lealtad 60) y el mismo evento raíz —
+    // antes «Taberna del puerto» mostraba rumores y el nav mostraba reclutas:
+    // mismo nombre, comportamientos distintos. Eso era el embrollo.
+    const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
+    // el join canónico (el mismo de la carta): mapa.juegoId ↔ isla del modelo raíz —
+    // «Isla Flevance» (modelo) y «Flevance» (mapa) son la misma tierra
+    const raiz = car ? getMapIslands(car).find(x => x.id === i.juegoId || x.name === i.n) : null;
+    const enPuerto = raiz && car.location && !car.location.atSea && car.location.island === raiz.name;
+    if (!enPuerto) return;
+    const titulo = document.createElement('h4');
+    titulo.textContent = 'Reclutas que buscan bandera';
+    cuerpo.append(titulo);
+    const visitantes = getTavernCandidates(car);
+    if (!visitantes.length) {
+      const vacio = document.createElement('p');
+      vacio.className = 'mil-muted';
+      vacio.textContent = 'Hoy nadie busca bandera en este puerto: la marea trae gente nueva.';
+      cuerpo.append(vacio);
+      return;
+    }
+    for (const v of visitantes) {
+      const fila = document.createElement('div');
+      fila.className = 'mil-encuentro mil-recluta';
+      fila.innerHTML = '<b>' + esc(v.name) + '</b><p>' + esc(v.role) + ' · ' + esc(v.trait) + ' · lealtad ' + v.loyalty + '%</p>';
+      const acciones = document.createElement('div');
+      acciones.className = 'mil-recluta-btns';
+      for (const [accion, etiqueta] of [['round', 'Invitar una ronda · ฿25'], ['recruit', 'Reclutar · ฿75']]) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ab-btn';
+        btn.textContent = etiqueta;
+        btn.disabled = accion === 'recruit' && v.loyalty < 60;
+        btn.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('onepiece:hud-tavern-action', { detail: { visitorId: v.id, action: accion } }));
+          UI.pintaLugar(i); // la fila respira: lealtad y lista se actualizan al instante
+        });
+        acciones.append(btn);
+      }
+      fila.append(acciones);
+      cuerpo.append(fila);
+    }
   };
 
   // ── TABLÓN: los encargos del día del puerto (motor raíz, sugerir no es controlar) ──
