@@ -96,6 +96,10 @@ body.mil-cine #canvas-container .mil-chip {display: none; }
    llevan TEXTO — ancho propio, altura natural, una sola línea */
 #mil-almas-ui .mil-recluta-btns .ab-btn {margin-right: 0; width: auto; height: auto; min-width: 0; white-space: nowrap; padding: 6px 12px; line-height: 1.2; font-size: 0.8rem; }
 #mil-almas-ui .mil-recluta-btns .ab-btn:disabled {opacity: 0.45; cursor: not-allowed; }
+/* affordance de scroll en la carta de isla: el contenido sigue bajo el pliegue
+   y ahora lo AVISA — degradado fijado al borde visible del panel (no scrollea
+   con el contenido y no pisa las esquinas SAO) */
+#mil-almas-ui #pop-isla {background-image: linear-gradient(to top, rgba(13,20,38,0.92), transparent 26px); background-repeat: no-repeat; background-position: bottom; background-size: 100% 26px; }
 #mil-almas-ui .mil-encuentro button:hover {filter: brightness(1.1); }
 #mil-almas-ui .mil-encuentro.vacio {border-style: dashed; background: transparent; }
 #mil-almas-ui .at-cubo.azul {border-color: #3498db; }

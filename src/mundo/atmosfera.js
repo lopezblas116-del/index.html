@@ -156,10 +156,16 @@
       ctx.save();
       ctx.font = '600 ' + (11 / cam.z).toFixed(1) + 'px Manrope, sans-serif';
       let vistas = 0;
+      const porIsla = {}; // nivel de apilado por isla: dos charlas de la misma isla nunca se pisan
       for (const c of sim.charlasActivas) {
         if (vistas >= 3) break;
         if (!(sim.t < c.t1) || !c.guion || !c.guion.l) continue;
         const isl = D.ISLA[c.isl]; if (!isl || !vis(isl.x, isl.y, 60)) continue;
+        porIsla[c.isl] = (porIsla[c.isl] || 0) + 1;
+        // si TU capitán vive en esta isla, su nube y su chip de nombre ocupan el aire
+        // del centro: la charla sube para no amontonarse con ellos (umbral = DETALLE_Z)
+        const tuIsla = sim.user && sim.user.isl === c.isl && !sim._fusionAtSea && cam.z >= 1.12;
+        const sube = (tuIsla ? 24 : 0) + (porIsla[c.isl] - 1) * 20;
         const A = sim.byId(c.A), B = sim.byId(c.B); if (!A || !B) continue;
         const idx = Math.min(c.guion.l.length - 1, Math.floor((sim.t - c.t0) / 7));
         const lin = c.guion.l[idx]; if (!lin) continue;
@@ -167,7 +173,7 @@
         const texto = String(lin[1]);
         const txt = quien.name + ': ' + texto.slice(0, 40) + (texto.length > 40 ? '…' : '');
         const tw = ctx.measureText(txt).width + 14 / cam.z, fh = 16 / cam.z;
-        const bx = isl.x - tw / 2, by = isl.y - isl.r - 26 / cam.z;
+        const bx = isl.x - tw / 2, by = isl.y - isl.r - (26 + sube) / cam.z;
         ctx.globalAlpha = 0.94;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(bx, by, tw, fh, 4 / cam.z); else ctx.rect(bx, by, tw, fh);
