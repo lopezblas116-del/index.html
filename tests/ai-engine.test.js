@@ -66,8 +66,8 @@ test("urgent fatigue defers whispers and the avatar walks to its data-driven loc
 test("arriving at a starting-island point of interest unlocks the starter decision", () => {
   const captain = createCharacter({ name: "Navegante", originSea: "East Blue", starterChallenge: true });
   const island = getMapIslands(captain).find((entry) => entry.name === captain.location.island);
-  const poi = island.pois[0];
   assert.equal(beginStarterIslandAdventure(captain, island), true);
+  const poi = island.pois.find((entry) => entry.id === captain.world.story.starterAdventure.cluePoiId);
 
   captain.location.localTarget = {
     ...poi,

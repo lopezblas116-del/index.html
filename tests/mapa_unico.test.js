@@ -32,6 +32,20 @@ test("no hay nombres ni ids duplicados y las islas agregadas no se superponen", 
   }
 });
 
+test("las islas emblemáticas tienen escala para sus hitos y conservan agua entre costas", () => {
+  assert.ok(D.ISLA.foosha.r >= D.ISLA.baterilla.r * 1.45);
+  assert.ok(D.ISLA.arabasta.r > D.ISLA.cactus.r);
+  for (let a = 0; a < D.ISLAS.length; a++) {
+    for (let b = a + 1; b < D.ISLAS.length; b++) {
+      const first = D.ISLAS[a], second = D.ISLAS[b];
+      const rawDx = Math.abs(first.x - second.x);
+      const dx = Math.min(rawDx, D.W - rawDx);
+      const distance = Math.hypot(dx, first.y - second.y);
+      assert.ok(distance >= first.r + second.r + 8, `${first.n} y ${second.n} pierden su canal de agua`);
+    }
+  }
+});
+
 test("vincular de nuevo no crea islas adicionales", () => {
   const before = D.ISLAS.map(({ id, x, y }) => ({ id, x, y }));
   D.vincularIslasJuego();

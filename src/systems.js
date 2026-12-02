@@ -3,6 +3,7 @@ import { ensureAncientLanguage } from "./ancient_language.js";
 import { proceduralLore } from "./world_lore.js";
 import { raceTreatmentAtPort } from "./race_system.js";
 import { revolutionaryTrust } from "./lore_engine.js";
+import { CARAVEL_COST, CHALUPA_COST } from "./config.js";
 
 const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, Number(value) || 0));
 const hash = (value) => [...String(value)].reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7);
@@ -86,16 +87,15 @@ export function performDockyardAction(character, action, random = Math.random) {
     return { ok: true, message: `Materiales reunidos: +${timber} tablón(es).` };
   }
   if (action === "purchase") {
-    const cost = 300;
+    const cost = CARAVEL_COST;
     if (character.berries < cost) return { ok: false, message: `La carabela cuesta ฿${cost}; trabaja en el muelle para reunir Berries.` };
     character.berries -= cost;
   } else if (action === "craft") {
-    const cost = 120;
-    if (character.inventory.timber < 3 || character.berries < cost) {
-      return { ok: false, message: "Construir una chalupa requiere 3 tablones y ฿120 para herrajes y provisiones." };
+    if (character.inventory.timber < 3 || character.berries < CHALUPA_COST) {
+      return { ok: false, message: `Construir una chalupa requiere 3 tablones y ฿${CHALUPA_COST} para herrajes y provisiones.` };
     }
     character.inventory.timber -= 3;
-    character.berries -= cost;
+    character.berries -= CHALUPA_COST;
     character.ship.model = "chalupa";
   } else if (action === "steal") {
     if (random() < 0.45) {

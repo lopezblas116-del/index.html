@@ -12,6 +12,8 @@ export const STORAGE_KEYS = Object.freeze({
 });
 
 export const PULSE_MS = 75_000;
+export const CHALUPA_COST = 120;
+export const CARAVEL_COST = 300;
 
 export const AI_CONFIG = Object.freeze({
   portDilemmaChance: 0.45,

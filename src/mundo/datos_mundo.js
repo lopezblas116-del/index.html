@@ -26,13 +26,13 @@ import { getMapIslands } from '../map.js';
   const I = (id, n, reg, x, y, r, tema, f) => Object.assign({ id, n, reg, x, y, r, tema }, f || {});
   D.ISLAS = [
     // East Blue (donde empieza casi todo)
-    I('foosha', 'Villa Foosha', 'EB', 1405, 115, 36, 'verde', { natal: 1 }),
-    I('shells', 'Shells Town', 'EB', 1545, 80, 36, 'ciudad', { base: 1 }),
-    I('naranja', 'Isla Naranja', 'EB', 1690, 170, 33, 'tropical'),
-    I('syrup', 'Villa Syrup', 'EB', 1860, 115, 33, 'verde'),
-    I('baratie', 'Baratie', 'EB', 2010, 270, 30, 'mar', { restaurante: 1 }),
-    I('arlong', 'Parque Arlong', 'EB', 1745, 275, 33, 'tropical'),
-    I('logue', 'Loguetown', 'EB', 2160, 175, 41, 'ciudad', { tribunal: 1, tienda: 1 }),
+    I('foosha', 'Villa Foosha', 'EB', 1605, 115, 46, 'verde', { natal: 1 }),
+    I('shells', 'Shells Town', 'EB', 1745, 80, 36, 'ciudad', { base: 1 }),
+    I('naranja', 'Isla Naranja', 'EB', 1890, 170, 33, 'tropical'),
+    I('syrup', 'Villa Syrup', 'EB', 2060, 115, 33, 'verde'),
+    I('baratie', 'Baratie', 'EB', 2210, 270, 30, 'mar', { restaurante: 1 }),
+    I('arlong', 'Parque Arlong', 'EB', 1945, 275, 33, 'tropical'),
+    I('logue', 'Loguetown', 'EB', 2360, 175, 47, 'ciudad', { tribunal: 1, tienda: 1 }),
     // North Blue
     I('germa', 'Reino Germa', 'NB', 120, 110, 39, 'industrial'),
     I('lvneel', 'Reino Lvneel', 'NB', 300, 60, 36, 'bosque'),
@@ -56,11 +56,11 @@ import { getMapIslands } from '../map.js';
     I('impel', 'Impel Down', 'CB', 1205, 512, 39, 'prision', { noNav: 1, prision: 1 }),
     I('rusukaina', 'Rusukaina', 'CB', 1580, 520, 33, 'jungla', { noNav: 1 }),
     // Línea Roja
-    I('reverse', 'Monte Contracorriente', 'RL', 1300, D.GL_MID_Y, 41, 'rocosa', { entrada: 1 }),
+    I('reverse', 'Monte Contracorriente', 'RL', 1300, D.GL_MID_Y, 48, 'rocosa', { entrada: 1 }),
     I('redport', 'Puerto Rojo', 'RL', 1300, 935, 30, 'ciudad', { ferryl: 1 }),
     // En el mapa plano se separan en vertical para leer los dos niveles; comparten
     // longitud en la costura (x=0/D.W), donde ocurre el segundo cruce de la Muralla.
-    I('geoise', 'Mary Geoise', 'RL', D.GL_SEAM_X, D.GL_MID_Y - 42, 33, 'ciudad', { noNav: 1, gobierno: 1, cruce: 'segundo', nivel: 'superficie' }),
+    I('geoise', 'Mary Geoise', 'RL', D.GL_SEAM_X, D.GL_MID_Y - 42, 37, 'ciudad', { noNav: 1, gobierno: 1, cruce: 'segundo', nivel: 'superficie' }),
     // Paraíso (Gran Ruta, mitad este)
     I('cactus', 'Isla Cactus', 'PAR', 1412, 634, 30, 'desierto'),
     I('karakuri', 'Isla Karakuri', 'PAR', 1490, 845, 30, 'industrial'),
@@ -68,33 +68,33 @@ import { getMapIslands } from '../map.js';
     I('momoiro', 'Isla Momoiro', 'PAR', 1665, 795, 30, 'tropical'),
     I('boin', 'Archipiélago Boin', 'PAR', 1715, 590, 30, 'tropical'),
     I('littlegarden', 'Little Garden', 'PAR', 1795, 855, 33, 'jungla', { dinos: 1 }),
-    I('drum', 'Drum', 'PAR', 1835, 590, 33, 'nieve', { medico: 1 }),
-    I('skypiea', 'Isla del Cielo', 'PAR', 1875, 735, 33, 'nubes', { cielo: 1, noNav: 1 }),
-    I('arabasta', 'Reino de Arabasta', 'PAR', 1985, 630, 41, 'desierto', { forja: 1 }),
+    I('drum', 'Drum', 'PAR', 1835, 590, 40, 'nieve', { medico: 1 }),
+    I('skypiea', 'Isla del Cielo', 'PAR', 1875, 735, 40, 'nubes', { cielo: 1, noNav: 1 }),
+    I('arabasta', 'Reino de Arabasta', 'PAR', 1985, 630, 48, 'desierto', { forja: 1 }),
     I('jaya', 'Jaya · Mock Town', 'PAR', 2055, 815, 36, 'puerto'),
     I('longring', 'Long Ring Long Land', 'PAR', 2135, 590, 30, 'verde'),
     I('kuraigana', 'Kuraigana', 'PAR', 2205, 845, 30, 'oscuro'),
-    I('water7', 'Water 7', 'PAR', 2275, 650, 39, 'agua', { astillero: 1 }),
+    I('water7', 'Water 7', 'PAR', 2275, 650, 46, 'agua', { astillero: 1 }),
     I('enies', 'Enies Lobby', 'PAR', 2355, 825, 33, 'ciudad', { tribunal: 1 }),
-    I('thriller', 'Thriller Bark', 'PAR', 2415, 605, 36, 'oscuro', { fantasma: 1 }),
-    I('sabaody', 'Archipiélago Sabaody', 'PAR', 2485, 795, 39, 'burbujas', { tienda: 1, cruce: 1 }),
+    I('thriller', 'Thriller Bark', 'PAR', 2415, 605, 43, 'oscuro', { fantasma: 1 }),
+    I('sabaody', 'Archipiélago Sabaody', 'PAR', 2485, 795, 45, 'burbujas', { tienda: 1, cruce: 1 }),
     I('marineford', 'Marineford', 'PAR', 2520, 650, 41, 'fortaleza', { base: 1, cuartel: 1, tribunal: 1 }),
     // Bajo el Mar
-    I('fishman', 'Isla del Hombre-Pez', 'BM', D.GL_SEAM_X, D.GL_MID_Y + 42, 36, 'mar', { bajoMar: 1, noNav: 1, cruce: 'segundo', nivel: 'submarino' }),
+    I('fishman', 'Isla del Hombre-Pez', 'BM', D.GL_SEAM_X, D.GL_MID_Y + 42, 39, 'mar', { bajoMar: 1, noNav: 1, cruce: 'segundo', nivel: 'submarino' }),
     // Nuevo Mundo (mitad oeste)
     I('g5', 'Base G-5', 'NW', 110, 620, 39, 'fortaleza', { base: 1 }),
-    I('hachinosu', 'Hachinosu', 'NW', 265, 765, 36, 'oscuro', { pirata: 1 }),
-    I('wano', 'País de Wano', 'NW', 95, 845, 41, 'japon', { forja: 1 }),
+    I('hachinosu', 'Hachinosu', 'NW', 265, 765, 43, 'oscuro', { pirata: 1 }),
+    I('wano', 'País de Wano', 'NW', 95, 845, 48, 'japon', { forja: 1 }),
     I('tottoland', 'Totto Land', 'NW', 515, 795, 39, 'dulce'),
-    I('punk', 'Punk Hazard', 'NW', 645, 615, 36, 'fuegohielo'),
-    I('dressrosa', 'Dressrosa', 'NW', 765, 805, 39, 'colorido', { arena: 1 }),
+    I('punk', 'Punk Hazard', 'NW', 645, 615, 43, 'fuegohielo'),
+    I('dressrosa', 'Dressrosa', 'NW', 765, 805, 46, 'colorido', { arena: 1 }),
     I('greenbit', 'Green Bit', 'NW', 850, 640, 30, 'jungla'),
-    I('zou', 'Zou', 'NW', 985, 795, 36, 'bosque', { elefante: 1 }),
+    I('zou', 'Zou', 'NW', 985, 795, 43, 'bosque', { elefante: 1 }),
     I('egghead', 'Egghead', 'NW', 1100, 610, 36, 'futurista', { tienda: 1 }),
-    I('laugh', 'Isla JAJAJA', 'NW', 1185, 815, 33, 'calavera', { oculta: 1, final: 1 })
+    I('laugh', 'Isla JAJAJA', 'NW', 1185, 815, 42, 'calavera', { oculta: 1, final: 1 })
   ];
   // el canon del spec completa el mundo: los gigantes de Elbaf y el reino de Sabo
-  D.ISLAS.push(I('elbaf', 'Elbaf, Tierra de Gigantes', 'NW', 390, 600, 39, 'bosque', { pirata: 1 }));
+  D.ISLAS.push(I('elbaf', 'Elbaf, Tierra de Gigantes', 'NW', 390, 600, 46, 'bosque', { pirata: 1 }));
   D.ISLAS.push(I('sorbet', 'Reino de Sorbet', 'SB', 1655, 1090, 30, 'verde'));
   D.ISLA = {};
   D.ISLAS.forEach(i => { D.ISLA[i.id] = i; });

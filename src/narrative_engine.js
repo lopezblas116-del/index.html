@@ -1,3 +1,5 @@
+import { CHALUPA_COST } from "./config.js";
+
 const MAX_CHRONICLE_EVENTS = 120;
 const MAX_WORLD_NEWS = 60;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -118,10 +120,12 @@ export function beginStarterIslandAdventure(character, island) {
   const crisis = beginIslandCrisis(character, island, () => 0);
   if (!crisis) return false;
   crisis.starterAdventure = true;
+  const cluePoi = island.pois?.find((poi) => poi.type === "dock") || island.pois?.[0];
   story.starterAdventure = {
     crisisId: crisis.id,
     islandId: island.id,
     status: "investigating",
+    cluePoiId: cluePoi?.id || null,
     visitedPoiIds: []
   };
   return true;
@@ -131,17 +135,21 @@ export function recordStarterClueVisit(character, island, poi) {
   const story = ensureNarrativeState(character);
   const adventure = story?.starterAdventure;
   const crisis = story?.activeCrisis;
+  const cluePoiId = adventure?.cluePoiId ||
+    island?.pois?.find((entry) => entry.type === "dock")?.id ||
+    island?.pois?.[0]?.id;
   if (adventure?.status !== "investigating" || adventure.crisisId !== crisis?.id ||
       adventure.islandId !== island?.id || !poi?.id || character.location?.localVenue?.id !== poi.id ||
-      adventure.visitedPoiIds.includes(poi.id)) return false;
+      poi.id !== cluePoiId || adventure.visitedPoiIds.includes(poi.id)) return false;
 
+  adventure.cluePoiId = cluePoiId;
   adventure.visitedPoiIds.push(poi.id);
   adventure.status = "decision-ready";
   recordStoryEvent(character, {
     id: `${crisis.id}:clue:${poi.id}`,
     type: "crisis-clue",
-    title: "Rastro en la isla",
-    text: `${character.name} revisó ${poi.name} y encontró un rastro del cargamento desaparecido.`,
+    title: "El manifiesto de provisiones",
+    text: `${character.name} revisó ${poi.name}: el manifiesto confirma que quedan provisiones para las familias del puerto.`,
     actor: character.name,
     location: island.name,
     day: Math.max(0, Number(character.world.day) || 0),
@@ -193,8 +201,9 @@ export function resolveIslandCrisis(character, choice, { source = "jugador" } = 
     adventure.choice = choice;
     character.inventory ??= { provisions: 0, equipment: [], items: [] };
     character.inventory.timber = Math.max(0, Number(character.inventory.timber) || 0) + 3;
-    character.berries = Math.max(0, Number(character.berries) || 0) + 20;
-    rewardText = " El puerto aporta 3 tablones y ฿20; ya tienes materiales y fondos para construir una chalupa en el astillero.";
+    const berryReward = Math.max(20, CHALUPA_COST - Math.max(0, Number(character.berries) || 0));
+    character.berries = Math.max(0, Number(character.berries) || 0) + berryReward;
+    rewardText = ` El puerto aporta 3 tablones y ฿${berryReward}; ya tienes materiales y fondos para construir una chalupa en el astillero.`;
   }
 
   const event = {

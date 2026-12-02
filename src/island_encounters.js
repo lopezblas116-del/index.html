@@ -16,16 +16,23 @@ export function islandEncountersFor(island, character) {
     const adventure = character.world?.story?.starterAdventure;
     const isStarterAdventure = adventure?.crisisId === crisis.id;
     const canChoose = !isStarterAdventure || adventure.status === "decision-ready";
+    const cluePoi = isStarterAdventure
+      ? island.pois?.find((poi) => poi.id === adventure.cluePoiId) ||
+        island.pois?.find((poi) => poi.type === "dock")
+      : null;
     const canonIsla = !isStarterAdventure ? lineaCanon({ islaNombre: island?.name }) : "";
     encounters.push({
       action: "story-crisis",
       title: crisis.title,
       description: isStarterAdventure && !canChoose
-        ? `${crisis.opening} Antes de decidir, visita un lugar destacado de la isla con uno de sus marcadores.`
+        ? `${crisis.opening} El manifiesto de ${cluePoi?.name || "un muelle"} puede aclarar si alcanza para todos.`
         : isStarterAdventure
-          ? `${crisis.opening} La pista ya está en tu bitácora; decide qué hacer con el cargamento.`
+          ? `${crisis.opening} La pista ya está en tu bitácora; decide qué hacer con las provisiones.`
           : crisis.opening + (canonIsla ? ` ${canonIsla}` : ""),
       warning: "La decisión quedará en la bitácora y cambiará los vínculos de esta isla.",
+      investigation: isStarterAdventure && !canChoose && cluePoi
+        ? { poiId: cluePoi.id, label: `Pedir que investigue ${cluePoi.name}` }
+        : null,
       actions: !canChoose ? [] : [
         { choice: "help", label: "Ayudar a la comunidad" },
         { choice: "mediate", label: "Negociar una tregua" },

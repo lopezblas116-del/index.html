@@ -3,6 +3,7 @@
 import { islandEncountersFor } from '../island_encounters.js';
 import { getMapIslands } from '../map.js';
 import { getTavernCandidates } from '../systems.js';
+import { CARAVEL_COST, CHALUPA_COST } from '../config.js';
 import { svgIcon } from '../ui/icons.js';
 (function (G) {
   const { esc, fmtBelis, hhmm, esNoche } = G.U;
@@ -133,6 +134,61 @@ import { svgIcon } from '../ui/icons.js';
   // ── Popover de isla ──
   // Parte ESTÁTICA (título, región, encuentros, viaje): solo al abrir o cambiar de isla.
   let islaAbierta = null; // la isla cuyo popover está abierto
+  function pintaEncuentrosIsla(i) {
+    const pe = $('pi-encuentros');
+    if (!pe) return;
+    const car = window.ONE_LATAM?.getCharacter?.();
+    const islRaiz = car && getMapIslands(car).find(x => x.id === i.juegoId || x.name === i.n);
+    const tarjetas = islRaiz ? islandEncountersFor(islRaiz, car) : [];
+    const firma = JSON.stringify({
+      isla: i.id,
+      personaje: car?.id,
+      fueraDelMapa: Boolean(car && !islRaiz),
+      tarjetas: tarjetas.map(({ action, title, description, warning, investigation, actions, buttonLabel }) =>
+        ({ action, title, description, warning, investigation, actions, buttonLabel }))
+    });
+    if (pe.dataset.firmaEncuentros === firma) return;
+    pe.dataset.firmaEncuentros = firma;
+    pe.innerHTML = '';
+    if (car && !islRaiz) {
+      pe.innerHTML = '<div class="mil-encuentro vacio"><small>Isla fuera del mapa canónico: la política jugable ocurre en las 29 islas del atlas antiguo.</small></div>';
+    }
+    tarjetas.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'mil-encuentro';
+      card.innerHTML = '<b>' + esc(t.title) + '</b><p>' + esc(t.description) + '</p>' + (t.warning ? '<small>' + esc(t.warning) + '</small>' : '');
+      if (t.investigation && islRaiz) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.investigation.label;
+        btn.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('onepiece:hud-local-visit-suggest', {
+            detail: { islandId: islRaiz.id, poiId: t.investigation.poiId }
+          }));
+        });
+        card.appendChild(btn);
+      }
+      (t.actions || []).forEach(act => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = act.label;
+        btn.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('mil-encuentro', { detail: { action: t.action, choice: act.choice } }));
+          setTimeout(() => UI.abrirIsla(i), 300);
+        });
+        card.appendChild(btn);
+      });
+      if (t.buttonLabel) {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = t.buttonLabel;
+        btn.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('mil-encuentro', { detail: { action: t.action } }));
+          setTimeout(() => UI.abrirIsla(i), 300);
+        });
+        card.appendChild(btn);
+      }
+      pe.appendChild(card);
+    });
+  }
   UI.abrirIsla = function (i) {
     const pop = $('pop-isla');
     if (!i) { pop.classList.add('oculto'); islaAbierta = null; document.body.classList.remove('mil-pop-open'); document.body.classList.remove('mil-isla-viva'); return; }
@@ -194,41 +250,7 @@ import { svgIcon } from '../ui/icons.js';
       $('pi-region').textContent = (D.REGIONS[i.reg] ? D.REGIONS[i.reg].name : i.reg === 'RL' ? 'Línea Roja' : i.reg === 'CB' ? 'Franja de Calma' : 'Bajo el Mar') +
         (i.noNav ? ' · aguas sin viento (no navegable)' : '') + (i.oculta ? ' · Isla oculta' : '');
       // encuentros jugables: crisis narrativa, tributo, sabotaje, comitiva noble
-      const pe = $('pi-encuentros');
-      if (pe) {
-        pe.innerHTML = '';
-        const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
-        // el puente real es juegoId (datos_mundo lo asigna a toda isla enlazada)
-        const islRaiz = car && getMapIslands(car).find(x => x.id === i.juegoId || x.name === i.n);
-        const tarjetas = islRaiz ? islandEncountersFor(islRaiz, car) : [];
-        if (car && !islRaiz) {
-          pe.innerHTML = '<div class="mil-encuentro vacio"><small>Isla fuera del mapa canónico: la política jugable ocurre en las 29 islas del atlas antiguo.</small></div>';
-        }
-        tarjetas.forEach(t => {
-          const card = document.createElement('div');
-          card.className = 'mil-encuentro';
-          card.innerHTML = '<b>' + esc(t.title) + '</b><p>' + esc(t.description) + '</p>' + (t.warning ? '<small>' + esc(t.warning) + '</small>' : '');
-          (t.actions || []).forEach(act => {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.textContent = act.label;
-            btn.addEventListener('click', () => {
-              document.dispatchEvent(new CustomEvent('mil-encuentro', { detail: { action: t.action, choice: act.choice } }));
-              setTimeout(() => UI.abrirIsla(i), 300);
-            });
-            card.appendChild(btn);
-          });
-          if (t.buttonLabel) {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.textContent = t.buttonLabel;
-            btn.addEventListener('click', () => {
-              document.dispatchEvent(new CustomEvent('mil-encuentro', { detail: { action: t.action } }));
-              setTimeout(() => UI.abrirIsla(i), 300);
-            });
-            card.appendChild(btn);
-          }
-          pe.appendChild(card);
-        });
-      }
+      pintaEncuentrosIsla(i);
       const viajar = $('pi-viajar');
       if (viajar) {
         const u = sim.user;
@@ -326,6 +348,7 @@ import { svgIcon } from '../ui/icons.js';
       }
     }
     UI.renderLugares(i); // los chips reflejan dónde estás: activos en el puerto, de lejos solo se miran
+    pintaEncuentrosIsla(i);
     UI.pintaAbismo(i);
     UI.renderBurbujas(i);
     UI.pintaLugar(i); // el subpanel abierto sigue los precios y la gente en vivo
@@ -583,27 +606,42 @@ import { svgIcon } from '../ui/icons.js';
   // ── ASTILLERO: el muelle paga, el casco se cuida — acciones reales del raíz ──
   UI.lugarAstillero = function (cuerpo, i) {
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
-    const casco = car?.ship?.acquired ? 'Casco de tu carabela: ' + Math.round(car.ship.health) + '%' : 'Sin barco propio: la faena del muelle financia el primero (฿90).';
+    const casco = car?.ship?.acquired ? 'Casco de tu barco: ' + Math.round(car.ship.health) + '%' : 'Sin barco propio: trabaja en el muelle o reúne materiales para tu primer zarpe.';
     cuerpo.innerHTML = '<p class="mil-rumor">' + casco + '</p>';
     const acciones = document.createElement('div');
     acciones.className = 'mil-lugares';
+    const actuar = (action) => {
+      document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action } }));
+      UI.pintaPopDinamico(i);
+    };
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mil-lugar tono-mar abierto';
-    btn.innerHTML = '<span class="mil-lugar-nombre">Jornada portuaria</span><small>braza y cajas · +฿45</small>';
+    btn.innerHTML = '<span class="mil-lugar-nombre">Jornada portuaria</span><small>braza y cajas · +฿' + (car?.ship?.acquired ? 45 : 90) + '</small>';
     btn.addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action: 'work' } }));
+      actuar('work');
     });
     acciones.append(btn);
     if (car && !car.ship?.acquired) {
       const b2 = document.createElement('button');
       b2.type = 'button';
       b2.className = 'mil-lugar tono-mar abierto';
-      b2.innerHTML = '<span class="mil-lugar-icono">' + svgIcon('coin') + '</span><span class="mil-lugar-nombre">Comprar la carabela</span><small>฿90 · tu primer zarpe</small>';
+      b2.innerHTML = '<span class="mil-lugar-icono">' + svgIcon('coin') + '</span><span class="mil-lugar-nombre">Comprar la carabela</span><small>฿' + CARAVEL_COST.toLocaleString('es') + ' · tu primer zarpe</small>';
       b2.addEventListener('click', () => {
-        document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action: 'purchase' } }));
+        actuar('purchase');
       });
       acciones.append(b2);
+      const timber = Number(car.inventory?.timber) || 0;
+      const berries = Number(car.berries) || 0;
+      const craft = document.createElement('button');
+      craft.type = 'button';
+      craft.className = 'mil-lugar tono-mar abierto';
+      craft.disabled = timber < 3 || berries < CHALUPA_COST;
+      craft.innerHTML = '<span class="mil-lugar-nombre">Construir chalupa</span><small>3 tablones + ฿' + CHALUPA_COST.toLocaleString('es') + ' · tu primer zarpe</small>';
+      craft.addEventListener('click', () => {
+        actuar('craft');
+      });
+      acciones.append(craft);
     }
     cuerpo.append(acciones);
   };
@@ -659,11 +697,23 @@ import { svgIcon } from '../ui/icons.js';
       const aventura = avatar?.world?.story?.starterAdventure;
       const islaInicio = avatar?.location?.island || 'tu isla';
       if (aventura?.status === 'investigating') {
+        const isla = getMapIslands(avatar).find((entry) => entry.id === aventura.islandId);
+        const pista = isla?.pois?.find((poi) => poi.id === aventura.cluePoiId) ||
+          isla?.pois?.find((poi) => poi.type === 'dock');
+        const nombrePista = pista?.name || 'un lugar del puerto';
         txt = avatar.location?.atSea
-          ? 'Regresa a ' + islaInicio + ' y busca una pista.'
-          : 'Busca una pista en ' + islaInicio + ' para decidir el conflicto.';
+          ? 'La pista espera en ' + nombrePista + ', en ' + islaInicio + '.'
+          : 'Investiga ' + nombrePista + ': abre la carta de ' + islaInicio + '.';
       } else if (aventura?.status === 'decision-ready') {
-        txt = 'Ya tienes la pista de ' + islaInicio + ': abre su carta y decide el conflicto.';
+        txt = 'Pista encontrada: abre la carta de ' + islaInicio + ' y decide.';
+      } else if (aventura?.status === 'complete' && !avatar.ship?.acquired) {
+        const madera = Number(avatar.inventory?.timber) || 0;
+        const berries = Number(avatar.berries) || 0;
+        if (madera >= 3 && berries >= CHALUPA_COST) {
+          txt = 'Ya tienes los materiales: construye tu chalupa en el astillero de ' + islaInicio + '.';
+        } else if (madera >= 3) {
+          txt = 'Te faltan ฿' + (CHALUPA_COST - berries).toLocaleString('es') + ' para la chalupa; trabaja en el muelle.';
+        }
       } else if (ev) {
         txt = '' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
       } else if (frente) {

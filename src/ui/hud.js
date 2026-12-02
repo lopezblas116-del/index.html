@@ -1,5 +1,6 @@
 import { listChestItems } from "../block1.js";
 import { climateLabel, getTavernCandidates, hasNauticalCrew, enGrandLine, tablonDelPuerto } from "../systems.js";
+import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
 import { resumenGobierno, filosofoDeIsla, planosDeArquitecto, pagarTributo, desoibirTributo } from "../world_government.js";
 import { marketPrices } from "../combat_economy.js";
 import { renderNewspaper, renderPsychology, drawFlag } from "./ui.js";
@@ -304,7 +305,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     const workButton=document.createElement("button");workButton.type="button";workButton.className="one-hud-action";workButton.textContent=workLabel;
     workButton.disabled=c.status==="dead"||Boolean(c.location?.atSea)||Boolean(c.captured);
     workButton.addEventListener("click",()=>emit("shipyard-action",{action:"work"}));shipyard.append(workButton);
-    if(!c.ship?.acquired){for(const [action,label,enabled]of [["gather","Recuperar madera",true],["purchase","Comprar carabela · ฿300",Number(c.berries)>=300],["craft","Construir chalupa · 3 tablones + ฿120",Number(c.inventory?.timber)>=3&&Number(c.berries)>=120],["steal","Intentar robar un barco · Riesgo alto",true]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=!enabled;button.addEventListener("click",()=>emit("shipyard-action",{action}));shipyard.append(button)}}
+    if(!c.ship?.acquired){for(const [action,label,enabled]of [["gather","Recuperar madera",true],["purchase",`Comprar carabela · ฿${CARAVEL_COST}`,Number(c.berries)>=CARAVEL_COST],["craft",`Construir chalupa · 3 tablones + ฿${CHALUPA_COST}`,Number(c.inventory?.timber)>=3&&Number(c.berries)>=CHALUPA_COST],["steal","Intentar robar un barco · Riesgo alto",true]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=!enabled;button.addEventListener("click",()=>emit("shipyard-action",{action}));shipyard.append(button)}}
     if(!hasNauticalCrew(c)){const crewNotice=document.createElement("p");crewNotice.className="one-hud-warning";crewNotice.textContent="Sin navegante el mar cobra caro — y para cruzar a la Grand Line uno es obligatorio.";}
     content.append(shipyard);
     // ── la tripulación: cada rostro con su lealtad; en la Grand Line nadie baja gratis ──

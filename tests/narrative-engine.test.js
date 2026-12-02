@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { islandEncountersFor } from "../src/island_encounters.js";
 import { activeIslandCrisis, advanceIslandStory, beginIslandCrisis, beginStarterIslandAdventure, ensureNarrativeState, recordStarterClueVisit, resolveIslandCrisis } from "../src/narrative_engine.js";
+import { CHALUPA_COST } from "../src/config.js";
 
 function makeCaptain() {
   return {
@@ -81,23 +82,32 @@ test("the starter adventure requires an actual island visit before the player's 
   captain.berries = 100;
   captain.location.routeIndex = 0;
   captain.location.localVenue = null;
-  const startingIsland = { ...island, pois: [{ id: "port-market", name: "Mercado" }] };
+  const startingIsland = { ...island, pois: [
+    { id: "port-market", name: "Mercado", type: "market" },
+    { id: "port-dock", name: "Muelle de Partida", type: "dock" }
+  ] };
 
   assert.equal(beginStarterIslandAdventure(captain, startingIsland), true);
   const crisis = activeIslandCrisis(captain, startingIsland.id);
   assert.ok(crisis);
-  assert.equal(islandEncountersFor(startingIsland, captain).find(({ action }) => action === "story-crisis").actions.length, 0);
+  const investigation = islandEncountersFor(startingIsland, captain).find(({ action }) => action === "story-crisis");
+  assert.equal(investigation.actions.length, 0);
+  assert.equal(investigation.investigation.poiId, "port-dock");
+  assert.match(investigation.description, /Muelle de Partida/);
   assert.equal(resolveIslandCrisis(captain, "help").ok, false);
 
   captain.world.day += 1;
   assert.equal(advanceIslandStory(captain), null);
   captain.location.localVenue = { id: "port-market" };
-  assert.equal(recordStarterClueVisit(captain, startingIsland, startingIsland.pois[0]), true);
   assert.equal(recordStarterClueVisit(captain, startingIsland, startingIsland.pois[0]), false);
+  captain.location.localVenue = { id: "port-dock" };
+  assert.equal(recordStarterClueVisit(captain, startingIsland, startingIsland.pois[1]), true);
+  assert.equal(recordStarterClueVisit(captain, startingIsland, startingIsland.pois[1]), false);
 
   const encounter = islandEncountersFor(startingIsland, captain).find(({ action }) => action === "story-crisis");
   assert.equal(encounter.actions.length, 3);
   assert.match(encounter.description, /La pista ya está en tu bitácora/);
+  assert.match(captain.world.story.events.find(({ type }) => type === "crisis-clue").text, /provisiones para las familias/);
 
   const result = resolveIslandCrisis(captain, "mediate");
   assert.equal(result.ok, true);
@@ -107,4 +117,22 @@ test("the starter adventure requires an actual island visit before the player's 
   assert.equal(captain.world.story.islands.bruma.trust, 58);
   assert.equal(captain.world.story.islands.bruma.tension, 41);
   assert.match(result.event.text, /3 tablones y ฿20/);
+});
+
+test("the starter reward tops up low Berry balances to the chalupa cost", () => {
+  const captain = makeCaptain();
+  captain.starterChallenge = true;
+  captain.location.routeIndex = 0;
+  captain.berries = 5;
+  const startingIsland = { ...island, pois: [{ id: "departure-dock", name: "Muelle de Partida", type: "dock" }] };
+
+  assert.equal(beginStarterIslandAdventure(captain, startingIsland), true);
+  captain.location.localVenue = { id: "departure-dock" };
+  assert.equal(recordStarterClueVisit(captain, startingIsland, startingIsland.pois[0]), true);
+  const result = resolveIslandCrisis(captain, "help");
+
+  assert.equal(result.ok, true);
+  assert.equal(captain.berries, CHALUPA_COST);
+  assert.equal(captain.inventory.timber, 3);
+  assert.match(result.event.text, /฿115/);
 });

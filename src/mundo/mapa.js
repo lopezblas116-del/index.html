@@ -859,12 +859,10 @@
       rc(-r * 0.3, -r * 0.4, 1.6, r * 0.66, '#3c4654');
       rc(-r * 0.14, -r * 0.34, r * 0.34, r * 0.2, 'rgba(190,210,235,0.4)');
     }
-    if (i.natal) { // Villa Foosha: el molino de viento
-      rc(-3, -r * 0.52, 6, r * 0.34, '#e6dec4');
-      rc(-4, -r * 0.6, 8, 3.6, '#c0533d');
-      g.save(); g.translate(0, -r * 0.5);
-      for (let q = 0; q < 4; q++) { g.rotate(Math.PI / 2); rc(1.2, -1.2, r * 0.42, 2.2, '#f0e6d2'); }
-      g.restore();
+    if (i.natal) { // Villa Foosha: molino alto, visible sobre el caserío
+      rc(-r * 0.16, -r * 0.46, r * 0.32, r * 0.42, '#e6dec4');
+      rc(-r * 0.2, -r * 0.52, r * 0.4, r * 0.09, '#c0533d');
+      rc(-r * 0.045, -r * 0.24, r * 0.09, r * 0.2, '#6b4a2f');
     }
     // el Monte Contracorriente ya no se dibuja chico: MAR.preIslas lo yergue
     // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
@@ -985,6 +983,12 @@
       if (T.palms || tema === 'jungla') palmeraP(px, py, tema === 'jungla' ? s * 1.3 : s);
       else if (tema === 'desierto') cactusP(px, py, s);
       else if (tema === 'oscuro') { rc(px - 0.7, py - 5 * s, 1.4, 5 * s, '#3c3440'); rc(px - 3 * s, py - 7 * s, 2.6 * s, 1.2, '#3c3440'); rc(px + 0.6, py - 9 * s, 1.2, 2.8 * s, '#3c3440'); }
+      else if (i.natal) {
+        rc(px - 1.2 * s, py - 7 * s, 2.4 * s, 7 * s, '#70543b');
+        el(px, py - 8 * s, 5 * s, 4.1 * s, '#3d914f');
+        el(px - 2.2 * s, py - 9.2 * s, 3.2 * s, 2.5 * s, '#64a85a');
+        el(px + 2.3 * s, py - 9.1 * s, 3.1 * s, 2.6 * s, '#4b9b52');
+      }
       else pinoP(px, py, s, nieveTema);
     }
     // adornos de interior: arbustos, matas de hierba, rocas y flores
@@ -1056,6 +1060,27 @@
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(sp.c, cx - sp.R, cy - sp.R, sp.R * 2, sp.R * 2);
     ctx.restore();
+    if (i.natal) {
+      ctx.save();
+      ctx.translate(cx, cy - r * 0.52);
+      ctx.rotate(t * 0.00022);
+      for (let blade = 0; blade < 4; blade++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = '#69482f';
+        ctx.fillRect(0, -1.6, r * 0.36, 3.2);
+        ctx.fillStyle = '#f0e6d2';
+        ctx.beginPath();
+        ctx.moveTo(r * 0.09, -r * 0.12);
+        ctx.lineTo(r * 0.35, -r * 0.035);
+        ctx.lineTo(r * 0.35, r * 0.035);
+        ctx.lineTo(r * 0.09, r * 0.12);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = '#c0533d';
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+    }
     if (!lejos) { // espuma y crestas solo de cerca: de lejos la costa horneada basta
     // espuma que respira alrededor de la costa
     ctx.save();

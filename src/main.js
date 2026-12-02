@@ -385,6 +385,29 @@ listen(document, "onepiece:hud-sail-suggest", (event) => {
   }
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
 });
+listen(document, "onepiece:hud-local-visit-suggest", (event) => {
+  if (!character || character.status === "dead" || character.location?.atSea) return;
+  const targetIsland = getMapIslands(character).find((island) =>
+    island.id === event.detail?.islandId && island.name === character.location?.island
+  );
+  const poi = targetIsland?.pois?.find((entry) => entry.id === event.detail?.poiId);
+  if (!poi) {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "Ese lugar ya no está disponible en este puerto." } }));
+    return;
+  }
+  character.localSuggestion = poi.id;
+  const from = character.location.scenePosition || { x: 320, y: 240 };
+  character.location.localTarget = {
+    ...poi,
+    position: { x: poi.x, y: poi.y },
+    from: { ...from },
+    progress: 0
+  };
+  character.location.localVenue = null;
+  character.avatarActivity = "walking";
+  persistRender();
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `${character.name} recibió la pista: va a investigar ${poi.name}.` } }));
+});
 listen(document, "onepiece:hud-tablon-suggest", (event) => {
   // sugerir, no controlar: el encargo viaja al avatar, el mar decide el resto
   if (!character || character.status === "dead") return;
