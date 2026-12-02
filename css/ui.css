@@ -89,6 +89,13 @@ body.mil-cine #canvas-container .mil-chip {display: none; }
 #mil-almas-ui .mil-encuentro p {margin: 4px 0; font-size: 0.84rem; }
 #mil-almas-ui .mil-encuentro small {color: rgba(255,255,255,0.55); display: block; margin-bottom: 6px; }
 #mil-almas-ui .mil-encuentro button {background: #f6c445; color: #1a1a2e; border: 0; border-radius: 12px; padding: 6px 12px; font-weight: 700; cursor: pointer; margin-right: 6px; }
+/* reclutas de la taberna (carta de isla): fila ordenada, botones que respiran */
+#mil-almas-ui .mil-recluta p {margin: 4px 0 2px; font-size: 0.84rem; }
+#mil-almas-ui .mil-recluta-btns {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* .ab-btn base es el botón cuadrado de ＋/－ del mercado (26px): los de recluta
+   llevan TEXTO — ancho propio, altura natural, una sola línea */
+#mil-almas-ui .mil-recluta-btns .ab-btn {margin-right: 0; width: auto; height: auto; min-width: 0; white-space: nowrap; padding: 6px 12px; line-height: 1.2; font-size: 0.8rem; }
+#mil-almas-ui .mil-recluta-btns .ab-btn:disabled {opacity: 0.45; cursor: not-allowed; }
 #mil-almas-ui .mil-encuentro button:hover {filter: brightness(1.1); }
 #mil-almas-ui .mil-encuentro.vacio {border-style: dashed; background: transparent; }
 #mil-almas-ui .at-cubo.azul {border-color: #3498db; }

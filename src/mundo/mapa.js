@@ -1371,12 +1371,19 @@
       // flota sobre el nombre con colita apuntando a su dueño — saber qué hace
       // tu avatar sin abrir un solo panel
       const act = u.act || (MAPA._caminar ? 'Caminando por la isla' : '');
-      if (act) {
-        const txt = act.length > 26 ? act.slice(0, 25) + '…' : act;
+      // la nube NO aparece de golpe: entra y sale como una olita (lerp por frame)
+      // con la última actividad retenida mientras se desvanece — nunca un pop seco
+      const _n = MAPA._nube || (MAPA._nube = { a: 0, txt: '' });
+      _n.a += ((act ? 1 : 0) - _n.a) * 0.14;
+      if (act) _n.txt = act;
+      if (_n.a > 0.02) {
+        const txt = _n.txt.length > 26 ? _n.txt.slice(0, 25) + '…' : _n.txt;
         ctx.font = `600 ${(11 / cam.z).toFixed(1)}px Manrope, sans-serif`;
         const aw = ctx.measureText(txt).width + 14 / cam.z, ah = 17 / cam.z;
-        const abx = px - aw / 2, aby = by - ah - 7 / cam.z;
+        const sube = (1 - _n.a) * 5 / cam.z; // al aparecer flota desde abajo, al irse sube
+        const abx = px - aw / 2, aby = by - ah - 7 / cam.z - sube;
         ctx.save();
+        ctx.globalAlpha = Math.min(1, _n.a * 1.1);
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(abx, aby, aw, ah, 6 / cam.z); else ctx.rect(abx, aby, aw, ah);
         ctx.fillStyle = 'rgba(244,246,250,0.93)'; // nube de papel claro: responde a la tinta oscura del chip de nombre
