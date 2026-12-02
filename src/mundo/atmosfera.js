@@ -693,7 +693,7 @@
     const etiqueta = document.createElement('span');
     etiqueta.className = 'mil-minimapa-etiqueta';
     etiqueta.textContent = 'MUNDO';
-    etiqueta.style.cssText = 'position:absolute;left:14px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:800 8px/1 system-ui,sans-serif;letter-spacing:.22em;color:rgba(244,193,26,.85);text-shadow:0 1px 3px rgba(0,0,0,.8);';
+    etiqueta.style.cssText = 'position:absolute;left:16px;bottom:calc(' + (88 + MINI_H - 12) + 'px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:800 8px/1 system-ui,sans-serif;letter-spacing:.22em;color:rgba(242,245,250,.82);text-shadow:0 1px 3px rgba(0,0,0,.8);';
     cvDe().parentElement.appendChild(etiqueta);
     mini._etiqueta = etiqueta;
     // el minimapa tiene CASA: flota sobre el dock, no pisándolo — el pulgar

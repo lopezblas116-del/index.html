@@ -290,6 +290,16 @@ body.game-active #one-hud .one-bar[data-low="true"] i { background: var(--r-peli
 body.game-active #one-hud .one-hud-meter strong, body.game-active #one-hud .one-hud-loyalty span { color: var(--r-texto); }
 body.reduced-motion .one-bar[data-low="true"] i { animation: none !important; }
 
+/* ── 12 · RITMO TIPOGRÁFICO Y RESPIRO — la capa de excelencia ── */
+/* los títulos de sección dentro del contenido: blancos, con barra neutra (el oro
+   era el viejo --sao-gold-soft); el nombre del personaje deja de competir con las CTAs */
+body.game-active #one-hud .one-hud-content h3 { color: var(--r-texto); border-left-color: var(--r-borde-fuerte); letter-spacing: .04em; }
+body.game-active #one-hud .one-hud-content h3:has(.nautical-icon) svg { color: var(--r-texto-2); }
+body.game-active #mil-almas-ui .mil-panel h2, body.game-active #mil-almas-ui .mil-panel h3 { color: var(--r-texto); }
+body.game-active #pop-isla h2, body.game-active #pop-isla h3 { color: var(--r-texto); }
+/* estados vacíos: mismos que los rumores — sobrios, grises, con aire */
+body.game-active #one-hud .one-hud-muted, body.game-active #mil-almas-ui .mil-muted { color: var(--r-texto-2); line-height: 1.55; margin: 6px 0 10px; }
+
 /* ── 7 · MOVIMIENTO REDUCIDO: respeto total ── */
 body.reduced-motion .one-hud-dialog, body.reduced-motion .one-hud-nav, body.reduced-motion .one-hud-action { animation: none !important; transition: none !important; }
 body.reduced-motion .one-hud-content.mil-entra { animation: none !important; }
