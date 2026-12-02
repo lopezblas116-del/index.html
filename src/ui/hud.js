@@ -515,6 +515,7 @@ function showToast(text){const toast=root?.querySelector("[data-hud-toast]");if(
     :crudo.startsWith("🔔")?"bell":null;
   toast.textContent=crudo.replace(/^(?:🐌|📡|🗣️|📜|🔔)\s*/,"");
   toast.className="one-hud-toast"+(variante?" is-"+variante:"");
+  toast.classList.remove("mil-entra");void toast.offsetWidth;toast.classList.add("mil-entra");
   toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true},3500)}
 function renderBranch(character){
   let panel=root.querySelector("[data-hud-branch]");

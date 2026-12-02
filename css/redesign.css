@@ -273,6 +273,23 @@ body.game-active #pop-isla .mil-escena-sombrero { font: 400 30px/1 Georgia, 'Tim
 /* badge de notificación del dock: píldora sobria de alerta */
 body.game-active #bottom-nav .mil-badge { border: 0; border-radius: 999px; font: 700 9px/1.4 'Manrope', system-ui, sans-serif; box-shadow: 0 4px 10px rgba(0, 0, 0, .45); }
 
+/* ── 11 · ESTADOS: teclado, presión y scroll — la interfaz responde a todo ── */
+body.game-active #one-hud button:focus-visible, body.game-active #one-hud [role="button"]:focus-visible { outline: 2px solid var(--r-texto); outline-offset: 2px; }
+body.game-active #one-hud .one-hud-action:active:not(:disabled) { transform: scale(.98); }
+body.game-active #one-hud .one-hud-nav button:active { transform: scale(.94); }
+body.game-active #one-hud .one-hud-fab-btn:active { transform: scale(.94); }
+body.game-active #one-hud .one-hud-dialog { scrollbar-width: thin; scrollbar-color: var(--r-borde-fuerte) transparent; }
+body.game-active #one-hud .one-hud-dialog::-webkit-scrollbar { width: 8px; }
+body.game-active #one-hud .one-hud-dialog::-webkit-scrollbar-thumb { background: var(--r-borde-fuerte); border-radius: 999px; }
+body.game-active #one-hud .one-hud-dialog::-webkit-scrollbar-track { background: transparent; }
+/* medidores: relleno marfil en calma; rojo pulsante solo cuando la vida es baja.
+   (el oro queda para acciones primarias; las barras son estado, no dinero) */
+body.game-active #one-hud .soul-portrait { border-color: var(--r-borde-fuerte); background: var(--r-panel-2); box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+body.game-active #one-hud .one-bar i { background: var(--r-texto); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+body.game-active #one-hud .one-bar[data-low="true"] i { background: var(--r-peligro); box-shadow: 0 0 12px rgba(255, 107, 94, .4), inset 0 1px 0 rgba(255, 255, 255, .3); }
+body.game-active #one-hud .one-hud-meter strong, body.game-active #one-hud .one-hud-loyalty span { color: var(--r-texto); }
+body.reduced-motion .one-bar[data-low="true"] i { animation: none !important; }
+
 /* ── 7 · MOVIMIENTO REDUCIDO: respeto total ── */
 body.reduced-motion .one-hud-dialog, body.reduced-motion .one-hud-nav, body.reduced-motion .one-hud-action { animation: none !important; transition: none !important; }
 body.reduced-motion .one-hud-content.mil-entra { animation: none !important; }
