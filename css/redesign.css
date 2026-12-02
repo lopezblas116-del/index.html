@@ -232,5 +232,34 @@ body.game-active #hud-hint {
   body.game-active #hud-hint { top: calc(max(8px, env(safe-area-inset-top)) + 116px); }
 }
 
+/* ── 8 · NEUTRALIZACIÓN FINAL de sao.css: su prefijo #one-hud le ganaba a esta
+   capa — aquí se replica con más especificidad. Oro SOLO en CTAs y alertas. ── */
+body.game-active #one-hud .one-hud-tabs button:hover { background: var(--r-panel-2); transform: none; color: var(--r-texto); }
+body.game-active #one-hud .one-hud-tabs button[aria-selected="true"] { background: var(--r-texto); color: #0a0f1a; border-color: transparent; }
+body.game-active #one-hud .one-hud-contract { border-color: var(--r-borde); }
+body.game-active #one-hud .one-hud-contract::before { content: none; }
+body.game-active #one-hud .one-hud-contract:hover, body.game-active #one-hud .one-hud-encargo:hover { transform: none; border-color: var(--r-borde-fuerte); box-shadow: none; }
+body.game-active #one-hud .one-hud-heading::after { content: none; }
+body.game-active #one-hud .one-hud-backdrop .one-hud-dialog { box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+/* medidores y chips: estados neutros, el valor manda */
+body.game-active #one-hud .one-hud-meter, body.game-active #one-hud .one-hud-crew { border-color: var(--r-borde); background: var(--r-panel-2); }
+body.game-active #one-hud .soul-motto { border-color: var(--r-borde); color: var(--r-texto-2); }
+body.game-active #one-hud .soul-flag canvas { border-color: var(--r-borde); }
+body.game-active #one-hud .alma-moneda { border-color: var(--r-borde); background: var(--r-panel-2); }
+body.game-active #one-hud .alma-moneda b { color: var(--r-texto); }
+body.game-active #one-hud .alma-moneda svg, body.game-active #one-hud .nautical-icon { color: var(--r-texto-2); }
+body.game-active #one-hud .alma-bandera canvas { border-color: var(--r-borde); }
+body.game-active #one-hud .meta-ico { color: var(--r-texto-2); background: var(--r-panel-2); }
+body.game-active #one-hud .one-hud-chev { color: var(--r-texto-2); }
+body.game-active #mil-almas-ui .mil-rumbo b, body.game-active #mil-almas-ui .mil-escena-luz { color: var(--r-texto); }
+body.game-active #one-hud .bandera-opcion.selected { border-color: var(--r-borde-fuerte); background: var(--r-panel-2); color: var(--r-texto); }
+body.game-active #one-hud .izada-frase strong, body.game-active #one-hud .arranque-titulo { color: var(--r-texto); }
+body.game-active #one-hud .arranque-ola { background: var(--r-borde-fuerte); }
+
+/* ── 9 · ENTRADA DEL CONTENIDO: el panel respira al abrir o cambiar de pestaña ── */
+body.game-active #one-hud .one-hud-content.mil-entra { animation: rContenido .22s ease both; }
+@keyframes rContenido { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
 /* ── 7 · MOVIMIENTO REDUCIDO: respeto total ── */
 body.reduced-motion .one-hud-dialog, body.reduced-motion .one-hud-nav, body.reduced-motion .one-hud-action { animation: none !important; transition: none !important; }
+body.reduced-motion .one-hud-content.mil-entra { animation: none !important; }
