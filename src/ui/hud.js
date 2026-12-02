@@ -46,7 +46,7 @@ const STYLE = `
 @media(max-width:600px){.one-hud-brand{top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:calc(100% - 16px);padding:7px 10px}.one-hud-brand-copy{gap:6px}.one-hud-brand span{font-size:11px}.one-hud-settings{top:calc(max(8px,env(safe-area-inset-top)) + 158px);right:10px;width:42px;height:42px}.one-hud-controls{right:10px;bottom:calc(96px + env(safe-area-inset-bottom))}.one-hud-nav{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));min-height:56px}.one-hud-nav button{font-size:11.5px}.one-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 `;
-const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["globe","Navegación / Isla"],tavern:["chat","Taberna de Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"]};
+const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Navegación / Isla"],tavern:["chat","Taberna de Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion"};
 let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="atlas";let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
 function emit(name,detail={}){document.dispatchEvent(new CustomEvent(`onepiece:hud-${name}`,{detail}))}
@@ -230,7 +230,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         const badge=document.createElement("span");badge.className=`one-hud-riesgo ${nivelRiesgo[encargo.riesgo]?.[1]||"riesgo-bajo"}`;badge.textContent=nivelRiesgo[encargo.riesgo]?.[0]||"—";
         const nombre=document.createElement("strong");nombre.textContent=encargo.nombre;
         head.append(badge,nombre);
-        const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago ฿${encargo.pago}`;
+        const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago\u00A0฿${encargo.pago}`;
         info.append(head,texto);
         const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent=`Sugerir a ${c.name||"el avatar"}`;
         btn.addEventListener("click",()=>emit("tablon-suggest",{encargoId:encargo.id}));
