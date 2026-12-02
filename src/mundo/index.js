@@ -4,6 +4,7 @@
 import './util.js';
 import './datos_mundo.js';
 import './datos_textos.js';
+import './serial.js'; // serialización columnar de almas: el guardado pesa la mitad
 import './simulacion.js';
 import './abismo.js';
 import './mar_grande.js'; // el motor visual del mundo: agua viva, cruce canónico y esfera CSS

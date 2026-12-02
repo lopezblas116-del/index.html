@@ -44,7 +44,7 @@
   J.guardar = function (silencioso) {
     if (!J.sim) return;
     try {
-      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: J.sim.agents, crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null };
+      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: G.SERIAL.encodeAlmas(J.sim.agents), crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null };
       localStorage.setItem(CLAVE, JSON.stringify(datos));
       if (!silencioso) UI.toast('Partida guardada.');
     } catch (e) { UI.toast('No se pudo guardar (almacenamiento lleno)'); }
@@ -58,8 +58,8 @@
       const d = JSON.parse(raw);
       if (d.v !== 1 || !d.agents) return null;
       const sim = new Sim(d.seed);
-      // reemplaza el mundo generado por el guardado
-      sim.agents = d.agents; sim.crews = d.crews; sim.ships = d.ships; sim.storms = d.storms || [];
+      // reemplaza el mundo generado por el guardado (almas en formato columnar agV2)
+      sim.agents = G.SERIAL.decodeAlmas(d.agents); sim.crews = d.crews; sim.ships = d.ships; sim.storms = d.storms || [];
       sim.feed = d.feed || []; sim.archive = d.archive || []; sim.pop = d.pop || {};
       sim.charlasActivas = d.charlasActivas || []; sim.charlaMem = d.charlaMem || {};
       sim.frutasLibres = d.frutasLibres || []; sim.descubiertas = d.descubiertas || {};

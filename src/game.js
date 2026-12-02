@@ -225,7 +225,7 @@ export function addLog(character, message) {
   character.log.unshift({ time: new Date().toISOString(), message });
   character.log = character.log.slice(0, 80);
 }
-function gainExperience(character, amount) {
+export function gainExperience(character, amount) {
   character.experience += amount;
   let leveled = false;
   while (character.experience >= character.level * 100) {
@@ -716,12 +716,14 @@ export function coliseoFight(character, random = Math.random) {
     gainExperience(character, 30);
     for (const member of character.crew || []) member.loyalty = clamp((Number(member.loyalty) || 50) + 5, 0, 100);
     character.avatarActivity = "victory";
+    character.coliseo.lastResult = { day: hoy, won: true, texto: "Victoria · +฿" + formatNum(premio) + " y renombre en el puerto" };
     addLog(character, `¡${character.name} gana en la arena de ${character.location?.island || "el puerto"}! Premio: ฿${formatNum(premio)}. La taberna cantará esto toda la semana.`);
     return { ok: true, won: true, message: `¡Victoria en el coliseo! +฿${formatNum(premio)} y renombre en el puerto.` };
   }
   const daño = Math.max(1, 10 + rand(14));
   character.stats.health = Math.max(1, character.stats.health - daño);
   character.avatarActivity = "combat";
+  character.coliseo.lastResult = { day: hoy, won: false, texto: "Derrota · -" + daño + " HP" };
   addLog(character, `El gladiador rival noquea a ${character.name} en el segundo round (-${daño} HP). La entrada salió ฿15; la lección salió gratis.`);
   return { ok: true, won: false, message: `Derrota en la arena: -${daño} HP. El coliseo también enseña.` };
 }

@@ -447,7 +447,7 @@ export function renderGame(character) {
     const llegada = () => {
       const u = window.JUEGO?.sim?.user;
       const isla = (u && window.D?.ISLA?.[u.isl]) || (window.D?.ISLAS && window.D.ISLAS.find((x) => x.n === character.location?.island));
-      if (isla) window.MAPA.enfocarIsla(isla);
+      if (isla) window.MAPA.enfocarIsla(isla, { zMax: 1.9 }); // llegada cercana pero con dock visible (sin modo cine sorpresivo)
       else if (++intentos < 10) setTimeout(llegada, 400);
     };
     setTimeout(llegada, 500);

@@ -416,6 +416,7 @@ listen(document, "onepiece:hud-tablon-suggest", (event) => {
   const result = sugerirEncargo(character, encargo);
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
 });
 listen(document, "onepiece:hud-tributo-action", (event) => {
   // el desfile celestial: la cortesía o la leyenda, con las consecuencias incluidas
@@ -439,6 +440,7 @@ listen(document, "onepiece:hud-coliseo-fight", () => {
   const result = coliseoFight(character);
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
 });
 listen(document, "onepiece:hud-draft-will", () => {
   if (!character || character.status === "dead") return;

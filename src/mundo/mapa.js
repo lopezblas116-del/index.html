@@ -67,7 +67,7 @@
       const p = document.createElement('div');
       p.className = 'pista-globo';
       p.textContent = 'El mar es real: tocá una isla para ver su carta · acercate con el zoom al diorama · alejá para el globo de almas';
-      p.style.cssText = 'position:absolute;left:50%;bottom:106px;transform:translateX(-50%);max-width:92%;padding:8px 14px;background:rgba(10,18,34,0.82);border:1px solid rgba(244,193,26,0.5);border-radius:999px;color:#f4d97a;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .8s;z-index:5;opacity:.95';
+      p.style.cssText = 'position:absolute;left:50%;bottom:106px;transform:translateX(-50%);max-width:92%;padding:8px 14px;background:rgba(10,18,34,0.82);border:1px solid rgba(255,255,255,0.28);border-radius:999px;color:#e8ecf2;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .8s;z-index:5;opacity:.95';
       if (getComputedStyle(cv.parentElement).position === 'static') cv.parentElement.style.position = 'relative';
       cv.parentElement.appendChild(p);
       MAPA._pista = p;
@@ -284,10 +284,14 @@
   MAPA.centra = function (x, y) { cam.x = x; cam.y = y; };
   // Encuadre completo de una isla: calcula el zoom para que la isla DENTRO del
   // mapa entre entera en pantalla (con su playa, aldea y muelle).
-  MAPA.enfocarIsla = function (i) {
+  MAPA.enfocarIsla = function (i, opts) {
     if (!i || !ancho) return;
     MAPA._enfocada = i; // la isla encuadrada: el banner del modo inmersión la nombra
-    const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 2.6)), 1.35, 7);
+    // zMax opcional: el nacimiento aterriza CERCA pero bajo el umbral del cine (1.9),
+    // para que el recién llegado vea el diorama Y el dock; la inmersión total queda
+    // como decisión del jugador (lupa o pinza), no como sorpresa del arranque.
+    const zMax = (opts && opts.zMax) || 7;
+    const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 2.6)), 1.35, zMax);
     vuelo = null;
     estela = null;
     cam.x = envuelveX(i.x);

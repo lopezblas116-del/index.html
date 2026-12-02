@@ -87,3 +87,44 @@
    Piratas» (pendiente desde el 21-11).
 7. **Dev-only**: el cliente HMR de Vite reintenta en bucle («connecting…») durante el
    desarrollo; no afecta producción.
+
+## Estado al 2026-12-02 (2ª pasada) — backlog ejecutado + lógica RPG + errores invisibles
+
+### Backlog del 02-12: ejecutado
+
+1. **Guardado estructural (agV2)**: serialización columnar de almas (`src/mundo/serial.js`,
+   con red de seguridad para campos futuros) + poda de colas (opinión top-12, momentos 10,
+   cofre 8). Roundtrip verificado con 7 tests; el mundo revive íntegro desde el nuevo
+   formato; los mundos viejos migran sin tocar nada.
+2. **Primer contacto**: el nacimiento aterriza con `zMax: 1.9` — cerca del diorama pero
+   bajo el umbral del cine, con el dock siempre visible.
+3. **La carta repinta**: evento `onepiece:hud-island-repaint` (coliseo y tablón lo emiten)
+   y el resultado del coliseo del día queda escrito en la carta (victoria/derrota).
+4. **Pacing**: modelo económico en Python — chalupa a los ~4 días de juego activo (sano);
+   el drenaje real era el robo (฿100-1500 podía borrar el bolsillo novato): al capitán del
+   jugador se le roba ahora un porcentaje acotado (≥฿40, ≤฿250).
+5. **Encuentros de mar RPG**: escala por región (Blues 1× / Grand Line 1.5× / Calm Belt
+   1.8× / Nuevo Mundo 2.2×), botín y paga por tipo de enemigo, **XP por victoria** (antes
+   el mar no enseñaba nada) y toast de subida de nivel.
+6. **Identidad**: título de página, portada del wizard y pie → «Un Millón de Piratas».
+
+### Lógica RPG auditada (números verificados con código)
+
+- Curva XP `nivel×100` (+5 HP/nivel): nivel 2 al día ~2 de juego activo, cadencia sana.
+- EV por acción (nivel 1): jornada ฿90 · encargo r1 ≈ ฿51 + 8 XP · encargo r2 ≈ ฿91 + 18 XP
+  · coliseo ≈ +฿35 + 30 XP · viaje comercial lleno (chalupa) ≈ ฿840.
+- Combate: hit ≈ str+0-5 vs HP (20+3·nivel)·escala — 2-4 turnos en toda región, sin
+  apagarse a nivel alto.
+
+### Errores invisibles de interfaz (no se veían a simple vista)
+
+- **Foco**: el diálogo principal ahora recibe foco al abrirse y lo devuelve al cerrarse
+  (navegación por teclado/lector sin perder el hilo).
+- **Escape** cierra también la carta de isla; la carta es `role="dialog"` accesible.
+- **Dock con aria-label** limpio en los 5 destinos (el badge «9+» ya no contamina la lectura).
+- **`sim.byId` era O(n) lineal** sobre 325 almas, cientos de veces por tick → índice Map
+  con invalidación (`_idxAlmas`).
+- **Oro residual en la fuente**: pista del globo (inline), `.one-hud-branch`, marco del pie
+  del wizard — neutralizados (los CTA heroicos del wizard conservan su oro).
+- Live check: 0 IDs duplicados, 0 overflow horizontal a 375px, 0 errores de consola.
+- Calidad: **221 tests en verde** (+7 del serializador), build OK.

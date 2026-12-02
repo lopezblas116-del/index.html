@@ -4,6 +4,7 @@ import { cargoCapacity, raceTreatmentAtPort } from "./race_system.js";
 import { politicalTradeAdjustment, pickWeightedEnemy } from "./lore_engine.js";
 import { awardBerries } from "./gm_engine.js";
 import { assessPortTax, isPortBlockaded } from "./geopolitics.js";
+import { gainExperience } from "./game.js";
 
 const GOODS = {
   wood: { label: "Madera", price: 20, kind: "items" },
@@ -78,6 +79,25 @@ export function trade(character, id, action, localWorld) {
   return { ok: true, message: `Vendiste ${good.label} por ฿${earned}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
 }
 
+// ── ESCALADO RPG DE MAR: el mar crece contigo y por dónde navegas ──
+// Los Blues son aguas de aprendizaje; la Grand Line aprieta; el Nuevo Mundo castiga.
+const ESCALA_REGION = (region) => {
+  const r = String(region || "");
+  if (r.includes("Nuevo Mundo")) return 2.2;
+  if (r.includes("Calm Belt")) return 1.8;
+  if (r.includes("Grand Line")) return 1.5;
+  return 1;
+};
+// botín distinto por enemigo: la Marina carga agua y armas; los piratas, ron y madera;
+// el monstruo deja restos que sirven. Todo son bienes existentes del mercado.
+const BOTIN_POR_ENEMIGO = {
+  "Marina": ["Agua", "Madera", "Arma de puerto"],
+  "Barco Pirata": ["Rum", "Madera", "Arma de puerto"],
+  "Monstruo Marino": ["Madera", "Agua", "Rum"]
+};
+const PAGA_POR_ENEMIGO = { "Marina": 1.3, "Barco Pirata": 1.15, "Monstruo Marino": 1.25 };
+const XP_POR_ENEMIGO = { "Marina": 22, "Barco Pirata": 18, "Monstruo Marino": 30 };
+
 export function seaEncounter(character, random = Math.random) {
   ensureBlockOneData(character);
   if (character.status === "dead" || random() >= 0.18) return null;
@@ -90,9 +110,10 @@ export function seaEncounter(character, random = Math.random) {
     log(character, `[COMBATE] ${character.name} huye de ${enemy}: salud crítica y prudencia.`);
     return { enemy, fled: true };
   }
-  let enemyHealth = 20 + character.level * 3;
+  const escala = ESCALA_REGION(character.location?.region || character.originSea);
+  let enemyHealth = Math.round((20 + character.level * 3) * escala);
   let turn = 0;
-  log(character, `[COMBATE] Encuentro en alta mar: ${enemy}. ${bold ? "Ataque total." : "Maniobras defensivas."}`);
+  log(character, `[COMBATE] Encuentro en alta mar (${character.location?.region || "aguas conocidas"}): ${enemy}. ${bold ? "Ataque total." : "Maniobras defensivas."}`);
   while (enemyHealth > 0 && character.stats.health > 0 && turn < 8) {
     if (cautious && character.stats.health < character.stats.maxHealth * 0.3) {
       log(character, `[COMBATE] ${character.name} huye de ${enemy}: salud crítica y prudencia.`);
@@ -103,7 +124,7 @@ export function seaEncounter(character, random = Math.random) {
     enemyHealth = Math.max(0, enemyHealth - hit);
     let damage = 0;
     if (enemyHealth > 0) {
-      damage = Math.max(1, 4 + Math.floor(random() * 7) + (bold ? 3 : 0) - Math.floor(character.stats.agility / 5));
+      damage = Math.max(1, 4 + Math.floor(random() * 7) + (bold ? 3 : 0) + Math.max(0, Math.floor(escala) - 1) - Math.floor(character.stats.agility / 5));
       character.stats.health = Math.max(0, character.stats.health - damage);
     }
     log(character, `[COMBATE] Turno ${turn}: ${enemy} recibe ${hit}; ${character.name} pierde ${damage} HP.`);
@@ -129,18 +150,26 @@ export function seaEncounter(character, random = Math.random) {
     log(character, `[COMBATE] ${enemy} se retira tras ${turn} turnos.`);
     return { enemy, fled: true };
   }
-  const booty = ["Madera", "Ron", "Arma de puerto"][Math.floor(random() * 3)];
+  const tabla = BOTIN_POR_ENEMIGO[enemy] || ["Madera", "Ron", "Arma de puerto"];
+  const booty = tabla[Math.floor(random() * tabla.length)];
   if (booty === "Arma de puerto") character.inventory.equipment.push(booty);
+  else if (booty === "Agua") character.inventory.water = (Number(character.inventory.water) || 0) + 1;
   else character.inventory.items.push(booty);
-  const berries = awardBerries(character, 40);
+  const paga = Math.max(15, Math.round(40 * escala * (PAGA_POR_ENEMIGO[enemy] || 1) * (1 + (Number(character.level) || 1) * 0.08)));
+  const berries = awardBerries(character, paga);
+  // EL COMBATE ENSEÑA: cada victoria da XP (escalada por enemigo y por mar) —
+  // antes solo la arena daba experiencia y el mar era un esfuerzo sin recompensa de nivel.
+  const xp = Math.round((XP_POR_ENEMIGO[enemy] || 18) * escala);
+  const subio = gainExperience(character, xp);
   const before = character.bounty;
   if (character.faction === "Pirata") character.bounty = Math.max(0, before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500));
-  log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}.`);
+  log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}. +${xp} XP${subio ? " · ¡subes de nivel!" : ""}`);
+  if (subio) globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: `¡${character.name} alcanza el nivel ${character.level}! El mar forja a los suyos.` } }));
   if (character.bounty !== before) {
     const text = `SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`;
     character.world.news.unshift({ type: "bounty", text, day: character.world.day, location: character.location?.atSea ? undefined : character.location?.island, coordinates: character.location?.atSea ? character.mapPosition : undefined });
     character.world.news = character.world.news.slice(0, 60);
     log(character, text);
   }
-  return { enemy, won: true, booty };
+  return { enemy, won: true, booty, xp };
 }

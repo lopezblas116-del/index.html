@@ -190,7 +190,20 @@ import { rollLineageRace } from '../races.js';
     a.pos = { x: this.rng.rango(-0.6, 0.6), y: this.rng.rango(-0.6, 0.6) };
     this.pushPop(a);
   };
-  Sim.prototype.byId = function (id) { return this.agents.find(a => a.id === id); };
+  // ÍNDICE DE ALMAS: byId se consulta cientos de veces por tick (popOf, charlas,
+  // rumores, crews) y la búsqueda lineal sobre 325 almas era O(n) cada vez.
+  // Mapa con invalidación al entrar almas nuevas (herederos, células).
+  Sim.prototype.byId = function (id) {
+    if (!this._idxAlmas) {
+      this._idxAlmas = new Map();
+      for (const a of this.agents) this._idxAlmas.set(a.id, a);
+    }
+    const v = this._idxAlmas.get(id);
+    if (v !== undefined) return v;
+    const a = this.agents.find(x => x.id === id);
+    if (a) this._idxAlmas.set(id, a);
+    return a;
+  };
   Sim.prototype.crewOf = function (a) { return a.crew >= 0 ? this.crews[a.crew] : null; };
   Sim.prototype.nm = function (a) { return a.epi ? a.name + ' «' + a.epi + '»' : a.name; };
   Sim.prototype.isl = function (a) { return D.ISLA[a.isl]; };
@@ -635,7 +648,7 @@ import { rollLineageRace } from '../races.js';
       for (let m = 0; m < 3; m++) {
         const a = this.mkAgent({ fac: 'rev', birthIsl: home.id, isl: home.id, level: this.rng.int(6, 16) });
         a.crew = crew.id; crew.mem.push(a.id); if (!crew.cap) crew.cap = a.id;
-        this.agents.push(a); this.pushPop(a);
+        this.agents.push(a); this.pushPop(a); this._idxAlmas = null; // el índice respira con el mundo
       }
     }
   };
@@ -795,7 +808,12 @@ import { rollLineageRace } from '../races.js';
         this.ev('robo_pilla', { a: this.nm(a), b: this.nm(v), isla: this.isl(a).n, esJugador: a.user || v.user }, { ids: [a.id, v.id] });
         this.pelea(v, a, 'robo');
       } else {
-        const cuantia = Math.min(v.berries, this.rng.int(100, 1500));
+        // CALIBRACIÓN RPG: entre NPCs el robo es mundo vivo (฿100-1500), pero al
+        // capitán del jugador se le roba un porcentaje acotado — el peligro muerde
+        // sin borrar nunca el progreso entero del bolsillo.
+        const cuantia = v.user
+          ? Math.min(v.berries, Math.max(40, Math.round(Math.min(v.berries * 0.25, this.rng.int(80, 250)))))
+          : Math.min(v.berries, this.rng.int(100, 1500));
         v.berries -= cuantia; a.berries += cuantia;
         this.ev('robo', { a: this.nm(a), isla: this.isl(a).n, esJugador: a.user }, { ids: [a.id] });
         this.addInf(a, a.fac === 'pir' || a.fac === 'caz' ? 2e6 : 4e6);

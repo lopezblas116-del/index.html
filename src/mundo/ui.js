@@ -592,7 +592,10 @@ import { svgIcon } from '../ui/icons.js';
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
     const hoy = Number(car?.world?.day) || 0;
     const peleoHoy = car?.coliseo?.fightDay === hoy;
+    const res = car?.coliseo?.lastResult;
+    const resHoy = res && res.day === hoy ? res : null;
     cuerpo.innerHTML = '<p class="mil-rumor">El coliseo abre al alba: ฿15 la entrada. Los rasgos de tu avatar deciden el temple en la arena — la multitud lo recuerda si gana con estilo.</p>' +
+      (resHoy ? '<p class="mil-encuentro ' + (resHoy.won ? 'mil-victoria' : 'mil-derrota') + '">Función de hoy: ' + esc(resHoy.texto) + '</p>' : '') +
       '<p class="mil-muted">Récord de hoy: ' + (peleoHoy ? 'ya peleó hoy — la arena da una función por día.' : 'aún no bajó hoy.') + '</p>';
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -1097,4 +1100,14 @@ import { svgIcon } from '../ui/icons.js';
     });
     fila(caja, 'El Panel GM y los Ajustes del Sistema raíz siguen en el engranaje de la cabecera.');
   };
+
+  // REPINTADO POR ACCIÓN: el coliseo y el tablón avisan cuando cambia el mundo;
+  // la carta abierta refleja el resultado al instante, sin esperar el tick.
+  document.addEventListener('onepiece:hud-island-repaint', () => {
+    if (islaAbierta && !$('pop-isla').classList.contains('oculto')) UI.pintaPopDinamico(islaAbierta);
+  });
+  // ESCAPE cierra la carta de isla (igual que cierra el diálogo principal)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('pop-isla').classList.contains('oculto')) UI.abrirIsla(null);
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

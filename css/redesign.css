@@ -169,6 +169,9 @@ body.game-active #mil-almas-ui .mil-panel {
 body.game-active #mil-almas-ui .mil-panel::before, body.game-active #mil-almas-ui .mil-panel::after { content: none !important; }
 body.game-active #mil-almas-ui .mil-encuentro { background: var(--r-panel-2); border: 1px solid var(--r-borde); }
 body.game-active #mil-almas-ui .mil-encuentro b { color: var(--r-texto); }
+/* resultado del día en la carta de isla: victoria/derrota con tono semántico */
+body.game-active #mil-almas-ui .mil-victoria { border-left: 3px solid #5fbf77; color: #a8d9b4; }
+body.game-active #mil-almas-ui .mil-derrota { border-left: 3px solid #d96c6c; color: #dcb5b5; }
 body.game-active #mil-almas-ui .mil-encuentro button, body.game-active #mil-almas-ui .mil-recluta-btns .ab-btn {
   background: var(--r-oro); color: var(--r-oro-tinta); border: 0;
   font-weight: 700; box-shadow: 0 4px 14px rgba(245, 197, 66, .2);
@@ -184,6 +187,11 @@ body.game-active .one-hud-toast {
 }
 body.game-active .one-hud-toast.is-wanted { border-color: rgba(245, 197, 66, .5); }
 body.game-active .one-hud-toast.is-bell { border-color: var(--r-borde-fuerte); }
+/* la rama autónoma (decisiones del avatar) es cromo, no oro: marco neutro, texto marfil */
+body.game-active .one-hud-branch { border-color: rgba(255, 255, 255, .18); background: rgba(13, 22, 40, .97); color: var(--r-texto); }
+body.game-active .one-hud-branch h3, body.game-active .one-hud-branch b { color: var(--r-texto); }
+/* el marco del pie del wizard es cromo; los botones CTA conservan su oro heroico */
+.wizard-actions { border-color: rgba(255, 255, 255, .14); }
 
 /* ── 6b · (FAB eliminado en el reorden v3: los sistemas viven SOLO en el dock
    y el hub del Mundo) la esquina superior izquierda vuelve a ser del chip ── */
