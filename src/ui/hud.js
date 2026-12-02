@@ -28,7 +28,7 @@ const STYLE = `
 .one-hud-brand{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 58px);left:50%;transform:translateX(-50%);display:flex;align-items:center;width:min(920px,calc(100% - 24px));padding:8px 14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(18,29,54,.92);box-shadow:0 8px 24px #0007;backdrop-filter:blur(8px);pointer-events:auto}
 .one-hud-brand-copy{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,2vw,18px);min-width:0;width:100%}
 .one-hud-brand span{display:inline-block;overflow-wrap:anywhere;font-size:12px;white-space:nowrap}.one-hud-clock{color:#c9d2e3;font-weight:600;font-family:'Manrope',system-ui,sans-serif}.one-hud-count{color:var(--color-gold);font-weight:800}.one-hud-captain{color:#f4b41a;font-weight:700;padding:2px 11px;border:1px solid rgba(244,180,26,.35);border-radius:999px;background:rgba(244,180,26,.08)}
-.one-hud-settings{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 104px);right:max(16px,env(safe-area-inset-right));width:46px;height:46px;min-width:46px!important;min-height:46px!important;border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--color-gold);background:rgba(18,29,54,.92);font-size:19px;box-shadow:0 4px 14px #0006;pointer-events:auto}
+
 .one-hud-round{display:grid;place-items:center;min-width:48px;min-height:48px;width:48px;height:48px;padding:0;border:1px solid var(--color-gold);border-radius:12px;color:var(--color-gold);background:var(--color-panel);font-size:23px;box-shadow:0 8px 22px #0006}
 .one-hud-nav{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 24px));display:flex;justify-content:space-around;align-items:stretch;min-height:60px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(18,29,54,.94);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.6);pointer-events:auto;font-size:12px}
 .one-hud-nav button{position:relative;display:grid;place-items:center;align-content:center;flex:1 1 0;min-width:48px;min-height:44px;gap:2px;padding:3px 6px;border:0;border-radius:10px;color:#c3cddc;background:transparent;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.05;white-space:normal;transition:background .15s,color .15s}.one-hud-nav button span{max-width:100%;overflow-wrap:anywhere}.one-hud-nav button span:first-child{color:#d9b560;font-size:17px}
@@ -43,12 +43,12 @@ const STYLE = `
 .one-hud-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#f4b41a;font:700 18px/1.3 system-ui,sans-serif}.one-hud-close{width:38px;height:38px;flex:0 0 auto;border:1px solid #f4b41a;border-radius:50%;color:#f4b41a;background:#0b1329;font:20px system-ui,sans-serif}
 .one-hud-list{display:grid;gap:8px;margin:10px 0;padding-left:22px}.one-hud-list li{padding:9px;border-left:2px solid #f4b41a;background:#ffffff09;line-height:1.2}.one-hud-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.one-hud-stats div{padding:9px;border:1px solid #ffffff20;border-radius:7px}.one-hud-stats strong{display:block;color:#f4b41a}.one-hud-form{display:grid;gap:8px;margin-top:12px}.one-hud-form textarea{min-height:74px;padding:9px;color:#fff;border:1px solid #f4b41a;border-radius:7px;background:#0b1329;font:15px/1.5 'Manrope',system-ui,sans-serif}.one-hud-form button,.one-hud-action{padding:8px 12px;border:1px solid #f4b41a;border-radius:7px;color:#111;background:#f4b41a;font-weight:700}.one-hud-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.one-hud-slot{min-height:78px;padding:9px;border:1px solid #f4b41a66;border-radius:8px;background:#0b1329;text-align:center}.one-hud-slot strong{display:block;color:#f4b41a}.one-hud-contracts{display:grid;gap:10px}.one-hud-contract{padding:12px;border:1px solid #f4b41a55;border-radius:9px;background:#0b1329}.one-hud-contract h3{margin:0 0 6px;color:#f4b41a;font:700 .95rem/1.4 'Anton',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}.one-hud-contract-actions{display:flex;gap:8px;margin-top:9px}.one-hud-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.one-hud-tabs button{flex:1 1 125px;min-height:48px;padding:7px 9px;border:1px solid #f4b41a66;border-radius:7px;color:#fff;background:#0b1329}.one-hud-tabs button[aria-selected="true"]{color:#111;background:#f4b41a}.one-hud-tab-panel[hidden]{display:none}
 .one-hud-glyphs{overflow-wrap:anywhere;color:#f4d58c;letter-spacing:.14em;font:18px/1.5 monospace}
-@media(max-width:600px){.one-hud-brand{top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:calc(100% - 16px);padding:7px 10px}.one-hud-brand-copy{gap:6px}.one-hud-brand span{font-size:11px}.one-hud-settings{top:calc(max(8px,env(safe-area-inset-top)) + 158px);right:10px;width:42px;height:42px}.one-hud-controls{right:10px;bottom:calc(96px + env(safe-area-inset-bottom))}.one-hud-nav{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));min-height:56px}.one-hud-nav button{font-size:11.5px}.one-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.one-hud-brand{top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:calc(100% - 16px);padding:7px 10px}.one-hud-brand-copy{gap:6px}.one-hud-brand span{font-size:11px}.one-hud-controls{right:10px;bottom:calc(96px + env(safe-area-inset-bottom))}.one-hud-nav{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));min-height:56px}.one-hud-nav button{font-size:11.5px}.one-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 `;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tripulación y barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Rumbo / Isla"],tavern:["chat","Puerto · ronda, reclutas y mercado"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion"};
-let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="atlas";let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
+let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="vivo";let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
 function emit(name,detail={}){document.dispatchEvent(new CustomEvent(`onepiece:hud-${name}`,{detail}))}
 function closePanel(fromHistory=false){if(!currentPanel)return;const id=modalHistoryId;modalHistoryId=null;currentPanel=null;selectedItem=null;selectedPsych=null;confirmingReset=false;gmAuthorized=false;panelSig="";const overlay=root?.querySelector(".one-hud-backdrop");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");overlay.removeAttribute("id");root.querySelectorAll("[data-hud-panel]").forEach(button=>button.setAttribute("aria-expanded","false"));root.querySelector(".one-hud-nav [data-hud-map]")?.setAttribute("aria-current","page");document.dispatchEvent(new CustomEvent("onepiece:modal-visibility",{detail:{open:false}}));if(!fromHistory&&id&&history.state?.onepieceModal===id)history.back()}
 // VISTA MUNDIAL: el estado del mundo compartido, soberanía y clima — viva
@@ -421,22 +421,28 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // viven aquí, con el mismo diseño, la misma cabecera y el mismo cierre que todo.
     // Y lo secundario (bitácora, enciclopedia, nexo) vive AQUÍ: el dock solo lleva
     // lo esencial del loop de juego.
+    // EL HUB DEL MUNDO: todo lo externo al avatar vive acá, una sola vez, con
+    // pestañas que responden a preguntas reales: ¿qué pasa? (Vivo) ¿dónde estoy?
+    // (Atlas) ¿quién manda? (Soberanía) ¿qué sé? (Saber). Nada vive dos veces.
+    const fila=(destino,ico,titulo,texto,codexTab)=>{const row=document.createElement("button");row.type="button";row.className="one-hud-setting-link one-hud-mundo-fila";
+      const ic=document.createElement("span");ic.className="meta-ico";ic.innerHTML=svgIcon(ico);
+      const tx=document.createElement("span");const tb=document.createElement("b");tb.textContent=titulo;const ts=document.createElement("small");ts.textContent=texto;tx.append(tb,ts);
+      const chev=document.createElement("span");chev.className="one-hud-chev";chev.textContent="›";
+      row.append(ic,tx,chev);row.addEventListener("click",()=>{if(codexTab)globalThis.__codexTab=codexTab;openPanel(destino)});return row};
+    const intro=t=>{const p=document.createElement("p");p.className="one-hud-muted";p.textContent=t;return p};
     const secciones=[
+      {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa ahora: avisos, encargos y las voces del mar."));
+        p.append(fila("news","news","Bitácora del Mar","Lo que pasó mientras no mirabas: eventos e historia."));
+        p.append(fila("boards","boards","Tablón de encargos","El puerto paga por hacer: contratos y trabajo."));
+        p.append(fila("chat","chat","Chat Global","La plaza de los capitanes: todos hablan."));
+        p.append(fila("whispers","radio","Nexo de Conciencia","Susurros a tu avatar y su reflejo interior."))}},
       {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
-      {key:"descubre",label:"Descubre",render:p=>{
-        const intro=document.createElement("p");intro.className="one-hud-muted";intro.textContent="El resto del mundo vive acá, ordenado: nada de esto necesita un botón en la barra de abajo.";p.append(intro);
-        for(const [destino,ico,titulo,texto] of [["news","news","Bitácora del Mar","Lo que pasó mientras no mirabas: avisos, eventos e historia."],["codex","codex","Enciclopedia del Mar","Cómo se juega, mares, razas y secretos."],["whispers","radio","Nexo de Conciencia","Susurros a tu avatar y su reflejo interior."]]){
-          const fila=document.createElement("button");fila.type="button";fila.className="one-hud-setting-link one-hud-mundo-fila";fila.dataset.abrePanel=destino;
-          const ic=document.createElement("span");ic.className="meta-ico";ic.innerHTML=svgIcon(ico);
-          const tx=document.createElement("span");const tb=document.createElement("b");tb.textContent=titulo;const ts=document.createElement("small");ts.textContent=texto;tx.append(tb,ts);
-          const chev=document.createElement("span");chev.className="one-hud-chev";chev.textContent="›";
-          fila.append(ic,tx,chev);fila.addEventListener("click",()=>openPanel(destino));p.append(fila)
-        }
-      }},
-      {key:"world",label:"Vista Mundial",render:p=>{renderVistaMundial(p,c)}},
-      {key:"sistema",label:"Sistema del mundo",render:p=>{if(window.UI?.pintaAjustesEn)window.UI.pintaAjustesEn(p);else p.append("Sistema no disponible")}}
+      {key:"world",label:"Soberanía",render:p=>{renderVistaMundial(p,c)}},
+      {key:"saber",label:"Saber del Mar",render:p=>{p.append(intro("El conocimiento que la mar ha dado: cómo se juega y qué hay."));
+        p.append(fila("codex","codex","Enciclopedia del Mar","Mares, razas, frutos, secretos y leyendas."));
+        p.append(fila("codex","help","Cómo se juega","La guía del viaje: reglas, ronda y rumbo.","guia"))}}
     ];
-    renderTabs(content,secciones,selectedMundoTab||"atlas",key=>{selectedMundoTab=key});
+    renderTabs(content,secciones,selectedMundoTab||"vivo",key=>{selectedMundoTab=key});
   }
   else if(panel==="codex"){renderCodex(content,c,(p)=>openPanel(p))}
   else if(panel==="boards"){renderContratos(content,c,traits)}
@@ -549,12 +555,13 @@ export function initHud(){
   const style=document.createElement("style");style.textContent=STYLE;document.head.append(style);
   root=document.createElement("div");root.id="one-hud";
   root.style.setProperty("--color-ocean",PALETTE.ocean);root.style.setProperty("--color-panel",PALETTE.panel);root.style.setProperty("--color-gold",PALETTE.gold);
-  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-fab"><button class="one-hud-fab-btn" type="button" aria-label="Menú de sistemas" aria-expanded="false">${svgIcon("more")}</button><nav class="one-hud-fab-menu" hidden aria-label="Sistemas secundarios">${[["codex","codex","Enciclopedia del Mar"],["codex","help","Cómo se juega"],["news","news","Bitácora del Mar"],["whispers","radio","Nexo de Conciencia"],["chat","chat","Chat Global"],["boards","boards","Tablón de Puerto"],["more","gear","Ajustes del Sistema"]].map(([panel,icon,label])=>`<button type="button" data-hud-panel="${panel}"${panel==="codex"&&icon==="help"?' data-codex-tab="guia"':""}>${svgIcon(icon)}<span>${label}</span></button>`).join("")}</nav></div><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
+  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
   root.querySelector("#bottom-nav").innerHTML=[
-    ["Mapa","globe","map"],
-    ["Tripulación","chest","chest"],
-    ["Territorios","shield","mundo"],
-    ["Perfil","captain","profile"]
+    ["Mar","globe","map"],
+    ["Yo","captain","profile"],
+    ["Barco","chest","chest"],
+    ["Mundo","shield","mundo"],
+    ["Sistema","gear","more"]
   ].map(([label,icon,panel])=>panel==="map"
     ? `<button type="button" data-hud-map aria-current="page" title="Volver al mapa"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
     : `<button type="button" data-hud-panel="${panel}" aria-expanded="false" title="${(ACTIONS[panel]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
@@ -564,13 +571,6 @@ export function initHud(){
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
   root.querySelector("[data-hud-map]").addEventListener("click",()=>{closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
-  // el FAB de la esquina: todos los sistemas secundarios viven ahí, no en el HUD
-  const fabBtn=root.querySelector(".one-hud-fab-btn"),fabMenu=root.querySelector(".one-hud-fab-menu");
-  if(fabBtn&&fabMenu){
-    fabBtn.addEventListener("click",event=>{event.stopPropagation();const abrir=fabMenu.hidden;fabMenu.hidden=!abrir;fabBtn.setAttribute("aria-expanded",String(abrir))});
-    fabMenu.addEventListener("click",()=>{fabMenu.hidden=true;fabBtn.setAttribute("aria-expanded","false")});
-    document.addEventListener("click",event=>{if(!fabMenu.hidden&&!fabMenu.contains(event.target)&&!fabBtn.contains(event.target)){fabMenu.hidden=true;fabBtn.setAttribute("aria-expanded","false")}});
-  }
   // el hint del mundo: un click te lleva a donde está pasando la cosa
   const hint=root.querySelector("#hud-hint");
   if(hint)hint.addEventListener("click",()=>{globalThis.__codexTab=null;openPanel("mundo")});
