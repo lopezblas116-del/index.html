@@ -64,7 +64,7 @@ body.game-active #hud-header .one-hud-settings {
 }
 body.game-active #hud-header .one-hud-settings:hover { background: var(--r-panel-2); color: var(--r-texto); border-color: var(--r-borde); }
 
-/* ── 2 · NAV INFERIOR: 5 secciones maestras, pulgar primero ── */
+/* ── 2 · NAV INFERIOR: cuatro destinos primarios, pulgar primero ── */
 body.game-active .one-hud-nav {
   min-height: 62px; padding: 7px;
   background: var(--r-panel);
@@ -83,8 +83,10 @@ body.game-active .one-hud-nav button {
 body.game-active .one-hud-nav button span:first-child { color: inherit; font-size: 18px; }
 body.game-active .one-hud-nav button:hover { background: var(--r-panel-2); color: var(--r-texto); }
 /* pestaña activa: píldora blanca llena — madura, sin dorado */
-body.game-active .one-hud-nav button[aria-expanded="true"] { background: var(--r-texto); color: #0a0f1a; }
-body.game-active .one-hud-nav button[aria-expanded="true"] span:first-child { color: inherit; }
+body.game-active .one-hud-nav button[aria-expanded="true"],
+body.game-active .one-hud-nav button[aria-current="page"] { background: var(--r-texto); color: #0a0f1a; }
+body.game-active .one-hud-nav button[aria-expanded="true"] span:first-child,
+body.game-active .one-hud-nav button[aria-current="page"] span:first-child { color: inherit; }
 
 /* ── 3 · MODALES: escritorio centrado; móvil BOTTOM SHEET deslizable ── */
 body.game-active .one-hud-backdrop { background: rgba(2, 5, 11, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity .22s ease, visibility .22s ease; }

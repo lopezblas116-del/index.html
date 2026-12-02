@@ -31,35 +31,32 @@
   const enCalma = (y) => (y >= D.CB_T && y <= D.GL_Y0) || (y >= D.GL_Y1 && y <= D.CB_B);
   const enNuevoMundo = (x) => x < CRUCE_X - 60; // mitad oeste de la Gran Ruta
 
-  // ═══ 1. AGUA VIVA: olas deterministas por fila, blancocapas, brillo de sol ═══
-  // Cada dash es una función pura de (fila, índice, t): el mar corre sin
-  // asignar objetos, se recorta a la vista y respeta las Franjas de Calma
-  // (allí el agua es vidrio: ni una cresta, ni una corriente).
+  // ═══ 1. AGUA VIVA: reflejos dispersos, espuma y brillo de sol ═══
+  // Cada marca depende de una celda bidimensional con jitter determinista;
+  // el movimiento es continuo y las Franjas de Calma siguen siendo vidrio.
   MAR.preIslas = function (ctx, cam, ancho, alto, t) {
     const z = cam.z;
     const vx0 = cam.x - ancho / (2 * z) - 40, vx1 = cam.x + ancho / (2 * z) + 40;
     const vy0 = Math.max(0, cam.y - alto / (2 * z) - 40), vy1 = Math.min(D.H, cam.y + alto / (2 * z) + 40);
-    const pasoFila = 30;
-    const fila0 = Math.floor(vy0 / pasoFila), fila1 = Math.ceil(vy1 / pasoFila);
+    const celdaX = 88, celdaY = 76;
+    const columna0 = Math.floor(vx0 / celdaX), columna1 = Math.ceil(vx1 / celdaX);
+    const fila0 = Math.floor(vy0 / celdaY), fila1 = Math.ceil(vy1 / celdaY);
     ctx.save();
     ctx.lineCap = 'round';
     for (let fila = fila0; fila <= fila1; fila++) {
-      const y = fila * pasoFila + 8 + ruido(fila * 13.7) * 10;
-      if (enCalma(y)) continue; // la Calma no tiene olas: agua estancada
-      const profundo = y < D.GL_Y0 - 60 || y > D.GL_Y1 + 60;
-      const caos = y >= D.GL_Y0 && y <= D.GL_Y1; // la Gran Ruta corre más viva
-      const velocidad = caos ? (enNuevoMundo(vx0 + (vx1 - vx0) / 2) ? 46 : 30) : 18;
-      const pasoDash = 62 + ruido(fila * 7.3) * 22;
-      const k0 = Math.floor(vx0 / pasoDash), k1 = Math.ceil(vx1 / pasoDash);
-      for (let k = k0; k <= k1; k++) {
-        const h = ruido(fila * 91.3 + k * 17.7);
-        if (h < 0.3) continue; // huecos: el mar respira
-        const fase = ((t / (9000 / velocidad)) + h * 9.7) % 1;
-        const x = k * pasoDash + fase * pasoDash + (ruido(k * 3.1 + fila) - 0.5) * 26;
-        if (x < vx0 - 14 || x > vx1 + 14) continue;
+      for (let columna = columna0; columna <= columna1; columna++) {
+        const semilla = fila * 157.3 + columna * 269.9;
+        const h = ruido(semilla);
+        if (h < 0.22) continue;
+        const x = columna * celdaX + ruido(semilla + 1.7) * celdaX + Math.sin(t / 2400 + h * TAU) * 5;
+        const y = fila * celdaY + ruido(semilla + 3.1) * celdaY + Math.cos(t / 3100 + h * TAU) * 2.5;
+        if (x < vx0 - 20 || x > vx1 + 20 || enCalma(y)) continue;
+        const profundo = y < D.GL_Y0 - 60 || y > D.GL_Y1 + 60;
+        const caos = y >= D.GL_Y0 && y <= D.GL_Y1;
+        const nuevoMundo = enNuevoMundo(x);
         const vv = 0.5 + 0.5 * Math.sin(t / 1400 + h * TAU);
         const len = 6 + h * (caos ? 16 : 10) + vv * 4;
-        const curva = (ruido(k * 5.9 + fila * 2) - 0.5) * 3;
+        const curva = (ruido(semilla + 5.9) - 0.5) * 5;
         const alpha = (profundo ? 0.10 : 0.16) * (0.45 + 0.55 * vv) * (caos ? 1.25 : 1);
         ctx.strokeStyle = 'rgba(214,236,252,' + alpha.toFixed(3) + ')';
         ctx.lineWidth = caos && h > 0.78 ? 1.9 : 1.3;
@@ -67,8 +64,8 @@
         ctx.moveTo(x, y);
         ctx.quadraticCurveTo(x + len / 2, y + curva, x + len, y);
         ctx.stroke();
-        // blancocapas del Nuevo Mundo: espuma que revienta en las aguas caóticas
-        if (caos && enNuevoMundo(x) && h > 0.82) {
+        // Espuma ocasional en las aguas más agitadas del Nuevo Mundo.
+        if (caos && nuevoMundo && h > 0.82) {
           ctx.fillStyle = 'rgba(240,250,255,' + (0.28 * vv).toFixed(3) + ')';
           ctx.beginPath();
           ctx.ellipse(x + len * 0.4, y - 1.4, 3.4, 1.3, 0, 0, TAU);

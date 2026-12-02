@@ -1803,29 +1803,31 @@
       c.fillStyle = 'rgba(255,255,255,0.018)';
       c.fillRect(px, py, 1.4, 1.4);
     }
-    c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1.5;
-    c.fillStyle = 'rgba(255,255,255,0.12)';
-    for (let y = 24; y < D.H; y += 40) {
-      if ((y >= D.CB_T && y <= D.GL_Y0) || (y >= D.GL_Y1 && y <= D.CB_B)) continue; // las Franjas de Calma no tienen olas: agua estancada
-      const dent = 1 + (Math.floor(y / 40) % 2); // filas alternadas: densidad variable
-      for (let x = 18; x < D.W; x += 74 * dent) {
-        const n = ruido(x * 0.013 + y * 0.031), n2 = ruido(x * 0.007 + y * 0.017);
-        if (n < 0.22) continue; // huecos: el mar respira
-        const len = 5 + n2 * 11, yy = y + (ruido(x * 0.05 + y) - 0.5) * 12;
-        const xx = x + n2 * 26;
-        c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx + len, yy + (ruido(xx + y) - 0.5) * 2); c.stroke();
-        if (n > 0.93) { c.beginPath(); c.arc(xx + len + 5, yy - 4, 1.1, 0, 7); c.fill(); } // chispa de sol
-      }
+    c.lineWidth = 1.2;
+    for (let q = 0; q < 1050; q++) {
+      const x = ruido(q * 3.17 + 71) * D.W, y = ruido(q * 7.31 + 19) * D.H;
+      if ((y >= D.CB_T && y <= D.GL_Y0) || (y >= D.GL_Y1 && y <= D.CB_B)) continue;
+      const n = ruido(q * 11.9 + 3), len = 3 + n * 12;
+      const bend = (ruido(q * 17.3) - 0.5) * 5;
+      c.strokeStyle = 'rgba(255,255,255,' + (0.035 + n * 0.075).toFixed(3) + ')';
+      c.beginPath();
+      c.moveTo(x, y);
+      c.quadraticCurveTo(x + len * 0.48, y + bend, x + len, y + bend * 0.2);
+      c.stroke();
     }
     // ── Franjas de Calma: banda gris-verde pálida con borde punteado ──
     for (const [a, b] of [[D.CB_T, D.GL_Y0], [D.GL_Y1, D.CB_B]]) {
       c.fillStyle = 'rgba(87,147,153,0.45)';
       c.fillRect(0, a, D.W, b - a);
-      c.strokeStyle = 'rgba(226,244,238,0.22)'; c.lineWidth = 1.2;
-      for (let yy = a + 6; yy < b - 4; yy += 9) { // veta de agua quieta: trazos horizontales cortos
-        for (let xx = (yy % 18); xx < D.W; xx += 96) {
-          c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx + 16, yy); c.stroke();
-        }
+      for (let q = 0; q < 20; q++) {
+        const x = ruido(q * 17.1 + a) * D.W;
+        const y = a + ruido(q * 9.7 + b) * (b - a);
+        const r = 70 + ruido(q * 4.3 + a) * 130;
+        const glint = c.createRadialGradient(x, y, 0, x, y, r);
+        glint.addColorStop(0, 'rgba(213,245,236,0.055)');
+        glint.addColorStop(1, 'rgba(213,245,236,0)');
+        c.fillStyle = glint;
+        c.beginPath(); c.ellipse(x, y, r, 7 + r * 0.08, ruido(q * 12.1), 0, 7); c.fill();
       }
       c.strokeStyle = 'rgba(230,240,236,0.4)'; c.lineWidth = 1.5; c.setLineDash([10, 12]);
       c.beginPath(); c.moveTo(0, a + 1); c.lineTo(D.W, a + 1); c.moveTo(0, b - 1); c.lineTo(D.W, b - 1); c.stroke();
@@ -1849,7 +1851,7 @@
       aro(1.2, 'rgba(198,234,250,0.22)', 2.5);
       aro(1.08, 'rgba(255,255,255,0.30)', 1.2); // línea de espuma pegada a la arena
     }
-    // ── Gran Ruta: corredor más claro con retícula tenue de navegación ──
+    // ── Gran Ruta: corredor más claro, sin cuadrícula ni retícula ──
     c.fillStyle = 'rgba(255,255,255,0.05)';
     c.fillRect(0, D.GL_Y0, D.W, D.GL_Y1 - D.GL_Y0);
     // dos caracteres, una ruta: el Nuevo Mundo corre más bravo y oscuro; el Paraíso
