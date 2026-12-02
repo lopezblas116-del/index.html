@@ -262,6 +262,17 @@ body.game-active #one-hud .arranque-ola { background: var(--r-borde-fuerte); }
 body.game-active #one-hud .one-hud-content.mil-entra { animation: rContenido .22s ease both; }
 @keyframes rContenido { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+/* ── 10 · SUBPANELES DE LUGAR (carta de isla): los lugares son los modales de
+   acción del loop (taberna, mercado, coliseo) — mismo sistema que el resto ── */
+body.game-active #pop-isla #pi-lugar { background: var(--r-panel-2); border: 1px solid var(--r-borde); border-radius: 12px; padding: 12px; margin-top: 10px; }
+body.game-active #pop-isla h4 { color: var(--r-texto); font: 800 12px/1.3 'Manrope', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 8px; }
+body.game-active #pop-isla #pi-lugar-titulo { color: var(--r-texto); }
+body.game-active #pop-isla .mil-rumor { color: var(--r-texto-2); border-left: 2px solid var(--r-borde-fuerte); padding: 6px 10px; background: var(--r-panel-2); border-radius: 0 10px 10px 0; }
+body.game-active #pop-isla .mil-muted { color: var(--r-texto-2); }
+body.game-active #pop-isla .mil-escena-sombrero { font: 400 30px/1 Georgia, 'Times New Roman', serif; color: var(--r-texto-2); }
+/* badge de notificación del dock: píldora sobria de alerta */
+body.game-active #bottom-nav .mil-badge { border: 0; border-radius: 999px; font: 700 9px/1.4 'Manrope', system-ui, sans-serif; box-shadow: 0 4px 10px rgba(0, 0, 0, .45); }
+
 /* ── 7 · MOVIMIENTO REDUCIDO: respeto total ── */
 body.reduced-motion .one-hud-dialog, body.reduced-motion .one-hud-nav, body.reduced-motion .one-hud-action { animation: none !important; transition: none !important; }
 body.reduced-motion .one-hud-content.mil-entra { animation: none !important; }

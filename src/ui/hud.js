@@ -355,7 +355,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // la taberna del mapa (carta de isla) y esta muestran lo mismo: rumores + reclutas
     const raiz=c.location?.island&&!c.location?.atSea?getMapIslands(c).find(x=>x.name===c.location.island):null;
     const mapIsl=raiz?Object.values(window.D?.ISLA||{}).find(m=>m.juegoId===raiz.id||m.n===raiz.n):null;
-    if(mapIsl&&window.UI?.rumoresDe){const rh=document.createElement("h3");rh.textContent="Lo que se cuenta hoy";content.append(rh);for(const r of window.UI.rumoresDe(mapIsl)){const rp=document.createElement("p");rp.className="one-hud-muted";rp.textContent="🗨 "+r;content.append(rp)}}
+    if(mapIsl&&window.UI?.rumoresDe){const rh=document.createElement("h3");rh.textContent="Lo que se cuenta hoy";content.append(rh);for(const r of window.UI.rumoresDe(mapIsl)){const rp=document.createElement("p");rp.className="one-hud-muted";rp.textContent=r;content.append(rp)}}
     if(lineage.generation>1&&lineage.inheritedReputation>0){const memory=document.createElement("p");memory.className="one-hud-muted";memory.textContent=`Los bardos recuerdan al linaje ${lineage.family}: renombre ancestral ฿${fmt(lineage.inheritedReputation)}.`;content.append(memory)}
     const renderReclutar=(panelContent)=>{
       const visitors=getTavernCandidates(c);const roster=document.createElement("div");roster.className="one-hud-tavern-roster";

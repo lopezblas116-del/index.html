@@ -487,7 +487,7 @@ import { svgIcon } from '../ui/icons.js';
     return lineas.length ? lineas : ['En la taberna solo se habla del viento: nada digno de copla.'];
   };
   UI.lugarTaberna = function (cuerpo, i) {
-    cuerpo.innerHTML = '<h4>Lo que se cuenta hoy</h4>' + UI.rumoresDe(i).map((r) => '<p class="mil-rumor">🗨 ' + esc(r) + '</p>').join('') +
+    cuerpo.innerHTML = '<h4>Lo que se cuenta hoy</h4>' + UI.rumoresDe(i).map((r) => '<p class="mil-rumor">' + esc(r) + '</p>').join('') +
       '<h4>Quien anda por el puerto</h4><div id="pi-taberna-gente"></div>';
     const gente = $('pi-taberna-gente');
     UI.htmlPresentes(gente, i);
@@ -590,7 +590,7 @@ import { svgIcon } from '../ui/icons.js';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mil-lugar tono-mar abierto';
-    btn.innerHTML = '<span class="mil-lugar-icono">⚒</span><span class="mil-lugar-nombre">Jornada portuaria</span><small>braza y cajas · +฿45</small>';
+    btn.innerHTML = '<span class="mil-lugar-nombre">Jornada portuaria</span><small>braza y cajas · +฿45</small>';
     btn.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action: 'work' } }));
     });
@@ -780,8 +780,8 @@ import { svgIcon } from '../ui/icons.js';
       ov.id = 'mil-escena';
       ov.innerHTML =
         '<div class="mil-escena-caja">' +
-        '<div class="mil-escena-sombrero">🎩</div>' +
-        '<p class="mil-escena-muerte">☠ ' + esc(viejo && viejo.name || 'El capitán') + ' se fue</p>' +
+        '<div class="mil-escena-sombrero">&dagger;</div>' +
+        '<p class="mil-escena-muerte">&dagger; ' + esc(viejo && viejo.name || 'El capitán') + ' se fue</p>' +
         (causa ? '<p class="mil-escena-causa">' + esc(String(causa)) + '</p>' : '') +
         '<p class="mil-escena-luz">El sombrero pasa a la siguiente mano.</p>' +
         '<p class="mil-escena-heredero">' + esc(heredero && heredero.name || 'Un heredero') + ' despierta en una playa del sur</p>' +
