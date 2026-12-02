@@ -1,0 +1,17 @@
+{
+  "key": "vivre-card",
+  "title": "Vivre Card",
+  "description": "La Vivre Card es un papel vinculado a la vida de una persona y fabricado en el Nuevo Mundo. Sirve para seguir su ubicación y condición.",
+  "climate": "normal",
+  "hazards": [
+    "dependencia del estado de su portador",
+    "seguimiento de una ubicación",
+    "necesidad de conservar la tarjeta"
+  ],
+  "newsSeeds": [
+    "una tarjeta indica el rumbo de su dueño",
+    "una tripulación consulta una Vivre Card",
+    "los viajeros hablan de un papel resistente"
+  ],
+  "loreEn": "Definition\nVivre Cards are special life-linked papers made from a person’s fingernail, used to track their location and condition.\n\nOrigin\n- Manufactured in the New World\n\nComposition\n- Created from a person’s fingernail clipping\n- Appears identical to normal paper\n\nProperties\n- Waterproof and fireproof\n- Can be torn into multiple pieces\n\nFunction\n\n1. Tracking\n- Pieces attract and move toward each other regardless of distance\n- Indicates direction of the owner, not distance or obstacles\n\n2. Life Link\n- Reflects the owner’s life force\n\nEffects\n- Weakening life → card burns/shrinks\n- Recovery → card restores\n- Death → card fully disintegrates\n\nUsage\n- Pieces can be distributed to others for tracking\n\nNavigation Role\n- One of the few navigation tools on the Grand Line\n- Tracks a person rather than an island (unlike a Log Pose)"
+}

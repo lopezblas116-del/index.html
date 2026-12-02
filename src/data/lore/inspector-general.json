@@ -1,0 +1,17 @@
+{
+  "key": "inspector-general",
+  "title": "Inspector General",
+  "description": "El inspector general es un rango especial de la Marina dedicado a las investigaciones internas. Examina la corrupción, las faltas y las deserciones.",
+  "climate": "normal",
+  "hazards": [
+    "investigaciones internas",
+    "corrupción",
+    "faltas de conducta"
+  ],
+  "newsSeeds": [
+    "el inspector general abre una investigación",
+    "la Marina revisa sus registros",
+    "una base coopera con los inspectores"
+  ],
+  "loreEn": "Definition\nInspector General (大目付 Ōmetsuke) is a special Marine rank responsible for investigating corruption, misconduct, and defection within the organization.\n\nRole\n- Detect maladministration\n- Investigate internal violations\n- Maintain organizational integrity"
+}

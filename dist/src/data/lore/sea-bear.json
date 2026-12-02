@@ -1,0 +1,17 @@
+{
+  "key": "sea-bear",
+  "title": "Sea Bear",
+  "description": "Los osos marinos son grandes bestias de aspecto similar al de los osos terrestres. Pueden mostrarse agresivos y algunos estuvieron bajo control de los Nuevos Piratas Gyojin.",
+  "climate": "normal",
+  "hazards": [
+    "animales de gran tamaño",
+    "posible agresividad",
+    "vínculos con piratas gyojin"
+  ],
+  "newsSeeds": [
+    "un oso marino aparece en las aguas",
+    "los navegantes avistan una gran bestia",
+    "se recuerda a los Nuevos Piratas Gyojin"
+  ],
+  "loreEn": "Definition\nSea Bears are large Sea Beasts resembling bears, with fur and facial features similar to land bears.\n\nSize\n- Approx. 50m in length\n\nAffiliation\n- Previously under control of the New Fish-Man Pirates\n\nBehavior\n- Can be aggressive but are responsive to fear-based deterrents (e.g., fire)\n\nEtymology\n- Name can also refer to “fur seal” in Chinese, reflecting its appearance"
+}

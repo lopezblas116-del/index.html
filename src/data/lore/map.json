@@ -1,0 +1,17 @@
+{
+  "key": "map",
+  "title": "Map",
+  "description": "Los mapas representan lugares y ayudan a planear rutas por tierra y mar. En este mundo no existe un mapa completo de todas las regiones.",
+  "climate": "normal",
+  "hazards": [
+    "cartas incompletas",
+    "destinos sin cartografiar",
+    "riesgo de desorientación"
+  ],
+  "newsSeeds": [
+    "un cartógrafo estudia nuevas costas",
+    "los navegantes comparan sus cartas",
+    "un mapa señala una ruta desconocida"
+  ],
+  "loreEn": "A map is a visual representation of locations and geography used for navigation and spatial reference. \n\nRole\nMaps are used to guide movement, identify locations, and plan routes across land or sea.\n\nUsage\n- Navigation across islands, seas, and regions\n- Route planning and hazard avoidance\n- Locating specific destinations or landmarks\n\nTypes\n- Island Maps\n- Regional Maps\n- World Maps (rare/incomplete)\n- Sea Charts (ocean navigation)\n\nNavigation\nMaps are typically read and interpreted by navigators to ensure safe travel and prevent disorientation.\n\nTreasure Maps\n- Mark hidden locations (commonly with an “X”)\n- Used to locate stored valuables or objectives\n\nWorld Mapping\nA complete world map does not currently exist, making full global navigation incomplete.\n\nCartography\nCartography is the practice of creating maps.\n\nFunction\n- Converts geographic data into usable visual form\n- Essential for accurate navigation and exploration\n\nSkill Level\n- Skilled cartographers produce precise, readable maps\n- Unskilled maps may only provide rough orientation\n\nImportance\n- Critical for long-distance travel and ocean navigation\n- Required to reach specific locations using coordinate-based systems\n\nExample Use\n- Mapping coordinates to locate destinations such as hidden or unknown locations"
+}

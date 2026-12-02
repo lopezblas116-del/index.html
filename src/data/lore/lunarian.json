@@ -1,0 +1,17 @@
+{
+  "key": "lunarian",
+  "title": "Lunarian",
+  "description": "Los lunarian son un pueblo casi extinto que habitó la Muralla Roja. Se distinguen por sus alas negras y su capacidad de generar fuego.",
+  "climate": "normal",
+  "hazards": [
+    "linaje casi extinto",
+    "capacidad de generar fuego",
+    "origen en la Muralla Roja"
+  ],
+  "newsSeeds": [
+    "un relato recuerda a los lunarian",
+    "los estudiosos investigan la Muralla Roja",
+    "una llama despierta rumores"
+  ],
+  "loreEn": "Definition\nLunarians are a near-extinct race from the Red Line capable of generating and controlling fire.\n\nStatus\n- Considered extinct\n- Only one confirmed natural survivor\n- Few possible descendants remain\n\nOrigin\n- Formerly lived on top of the Red Line\n- Once associated with a “Land of Gods”\n\nCharacteristics\n- Brown skin\n- White hair\n- Large black wings\n- Flame burning on upper back\n\nBiology\n- Can ignite and manipulate fire for combat\n- Able to shape, project, and weaponize flames\n- Possess extreme durability and vitality\n- Capable of surviving in nearly any environment\n- Wings allow natural flight\n\nFlame Mechanic\n- Active flame grants high durability\n- Flame extinguishing reduces durability\n- Loss of durability is exchanged for increased speed\n- Trigger conditions for flame state are not fully defined\n\nStrength\n- Fire-based attacks (projectiles, constructs, enhanced strikes)\n- Can produce large-scale or explosive outputs\n- Physical resilience borders on invulnerability\n- Capable of enduring extreme damage without injury\n\nWeakness\n- Reduced durability when flame is inactive\n- Standard Devil Fruit weaknesses apply if applicable\n\nInter-Species Relations\n- Historically regarded as “gods”\n- Targeted and hunted by the World Government\n- High-value bounty placed on information about them\n- Absent from major multi-race societies (e.g., Totto Land)\n\nLegacy\n- Genetic material used to create Seraphim\n- Seraphim inherit:\n  - lunarian traits (wings, flame, durability)\n  - enhanced sur"
+}

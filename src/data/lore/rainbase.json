@@ -1,0 +1,17 @@
+{
+  "key": "rainbase",
+  "title": "Rainbase",
+  "description": "Rainbase es una ciudad de Arabasta conocida por sus casinos y su actividad económica. Fue sede de Baroque Works bajo Crocodile y prosperó durante la sequía nacional.",
+  "climate": "grand-line",
+  "hazards": [
+    "actividad de Baroque Works",
+    "sequía en el reino",
+    "riesgos del juego en los casinos"
+  ],
+  "newsSeeds": [
+    "los casinos reciben visitantes en Rainbase",
+    "los comerciantes hablan de la sequía",
+    "se recuerda la antigua sede de Baroque Works"
+  ],
+  "loreEn": "Definition\nRainbase is a major city in Arabasta known for its gambling industry and former role as Baroque Works’ headquarters.\n\nRole\n- Economic hub centered on casinos and entertainment\n- Base of operations for Baroque Works under Crocodile\n\nLocation\n- Northwest Arabasta\n- South of Yuba\n- East of Alubarna and the Sandora River\n\nCharacteristics\n- Thrived during the national drought\n- Known as the “City of Dreams”\n- Contains numerous casinos, restaurants, and stables\n\nKey Locations\n\nRainbase Lake\n- Large central oasis within the city\n- Habitat of Bananawani controlled by Crocodile\n- Disposal site for enemies\n\nRain Dinners\n- Central casino and Baroque Works’ secret base\n- Pyramid structure with a Bananawani statue and moat\n- Contains hidden underground control room\n\nStatus\n- Remained prosperous during drought conditions\n- Rain Dinners closed after Crocodile’s defeat"
+}

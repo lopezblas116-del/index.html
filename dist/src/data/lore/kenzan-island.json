@@ -1,0 +1,17 @@
+{
+  "key": "kenzan-island",
+  "title": "Kenzan Island",
+  "description": "Kenzan Island es una isla montañosa del Paraíso y hogar del reino de la tribu de brazos largos. Sus picos tienen forma de espada y el mar que la rodea presenta remolinos.",
+  "climate": "grand-line",
+  "hazards": [
+    "remolinos",
+    "picos escarpados",
+    "valles entre montañas"
+  ],
+  "newsSeeds": [
+    "los navegantes divisan los picos de Kenzan",
+    "un remolino rodea la isla",
+    "la tribu de brazos largos habita el reino"
+  ],
+  "loreEn": "Definition\nKenzan Island is an island in Paradise that serves as the location of the Tehna Gehna Kingdom (Longarm Kingdom). \n\nRegion\n- Paradise\n\nGeography\n- Mountainous terrain shaped like swords\n- Valleys between blade-like peaks\n- Surrounded by whirlpools\n\nEnvironment\n- Architecture has Chinese-inspired design\n\nInhabitants\n- Homeland of the Longarm Tribe\n\nEtymology\n- “Kenzan” means “Sword Mountain”"
+}

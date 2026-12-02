@@ -1,0 +1,17 @@
+{
+  "key": "treasure",
+  "title": "Treasure",
+  "description": "Un tesoro es algo que una persona o comunidad considera valioso. Puede consistir en riquezas materiales, recuerdos o ideales.",
+  "climate": "normal",
+  "hazards": [
+    "valor distinto para cada persona",
+    "tesoros materiales",
+    "tesoros de valor simbólico"
+  ],
+  "newsSeeds": [
+    "una tripulación habla de su tesoro",
+    "un objeto guarda recuerdos para su dueño",
+    "los marineros comparten historias de riqueza"
+  ],
+  "loreEn": "Definition\nTreasure refers to anything of significant value to an individual, group, or civilization.\n\nNature\nTreasure is subjective and not limited to material wealth.\n\nForms\n- Material: gold, jewels, artifacts\n- Non-material: ideals, memories, symbolic items\n\nValue\nThe worth of a treasure is defined by personal or cultural importance, often determining how far one will go to protect it.\n\nCategories\n\nNotable Treasures\n- One Piece: Roger’s treasure located on Laugh Tale\n- Captain John’s Treasure: hidden pirate fortune marked by an armband\n- National Treasures: culturally significant assets held by nations\n\nNational Examples\n- Ryugu Kingdom: Tamatebako\n- Fish-Man Island: Energy Steroids\n- Wano Country: Shusui (and Ryuma)\n- Mary Geoise: unknown hidden treasure tied to the World Nobles\n\nSpecial Note\nCertain treasures possess world-level significance and may influence global power structures.\n\nPersonal Treasures\nIndividuals may value non-material or sentimental items as treasure, often placing them above wealth."
+}

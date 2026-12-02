@@ -1,0 +1,17 @@
+{
+  "key": "fish-man-karate",
+  "title": "Fish-Man Karate",
+  "description": "El karate gyojin utiliza golpes y el agua del entorno para transmitir fuerza. Es especialmente eficaz bajo el agua y también puede aprenderse por humanos.",
+  "climate": "normal",
+  "hazards": [
+    "combate submarino",
+    "agua en movimiento",
+    "fuerza de los golpes"
+  ],
+  "newsSeeds": [
+    "un maestro enseña karate gyojin",
+    "los habitantes del mar entrenan",
+    "un viajero aprende una técnica acuática"
+  ],
+  "loreEn": "Definition\nFish-Man Karate is a martial art focused on striking techniques that manipulate water as an extension of physical force.\n\nCore Principle\nThe user controls water in their surroundings to amplify and transmit attacks.\n\nUsers\n- Primarily Fish-Men\n- Can be learned by humans\n\nEnvironment Scaling\n- Strongest underwater (enhanced speed and strength)\n- Remains effective on land via moisture in the air\n\nMechanics\n\n1. Water Manipulation\nUsers control:\n- surrounding water\n- airborne moisture\n- water within living bodies\n\n2. Internal Damage\nAttacks transmit force through the water inside a target, bypassing external durability.\n\n3. Non-Contact Strikes\nForce can be projected through moisture, allowing attacks without direct contact.\n\n4. Compression Force\nSmall amounts of water can be accelerated into high-impact projectiles.\n\nAdaptation\n- Techniques vary by user\n- Influenced by species traits and physical characteristics\n- Style allows personal modification and naming\n\nStructure\n- Includes ranking system (Dan levels)\n- Exact scaling not fully defined"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "water-7",
+  "title": "Water 7",
+  "description": "Water 7 es una ciudad de constructores de barcos en el Paraíso, organizada alrededor de canales y astilleros. El tren marino conecta su estación con otras islas y la estación sirve de punto de evacuación durante el Aqua Laguna.",
+  "climate": "grand-line",
+  "hazards": [
+    "hundimiento gradual de la ciudad",
+    "inundaciones del Aqua Laguna",
+    "acceso limitado de barcos a los canales"
+  ],
+  "newsSeeds": [
+    "los carpinteros trabajan en el muelle uno",
+    "el tren marino llega a Blue Station",
+    "los vecinos se preparan para el Aqua Laguna"
+  ],
+  "loreEn": "Definition\nWater 7 is a major shipbuilding city in Paradise, known as the “Capital of Water.”\n\nRole\n- Primary hub for shipwrights and ship construction\n- Key stop along the Grand Line route\n- Connected to the Sea Train network\n\nStructure\n- Built on a tiered, sinking city design resembling a fountain\n- Extensive canal system used as primary transportation routes\n- Wide canals allow limited ship access\n\nTransportation\n- Waterways function as roads\n- Yagara Bulls (seahorse-like creatures) pull boats through canals\n- Rental system available for civilian use\n- Sea Train access via Blue Station\n\nEnvironment\n- Surrounded by water with constant canal flow\n- Architecture features layered housing adapted to sinking terrain\n- Bright, coastal-style buildings with uniform roofing\n\nKey Locations\n\nShipbuilding Island\n- Central district for shipwright activity\n- Contains major docks and infrastructure\n\nDock 1\n- Primary and most advanced dock\n- Part of the Galley-La Company shipbuilding system\n\nBlue Station\n- Sea Train terminal connecting to other islands\n- Evacuation point during Aqua Laguna events\n\nScrap Island\n- Constructed from ship debris\n- Used for large-scale shipbuilding projects\n\nRocky Cape\n- Outer docking area and entry point into the city\n\nSystems\n\nShipbuilding Industry\n- Core economic function of the city\n- Managed by professional shipwright organizations\n\nSea Train Route\n- Links Water 7 to other major locations\n- Enables fast, large-scale travel across the sea"
+}

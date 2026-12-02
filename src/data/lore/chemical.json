@@ -1,0 +1,17 @@
+{
+  "key": "chemical",
+  "title": "Chemical",
+  "description": "Las armas químicas dañan mediante líquidos o gases tóxicos y pueden causar intoxicación, sueño o envenenamiento. Se emplean en combate, asesinato o para incapacitar a un objetivo.",
+  "climate": "normal",
+  "hazards": [
+    "gases tóxicos",
+    "líquidos nocivos por contacto o ingestión",
+    "efectos incapacitantes o letales"
+  ],
+  "newsSeeds": [
+    "la Marina inspecciona un cargamento químico",
+    "un médico atiende un caso de intoxicación",
+    "un laboratorio investiga un arma prohibida"
+  ],
+  "loreEn": "Definition\nChemical weapons are devices or substances that harm targets through the release of toxic liquids or gases.\n\nForms\n- Gas-based (airborne effects)\n- Liquid-based (coating, ingestion, or contact)\n\nEffects\n- Debilitation (e.g., intoxication-like states)\n- Sleep induction\n- Poisoning (often lethal)\n\nCommon Types\n\nPoison\n- Most widespread form\n- Used via coatings, injections, or explosives\n- Typically causes severe or fatal damage\n\nUsage\n- Employed in combat, assassination, or incapacitation\n- Used by various fighters and organizations"
+}

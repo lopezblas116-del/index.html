@@ -1,0 +1,17 @@
+{
+  "key": "marine-headquarters-court",
+  "title": "Marine Headquarters Court",
+  "description": "El tribunal del Cuartel General de la Marina resuelve causas penales. Está formado por tres jueces y puede retirar la condición de criminal de una persona.",
+  "climate": "normal",
+  "hazards": [
+    "juicios penales",
+    "decisiones de tres jueces",
+    "autoridad judicial de la Marina"
+  ],
+  "newsSeeds": [
+    "el tribunal naval estudia un caso",
+    "tres jueces emiten un fallo",
+    "la Marina comunica una resolución"
+  ],
+  "loreEn": "Definition\nMarine Headquarters Court is a judicial body of the Marines responsible for ruling on criminal cases.\n\nAffiliation\n- Marines\n- World Government\n\nStructure\n- Composed of three judges\n\nRole\n- Delivers final rulings on cases\n- Has authority to remove an individual's criminal status\n\nBehavior\n- Judges vary in demeanor (stern, neutral, relaxed)\n- Capable of discretionary decisions influenced by circumstances"
+}

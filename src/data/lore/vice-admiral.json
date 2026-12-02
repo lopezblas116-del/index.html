@@ -1,0 +1,17 @@
+{
+  "key": "vice-admiral",
+  "title": "Vice Admiral",
+  "description": "Los vicealmirantes ocupan el tercer rango más alto de la Marina. Dirigen personal y operaciones navales de gran escala.",
+  "climate": "normal",
+  "hazards": [
+    "mando sobre flotas",
+    "participación en una Buster Call",
+    "oficiales con habilidades de combate"
+  ],
+  "newsSeeds": [
+    "un vicealmirante dirige una flota",
+    "la Marina prepara una operación",
+    "varios oficiales reciben órdenes"
+  ],
+  "loreEn": "Definition\nVice Admiral is the third highest rank in the Marines.\n\nRole\nThey serve as high-level officers with authority over fleets, operations, and other Marine personnel.\n\nAuthority\n- Can command other officers and Vice Admirals\n- May authorize engagement against major threats (e.g., Emperors)\n- Core participants in large-scale operations (e.g., Buster Call; minimum of five deployed)\n\nAbilities\n- Possess high combat capability\n- Commonly skilled in swordsmanship\n- Many can use Rokushiki (Six Powers)\n- All possess at least one form of Haki\n\nTraits\n- Rank includes some of the strongest Marines (including Giants)\n- Authority and responsibilities vary by individual\n\nBounty Status\n- Most Vice Admirals have a bounty of 500,000,000 Beli (post Cross Guild system)\n\nAppearance\n- Standard Marine coat with epaulets over formal attire\n- Variations in uniform and epaulet color may occur"
+}

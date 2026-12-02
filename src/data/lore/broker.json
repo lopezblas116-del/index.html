@@ -1,0 +1,17 @@
+{
+  "key": "broker",
+  "title": "Broker",
+  "description": "Un corredor facilita transacciones entre compradores y vendedores. Muchos operan en el submundo y gestionan bienes o servicios ilegales.",
+  "climate": "normal",
+  "hazards": [
+    "comercio ilegal",
+    "contactos del submundo",
+    "transacciones ilícitas"
+  ],
+  "newsSeeds": [
+    "un corredor busca compradores",
+    "se habla de una operación del submundo",
+    "los comerciantes comentan una transacción"
+  ],
+  "loreEn": "Definition\nA broker is an intermediary who facilitates transactions between parties, often dealing in illegal goods or services.\n\nAffiliation\nPrimarily operates within the Underworld.\n\nRole\nBrokers connect buyers and sellers, organizing and negotiating exchanges.\n\nFunctions\n- arrange transactions between parties\n- distribute illegal goods (weapons, slaves, rare items)\n- manage deals and networks within the black market\n\nNature\n- operates outside legal systems\n- relies on connections, influence, and information control\n\nVariations\n- Independent Broker: Operates alone or with small networks\n- Organized Broker: Works under larger criminal systems or factions\n\nSkill Variance\n- Ability, skill, and reliability vary widely between individuals\n- Methods, specialties, and deal types differ per broker\n- Effectiveness depends on network, intelligence, and negotiation skill"
+}

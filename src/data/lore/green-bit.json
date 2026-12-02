@@ -1,0 +1,17 @@
+{
+  "key": "green-bit",
+  "title": "Green Bit",
+  "description": "Green Bit es una isla boscosa al norte de Dressrosa, con vegetación de gran tamaño. Un puente la conecta con Dressrosa, pero permanece cerrado por la presencia de peces luchadores.",
+  "climate": "grand-line",
+  "hazards": [
+    "peces luchadores",
+    "puente cerrado",
+    "vegetación densa y gigantesca"
+  ],
+  "newsSeeds": [
+    "la vegetación cubre Green Bit",
+    "los viajeros observan el puente cerrado",
+    "se avistan peces luchadores cerca del paso"
+  ],
+  "loreEn": "Definition\nGreen Bit is a forested island in the New World located north of Dressrosa.\n\nLocation\n- Directly connected to Dressrosa\n- Situated in the New World\n\nStructure\n- Dense forest environment with oversized vegetation\n- Contains surface wildlife and an underground civilization\n\nConnections\n- Linked to Dressrosa by an iron bridge and underground passage\n- Bridge has been closed for centuries due to Fighting Fish activity\n\nUnderground\nTontatta Kingdom\n- Hidden beneath the island\n- Plant-based village structure\n\nEnvironment\n- Dominated by large plant life and forest terrain\n- Inhabited by animals such as birds, foxes, and boars\n\nNotable Features\n- Coastal crater formed by a meteor impact"
+}

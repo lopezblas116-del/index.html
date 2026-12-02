@@ -1,0 +1,17 @@
+{
+  "key": "cactus-island",
+  "title": "Cactus Island",
+  "description": "Cactus Island es una isla del Paraíso cuyas montañas parecen cactus por las tumbas que las cubren. Whisky Peak es su única localidad y fue centro de actividad de Baroque Works.",
+  "climate": "grand-line",
+  "hazards": [
+    "terreno de montaña con tumbas",
+    "actividad de Baroque Works",
+    "ascenso por formaciones rocosas"
+  ],
+  "newsSeeds": [
+    "un barco remonta el río hacia Whisky Peak",
+    "las tumbas cubren las montañas de Cactus Island",
+    "se observa actividad en la localidad"
+  ],
+  "loreEn": "Definition\nCactus Island is an island in Paradise and the first Grand Line stop of the Straw Hat Pirates.\n\nRole\nIt serves as the setting of the Whisky Peak Arc and a base of Baroque Works activity.\n\nGeography\n- Composed of large rock formations shaped like cacti\n- Cactus appearance created by graves covering the mountains\n- Contains a river allowing ships to dock inland\n\nNotable Locations\n\nWhisky Peak\n- Only town on the island\n- Inhabited settlement and primary activity center\n\nSapoten Graveyard\n- Graveyard spread across cactus-shaped mountains\n- Tombstones form the “spines” of the formations\n- Climbable terrain with dense grave placements\n\nAffiliation\n- Baroque Works"
+}

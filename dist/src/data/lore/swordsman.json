@@ -1,0 +1,17 @@
+{
+  "key": "swordsman",
+  "title": "Swordsman",
+  "description": "Un espadachín es un combatiente entrenado en el manejo de espadas. Puede defender los objetivos de su tripulación u organización.",
+  "climate": "normal",
+  "hazards": [
+    "combate con espadas",
+    "enfrentamientos directos",
+    "defensa de la tripulación"
+  ],
+  "newsSeeds": [
+    "un espadachín practica en puerto",
+    "una tripulación cuenta con un experto en espadas",
+    "un duelo atrae miradas"
+  ],
+  "loreEn": "Definition\nA swordsman is a combatant trained in the use of swords as their primary fighting method.\n\nRole\nSwordsmen serve as frontline fighters, often holding key combat positions within crews and organizations.\n\nCore Principle\nA true swordsman centers their combat style around sword technique, discipline, and direct engagement.\n\nSkill Variation\nAbility, technique, and reliability vary widely between individuals.\n\nApplications\n- direct combat and dueling\n- precision strikes and defense\n- projectile deflection and counterattacks\n\nTechniques\n- strength-based power strikes\n- speed and precision techniques (e.g., rapid draw attacks)\n- ranged slashes (projected cutting attacks)\n- multi-sword or specialized styles\n\nEnhancements\n- physical strength and control\n- advanced technique mastery\n- external systems (e.g., energy reinforcement or abilities)\n\nStyles\nSwordsmanship includes multiple forms based on number of blades and method of use (single, dual, multi-blade, or specialized styles).\n\nStrengths\n- high cutting efficiency\n- effective offense and defense balance\n- capable of ranged pressure through slashes\n\nLimitations\n- less effective against non-cuttable or intangible targets\n- reliance on weapon integrity\n- disarmament or weapon damage reduces effectiveness"
+}

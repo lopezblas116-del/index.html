@@ -1,0 +1,17 @@
+{
+  "key": "dawn-island",
+  "title": "Dawn Island",
+  "description": "Dawn Island se encuentra en el East Blue y alberga el Reino de Goa. En ella están Villa Foosha, el monte Colubo y el Gray Terminal, junto a tierras rurales y bosques.",
+  "climate": "normal",
+  "hazards": [
+    "bandidos del monte Colubo",
+    "depredadores grandes en la montaña",
+    "criminalidad en el Gray Terminal"
+  ],
+  "newsSeeds": [
+    "los aldeanos de Foosha miran al mar",
+    "hay actividad en los bosques del monte Colubo",
+    "el Reino de Goa se prepara para un nuevo día"
+  ],
+  "loreEn": "Dawn Island is an island in the East Blue that contains the Goa Kingdom.\n\nRole\nIt serves as the origin point of Monkey D. Luffy and several key figures, and marks the beginning of his journey.\n\nRegion\n- East Blue\n\nAffiliation\n- Goa Kingdom\n\nGeography\n- Island largely composed of rural land and farmland\n- Goa Kingdom spans most of the island\n- Capital city is surrounded by forested mountains\n\nKey Locations\n\nFoosha Village\n- Rural village and Luffy’s birthplace\n- Starting point of his pirate journey\n\nMt. Colubo\n- Forested mountain inhabited by bandits\n- Training ground for Luffy, Ace, and Sabo\n\nMidway Forest\n- Forest area between major regions\n\nGray Terminal\n- Junkyard settlement with crime and poverty\n- Located near Mt. Colubo\n\nPirate’s Bay\n- Cove previously used by pirates\n\nGoa Kingdom (Capital Region)\n- Central governing area of the island\n\nSub-Locations\n- Capital City\n- High Town (nobility district)\n- Edge Town\n- Town Center\n- Royal Palace\n- Great Gate (connects regions)\n\nInhabitants\n- Primarily civilians of Goa Kingdom\n- Includes nobles, villagers, and outlaws (bandits)\n\nWildlife\n- Standard livestock in villages\n- Dangerous wildlife in Mt. Colubo (large predators)"
+}

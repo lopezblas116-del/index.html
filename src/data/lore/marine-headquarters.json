@@ -1,0 +1,17 @@
+{
+  "key": "marine-headquarters",
+  "title": "Marine Headquarters",
+  "description": "El Cuartel General de la Marina coordina sus operaciones en la Gran Ruta. Es una gran instalación fortificada y una de las principales fuerzas del mundo.",
+  "climate": "grand-line",
+  "hazards": [
+    "mando militar centralizado",
+    "instalación fortificada",
+    "presencia de oficiales de élite"
+  ],
+  "newsSeeds": [
+    "el Cuartel General emite órdenes",
+    "una flota parte de la base",
+    "los oficiales se reúnen"
+  ],
+  "loreEn": "Definition\nMarine Headquarters is the central command division of the Marines, overseeing operations across the Grand Line.\n\nRole\nIt serves as the primary military authority of the World Government and is one of the Three Great Powers.\n\nAuthority\n- Direct jurisdiction over Grand Line operations\n- Centralized command for Marine forces\n- Strategic enforcement of global order\n\nPersonnel\n- Staffed by elite Marines\n- Standards exceed other bases (rank equivalency is higher than standard branches)\n\nStructure\n- Large-scale fortified military complex\n- Designed as a defensive stronghold and command center\n- Includes central headquarters tower and surrounding fortifications\n\nFortress Design\n- Multi-layered defenses with heavy artillery\n- Elevated central structure for command operations\n- Reinforced perimeter with additional defensive installations\n\nSurroundings\n- Adjacent military-controlled zones\n- May include residential and operational support areas\n- Positioned near critical global routes for rapid deployment\n\nEnvironmental Features\n- Coastal access designed for large-scale naval movement"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "electro",
+  "title": "Electro",
+  "description": "Electro es una capacidad natural de los mink para generar electricidad. Su intensidad aumenta durante la transformación Sulong.",
+  "climate": "normal",
+  "hazards": [
+    "descargas eléctricas",
+    "posible parálisis",
+    "mayor intensidad en Sulong"
+  ],
+  "newsSeeds": [
+    "un mink demuestra su Electro",
+    "los viajeros hablan de una habilidad de Zou",
+    "una comunidad entrena sus capacidades"
+  ],
+  "loreEn": "Definition\nElectro is a natural bio-electric ability used by the Mink Tribe to generate and channel electricity.\n\nUsers\n- Mink Tribe (all members, regardless of age)\n\nFunction\n- Electricity is produced within the body\n- Can be discharged through physical contact\n- Can be channeled through weapons\n\nEffects\n- Enhances attack power\n- Causes electric burns\n- Can paralyze or incapacitate targets\n\nAmplification\n- Significantly strengthened in Sulong form\n- May emit continuous electrical output during transformation\n\nRule\n- All minks possess Electro\n- Lack of Electro indicates the user is not a mink\n\nApplication\n- Techniques vary per individual\n- Usage style is flexible and adaptable in combat"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "totto-land",
+  "title": "Totto Land",
+  "description": "Totto Land es un archipiélago del Nuevo Mundo formado por una isla central y otras 34. Cada isla tiene un ministro y el conjunto constituye un territorio bajo una sola autoridad.",
+  "climate": "grand-line",
+  "hazards": [
+    "territorio controlado por una tripulación de emperador",
+    "autoridad de ministros en cada isla",
+    "navegación entre numerosas islas"
+  ],
+  "newsSeeds": [
+    "los ministros gobiernan las islas de Totto Land",
+    "un barco se acerca al archipiélago",
+    "las islas rodean el centro del territorio"
+  ],
+  "loreEn": "Definition\nTotto Land is a large archipelago in the New World that functions as a unified nation and territorial domain of a Yonko crew.\n\nRole\nIt operates as a centralized regime controlling multiple islands under a single authority, designed as a multi-racial society.\n\nStructure\n- Composed of 35 islands (central island + 34 subsidiary islands)\n- Arranged in concentric formation around the central island\n- Each island is governed by an assigned minister\n\nCentral Island\nWhole Cake Island serves as the political and operational center of the territory.\n\nIsland System\n- Islands are themed by food types\n- Towns and regions correspond to specific ingredients or categories\n- Some environments include liquid-based ecosystems (e.g., juice rivers forming seas)\n\nEnvironment\n- Unique weather phenomena (e.g., edible snowfall)\n- Artificially modified terrain and ecosystems\n- Navigable using New World Log Pose\n\nDefense System\n\nTartes\n- Coastal defense ships shaped like confectionery tarts\n- Form the primary naval defense network\n- Automatically engage unauthorized vessels\n\nSurveillance\n- Sea-based creatures relay alerts across the territory\n- Integrated with communication systems for rapid response\n\nPopulation\n- Inhabited by multiple races and hybrid species\n- Includes sentient constructs (Homies)\n- Designed as a unified multi-species society\n\nRestrictions\n- Certain races are absent or extremely limited\n- Population composition is controlled and curated\n\nGovernance\n- Central authority hold"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "snakeneck-tribe",
+  "title": "Snakeneck Tribe",
+  "description": "La tribu de cuello de serpiente se distingue por sus cuellos alargados. Su forma y longitud varían entre individuos.",
+  "climate": "normal",
+  "hazards": [
+    "cuello alargado",
+    "estatura variable",
+    "diferencias físicas entre individuos"
+  ],
+  "newsSeeds": [
+    "un viajero llega al puerto",
+    "una familia habla de sus orígenes",
+    "los habitantes reciben visitantes"
+  ],
+  "loreEn": "Definition\nThe Snakeneck Tribe is a humanoid race distinguished by elongated neck structures.\n\nTraits\n- Significantly extended neck length compared to humans\n- Increased overall height due to neck extension\n- Neck size and width vary between individuals\n- Often possess slender, elongated body proportions\n\nPhysical Variation\n- Body shape ranges from slender to standard humanoid builds\n- Neck proportions differ in length and thickness\n- Hybrids may display partial trait inheritance\n\nCultural Features\n- Neck adornment is common (rings, markings, or similar decorations)\n\nHybrids\n- Can interbreed with humans\n- Offspring inherit elongated neck traits to varying degrees\n\nValue\n- Classified as a high-value race in the slave market"
+}

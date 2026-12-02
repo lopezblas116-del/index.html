@@ -1,0 +1,17 @@
+{
+  "key": "fish-man-district",
+  "title": "Fish-Man District",
+  "description": "El Distrito Gyojin es una comunidad separada de la Isla del Hombre-Pez, fuera del control ordinario del reino. En sus orígenes fue una institución para niños huérfanos.",
+  "climate": "grand-line",
+  "hazards": [
+    "zona sin control ordinario del reino",
+    "condiciones difíciles",
+    "aislamiento de la comunidad"
+  ],
+  "newsSeeds": [
+    "los habitantes recorren el Distrito Gyojin",
+    "se recuerda el antiguo orfanato",
+    "el distrito mantiene su comunidad"
+  ],
+  "loreEn": "Definition\nFish-Man District is a separate settlement associated with the Ryugu Kingdom, known as a harsh and lawless region of Fish-Man Island.\n\nRole\nIt serves as a gathering area for outcasts and marginalized individuals, developing into a self-contained community outside standard kingdom control.\n\nOrigin\nOriginally established as a large institution for orphaned children.\n\nDevelopment\n- Loss of administrative control led to social collapse\n- Transitioned into an unregulated district\n- Became populated by independent and displaced fish-men\n\nStructure\n- Centered around a massive ark-like structure\n- Residents live within and around the main structure\n\nLocation\n- Situated outside the main area of Fish-Man Island\n- Functions as a distinct zone rather than an integrated district\n\nCharacteristics\n- Minimal governance\n- High resilience environment\n- Strong internal survival culture"
+}

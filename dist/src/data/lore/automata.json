@@ -1,0 +1,17 @@
+{
+  "key": "automata",
+  "title": "Automata",
+  "description": "Los autómatas son seres mecánicos conscientes creados por una antigua civilización. Se encuentran en la Luna y en la isla Karakuri.",
+  "climate": "normal",
+  "hazards": [
+    "origen en una civilización antigua",
+    "cuerpos mecánicos",
+    "ubicaciones remotas"
+  ],
+  "newsSeeds": [
+    "un autómata aparece en Karakuri",
+    "los estudiosos investigan una civilización lunar",
+    "un viajero descubre una máquina consciente"
+  ],
+  "loreEn": "Definition\nAutomata are artificial, sapient mechanical beings created by ancient civilizations.\n\nClassification\n- Artificial Race\n- Non-organic (fully mechanical)\n- Distinct from cyborgs (no organic components)\n\nOrigin\n- Originated from an ancient lunar civilization\n- Found on:\n  - the Moon (Fairy Vearth)\n  - the Blue Planet (Karakuri Island)\n\nCharacteristics\n- Animal-like humanoid forms\n- Uniform facial structure with mustache\n- Mechanical bodies concealed beneath organic-like exterior\n- Small to medium size variation\n\nVariants\n\nMoon Automata\n- Possess wing-like structures\n- Designed for lunar environment\n\nBlue Planet Automata\n- Slightly larger in build\n- Wear functional or themed outfits\n\nCapabilities\n- Fully sentient and autonomous\n- Capable of communication and coordinated behavior\n- Able to consume food despite mechanical nature"
+}

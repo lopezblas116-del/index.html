@@ -1,0 +1,17 @@
+{
+  "key": "pacifista",
+  "title": "Pacifista",
+  "description": "Los Pacifista son cíborgs creados en serie por Vegapunk para el Gobierno Mundial. Están basados en el cuerpo de Bartholomew Kuma.",
+  "climate": "normal",
+  "hazards": [
+    "armas cíborg",
+    "producción en serie",
+    "uso por la Marina y el Gobierno"
+  ],
+  "newsSeeds": [
+    "la Marina despliega un Pacifista",
+    "los científicos estudian una unidad",
+    "el Gobierno presenta tecnología militar"
+  ],
+  "loreEn": "Definition\nPacifista are mass-produced human weapons—cyborg clones engineered by Vegapunk for World Government use.\n\nClassification\n- Artificial Race\n- Cyborg Weapon System\n\nOrigin\n- Based on Bartholomew Kuma’s body\n- Kuma served as the prototype\n- Produced through cloning and cybernetic enhancement\n\nAffiliation\n- World Government\n- Marines\n\nStructure\n- Labeled with serial IDs (PX-series)\n- Multiple production models exist (e.g., standard units, advanced variants)\n\nAppearance\n- Identical to Kuma in base design\n- Modified with cybernetic components\n- Some units equipped with combat armor or specialized gear\n\nBehavior\n- Operate on strict programmed commands\n- Target and attack designated threats (e.g., pirates)\n- Do not act without orders unless damaged or malfunctioning\n- Minimal speech, primarily for identification or commands\n\nCommand System\n- Governed by a strict authority hierarchy\n- Higher authority overrides lower commands\n- Authority chips allow limited control access\n- Commands persist even if issuer becomes incapacitated\n\nCore Capabilities\n\nPhysical Attributes\n- Extremely durable (metal body stronger than steel)\n- High strength and resilience\n- Capable of continued operation under heavy damage\n- Retain partial biological components (can bleed)\n\nDetection\n- Advanced recognition systems\n- Identify targets, bounties, and identities at range\n- Can track through disguises and obstructions\n\nMobility\n- High movement capability despite size\n- Capable of fast movement and larg"
+}

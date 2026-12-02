@@ -1,0 +1,17 @@
+{
+  "key": "sea-cat",
+  "title": "Sea Cat",
+  "description": "Los gatos marinos son grandes bestias de aspecto felino. Son venerados y protegidos en Arabasta, aunque pueden atacar barcos.",
+  "climate": "normal",
+  "hazards": [
+    "posibles ataques a barcos",
+    "animales de gran tamaño",
+    "protección legal y religiosa en Arabasta"
+  ],
+  "newsSeeds": [
+    "un gato marino emerge del agua",
+    "Arabasta recuerda su protección",
+    "los viajeros contemplan una estatua felina"
+  ],
+  "loreEn": "Definition\nSea Cats are a type A Sea Beast resembling cats, known for their size, behavior, and cultural significance.\n\nAppearance\n- Cat-like features (pointed ears, slit pupils, paws)\n- Possess philtrum-like lips\n- Often perform a beckoning gesture when surfacing\n\nSize\n- Adults: Comparable to large Sea Beasts\n- Juveniles: Slightly larger than Jinbe (~3m+)\n\nClassification\n- Type A: “Big Friendly”\n\nBehavior\n- May attack ships\n- Generally not considered hostile\n\nCultural Significance\n- Revered in Arabasta\n- Protected from harm by law/religion\n\nNotable Presence\n- Statues located in the Tomb of the Kings\n- Some mechanisms (e.g., hidden switches) built into their likeness"
+}

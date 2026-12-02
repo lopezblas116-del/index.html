@@ -1,0 +1,17 @@
+{
+  "key": "den-den-mushi",
+  "title": "Den Den Mushi",
+  "description": "Los Den Den Mushi son caracoles telepáticos utilizados para comunicarse a distancia. Según la variante, transmiten voz, sonidos o imágenes.",
+  "climate": "normal",
+  "hazards": [
+    "dependencia de un enlace telepático",
+    "vigilancia mediante ciertas variantes",
+    "capacidades distintas según el caracol"
+  ],
+  "newsSeeds": [
+    "un Den Den Mushi transmite un mensaje",
+    "una llamada llega desde otro puerto",
+    "los operadores revisan sus comunicaciones"
+  ],
+  "loreEn": "Definition\nDen Den Mushi are telepathic snails used for long-range communication, surveillance, and signal transmission.\n\nClassification\n- Type B Creature (Small Friendly)\n\nFunction\nThey establish telepathic links to transmit:\n- voice\n- sound\n- visual data (variant-dependent)\n\nMechanism\n- Dialing connects to a specific paired snail\n- Signals can span large distances (including across oceans)\n- Enhanced variants allow image and document transmission\n\nBehavior\n- Mimic speech, tone, and facial expressions of users\n- Relay emotions and nearby sounds\n- Produce ringing and dialing vocalizations\n- Enter sleep when inactive\n- Can be trained (e.g., silent mode)\n\nTraits\n- Generally passive and cooperative with humans\n- Can be customized with devices (receivers, dials, etc.)\n- Capable of basic emotion and responsiveness\n\nWeaknesses\n- Signals can be intercepted or jammed\n- Susceptible to illness and physical disruption\n- Can be disabled or overridden by external forces\n- Affected by extreme conditions (e.g., cold)\n\nHabitat\n- Found across multiple environments (land and some aquatic variants)\n- Common in Marine and government use\n- Less common among civilians\n\nVariants\n\nAudio-Based\n- Baby: portable, weaker signal\n- Black: intercepts and records signals\n- White: blocks interception (encryption)\n- Horned: jams nearby transmissions\n- Earpiece: direct ear communication\n- Megaphone: broadcast amplification\n\nVisual-Based\n- Visual: transmits images/video\n- Projector: displays visuals\n- Surveilla"
+}

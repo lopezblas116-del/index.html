@@ -1,0 +1,17 @@
+{
+  "key": "ohara",
+  "title": "Ohara",
+  "description": "Ohara fue un centro de investigación arqueológica del West Blue, célebre por el Árbol del Conocimiento y sus archivos históricos. Sus estudiosos investigaban textos antiguos y poneglyphs, incluido el Siglo Vacío.",
+  "climate": "normal",
+  "hazards": [
+    "investigación de conocimientos prohibidos",
+    "estudio de textos antiguos restringidos",
+    "búsqueda de información sobre el Siglo Vacío"
+  ],
+  "newsSeeds": [
+    "los estudiosos examinan documentos antiguos",
+    "el Árbol del Conocimiento conserva archivos históricos",
+    "una investigación apunta hacia el Siglo Vacío"
+  ],
+  "loreEn": "Definition\nOhara is an island in West Blue known as a center of archaeology and historical research.\n\nRole\nIt functioned as a global hub for scholars studying ancient history and forbidden knowledge.\n\nIdentity\n- Primarily inhabited by archaeologists\n- Birthplace of Nico Robin\n\nGeography\n- Located in West Blue\n- Featured a central settlement surrounded by natural terrain\n\nKey Feature\n\nTree of Knowledge\n- A 5,000-year-old विशाल library tree\n- Contained extensive historical records and research\n\nLayout\n- Town built around the Tree of Knowledge\n- Included surrounding woods and a large lake\n\nSociety\n- Community of scholars dedicated to historical study\n- Focused on researching ancient texts and Poneglyphs\n\nSignificance\n- One of the world’s most important centers of historical knowledge\n- Known for research into the Void Century"
+}

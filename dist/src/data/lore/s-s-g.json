@@ -1,0 +1,17 @@
+{
+  "key": "s-s-g",
+  "title": "S.S.G",
+  "description": "El Grupo Especial de Ciencia es una división científica vinculada a la Marina y dirigida por Vegapunk. Investiga tecnologías avanzadas en Egghead para el Gobierno Mundial.",
+  "climate": "normal",
+  "hazards": [
+    "investigación militar",
+    "tecnología avanzada",
+    "desarrollo de armas"
+  ],
+  "newsSeeds": [
+    "el grupo científico trabaja en Egghead",
+    "la Marina espera nuevos avances",
+    "Vegapunk dirige una investigación"
+  ],
+  "loreEn": "Definition\nSSG (Special Science Group) is a Marine-affiliated scientific division responsible for advanced research and weapons development for the World Government.\n\nRole\nIt serves as the primary technological branch of the Marines, creating high-level military innovations and strategic weapon systems.\n\nAffiliation\n- Marines\n- World Government\n\nLeadership\n- Led by Vegapunk\n\nBase\n- Egghead (primary research facility and residence)\n\nFunctions\n- Research and development of advanced technology\n- Creation of military-grade weapons and systems\n\nKey Creations\n- Pacifista\n- Seraphim\n\nPurpose\nDesigned to strengthen the World Government’s military power and act as a replacement force within the global power balance."
+}

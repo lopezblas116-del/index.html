@@ -1,0 +1,17 @@
+{
+  "key": "toy",
+  "title": "Toy",
+  "description": "Estos juguetes vivientes son personas o animales transformados por la Hobi Hobi no Mi. Los demás olvidan la identidad original de quien fue transformado.",
+  "climate": "normal",
+  "hazards": [
+    "transformación involuntaria",
+    "identidad olvidada",
+    "poder de una fruta del diablo"
+  ],
+  "newsSeeds": [
+    "un juguete viviente aparece en la ciudad",
+    "los habitantes hablan de extraños olvidos",
+    "un viajero busca a alguien desaparecido"
+  ],
+  "loreEn": "Definition\nToys are artificial sentient beings created by the Hobi Hobi no Mi through the transformation of humans or animals into living toy forms. (Not to be confused with regular toys). \n\nClassification\n- Artificial Race\n- Devil Fruit By-Product\n\nCreation\n- Formed by transforming a living being into a toy\n- Created exclusively through the Hobi Hobi no Mi\n\nCore Mechanic\n- Original identity is erased from others’ memory\n- Only the transformed individual retains their true identity\n\nCharacteristics\n- Gain a toy-like body with varied forms (dolls, soldiers, constructs, etc.)\n- Appearances do not reflect original form or size\n- Capable of speech, movement, and human-like behavior\n\nConsciousness\n- Retain original memories and awareness\n- Loss of free will may occur under imposed conditions\n\nControl System\n- Behavior can be restricted or dictated through binding conditions\n- Compliance is enforced as part of the transformation process\n\nTypes\n- Standard Toy Forms (individual transformations)\n- Composite Toys (multiple beings forming one structure)\n\nStrength\n- Physical capability depends on toy form and composition\n- Some forms exhibit enhanced durability or function\n\nWeaknesses\n- Power is dependent on the Devil Fruit effect\n- Reversal restores original form and identity\n- Structural damage can disable the toy body"
+}

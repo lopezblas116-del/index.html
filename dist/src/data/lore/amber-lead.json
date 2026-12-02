@@ -1,0 +1,17 @@
+{
+  "key": "amber-lead",
+  "title": "Amber Lead",
+  "description": "El plomo ámbar es un mineral blanco de Flevance de gran valor comercial. Su extracción y manipulación provocan una acumulación tóxica en el cuerpo.",
+  "climate": "normal",
+  "hazards": [
+    "exposición al mineral extraído",
+    "toxicidad acumulativa",
+    "síndrome no contagioso"
+  ],
+  "newsSeeds": [
+    "se recuerda la industria de Flevance",
+    "los médicos estudian el plomo ámbar",
+    "un informe menciona la toxicidad del mineral"
+  ],
+  "loreEn": "Definition\nAmber Lead is a rare white mineral found exclusively in Flevance, valued for its appearance and industrial use.\n\nProperties\n- Naturally occurring white ore\n- Gives soil and plants a white coloration\n- Produces a glossy white coating when processed\n\nUsage\n- Applied in manufacturing and decoration\n\nExamples\n- paint\n- pottery\n- cosmetics\n- weapon finishes\n\nEconomic Role\n- Highly valuable resource\n- Primary driver of Flevance’s economic prosperity\n- Enabled large-scale mining and trade\n\nToxicity\n- Harmless while undisturbed underground\n- Becomes toxic when extracted and handled\n- Gradually accumulates in the body over time\n\nEffect Profile\n- Internal damage progression is slow and initially undetectable\n- Long-term exposure leads to severe biological deterioration\n\nAssociated Condition\n\nAmber Lead Syndrome\n- Non-contagious, hereditary condition caused by accumulation of Amber Lead\n\nTransmission\n- Passed through bloodlines across generations\n\nProgression\n- Each generation experiences reduced lifespan\n- Effects manifest earlier over time\n\nLate-Stage Symptoms\n- White skin blotches\n- Hair discoloration (white)\n- Chronic internal pain\n\nTreatment\n- No conventional medical treatment\n- Can be cured through specialized abilities capable of removing or altering the substance"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "paramecia-awakening",
+  "title": "Paramecia Awakening",
+  "description": "El despertar de una Paramecia permite extender propiedades de su poder a objetivos externos o al entorno. Sus efectos dependen de la fruta.",
+  "climate": "normal",
+  "hazards": [
+    "alteración del entorno",
+    "efectos sobre objetos o personas",
+    "alcance aumentado"
+  ],
+  "newsSeeds": [
+    "un usuario muestra un poder despertado",
+    "el entorno cambia de forma inesperada",
+    "los viajeros hablan de una Paramecia"
+  ],
+  "loreEn": "Definition\nParamecia Awakening allows the user to extend their Devil Fruit beyond their own body and apply its properties to external targets or the surrounding environment.\n\nCore Effect\nIt expands the fruit from self-based use into external influence.\n\nPrimary Functions\n- Alters the environment to match the fruit’s nature\n- Applies the fruit’s properties to objects, structures, or living targets\n- Grants greater range, control, and versatility\n- May unlock entirely new applications beyond the fruit’s normal use\n\nVariation\nParamecia Awakenings do not all function the same way.\n\nCommon Patterns\n- Environmental transformation\n- Remote property alteration\n- External imbuement\n- Expanded conceptual application\n\nLimitations\n- High stamina consumption\n- Often difficult to master\n- Advanced uses may function as last-resort techniques"
+}

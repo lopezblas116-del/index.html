@@ -1,0 +1,17 @@
+{
+  "key": "blue-sea",
+  "title": "Blue Sea",
+  "description": "El Blue Sea es el océano principal del mundo y contiene casi todas sus tierras. La Red Line y las Franjas de Calma separan sus mares y la Grand Line.",
+  "climate": "normal",
+  "hazards": [
+    "barreras de la Red Line",
+    "Franjas de Calma",
+    "rutas divididas entre regiones"
+  ],
+  "newsSeeds": [
+    "un barco cruza las aguas del Blue Sea",
+    "la Red Line divide los mares",
+    "los navegantes estudian las rutas"
+  ],
+  "loreEn": "Blue Sea is the primary ocean covering the world, containing nearly all landmasses except sky-based regions.\n\nTerminology\n- The term “Blue Sea” is primarily used by inhabitants of the White Sea and White-White Sea\n\nStructure\nThe Blue Sea is divided by the Red Line and Calm Belts into five major regions:\n\nRegions\n- North Blue\n- South Blue\n- East Blue\n- West Blue\n- Grand Line\n\nGrand Line\n- Enclosed by Calm Belts\n- Split by the Red Line into:\n  - Paradise (first half)\n  - New World (second half)\n\nBarriers\n- Red Line: separates seas vertically\n- Calm Belts: restrict movement between regions\n\nWorld Control\n- World Government governs ~170 nations across the Blue Sea\n- Revolutionary Army opposes and controls select territories\n- Four Emperors dominate the New World\n\nHistory\n- Sea level was ~200 meters lower over 800–1000 years ago\n- Void Century war caused massive sea level rise, submerging continents\n- Resulted in formation of modern islands and loss of ancient civilizations\n\nCurrent Changes\n- Sea levels have begun rising again (e.g., post-Lulusia event)\n- Future projections indicate continued global flooding\n\nEnvironment\n- Vast global ocean with scattered islands\n- Underwater ruins exist from submerged ancient civilizations"
+}

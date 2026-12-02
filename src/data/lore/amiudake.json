@@ -1,0 +1,17 @@
+{
+  "key": "amiudake",
+  "title": "Amiudake",
+  "description": "El amiudake es un hongo venenoso originario del Reino Sakura. Su consumo puede resultar mortal.",
+  "climate": "normal",
+  "hazards": [
+    "hongo muy tóxico",
+    "peligro al consumirlo",
+    "efecto potencialmente mortal"
+  ],
+  "newsSeeds": [
+    "un médico advierte sobre el amiudake",
+    "los habitantes hablan de hongos venenosos",
+    "un viajero consulta a un especialista"
+  ],
+  "loreEn": "Definition\nAmiudake is a highly toxic mushroom species native to the Sakura Kingdom.\n\nProperty\n- Lethal upon ingestion\n\nEffect\n- Causes death approximately one hour after consumption\n\nClassification\n- Poisonous fungus"
+}

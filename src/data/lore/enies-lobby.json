@@ -1,0 +1,17 @@
+{
+  "key": "enies-lobby",
+  "title": "Enies Lobby",
+  "description": "Enies Lobby es una fortaleza judicial del Gobierno Mundial en el Paraíso, donde siempre hay luz. Sus instalaciones se alzan sobre una enorme cascada y sus accesos están regulados por las Puertas de la Justicia.",
+  "climate": "grand-line",
+  "hazards": [
+    "acceso militar restringido",
+    "remolinos controlados por las puertas",
+    "gran cascada bajo la isla"
+  ],
+  "newsSeeds": [
+    "el tren marino llega a la estación de Enies Lobby",
+    "las Puertas de la Justicia regulan el paso",
+    "la fortaleza permanece bajo la luz del día"
+  ],
+  "loreEn": "Definition\nEnies Lobby is a World Government judicial stronghold located in Paradise, known as the “Judicial Island.”\n\nRole\n- Functions as a legal processing center for criminals\n- Houses CP9 headquarters\n- Part of the Government’s three strongholds (with Impel Down and Marineford) connected by the Gates of Justice\n\nEnvironment\n- “Never-night” island (constant daylight)\n- Suspended above a massive ocean void with a continuous waterfall\n- Surrounded by whirlpools controlled by the Gates of Justice\n\nStructure\n\nMain Zones\n- Main Island (central operations area)\n- Courthouse (trial processing)\n- Tower of Justice (CP9 headquarters)\n- Bridge of Hesitation (final transfer point for prisoners)\n- Underground Passage (connects Tower to bridge)\n- Day Station (Sea Train access point)\n\nKey Systems\n\nJudicial System\n- Trials are largely ceremonial\n- Jury composed of convicted criminals\n- Verdicts are effectively always guilty\n- Prisoners are sent to Impel Down or Marine HQ\n\nSecurity\n- Heavy military presence (Marines + Cipher Pol)\n- ~10,000 personnel\n- Gates of Justice regulate access and ocean currents\n\nTransport\n- Sea Train connects to the island (Day Station)\n- Gates of Justice open for prisoner transfer routes\n\nNotable Structures\n\nCourthouse\n- Central trial location\n- Connected to Tower of Justice via drawbridge\n\nTower of Justice\n- CP9 headquarters\n- Primary combat and operational structure\n\nBridge of Hesitation\n- Final checkpoint before prisoner transfer\n- Psychological breaking point "
+}

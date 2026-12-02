@@ -1,0 +1,17 @@
+{
+  "key": "edd-war",
+  "title": "Edd War",
+  "description": "Edd War es un mar del Nuevo Mundo donde se enfrentaron las tripulaciones de Roger y Shiki. Un huracán repentino destruyó gran parte de la flota de Shiki durante el conflicto.",
+  "climate": "grand-line",
+  "hazards": [
+    "huracanes repentinos",
+    "enfrentamientos entre flotas",
+    "aguas del Nuevo Mundo"
+  ],
+  "newsSeeds": [
+    "los marineros recuerdan la batalla de Edd War",
+    "se habla del huracán que dispersó una flota",
+    "viejas historias de Roger circulan en el puerto"
+  ],
+  "loreEn": "Definition\nEdd War is a historical sea in the New World where the Roger Pirates and Golden Lion Pirates clashed 27 years ago.\n\nRegion\n- New World\n\nEvent\n\n1. Encounter\n- Shiki approached Gol D. Roger after learning he possessed knowledge of an ancient weapon\n- Offered alliance to conquer the world\n\n2. Conflict\n- Roger refused, prioritizing freedom over conquest\n- Battle initiated between both crews\n\n3. Outcome\n- Roger Pirates fought against a vastly larger fleet\n- A sudden hurricane destroyed half of Shiki’s fleet\n- Shiki was injured (wheel lodged in head)\n- Golden Lion Pirates retreated\n- Roger gained Shiki’s respect"
+}

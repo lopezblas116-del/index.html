@@ -1,0 +1,17 @@
+{
+  "key": "god-valley",
+  "title": "God Valley",
+  "description": "God Valley fue una isla del West Blue donde ocurrió el incidente que lleva su nombre. La isla se hundió tras aquel suceso y antes tenía acantilados y un gran barranco.",
+  "climate": "normal",
+  "hazards": [
+    "isla hundida",
+    "acantilados",
+    "terreno de barrancos"
+  ],
+  "newsSeeds": [
+    "los marineros recuerdan God Valley",
+    "un relato describe el gran barranco",
+    "se buscan rastros de la isla desaparecida"
+  ],
+  "loreEn": "Definition\nGod Valley was an island in the West Blue where the God Valley Incident occurred 38 years ago.\n\nStatus\n- Destroyed and sunk beneath the ocean following the incident\n- No remaining trace\n\nAffiliation\n- Not affiliated with the World Government\n\nSignificance\n- Site of the God Valley Incident\n- Birthplace of multiple major figures\n\nGeography\n- Tall cliffs and canyon terrain\n- Central split rock formation forming a large ravine (NW–SE direction)\n- Resource-rich environment\n\nSettlements\n- At least one town located within the ravine\n- Old West-style architecture"
+}

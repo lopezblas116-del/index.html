@@ -1,0 +1,17 @@
+{
+  "key": "kuraigana-island",
+  "title": "Kuraigana Island",
+  "description": "Kuraigana es una isla del Paraíso cubierta de bosques y niebla. Sus ruinas rodean un castillo situado junto a un pequeño lago.",
+  "climate": "grand-line",
+  "hazards": [
+    "niebla constante",
+    "bosques densos",
+    "estructuras en ruinas"
+  ],
+  "newsSeeds": [
+    "la niebla cubre Kuraigana",
+    "un castillo aparece entre los árboles",
+    "los viajeros divisan las ruinas"
+  ],
+  "loreEn": "Definition\nKuraigana Island is a dark, fog-covered island in the Paradise region of the Grand Line.\n\nAffiliation\n- Formerly part of the Shikkearu Kingdom\n\nRole\n- Former kingdom territory\n\nGeography\n- Densely forested\n- Constant fog and overcast atmosphere\n- Contains curled, mountain-like hills\n- Most structures are ruins\n\nCentral Structure\n- A large castle located at the island’s center\n- Built partially over a small lake\n\nResidents\n- Dracule Mihawk\n- Humandrills (dominant species)"
+}

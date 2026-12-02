@@ -1,0 +1,17 @@
+{
+  "key": "doctor",
+  "title": "Doctor",
+  "description": "Los médicos tratan enfermedades y heridas, y cuidan la salud de sus pacientes. Sus conocimientos resultan importantes durante los viajes.",
+  "climate": "normal",
+  "hazards": [
+    "heridas",
+    "enfermedades",
+    "condiciones ambientales adversas"
+  ],
+  "newsSeeds": [
+    "un médico atiende a los viajeros",
+    "la tripulación busca atención médica",
+    "un médico prepara sus suministros"
+  ],
+  "loreEn": "Definition\nA doctor is a medical specialist responsible for treating injuries, illnesses, and maintaining health.\n\nRole\nDoctors are essential for survival, providing medical care during combat, travel, and environmental hazards.\n\nFunctions\n- treat wounds and injuries\n- diagnose and cure illnesses\n- prepare and administer medicine\n- support long-term recovery\n\nImportance\nCrews or groups without a doctor face significantly higher risk of failure or death due to untreated conditions.\n\nVariations\n- Ship Doctor: Provides medical care within a crew (standard role for sea travel)\n- Surgeon: Specializes in surgical procedures\n- Nurse: Assists in treatment and patient care\n- Quack Doctor: Practices ineffective or harmful medicine\n\nMedical Risk\n- Skill levels vary widely between individuals\n- Incompetence or malpractice can worsen conditions instead of healing\n- Medical knowledge directly determines effectiveness\n\nSpecial Cases\nCertain abilities or tools can enhance medical capability, but still require proper knowledge to be used effectively."
+}

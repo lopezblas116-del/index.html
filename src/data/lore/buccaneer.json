@@ -1,0 +1,17 @@
+{
+  "key": "buccaneer",
+  "title": "Buccaneer",
+  "description": "Los bucaneros son un pueblo de cuerpos grandes y gran fuerza, asociado a un linaje que incluye sangre de gigante. Su apariencia puede parecer humana.",
+  "climate": "normal",
+  "hazards": [
+    "linaje poco común",
+    "gran fuerza",
+    "dificultad para reconocerlos por su apariencia"
+  ],
+  "newsSeeds": [
+    "un viajero cuenta la historia de los bucaneros",
+    "una familia recuerda su linaje",
+    "un relato menciona sangre de gigante"
+  ],
+  "loreEn": "Definition\nBuccaneers are a special mixed-blood humanoid race known for their large bodies, immense strength, and distinctive lineage.\n\nCharacteristics\n- Larger than average humans\n- Smaller than giants\n- Appear mostly human in form\n- Cannot always be distinguished from tall humans by appearance alone\n\nBiology\n- A mixed-blood race formed from multiple lineages\n- Said to carry giant blood\n- Not identical to simple human-giant hybrids\n- Possess unique biological traits beyond size and strength\n\nPhysical Traits\n- Large, durable bodies\n- Exceptional natural strength\n- High resistance to physical damage\n- Powerful physiques present from an early age\n\nIdentity\n- Recognized as a distinct race rather than merely a partial hybrid subgroup\n- Their lineage is treated as its own racial classification\n\nBeliefs\n- Revere the Sun God Nika\n- Preserve traditions centered on joy, freedom, and liberation\n- Pass down this belief through generational folklore"
+}

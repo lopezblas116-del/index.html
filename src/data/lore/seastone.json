@@ -1,0 +1,17 @@
+{
+  "key": "seastone",
+  "title": "Seastone",
+  "description": "El kairōseki es un mineral raro que debilita las habilidades de las frutas del diablo al contacto. Se encuentra de forma natural en Wano y la Marina lo utiliza.",
+  "climate": "normal",
+  "hazards": [
+    "contacto con kairōseki",
+    "debilitamiento de habilidades",
+    "uso del mineral por la Marina"
+  ],
+  "newsSeeds": [
+    "la Marina transporta kairōseki",
+    "los artesanos de Wano trabajan el mineral",
+    "los navegantes hablan de sus efectos"
+  ],
+  "loreEn": "Definition\nSeastone is a rare mineral that emits energy identical to the sea, nullifying Devil Fruit abilities upon contact.\n\nOrigin\n- Naturally found in Wano Country\n- Processed and utilized globally (primarily by Marines and World Government)\n\nProperties\n- Mimics the sea’s energy in solid form\n- Extremely durable (comparable to diamond)\n- Contains Pyrobloin (key component linked to cloud formation)\n\nCore Effects\n\nDevil Fruit Interaction\n- Nullifies abilities on direct contact\n- Drains stamina and weakens the user\n- Effect ends immediately when contact is broken\n\nControl\n- Strength of suppression depends on purity and density\n- Modified forms allow limited mobility (e.g., cuffs)\n\nResistance\n- High endurance users can partially resist effects\n\nHaki Interaction\n- May suppress Haki usage (observed but not fully confirmed)\n\nExternal Interaction\n- Devil Fruit abilities can affect Seastone if the user is not in direct contact\n\nApplications\n\nRestraints\n- Handcuffs, chains, cages\n- Designed to disable abilities while restricting movement\n\nWeapons\n- Bullets, nets, and embedded tools used against Devil Fruit users\n\nInfrastructure\n- Used in prisons and fortified structures\n\nMarine Usage\n- Coating ship hulls masks presence from Sea Kings\n- Enables safer travel through dangerous waters (e.g., Calm Belt)\n\nLimitations\n- Requires direct contact for full effect\n- Masking effect does not make objects completely invisible"
+}

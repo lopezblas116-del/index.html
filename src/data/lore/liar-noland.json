@@ -1,0 +1,17 @@
+{
+  "key": "liar-noland",
+  "title": "Liar Noland",
+  "description": "El mentiroso Noland es un cuento infantil del North Blue basado en el explorador Mont Blanc Noland. El relato presenta una versión moralizante de su historia.",
+  "climate": "normal",
+  "hazards": [
+    "relato basado en hechos reinterpretados",
+    "reputación de mentiroso",
+    "versión moralizante de la historia"
+  ],
+  "newsSeeds": [
+    "un niño escucha el cuento de Noland",
+    "los viajeros recuerdan al explorador",
+    "un libro circula por el North Blue"
+  ],
+  "loreEn": "Definition\nLiar Noland is a children’s storybook from the North Blue based on the real explorer Mont Blanc Noland.\n\nRole\nIt serves as a moral tale used to teach children about the consequences of lying.\n\nContent\nThe story portrays Noland as a habitual liar whose grand tales are not believed.\n\nKey Narrative\n- Noland claims to have discovered a mountain of gold\n- A king leads an expedition to verify the claim\n- The island contains no gold, only jungle\n- Noland is executed for lying\n- His final claim (the gold sank) is dismissed\n\nNature\n- Fictionalized version of a real historical figure\n- Widely known folklore in the North Blue\n\nTheme\n- Dishonesty leads to distrust and punishment"
+}

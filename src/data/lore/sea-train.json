@@ -1,0 +1,17 @@
+{
+  "key": "sea-train",
+  "title": "Sea Train",
+  "description": "El tren marino viaja sobre la superficie del océano entre Water 7 y otras islas cercanas. Fue desarrollado por Tom y ofrece transporte por rutas marítimas peligrosas.",
+  "climate": "grand-line",
+  "hazards": [
+    "rutas marítimas peligrosas",
+    "dependencia de las vías",
+    "trayectos entre estaciones"
+  ],
+  "newsSeeds": [
+    "el tren marino llega a Water 7",
+    "los pasajeros esperan en la estación",
+    "un tren cruza el océano"
+  ],
+  "loreEn": "Definition\nSea Train is a rail-based maritime transport system that travels across the ocean surface between Water 7 and nearby islands.\n\nRole\nIt provides stable, high-speed travel across dangerous sea routes without reliance on standard navigation.\n\nConstruction\n- Originally developed by Tom (Tom's Workers)\n- Later models built by Galley-La Company (Iceburg)\n\nSystem\n\nTracks\n- Submerged rails beneath the ocean surface\n- Flexible to adapt to tides and waves\n- Provide direction and propulsion support (no Log Pose required)\n\nRepulsion Mechanism\n- Generates underwater vibrations\n- Drives away Sea Kings during travel\n\nPerformance\n- Maintains movement in extreme weather conditions\n- Capable of traveling through storms such as Aqua Laguna (not recommended)\n\nUnits\n\nRocketman\n- Prototype model\n- Unstable and uncontrollable\n- Not used commercially\n\nPuffing Tom\n- First operational commercial Sea Train\n\nPuffing Ice\n- Later model built by Galley-La Company\n\nStatus\n- Limited production (very few exist)\n- Rocketman lost; Puffing Tom damaged\n\nStations\n\nPrimary Stops\n- Water 7 (Blue Station)\n- Shift Station (control + lighthouse)\n- Enies Lobby (Day Station)"
+}

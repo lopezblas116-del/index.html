@@ -1,0 +1,17 @@
+{
+  "key": "west-blue",
+  "title": "West Blue",
+  "description": "West Blue es uno de los cuatro mares y se navega con brújulas ordinarias. Sus aguas son conocidas por la presencia de organizaciones criminales, entre ellas las Cinco Familias del Oeste.",
+  "climate": "normal",
+  "hazards": [
+    "actividad criminal",
+    "presencia de las Cinco Familias",
+    "separación de otros mares por la Red Line"
+  ],
+  "newsSeeds": [
+    "un barco llega a las aguas del West Blue",
+    "se habla de las Cinco Familias del Oeste",
+    "un navegante consulta su brújula"
+  ],
+  "loreEn": "Definition\nWest Blue is one of the four major oceans of the Blue Sea, located on the western side of the world.\n\nPosition\n- Divided by the Red Line and Grand Line\n- Separated from South Blue by the Red Line\n- Separated from North Blue by the New World half of the Grand Line\n\nNavigation\n- Uses a standard compass (no Grand Line interference)\n\nNotable Traits\n\nUnderworld Presence\n- Known for strong criminal activity\n- Dominated by the Five Families of the West (mafia organizations)\n\nAdditional Influence\n- Davy Family operated within this sea with underworld ties"
+}

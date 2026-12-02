@@ -1,0 +1,17 @@
+{
+  "key": "ensign",
+  "title": "Ensign",
+  "description": "El alférez es el rango más bajo entre los oficiales comisionados de la Marina. Puede llevar el símbolo de la justicia en su uniforme.",
+  "climate": "normal",
+  "hazards": [
+    "responsabilidades de oficial",
+    "jerarquía naval",
+    "servicio en la Marina"
+  ],
+  "newsSeeds": [
+    "un alférez recibe su nombramiento",
+    "la Marina celebra un ascenso",
+    "un oficial viste el símbolo de la justicia"
+  ],
+  "loreEn": "Definition\nEnsign (少尉 Shōi) is the lowest commissioned officer rank in the Marines.\n\nRank Position\n- Eleventh highest overall Marine rank\n- Final entry rank within commissioned officers\n\nAuthority\n- Permitted to wear the “Justice” (正義 Seigi) kanji on their uniform"
+}

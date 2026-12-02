@@ -1,0 +1,17 @@
+{
+  "key": "harley",
+  "title": "Harley",
+  "description": "Harley es un texto religioso antiguo de Elbaph. Recoge mitos, acontecimientos del pasado y posibles profecías.",
+  "climate": "normal",
+  "hazards": [
+    "interpretación de mitos",
+    "profecías inciertas",
+    "relatos de épocas antiguas"
+  ],
+  "newsSeeds": [
+    "los habitantes de Elbaph recuerdan el Harley",
+    "una antigua historia vuelve a contarse",
+    "los lectores estudian los mitos"
+  ],
+  "loreEn": "Definition\nHarley is an ancient religious scripture of Elbaph that records myths, past events, and possible future prophecies.\n\nRole\nIt serves as the primary source of Elbaph’s mythology and historical interpretation.\n\nContent Structure\n- Divided into three “Worlds” (First, Second, Third)\n- Each section describes a different era or cycle of the world\n\nCore Themes\n- divine entities (Sun, Earth, Sea, Forest gods)\n- conflict and large-scale wars\n- destruction and rebirth cycles\n- human ambition and consequence\n\nInterpretation\n- Written in cryptic, poetic language\n- Multiple interpretations are possible\n- Requires rare expertise to accurately translate\n\nHistorical Links\n- Second World aligns with major past events (e.g. Void Century)\n- Third World suggests present or future events\n\nPhysical Form\n- Recorded as a preserved text in Elbaph\n- Associated imagery appears in ancient murals (e.g. Treasure Tree Adam)\n\nSignificance\n- Influences Elbaph’s beliefs, decisions, and worldview\n- Contains prophetic elements that may affect current events"
+}

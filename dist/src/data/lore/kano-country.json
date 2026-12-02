@@ -1,0 +1,17 @@
+{
+  "key": "kano-country",
+  "title": "Kano Country",
+  "description": "El País de Kano es una nación afiliada al Gobierno Mundial en el West Blue y hogar de la familia Chinjao. Sus ciudades muestran arquitectura tradicional y formaciones rocosas elevadas.",
+  "climate": "normal",
+  "hazards": [
+    "terreno de agujas rocosas",
+    "tensiones políticas regionales",
+    "rutas entre poblaciones montañosas"
+  ],
+  "newsSeeds": [
+    "un viajero llega al País de Kano",
+    "la familia Chinjao vuelve a ser noticia",
+    "un barco mercante recorre el West Blue"
+  ],
+  "loreEn": "Definition\nKano Country is a World Government-affiliated nation located in the West Blue.\n\nOrigin\nIt is the homeland of the Chinjao Family.\n\nGeography\n- Resembles an ancient Chinese-style city\n- Features traditional East Asian architecture\n- Surrounded by tall rock spires\n\nInspiration\n- Based on China\n- Name may translate to “Country of Flowers”"
+}

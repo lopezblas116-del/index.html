@@ -1,0 +1,17 @@
+{
+  "key": "ancient-zoan",
+  "title": "Ancient Zoan",
+  "description": "Las Zoan antiguas permiten transformarse en animales extintos o prehistóricos. Son conocidas por su gran resistencia y fuerza.",
+  "climate": "normal",
+  "hazards": [
+    "transformaciones prehistóricas",
+    "gran resistencia",
+    "fuerza elevada"
+  ],
+  "newsSeeds": [
+    "se avista una forma prehistórica",
+    "los viajeros hablan de una Zoan antigua",
+    "un estudioso consulta registros de animales extintos"
+  ],
+  "loreEn": "Definition\nAncient Zoan is a rare Zoan subclass that allows transformation into extinct or prehistoric animals.\n\nCore Traits\n- Grants forms based on ancient species\n- Significantly higher physical power than standard Zoans\n- Known for extreme durability and resilience\n\nPhysical Enhancements\n- Reinforced bodies (thick hides, scales, armor-like features)\n- Enhanced strength, size, and impact force\n- Specialized natural weapons beyond modern animals\n\nExamples\n- reinforced skull structures\n- enlarged tusks\n- elongated fangs\n- heavy, durable bodies\n\nSpecial Traits\n- May include exaggerated or unusual abilities attributed to ancient species\n- These abilities can deviate from realistic biology\n\nExamples\n- propeller-like rotation for movement\n- detachable or extending body structures\n- slingshot-like attacks using body parts\n\nCombat Value\n- Extremely effective in close combat\n- High endurance and damage resistance\n- Designed for overwhelming force and durability\n\nRule\nAncient Zoans emphasize raw power and durability, often surpassing standard Zoans in physical combat through enhanced prehistoric traits."
+}

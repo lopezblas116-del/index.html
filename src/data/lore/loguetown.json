@@ -1,0 +1,17 @@
+{
+  "key": "loguetown",
+  "title": "Loguetown",
+  "description": "Loguetown es una ciudad portuaria del East Blue y la última parada de aprovisionamiento antes de la Grand Line. Gol D. Roger nació y fue ejecutado allí; la ciudad mantiene una fuerte presencia de la Marina.",
+  "climate": "normal",
+  "hazards": [
+    "patrullas de la Marina",
+    "controles contra piratas",
+    "tormentas excepcionales"
+  ],
+  "newsSeeds": [
+    "las tripulaciones se aprovisionan antes de partir",
+    "la Marina vigila el puerto de Loguetown",
+    "visitantes se acercan a la plataforma de ejecución"
+  ],
+  "loreEn": "Definition\nLoguetown is a major port city in the East Blue located on the Polestar Islands.\n\nRole\nIt serves as the final resupply point before entering the Grand Line.\n\nSignificance\n- Birthplace and execution site of Gol D. Roger\n- Known as the “Town of the Beginning and the End”\n\nLocation\n- East Blue\n- Near Reverse Mountain\n- Just outside the Red Line\n- North of the Calm Belt\n\nFunction\n- Primary stop for pirates and travelers preparing to enter the Grand Line\n- High Marine presence limits pirate movement\n\nClimate\n- Generally calm and sunny\n- Rare abnormal storms have occurred\n\nMajor Locations\n\nExecution Platform\n- Site of Gol D. Roger’s execution\n- Preserved as a landmark and later rebuilt after destruction\n\nMarine Base\n- Local Marine headquarters\n- Known for strict anti-pirate enforcement\n\nArms Shop\n- Long-standing weapon shop\n- Supplies various weapons and equipment\n\nCommercial Areas\n- Includes markets, boutiques, factories, and lodging facilities"
+}

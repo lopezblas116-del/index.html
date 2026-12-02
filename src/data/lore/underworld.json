@@ -1,0 +1,17 @@
+{
+  "key": "underworld",
+  "title": "Underworld",
+  "description": "El submundo es una red descentralizada de organizaciones y operaciones ilegales. Sus actividades incluyen servicios y comercio ilícitos, especialmente en el Nuevo Mundo.",
+  "climate": "normal",
+  "hazards": [
+    "comercio ilícito",
+    "organizaciones criminales",
+    "operaciones fuera del control gubernamental"
+  ],
+  "newsSeeds": [
+    "los rumores apuntan al mercado ilegal",
+    "un corredor busca contactos",
+    "las autoridades investigan una red del submundo"
+  ],
+  "loreEn": "Definition\nThe Underworld is a global network of illegal operations, organizations, and connections that operate outside World Government control.\n\nRole\nIt functions as a decentralized black-market system facilitating illicit trade, services, and influence.\n\nScope\n- Primarily active in the New World\n- Exists across multiple regions (e.g., North Blue, West Blue)\n\nStructure\n- Not a unified organization\n- Composed of independent actors operating for personal gain\n- Connected through covert agreements and exchanges\n\nCore Principles\n- Secrecy: identities and operations are concealed\n- Anonymity: participants commonly use aliases\n- Informal networks: connections exist without centralized authority\n\nActivities\n\n1. Illegal Trade\n- weapons smuggling\n- slave trading\n- rare goods exchange\n- black-market distribution of Devil Fruits and resources\n\n2. Services\n- mercenary work\n- assassination (hitmen for hire)\n\nOrganization\n\nInfluence\n- Controlled by major brokers and power figures\n- Leadership varies by sector and activity\n\nGovernment Involvement\n- CP0 operates covertly within the Underworld\n- Used for surveillance, manipulation, and indirect control of activities\n\nRegional Variants\n- Some regions maintain localized systems (e.g., Wano’s Yakuza-controlled Underworld)"
+}

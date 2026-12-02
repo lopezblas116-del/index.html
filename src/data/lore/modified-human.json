@@ -1,0 +1,17 @@
+{
+  "key": "modified-human",
+  "title": "Modified Human",
+  "description": "Los humanos modificados han recibido alteraciones en su Factor de Linaje para mejorar capacidades físicas. Los resultados pueden incluir fuerza, velocidad, resistencia o cambios en la expresión emocional.",
+  "climate": "normal",
+  "hazards": [
+    "alteración del Factor de Linaje",
+    "control conductual en algunas variantes",
+    "diferencias en fuerza y resistencia"
+  ],
+  "newsSeeds": [
+    "un científico presenta un estudio del Factor de Linaje",
+    "la familia Germa vuelve a ser noticia",
+    "un combatiente revela una mejora inesperada"
+  ],
+  "loreEn": "Definition\nModified Humans are humans whose Lineage Factor has been genetically altered to grant enhanced physical abilities.\n\nOrigin\n- Created through genetic engineering (typically during embryonic stage)\n- Most notably developed by Germa Kingdom\n\nBiology\n- Lineage Factor (biological blueprint) is modified to alter growth and traits\n- Often results in enhanced physiology and structural changes\n\nCore Enhancements\n- Superhuman strength, speed, and durability\n- Accelerated healing\n- Exoskeleton (hardened outer structure)\n- Increased physical resilience (e.g., bullet resistance)\n\nAppearance\n- Externally human\n- May exhibit non-inherited traits (e.g., altered hair, physical markers)\n\nEmotional Effects\n- Modifications can suppress empathy and compassion\n- Subjects retain basic emotions (e.g., anger, instinct)\n- Emotional capacity varies depending on modification type\n\nVariants\nDifferent modification outcomes exist depending on design:\n\nStandard Combat Type\n- Reduced emotions\n- Optimized for combat efficiency\n\nControlled Type\n- Retains emotions\n- May include behavioral restrictions (e.g., inability to disobey commands)\n\nDelayed / Dormant Type\n- Enhancements inactive at birth\n- Can awaken later under specific conditions\n\nEquipment Integration\n\nRaid Suits\n- Specialized gear linked to modified users\n- Amplifies physical abilities\n- Grants additional unique functions (varies per user)\n\nCapabilities\n- High combat performance\n- Resistance to extreme physical damage\n- Sustained fighting "
+}

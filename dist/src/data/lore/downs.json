@@ -1,0 +1,17 @@
+{
+  "key": "downs",
+  "title": "Downs",
+  "description": "Downs es una isla del North Blue relacionada con los orígenes del grupo que se convertiría en los piratas Donquixote. El lugar es descrito como pobre y poco salubre, con abundante basura.",
+  "climate": "normal",
+  "hazards": [
+    "condiciones insalubres",
+    "acumulación de basura",
+    "deterioro del entorno"
+  ],
+  "newsSeeds": [
+    "los vecinos recorren las calles de Downs",
+    "se recuerdan los orígenes de los piratas Donquixote",
+    "la basura se acumula en la isla"
+  ],
+  "loreEn": "Definition\nDowns is an island in the North Blue known as the origin point of the group that later became the Donquixote Pirates.\n\nRegion\n- North Blue\n\nSignificance\n- Birthplace of Donquixote Doflamingo’s early gang\n- Foundation point of the Donquixote Pirates\n\nGeography\n- Poor and unsanitary environment\n- Characterized by large amounts of garbage and decay"
+}

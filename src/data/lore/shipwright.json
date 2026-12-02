@@ -1,0 +1,17 @@
+{
+  "key": "shipwright",
+  "title": "Shipwright",
+  "description": "Un carpintero naval construye, repara y mantiene barcos. Su trabajo conserva la estructura y las condiciones de navegación de la embarcación.",
+  "climate": "normal",
+  "hazards": [
+    "daños en la estructura",
+    "necesidad de reparaciones",
+    "mantenimiento del barco"
+  ],
+  "newsSeeds": [
+    "un carpintero repara el casco",
+    "los astilleros trabajan en un barco",
+    "la tripulación revisa la embarcación"
+  ],
+  "loreEn": "A shipwright is a specialist responsible for the construction, repair, and maintenance of ships and marine vessels. \n\nRole\nThey ensure a vessel’s structural integrity and seaworthiness during travel.\n\nFunctions\n- build and design ships\n- repair structural damage\n- maintain vessel condition over time\n- inspect for weaknesses or failure points\n\nImportance\nShips without a skilled shipwright are at high risk of failure due to accumulated damage and hazardous conditions.\n\nLimits\n- Severely damaged ships may be beyond repair\n- Replacement may be required when structural integrity is lost\n\nSpecialization\nShipwrights may focus on specific areas such as:\n- structural construction\n- rigging and sails\n- mechanical systems\n- material treatment and reinforcement\n\nTools\nCommon tools include:\n- hammers\n- chisels\n- saws\n- ropes\n- construction materials\n\nSkill Variance\nAbility, technique, and reliability vary widely between individuals. Effectiveness depends on experience and specialization, not the occupation itself."
+}

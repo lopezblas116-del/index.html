@@ -1,0 +1,17 @@
+{
+  "key": "petty-officer",
+  "title": "Petty Officer",
+  "description": "El suboficial ocupa el decimoquinto rango de la Marina. Puede vestir uniforme o ropa civil, aunque muchos conservan el atuendo marinero.",
+  "climate": "normal",
+  "hazards": [
+    "servicio naval",
+    "jerarquía militar",
+    "uniformidad flexible"
+  ],
+  "newsSeeds": [
+    "un suboficial recibe destino",
+    "la base organiza sus filas",
+    "la Marina anuncia un nombramiento"
+  ],
+  "loreEn": "Definition\nPetty Officer is the fifteenth rank in the Marines.\n\nRank Position\n- Lower-tier enlisted rank\n\nUniform\n- Allowed flexible attire (uniform or civilian clothing)\n- Most retain standard sailor-style uniforms"
+}

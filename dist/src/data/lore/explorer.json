@@ -1,0 +1,17 @@
+{
+  "key": "explorer",
+  "title": "Explorer",
+  "description": "Un explorador viaja a territorios desconocidos para reunir información y conocimiento. Sus descubrimientos ayudan a documentar el mundo.",
+  "climate": "normal",
+  "hazards": [
+    "territorios desconocidos",
+    "rutas sin cartografiar",
+    "condiciones del lugar explorado"
+  ],
+  "newsSeeds": [
+    "un explorador parte hacia nuevas tierras",
+    "una expedición documenta sus hallazgos",
+    "un mapa incorpora una región"
+  ],
+  "loreEn": "Definition\nAn explorer is an individual who travels to unknown or uncharted territories to gather information, resources, or knowledge.\n\nRole\nExplorers expand understanding of the world through discovery, investigation, and documentation.\n\nFunctions\n- map and study new regions\n- research environments, flora, and resources\n- locate artifacts or valuable materials\n\nNature\nExplorers operate through expeditions, either independently or under sponsorship (e.g., governments or organizations).\n\nDistinction\n- Explorer: operates within legal boundaries for research or discovery\n- Pirate: operates outside the law for personal gain\n\nRisk\nExplorers may be labeled criminals if their activities involve restricted or forbidden subjects."
+}

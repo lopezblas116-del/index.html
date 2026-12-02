@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-consumption",
+  "title": "Devil Fruit Consumption",
+  "description": "La primera porción consumida de una fruta del diablo concede su poder de forma permanente. El resto de la fruta pierde la habilidad, aunque conserva su mal sabor.",
+  "climate": "normal",
+  "hazards": [
+    "habilidad permanente",
+    "sabor desagradable",
+    "poder desconocido"
+  ],
+  "newsSeeds": [
+    "una fruta rara despierta curiosidad",
+    "un viajero descubre una habilidad",
+    "los comerciantes hablan de frutas del diablo"
+  ],
+  "loreEn": "Definition\nDevil Fruit consumption grants a permanent ability upon the first bite.\n\nActivation\n- The power is gained immediately after swallowing\n- Conventional digestion is not required\n- The user may still need time to understand the ability\n\nPower Transfer Rule\n- Only the first bite grants the power\n- Any remaining portion becomes powerless\n\nTaste\n- Devil Fruits are notoriously foul-tasting\n- The taste remains even after the fruit becomes powerless\n\nUsers\n- Devil Fruit users are generally called Ability Users\n- Specific powers may produce unique titles or descriptors\n\nLineage Factor\n- Consumption alters the user’s Lineage Factor\n- This change is the basis for scientific replication of Devil Fruit powers\n- No known effect extends beyond the granted power and its side effects\n\nSingle Fruit Limit\n- A person cannot normally consume more than one Devil Fruit\n- Attempting to gain a second power causes death\n- The cause is unknown\n- Marshall D. Teach is the only known exception\n\nAlternative Acquisition\nDevil Fruit powers can be gained through methods other than directly eating the fruit.\n\nKnown Methods\n- Unknown transfer in rare abnormal cases\n- Scientific extraction and administration\n\nClothing Rule\nDevil Fruit powers generally extend to what the user is wearing or directly carrying.\n\nEffects\n- Clothing changes with the user’s body\n- Clothing may take on the same altered properties as the user\n- Generated substances may emerge through clothing\n- This can also apply to prosthetic"
+}

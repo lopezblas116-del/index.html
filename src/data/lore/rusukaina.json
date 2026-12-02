@@ -1,0 +1,17 @@
+{
+  "key": "rusukaina",
+  "title": "Rusukaina",
+  "description": "Rusukaina es una isla de la Franja de Calma donde las estaciones cambian casi cada semana. Numerosas bestias peligrosas habitan sus tierras.",
+  "climate": "calm-belt",
+  "hazards": [
+    "cambios rápidos de estación",
+    "bestias peligrosas",
+    "ausencia de viento para navegar"
+  ],
+  "newsSeeds": [
+    "otra estación llega a Rusukaina",
+    "las bestias recorren la isla",
+    "los viajeros buscan refugio junto al árbol"
+  ],
+  "loreEn": "Definition\nRusukaina is a hostile training island located in the Calm Belt, northwest of Amazon Lily.\n\nType\n- 48 Season Island (environment changes almost weekly)\n\nGeography\n- Inhabited by numerous dangerous beasts\n- Considered extremely hazardous, even by Kuja standards\n- Contains a single safe zone: a tree avoided by animals\n\nConditions\n- Rapid seasonal shifts create unpredictable environments\n- Survival requires constant adaptation\n\nNotable Use\n- Training ground for extreme combat growth"
+}

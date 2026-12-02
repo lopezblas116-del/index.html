@@ -1,0 +1,17 @@
+{
+  "key": "firearm",
+  "title": "Firearm",
+  "description": "Las armas de fuego disparan proyectiles mediante la ignición de una carga dentro de un cañón. Son comunes entre civiles, soldados y forajidos, aunque la recarga puede ser lenta y la munición limitada.",
+  "climate": "normal",
+  "hazards": [
+    "proyectiles letales",
+    "munición limitada",
+    "tiempo de recarga"
+  ],
+  "newsSeeds": [
+    "un taller repara armas de fuego",
+    "la Marina distribuye fusiles",
+    "un tirador busca munición en el puerto"
+  ],
+  "loreEn": "Definition\nA firearm is a projectile weapon that launches high-speed shots using explosive ignition within a barrel.\n\nRole\nFirearms are widely used ranged weapons, valued for ease of use, portability, and lethality.\n\nUsage\n- Used by civilians, soldiers, and outlaws\n- Specialists are known as gunmen (elite users often function as snipers)\n\nWorld Context\n- Second most common weapon type after swords\n- Combines flintlock-era design with exaggerated or advanced functionality\n- Often behaves more efficiently than real-world equivalents (e.g., semi-automatic firing)\n\nCore Mechanics\n\nFlintlock Structure\n- Barrel: tube that directs the projectile\n- Flashpan: holds ignition powder\n- Serpent: holds flint for spark generation\n- Frizzen: steel surface and powder cover\n- Trigger: activates ignition\n\nAmmunition\n- Round shot (standard metal spheres)\n- Conical or explosive rounds (enhanced variants)\n\nPerformance\n- Capable of lethal damage to vital areas\n- Limited ammo capacity per load\n- Reloading is slow and inefficient\n\nLimitations\n- Can be countered by armor, abilities, or reflexes\n- Effectiveness varies against durable targets\n- May be affected by environmental conditions (uncertain)"
+}

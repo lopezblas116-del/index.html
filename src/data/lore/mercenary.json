@@ -1,0 +1,17 @@
+{
+  "key": "mercenary",
+  "title": "Mercenary",
+  "description": "Un mercenario presta servicios de combate a cambio de una paga. Su relación con quien lo contrata se basa en el acuerdo establecido.",
+  "climate": "normal",
+  "hazards": [
+    "servicios de combate",
+    "condiciones contractuales",
+    "enfrentamientos armados"
+  ],
+  "newsSeeds": [
+    "un mercenario busca un contrato",
+    "una organización contrata apoyo",
+    "se negocia una paga"
+  ],
+  "loreEn": "Definition\nA mercenary is a combatant who provides military or combat services in exchange for payment, operating under contract rather than allegiance.\n\nRole\nThey serve as hired force, offering skills to individuals or organizations for specific objectives.\n\nNature\n- Motivated by profit rather than loyalty\n- Not bound beyond contractual terms\n- Free to accept, refuse, or abandon work based on conditions\n\nFunctions\n- combat support\n- bodyguard services\n- assassination\n- enforcement operations\n\nStructure\n- Operate individually or within mercenary groups\n- Organizations may supply fighters to paying clients\n\nReliability\n- Skill and professionalism vary widely between individuals\n- Commitment depends on contract terms and personal interest"
+}

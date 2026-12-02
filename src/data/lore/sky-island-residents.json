@@ -1,0 +1,17 @@
+{
+  "key": "sky-island-residents",
+  "title": "Sky Island Residents",
+  "description": "Los habitantes de las islas del cielo descienden de antiguos pueblos de la Luna. Sus tribus tienen alas en la espalda y presentan distintas tradiciones.",
+  "climate": "normal",
+  "hazards": [
+    "islas situadas en el cielo",
+    "diferencias entre tribus",
+    "orígenes antiguos"
+  ],
+  "newsSeeds": [
+    "una isla del cielo recibe visitantes",
+    "los estudiosos hablan de los pueblos de la Luna",
+    "una tripulación observa habitantes alados"
+  ],
+  "loreEn": "Definition\nSky Island Residents are winged humanoid tribes descended from the Moon People, inhabiting the Sky Islands.\n\nOrigin\n- Descended from lunar civilization (Moon People)\n- Migrated to the Blue Planet\n- Split into distinct tribes\n\nCore Trait\n- Possess wings on their backs (varies by tribe)\n\nTribes\n\nBirkans\n- Originated from Birka\n- Wing orientation: downward\n- Notable for varied, sometimes animal-like features\n- Strong affinity for advanced abilities (e.g., enhanced perception)\n\nShandia\n- Originated from Shandora (Jaya)\n- Wing structure similar to Skypieans\n- Known for warrior culture and combat specialization\n\nSkypieans\n- Originated from Skypiea\n- Most widespread population\n- Wings: shorter, rounded\n- Distinctive antenna-like hairstyles\n- Culture values \"vearth\" (soil) as a vital resource\n\nShared Characteristics\n- Common lunar ancestry\n- Similar base physiology with tribal variation\n- Capable of advanced sensory abilities (e.g., mantra/observation)\n\nSociety\n- Organized into separate tribal groups\n- Each tribe maintains distinct identity and culture\n\nEnvironment\n- Reside in Sky Islands (high-altitude regions)\n- Limited interaction with surface populations"
+}

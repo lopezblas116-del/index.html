@@ -1,0 +1,17 @@
+{
+  "key": "boin-archipelago",
+  "title": "Boin Archipelago",
+  "description": "El archipiélago Boin está formado por plantas carnívoras gigantes llamadas Stomach Baron. Su bosque contiene alimentos, insectos gigantes y plantas capaces de atrapar presas.",
+  "climate": "grand-line",
+  "hazards": [
+    "plantas carnívoras",
+    "insectos gigantes",
+    "islas que son organismos depredadores"
+  ],
+  "newsSeeds": [
+    "los exploradores divisan las islas con forma de flor",
+    "abundan los alimentos en el bosque",
+    "una planta gigante se mueve en Boin"
+  ],
+  "loreEn": "Definition\nBoin Archipelago is a group of flower-shaped islands in Paradise composed of giant carnivorous plants.\n\nNature\n- Islands are living organisms called \"Stomach Baron\"\n- Function as massive plant predators that consume large prey\n\nGeography\n- Covered in dense, food-based environments\n- Includes areas like the Forest of Gluttony\n\nForest of Gluttony\n- Contains edible terrain (fruit, crops, prepared food)\n- Inhabited by giant insects and man-eating plants\n- Becomes more dangerous deeper within\n\nEcosystem\n- Home to Pop Greens, specialized plant species\n- Variety increases toward inner regions\n- Outer areas guarded by giant beetles\n\nDanger\n- High entrapment risk; escape becomes harder deeper inside\n- Known for consuming those who cannot escape"
+}

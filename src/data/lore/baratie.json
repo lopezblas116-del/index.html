@@ -1,0 +1,17 @@
+{
+  "key": "baratie",
+  "title": "Baratie",
+  "description": "El Baratie es un restaurante flotante del East Blue dirigido por Zeff y su tripulación de cocineros. El barco recibe viajeros y cuenta con cañones para defenderse de clientes hostiles y piratas.",
+  "climate": "normal",
+  "hazards": [
+    "piratas hostiles",
+    "clientes violentos",
+    "cañones defensivos"
+  ],
+  "newsSeeds": [
+    "el Baratie recibe barcos hambrientos",
+    "Zeff supervisa la cocina flotante",
+    "los cocineros vigilan el horizonte"
+  ],
+  "loreEn": "Definition\nBaratie is an ocean-going restaurant ship located in the East Blue, operated by Zeff and his crew.\n\nRole\nIt serves as a mobile restaurant and combat-capable vessel, catering to travelers and defending itself from threats.\n\nLocation\n- East Blue (Sambas Region)\n- Near the entrance to the Grand Line (Paradise side)\n\nStructure\n- Large oval-shaped ship with a fish-head prow\n- Multi-level design:\n\nLevels\n- Lower Deck: main restaurant\n- Middle Deck: primary kitchen\n- Upper Deck: living quarters for cooks\n\nFeatures\n- Side cannons for defense\n- Expandable fins for stabilization and combat platforms\n- Detachable fish-head unit (Sabagashira I) equipped with cannons\n\nSupport Vessels\n- Includes smaller boats for supply and transport\n\nPost-Timeskip Changes\n- Expanded size and structure\n- Additional floors added\n- Accompanied by sister ships\n\nStaff\n\nLeadership\n- Zeff: owner and head chef\n\nComposition\n- Staff consists mainly of outcasts, former pirates, and rejected cooks\n\nCombat Style\n- Chefs are trained fighters\n- Primarily use kitchen tools (knives, forks) as weapons\n- Defend the restaurant from hostile customers and pirates"
+}

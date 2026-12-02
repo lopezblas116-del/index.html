@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-growth",
+  "title": "Devil Fruit Growth",
+  "description": "Cuando muere un usuario, el poder de su fruta natural puede reaparecer en otra fruta. Las frutas artificiales siguen un proceso de cultivo diferente y no reencarnan.",
+  "climate": "normal",
+  "hazards": [
+    "reaparición de poderes",
+    "diferencias entre frutas naturales y artificiales",
+    "frutas de origen desconocido"
+  ],
+  "newsSeeds": [
+    "un estudioso investiga la reaparición de frutas",
+    "circulan noticias de una fruta artificial",
+    "los comerciantes examinan una fruta rara"
+  ],
+  "loreEn": "Definition\nDevil Fruits follow a reincarnation-based cycle rather than natural growth.\n\nNatural Fruits\n- Powers reincarnate into a new fruit after the user’s death\n- The ability attaches to an existing fruit, transforming it\n- Do not rot and can remain preserved for long periods\n\nArtificial Fruits\n- Man-made fruits (e.g., SMILE) grown and cultivated\n- Begin as normal fruits and develop powers over time\n- Do not reincarnate after the user’s death"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "base-commander",
+  "title": "Base Commander",
+  "description": "El comandante de base dirige las operaciones de una base de la Marina. Una sola persona ocupa ese puesto en cada base.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad dentro de la base",
+    "operaciones navales locales",
+    "designación de un único comandante"
+  ],
+  "newsSeeds": [
+    "una base recibe comandante",
+    "el mando revisa las operaciones",
+    "un oficial asume la dirección"
+  ],
+  "loreEn": "Definition\nBase Commander is the officer designated as the leader of a Marine base.\n\nRole\nThey oversee operations and authority within a specific base.\n\nAssignment\n- Typically the highest-ranking Marine stationed at the base\n- Only one individual holds the commander position at a time\n\nNote\nMultiple Marines may share the same rank, but only one is officially assigned as Base Commander."
+}

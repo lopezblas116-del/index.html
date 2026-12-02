@@ -1,0 +1,17 @@
+{
+  "key": "musician",
+  "title": "Musician",
+  "description": "Un músico interpreta o crea música con instrumentos o con su voz. Su presencia puede entretener a una tripulación y apoyar su ánimo.",
+  "climate": "normal",
+  "hazards": [
+    "viajes prolongados",
+    "necesidad de mantener la moral",
+    "convivencia de la tripulación"
+  ],
+  "newsSeeds": [
+    "suena música en el barco",
+    "un músico anima a la tripulación",
+    "una canción reúne a los marineros"
+  ],
+  "loreEn": "Definition\nA musician is a performer who creates or plays music through instruments or vocals.\n\nRole\nMusicians support morale, providing entertainment and maintaining group cohesion during long or stressful conditions.\n\nFunction\n- perform music (instrumental or vocal)\n- compose songs\n- enhance atmosphere and emotional state of others\n\nImportance\nMusicians are non-essential roles but contribute significantly to mental stability and morale.\n\nVariations\n- Instrumentalist: plays musical instruments\n- Singer: performs using vocals\n- Dancer: complements music through movement\n\nCombat Application\nSome musicians integrate their skills into combat or support, though this is not inherent to the role.\n\nSkill Variation\nAbility, style, and effectiveness vary widely between individuals."
+}

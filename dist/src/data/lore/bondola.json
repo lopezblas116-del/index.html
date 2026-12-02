@@ -1,0 +1,17 @@
+{
+  "key": "bondola",
+  "title": "Bondola",
+  "description": "Las bondolas son grandes vehículos elevadores que conectan Red Port con Mary Geoise. Facilitan el paso autorizado por la Red Line.",
+  "climate": "normal",
+  "hazards": [
+    "transporte vertical",
+    "ruta fija de elevación",
+    "necesidad de autorización para el paso"
+  ],
+  "newsSeeds": [
+    "una bondola asciende hacia Mary Geoise",
+    "los viajeros esperan en Red Port",
+    "un grupo desciende por la Red Line"
+  ],
+  "loreEn": "Definition\nBondolas are large lift vessels used to transport people between Red Port and Mary Geoise along the Red Line.\n\nRole\nThey serve as the primary vertical transport system for legal passage across the Red Line.\n\nFunction\n- Travel vertically between Red Port and Mary Geoise\n- Operate along fixed rope-guided paths\n- Enable controlled ascent and descent\n\nMechanism\n- Powered by a large bubble similar to Sabaody Archipelago bubbles\n- Stabilized by multiple guiding ropes connected between endpoints\n\nCapacity\n- Can transport large groups at once\n- Capable of carrying extremely large individuals\n\nStructure\n- Gondola-shaped outer frame\n- Multi-level enclosed interior\n- Multiple decks for passengers and viewing\n- Equipped with propellers and external support rings\n\nIdentification\n- Marked with \"WORLD GOVT.\"\n- Numbered per unit\n\nUsage\n- Required for lawful travelers crossing the Red Line via Red Port\n- Travelers must leave ships behind and continue via Bondola"
+}

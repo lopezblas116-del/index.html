@@ -1,0 +1,17 @@
+{
+  "key": "cloning",
+  "title": "Cloning",
+  "description": "La clonación crea duplicados vivos a partir del factor de linaje. Los clones poseen personalidad y voluntad propias, aunque pueden recibir modificaciones genéticas.",
+  "climate": "normal",
+  "hazards": [
+    "manipulación genética",
+    "regulación de la investigación",
+    "alteraciones de rasgos"
+  ],
+  "newsSeeds": [
+    "un laboratorio investiga el factor de linaje",
+    "la clonación genera debate",
+    "los científicos estudian rasgos hereditarios"
+  ],
+  "loreEn": "Definition\nCloning is the artificial creation of a living duplicate by replicating a subject’s Lineage Factor.\n\nCore Mechanics\n- Produces genetically identical bodies\n- Clones possess independent personality and free will\n- Genetic modifications can alter traits from the original template\n\nRegulation\n- Restricted by the World Government due to high risk\n- Unauthorized use is prohibited\n- Despite this, the Government actively uses cloning technology\n\nPrimary Users\n\nMADS\n- First group to achieve successful cloning\n- Created Stussy (first successful clone)\n- Research formed the foundation for later cloning advancements\n\nGerma 66\n- Military force composed entirely of clone soldiers\n- Clones grown in accelerated conditions (≈5 years to adult body)\n- Specialized types based on physical attributes (strength, speed, endurance)\n\nTraits\n- Highly trained and combat-capable\n- Loyal to command structure\n- Limited awareness of origins\n\nWorld Government\n- Uses advanced cloning for military purposes\n\nPacifista\n- Cyborg clones based on Bartholomew Kuma\n- Mindless, fully obedient weapons\n\nSeraphim\n- Clones of former Warlords as children\n- Enhanced with Lunarian traits and artificial Devil Fruit powers\n- Possess limited personality traits\n\nVegapunk\n- Created a perfect clone of himself for independent activity\n- Demonstrates advanced personal application of cloning technology\n\nBehavior\n- Varies by design\n- Some clones retain individuality and emotions\n- Others are engineered for obedience or wea"
+}

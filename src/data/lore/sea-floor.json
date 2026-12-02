@@ -1,0 +1,17 @@
+{
+  "key": "sea-floor",
+  "title": "Sea Floor",
+  "description": "El fondo marino se encuentra bajo la superficie, en un entorno de presión extrema y poco oxígeno. Allí se encuentran lugares como la Isla del Hombre-Pez y el Bosque Marino.",
+  "climate": "normal",
+  "hazards": [
+    "presión extrema",
+    "poco oxígeno",
+    "gran profundidad"
+  ],
+  "newsSeeds": [
+    "los navegantes hablan del Bosque Marino",
+    "una ruta desciende hacia la Isla del Hombre-Pez",
+    "las historias de Davy Jones circulan por el puerto"
+  ],
+  "loreEn": "Definition\nThe Sea Floor is the bottom region of the ocean, characterized by extreme pressure and low oxygen conditions.\n\nNature\n- Exists beneath the ocean surface under harsh environmental conditions\n- Despite this, multiple settlements and locations are present\n\nCultural Reference\n- Known in pirate folklore as “Davy Jones’ Locker”\n- Associated with the legendary pirate Davy Jones\n\nKnown Locations\n- Fish-Man Island\n- Goldfish Empire\n- Headband Catfish Village\n- Underworld of the Sea\n- Sea Forest"
+}

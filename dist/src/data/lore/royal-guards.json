@@ -1,0 +1,17 @@
+{
+  "key": "royal-guards",
+  "title": "Royal Guards",
+  "description": "La guardia real protege a la familia gobernante y sus bienes. Sus integrantes también defienden la autoridad dentro del reino.",
+  "climate": "normal",
+  "hazards": [
+    "control de acceso a la realeza",
+    "defensa de bienes reales",
+    "intervención de guardias"
+  ],
+  "newsSeeds": [
+    "la guardia acompaña a la familia real",
+    "los soldados vigilan el palacio",
+    "un reino organiza su seguridad"
+  ],
+  "loreEn": "Definition\nRoyal Guards are warriors assigned to protect a royal family and enforce authority within a nation.\n\nRole\nThey serve as the primary security force for rulers, royal assets, and national stability.\n\nFunctions\n- protect royalty and key figures\n- defend royal property and territory\n- enforce law and order under the crown\n\nStructure\n- Operate under a king or designated commanders\n- Organized as a formal military or security unit\n\nVariation\nRoyal Guards differ by nation, reflecting its culture, environment, and military style."
+}

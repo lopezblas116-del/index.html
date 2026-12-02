@@ -1,0 +1,17 @@
+{
+  "key": "reverse-mountain-2",
+  "title": "Reverse Mountain",
+  "description": "Reverse Mountain es una entrada a la Grand Line situada en la Red Line. Cuatro corrientes ascendentes convergen en su cima antes de descender hacia el Paraíso.",
+  "climate": "grand-line",
+  "hazards": [
+    "corrientes ascendentes violentas",
+    "tormentas",
+    "riesgo de choque contra la montaña"
+  ],
+  "newsSeeds": [
+    "cuatro corrientes suben la montaña",
+    "una tripulación intenta alcanzar la cima",
+    "el agua desciende hacia el Paraíso"
+  ],
+  "loreEn": "Definition\nReverse Mountain is a Red Line mountain that serves as one of the two known entrances to the Grand Line.\n\nRole\nIt functions as a natural gateway where water from the four Blues converges and flows into Paradise.\n\nLocation\n- Situated on the Red Line\n- Opposite side of the world from Mary Geoise\n\nStructure\n- Composed of five rivers:\n  - Four ascending rivers (one from each Blue Sea)\n  - One descending river into the Grand Line\n\nFlow System\n- Ocean currents flow upward against gravity\n- Rivers merge at the summit, then descend into Paradise\n\nAccess Route\n- Ships must ride the upward currents to reach the summit\n- Entry requires precise navigation due to extreme conditions\n\nHazards\n- Violent currents and storms\n- High risk of crashing into mountain walls\n- Many inexperienced crews fail to reach the top\n\nEnvironment\n- Classified as a Winter Island\n- Temperature differences influence current behavior\n\nKey Location\nTwin Cape\n- Located at the base on the Grand Line side\n- Marks the exit point into Paradise"
+}

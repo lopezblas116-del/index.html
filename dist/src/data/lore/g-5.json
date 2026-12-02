@@ -1,0 +1,17 @@
+{
+  "key": "g-5",
+  "title": "G-5",
+  "description": "G-5 es una base de la Marina en el Nuevo Mundo, cerca de la Red Line. Sus instalaciones están parcialmente dañadas y desde allí se vigila el tráfico procedente de la Isla del Hombre-Pez.",
+  "climate": "grand-line",
+  "hazards": [
+    "instalaciones deterioradas",
+    "actividad pirata peligrosa",
+    "presencia militar"
+  ],
+  "newsSeeds": [
+    "la base G-5 vigila el Nuevo Mundo",
+    "un barco emerge desde la Isla del Hombre-Pez",
+    "los marines patrullan cerca de la Red Line"
+  ],
+  "loreEn": "Definition\nG-5 is a Marine branch base located in the New World near the Red Line.\n\nAffiliation\n- Marines\n\nRole\nIt operates as a New World Marine outpost handling high-risk pirate activity.\n\nLocation\n- Positioned near the Red Line\n- Intercepts traffic entering the New World from Fish-Man Island\n\nBase Condition\n- Facilities are partially damaged and poorly maintained\n- Appears worn and structurally unstable\n\nPersonnel\n\nReputation\n- Known for brutality, cruelty, and extreme methods\n- Frequently disregards standard Marine discipline\n\nBehavior\n- Uses excessive force against pirates\n- Displays informal conduct and poor uniform standards\n- Often ignores orders but respects strong leadership\n\nMorale and Traits\n- Strong internal camaraderie\n- Willing to protect allies and teammates\n- Capable but reckless and unstable\n\nCommand Structure\n- ~300 personnel divided into multiple units\n- Unit 01 led by Smoker\n\nNotable Traits\n- Operates effectively in the harsh New World environment\n- Initially hostile to pirates but capable of cooperation when necessary"
+}

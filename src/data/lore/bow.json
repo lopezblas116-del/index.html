@@ -1,0 +1,17 @@
+{
+  "key": "bow",
+  "title": "Bow",
+  "description": "El arco impulsa flechas mediante la tensión de una cuerda y permite atacar con precisión a distancia. Algunas técnicas pueden combinarlo con habilidades como el haki.",
+  "climate": "normal",
+  "hazards": [
+    "ataques a distancia",
+    "flechas como munición",
+    "vulnerabilidad durante la preparación del disparo"
+  ],
+  "newsSeeds": [
+    "una arquera entrena junto al puerto",
+    "las Kuja preparan sus arcos",
+    "un tirador prueba una flecha especial"
+  ],
+  "loreEn": "Definition\nA bow is a curved projectile weapon that launches arrows using tension from an elastic string.\n\nRole\nBows are ranged weapons used for precision attacks at distance.\n\nUsers\n- Wielders are known as archers\n\nMechanics\n- Arrows are fired through stored tension in the string\n- Can be enhanced with abilities (e.g., Haki or elemental effects)\n\nVariations\n- Standard bows (wooden, traditional design)\n- Alternate forms (e.g., Kuja snake-based archery weapons)"
+}

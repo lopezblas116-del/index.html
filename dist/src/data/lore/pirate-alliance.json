@@ -1,0 +1,17 @@
+{
+  "key": "pirate-alliance",
+  "title": "Pirate Alliance",
+  "description": "Una alianza pirata es un pacto entre dos o más capitanes y sus tripulaciones. Cada capitán conserva el mando de su propia gente mientras cooperan por un objetivo.",
+  "climate": "normal",
+  "hazards": [
+    "cooperación entre capitanes",
+    "mando separado de cada tripulación",
+    "objetivos compartidos temporales"
+  ],
+  "newsSeeds": [
+    "dos capitanes anuncian una alianza",
+    "varias tripulaciones comparten un objetivo",
+    "los barcos aliados parten juntos"
+  ],
+  "loreEn": "Definition\nA Pirate Alliance is a pact between two or more pirate captains and their crews.\n\nStructure\n- Captains are equal in authority\n- No captain can command another directly\n- Each captain retains control over their own crew\n\nOperational Dynamics\n- Temporary cooperation toward a shared objective\n- Formed for goals unattainable individually\n\nExamples of Goals\n- defeating powerful enemies\n- acquiring major treasures\n- conquering territories\n\nCommand Exceptions\n- If a captain is incapacitated or captured, another may temporarily direct their crew\n\nRisks\n\n1. Betrayal\n- Alliances often collapse once goals are met\n- Members may turn on each other to avoid sharing rewards\n\n2. Internal Conflict\n- Low trust between crews can cause hostility or infighting\n\n3. Formation Failure\n- Failed alliance attempts can lead to immediate conflict or battle\n\nStability Factors\n- Mutual respect can extend alliance duration\n- Alliances may end peacefully if goals are achieved\n\nRestrictions\n- Certain groups (e.g., Warlords) risk losing status if forming alliances\n- High-level alliances (e.g., between major powers) are considered global threats"
+}

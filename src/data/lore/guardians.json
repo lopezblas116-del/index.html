@@ -1,0 +1,17 @@
+{
+  "key": "guardians",
+  "title": "Guardians",
+  "description": "Los Guardianes son la fuerza nocturna del Ducado de Mokomo. Protegen Zou y tienen su base en el Bosque de la Ballena.",
+  "climate": "normal",
+  "hazards": [
+    "vigilancia nocturna",
+    "defensa del ducado",
+    "presencia militar en el bosque"
+  ],
+  "newsSeeds": [
+    "los Guardianes vigilan Zou durante la noche",
+    "el Bosque de la Ballena permanece protegido",
+    "el ducado prepara su defensa"
+  ],
+  "loreEn": "The Guardians are the nocturnal military force of the Mokomo Dukedom, responsible for defense and protection within Zou. \n\nAffiliation\n- Mokomo Dukedom\n- Based in Whale Forest\n\nLeadership\n- Nekomamushi (former commander)\n- Pedro (former captain, deceased)\n- Currently serve under Carrot\n\nRole\n- Night-time counterpart to the Musketeer Squad\n- Primary defenders of Whale Forest\n\nDuties\n- Protect the Road Poneglyph within the Whale Tree\n- Monitor and control activity within Whale Forest\n\nAuthority\n- Oversee external groups stationed on Zou\n- Restrict movement (e.g. pirate crews require supervision)\n\nOrganization\n- Operate primarily at night\n- Continue guarding duties during the day when necessary\n- Previously followed Nekomamushi, then Pedro\n\nAbilities\n- Mink Tribe combatants\n- Use Electro (natural racial ability)\n\nCombat Style\n- High stealth and coordination\n- Capable of undetected positioning and ambush\n\nWeapons\n- Spears\n- Machetes\n- Axes\n- Claw-based weapons\n\nAssets\n- Unnamed ship used for external travel"
+}

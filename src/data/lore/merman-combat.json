@@ -1,0 +1,17 @@
+{
+  "key": "merman-combat",
+  "title": "Merman Combat",
+  "description": "El combate de los tritones es un estilo acuático usado por los pueblos sirena. Sus practicantes pueden manipular agua incluso a distancia.",
+  "climate": "normal",
+  "hazards": [
+    "combate submarino",
+    "movimientos de agua",
+    "ataques a distancia"
+  ],
+  "newsSeeds": [
+    "un tritón muestra su estilo",
+    "los habitantes entrenan bajo el agua",
+    "los viajeros conocen una técnica marina"
+  ],
+  "loreEn": "Definition\nMerman Combat is a water-based fighting style used by merfolk, functioning as their equivalent to Fish-Man Jujutsu.\n\nFocus\n- Water manipulation\n\nMechanics\n- Users manipulate water as a tangible substance\n- Enables long-range attacks through controlled water movement\n\nEnvironment\n- Primarily used underwater"
+}

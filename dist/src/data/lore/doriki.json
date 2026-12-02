@@ -1,0 +1,17 @@
+{
+  "key": "doriki",
+  "title": "Doriki",
+  "description": "El doriki es una medida numérica utilizada por CP9 para valorar la fuerza física. Se calcula mediante una técnica de medición realizada por Fukurou.",
+  "climate": "normal",
+  "hazards": [
+    "medición limitada a la fuerza física",
+    "técnica de medición de CP9",
+    "comparación numérica de combatientes"
+  ],
+  "newsSeeds": [
+    "CP9 mide la fuerza de sus agentes",
+    "se comparan valores de doriki",
+    "Fukurou realiza una medición"
+  ],
+  "loreEn": "Definition\nDoriki is a numerical measurement used by CP9 to quantify an individual’s physical power.\n\nFunction\n- Determines raw physical strength\n- Provides an estimate of Six Powers proficiency\n\nMeasurement\nDoriki is measured using Fukurou’s “Te-awase” technique, where the target strikes him to gauge force.\n\nScope\n- Measures only physical strength\n- Does not account for abilities (e.g., Devil Fruits), though some may indirectly affect results\n\nScale\n\nBaseline\n- Average armed soldier: ~10 Doriki\n\nThreshold\n- 500+ Doriki: considered superhuman\n\nKnown Values\n- Rob Lucci: 4000\n- Kaku: 2200\n- Jabra: 2180\n- Blueno: 820\n- Kumadori: 810\n- Fukurou: 800\n- Kalifa: 630\n- Marine soldier: 10\n- Spandam: 9\n\nNotes\n- High-ranking CP9 agents possess significantly higher Doriki values (2000+ range)\n- Extremely low Doriki indicates below-average combat capability"
+}

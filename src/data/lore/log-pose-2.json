@@ -1,0 +1,17 @@
+{
+  "key": "log-pose-2",
+  "title": "Log Pose",
+  "description": "El Log Pose es una brújula especializada para navegar la Grand Line. Registra el campo magnético de una isla y señala el siguiente destino.",
+  "climate": "grand-line",
+  "hazards": [
+    "magnetismo irregular",
+    "necesidad de registrar una isla",
+    "brújulas ordinarias inservibles en la ruta"
+  ],
+  "newsSeeds": [
+    "el Log Pose registra el campo magnético",
+    "la aguja señala la siguiente isla",
+    "los navegantes esperan una lectura"
+  ],
+  "loreEn": "Definition\nLog Pose is a specialized compass used to navigate the Grand Line by recording and following island magnetic fields.\n\nPurpose\nIt replaces normal compasses, which fail due to irregular magnetism across the Grand Line.\n\nCore Mechanic\n- Records the magnetic field of an island\n- Points to the next island in the route\n- Resets after staying on an island for a period of time\n\nReset Time\n- Varies by island\n- Can range from hours to years\n\nNavigation System\n- Routes are sequential (island-to-island)\n- Cannot track previous islands (one-way navigation)\n- Requires constant monitoring due to unstable currents\n\nLimitations\n- Cannot locate specific areas within an island\n- Some locations cannot be detected\n  Examples\n  - Sabaody Archipelago (no magnetic minerals)\n  - Zou (not a true island)\n  - Punk Hazard (unstable/unknown interference)\n  - Laugh Tale (unreachable by standard means)\n\nParadise Type\n- Single needle system\n- Tracks one island at a time\n- Typically worn as a wrist-mounted device\n\nRoute Structure\n- Begins at Reverse Mountain\n- Splits into multiple paths that gradually merge\n- All routes ultimately lead toward Laugh Tale\n\nNew World Type\n- Triple needle system\n- Tracks three islands simultaneously\n\nFunction\n- Provides alternative routes if one signal fails\n- Needle stability reflects island stability\n\nIndicators\n- Stable needle → stable island\n- Erratic needle → dangerous/unstable conditions\n\nAdvanced Navigation\n- Routes can be adjusted by observing needle changes\n- "
+}

@@ -1,0 +1,17 @@
+{
+  "key": "s-w-o-r-d",
+  "title": "S.W.O.R.D",
+  "description": "SWORD es una fuerza especial secreta de la Marina cuyos miembros renunciaron formalmente a la cadena de mando. Actúan con independencia, pero el Gobierno no reconoce ni protege sus acciones.",
+  "climate": "normal",
+  "hazards": [
+    "misiones de alto riesgo",
+    "acciones sin protección oficial",
+    "operaciones fuera de la cadena de mando"
+  ],
+  "newsSeeds": [
+    "circulan rumores sobre SWORD",
+    "una unidad naval actúa con independencia",
+    "la Marina observa una operación discreta"
+  ],
+  "loreEn": "Definition\nSWORD is a secret Marine special force composed of operatives who have formally resigned from the command structure but continue to act on behalf of the Marines.\n\nNature\nMembers are \"Marines, but not officially,\" operating outside standard authority while retaining loyalty to the organization.\n\nAuthority Status\n- No longer bound by Marine command hierarchy\n- Free to ignore orders and act independently\n- Actions are not recognized or protected by the World Government\n\nOperational Freedom\n- Can undertake high-risk or unauthorized missions\n- May engage targets without approval\n- Allowed to operate without standard restrictions or clearance\n\nLiability\n- The World Government and Marines hold no responsibility for their actions\n- Members may be disavowed at any time\n- No obligation exists to rescue captured operatives\n\nFlexibility\n- Can operate within Marine bases or alongside official units\n- May act independently or in coordination when needed\n- Can be reinstated into the Marine structure if necessary\n\nCover Operations\n- Members may assume criminal or pirate identities to carry out missions\n\nInternal Relations\n- Operates separately from Cipher Pol divisions\n- Limited coordination with other World Government agencies\n\nFunction\nSWORD acts as a black-ops division within the Marines, handling missions requiring deniability, autonomy, and unrestricted action."
+}

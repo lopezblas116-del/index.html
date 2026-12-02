@@ -1,0 +1,17 @@
+{
+  "key": "longleg-tribe",
+  "title": "Longleg Tribe",
+  "description": "La tribu de piernas largas se caracteriza por sus piernas alargadas y su gran estatura. Sus integrantes pueden tener descendencia con otros pueblos.",
+  "climate": "normal",
+  "hazards": [
+    "gran estatura",
+    "fisonomía característica",
+    "linajes compartidos con otros pueblos"
+  ],
+  "newsSeeds": [
+    "un viajero de piernas largas llega al puerto",
+    "los habitantes conocen a nuevos visitantes",
+    "una familia habla de sus orígenes"
+  ],
+  "loreEn": "Definition\nThe Longleg Tribe is a race characterized by extremely elongated legs and tall stature.\n\nFeatures\n- Legs significantly longer than torso\n- Height greatly exceeds average humans (below giants)\n\nBiology\n- Physiology largely similar to humans aside from leg proportions\n- Possess a single joint structure in their extended legs\n\nHybrids\nLonglegs can reproduce with other races.\n\nTypes\n- Human hybrids\n- Longarm hybrids (Longlimb)\n\nTraits\n- Hybrids retain longleg physical structure and abilities\n\nStrength\n- Exceptional leg strength and striking power\n- Legs function as primary combat tools\n- Attacks are fast, long-range, and high-impact\n\nCombat Traits\n- Fighting style centers around leg usage\n- Speed makes targeting legs difficult\n- Legs are the main vulnerability if struck\n\nEquipment\n- Weapons are often scaled to match extended leg proportions\n\nInter-Species Relations\n- Noted long-term rivalry with Longarm Tribe\n- Also capable of coexistence depending on environment\n\nBeliefs\n- Cultural emphasis on leg appearance and pride\n- Legs are often displayed and decorated"
+}

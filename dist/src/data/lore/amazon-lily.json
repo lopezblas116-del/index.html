@@ -1,0 +1,17 @@
+{
+  "key": "amazon-lily",
+  "title": "Amazon Lily",
+  "description": "Amazon Lily es una isla selvática de la Franja de Calma habitada por las Kuja. Su aldea se encuentra en un valle dentro de una montaña, protegida por los Reyes Marinos.",
+  "climate": "calm-belt",
+  "hazards": [
+    "ausencia de viento",
+    "Reyes Marinos",
+    "acceso restringido a la isla"
+  ],
+  "newsSeeds": [
+    "las Kuja vigilan su isla",
+    "una silueta se mueve bajo el mar",
+    "la aldea permanece entre montañas"
+  ],
+  "loreEn": "Definition\nAmazon Lily is a Kuja-controlled empire located on a women-only island within the Calm Belt.\n\nLocation\n- Situated in the Calm Belt near Paradise\n- Naturally protected by Sea Kings\n\nPopulation\n- Inhabited exclusively by the Kuja tribe\n\nGeography\n- Jungle island with no wind or storms\n- Central mountain carved with Kuja symbols and snake statues\n- Village located within a valley inside the mountain\n- Architecture resembles ancient Chinese style\n\nSociety\n\nStructure\n- Ruled by the Pirate Empress (also captain of the Kuja Pirates)\n- Leadership is merit-based, not hereditary\n\nValues\n- Strength determines beauty and status\n- Strongest Kuja becomes empress\n\nCulture\n- Snake worship is central\n- Warriors commonly use snakes as weapons (e.g., bows)\n\nIsolationism\n\nLaw\n- Men are strictly forbidden entry\n- Violation is punishable by death\n\nReproduction\n- Kuja leave the island to conceive\n- All children born on the island are female\n\nExceptions\n- Rarely granted by the Empress\n\nEmotional Constraint\n- Emotions are suppressed by societal norm\n- Release can cause Love Sickness (potentially fatal)\n\nDefense and Protection\n\nNatural Defense\n- Calm Belt + Sea Kings prevent most intrusions\n\nPolitical Protection\n- Formerly protected through alliance with the World Government (via Warlord status)"
+}

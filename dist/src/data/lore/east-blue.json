@@ -1,0 +1,17 @@
+{
+  "key": "east-blue",
+  "title": "East Blue",
+  "description": "East Blue es uno de los cuatro mares que forman el Blue Sea. Se navega con una brújula corriente y es conocido por su relativa tranquilidad, aunque también fue la cuna de Gol D. Roger.",
+  "climate": "normal",
+  "hazards": [
+    "presencia de piratas",
+    "separación de otros mares por la Red Line",
+    "separación del South Blue por la Grand Line"
+  ],
+  "newsSeeds": [
+    "un barco zarpa por las aguas del East Blue",
+    "la brújula señala el rumbo entre islas",
+    "los marineros recuerdan el origen de Gol D. Roger"
+  ],
+  "loreEn": "Definition\nEast Blue is one of the four Blues, forming the eastern region of the Blue Sea.\n\nPosition\n- Located east of the Red Line\n- Separated from:\n  - North Blue (by Red Line)\n  - South Blue (by Paradise/Grand Line)\n\nNavigation\n- Uses a standard compass (unlike the Grand Line)\n\nReputation\n- Known as the weakest sea\n- Pirates here are considered low-level compared to other seas\n- Often viewed as relatively peaceful\n\nNotable Fact\n- Birthplace of the Pirate King (Gol D. Roger)\n\nAlias\n- Sea of Schemes"
+}

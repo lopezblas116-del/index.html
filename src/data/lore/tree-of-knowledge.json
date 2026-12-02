@@ -1,0 +1,17 @@
+{
+  "key": "tree-of-knowledge",
+  "title": "Tree of Knowledge",
+  "description": "El Árbol del Conocimiento era una enorme biblioteca y centro de investigación de Ohara. Albergaba archivos históricos y estudios arqueológicos.",
+  "climate": "normal",
+  "hazards": [
+    "investigación de la historia antigua",
+    "conocimiento de los poneglyphs",
+    "pérdida de archivos"
+  ],
+  "newsSeeds": [
+    "se recuerda la biblioteca de Ohara",
+    "los estudiosos hablan del Árbol del Conocimiento",
+    "un registro histórico llega a manos de investigadores"
+  ],
+  "loreEn": "Definition\nThe Tree of Knowledge is a massive, ancient tree located on Ohara that functions as a global library and research center.\n\nRole\nIt serves as the central hub for archaeological study and knowledge preservation.\n\nStructure\n- Over 5,000 years old\n- Contains the oldest known library in the world\n- Interior houses vast archives and research spaces\n\nFunction\n\nKnowledge Repository\n- Stores historical records and texts gathered worldwide over centuries\n- Preserves rare and ancient information\n\nResearch Center\n- Used by archaeologists studying history and Poneglyph-related knowledge\n- Supports advanced scholarly research\n\nBlue Planet Model\n- Contains a geocentric model of the world\n- Depicts the planet with six natural satellites\n- Shows planetary tilt (~24–25 degrees)\n\nSignificance\n- One of the oldest known structures in the world\n- Centralized source of global historical knowledge"
+}

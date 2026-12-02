@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit",
+  "title": "Devil Fruit",
+  "description": "Las frutas del diablo conceden habilidades únicas a quienes las consumen. A cambio, sus usuarios pierden la capacidad de nadar.",
+  "climate": "normal",
+  "hazards": [
+    "incapacidad para nadar",
+    "poderes desconocidos antes del consumo",
+    "frutas raras y valiosas"
+  ],
+  "newsSeeds": [
+    "una fruta del diablo aparece en el mercado",
+    "los marineros hablan de poderes extraños",
+    "una tripulación investiga una fruta rara"
+  ],
+  "loreEn": "Definition\nDevil Fruits are supernatural fruits that grant a unique ability upon consumption at the cost of losing the ability to swim.\n\nCore Rules\n- One fruit = one unique power\n- One user can only hold one power (rare exception exists)\n- Powers transfer upon death by reincarnating into a new fruit\n- Power activates on first bite; remaining fruit becomes normal\n\nDistribution\n- Rare globally; most common in the Grand Line\n- Highly valuable and sought after\n- Used by major powers and organizations\n\nTypes\n\nParamecia\n- Grants diverse “superhuman” abilities\n\nZoan\n- Grants transformation into animals and hybrid forms\n- Subtypes:\n  - Ancient (extinct species)\n  - Mythical (mythological beings)\n  - Artificial (imperfect, often permanent traits)\n\nLogia\n- Grants creation, control, and transformation into natural elements\n- Rarest and generally most powerful type\n\nAppearance\n- Each fruit is unique with swirl-patterned skin\n- Often reflects its ability\n- Does not rot over time\n- Artificial fruits have ring patterns\n\nConsumption\n- Ability gained instantly after first bite\n- Powers are permanent until death\n- Users are called “Ability Users”\n\nLimitations\n\nWater Weakness\n- Submersion drains strength and immobilizes the user\n- Applies to all bodies of water (not rain or minor contact)\n- Users become helpless when fully submerged\n\nSeastone\n- Emits “sea energy”\n- Nullifies powers and weakens users on contact\n\nSingle Fruit Limit\n- Consuming a second fruit causes death (unknown mechanism)\n\nPowe"
+}

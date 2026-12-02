@@ -1,0 +1,17 @@
+{
+  "key": "shells-town",
+  "title": "Shells Town",
+  "description": "Shells Town es una localidad del East Blue situada en la región de la isla Yotsuba. Sus torres llevan cañones y la base de la Marina alberga la división 153.",
+  "climate": "normal",
+  "hazards": [
+    "cañones en las torres",
+    "presencia de la Marina",
+    "zona bajo control militar"
+  ],
+  "newsSeeds": [
+    "la división 153 mantiene su base en Shells Town",
+    "los cañones vigilan desde las torres",
+    "el restaurante Food Foo recibe a los visitantes"
+  ],
+  "loreEn": "Definition\nShells Town is a town located in the Yotsuba Island Region of East Blue.\n\nRegion\n- East Blue\n- Yotsuba Island Region\n\nCharacteristics\n- Skyline of tower structures resembling power plants\n- Towers are equipped with cannons\n\nRole\n- Location of a Marine-controlled area\n- Early setting in the Romance Dawn Arc\n\nNotable Locations\n\n153rd Branch\n- Marine base serving as the headquarters of the 153rd Marine Branch\n\nFood Foo\n- Local restaurant where key discussions took place"
+}

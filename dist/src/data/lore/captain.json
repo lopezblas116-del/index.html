@@ -1,0 +1,17 @@
+{
+  "key": "captain",
+  "title": "Captain",
+  "description": "Los capitanes de la Marina dirigen personal y operaciones, y pueden estar al frente de bases o barcos. También persiguen piratas y mantienen el orden en el mar.",
+  "climate": "normal",
+  "hazards": [
+    "patrullas navales",
+    "persecución de piratas",
+    "mando de bases y barcos"
+  ],
+  "newsSeeds": [
+    "un capitán sale de patrulla",
+    "una base recibe nuevo comandante",
+    "la Marina informa de una captura"
+  ],
+  "loreEn": "Definition\nCaptain is the sixth highest rank in the Marines.\n\nRole\nCaptains serve as mid-to-high level officers responsible for leadership, enforcement, and combat operations.\n\nCommand\n- May command Marine bases or branches across islands\n- Often lead ships when no higher-ranking officer is present\n- Any ship commander may be addressed as \"Captain\" regardless of rank (naval custom)\n\nDuties\n- Capture pirates and maintain order at sea\n- Oversee lower-ranking Marines\n- Report threats and influence bounty assignments\n- Participate in large-scale operations (e.g., Buster Call support)\n\nAbilities\n- Highly skilled combatants with strong experience\n- May possess:\n  - Devil Fruit powers\n  - Haki\n  - Advanced combat techniques (e.g., Rokushiki)\n- Capable of leadership and tactical decision-making\n\nPositioning\n- Can act as base commanders\n- May serve under higher-ranking officers (e.g., Vice Admirals)\n- Operate independently or within larger Marine structures\n\nCorruption\n- Some captains abuse authority (extortion, bribery, neglect of duty)\n- Exposure can result in demotion or imprisonment\n- Corruption varies depending on oversight and concealment\n\nValue (Cross Guild)\n- Standard: 1 Star (~100,000,000 Beli)\n- Exceptions exist for notable individuals"
+}

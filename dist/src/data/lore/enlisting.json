@@ -1,0 +1,17 @@
+{
+  "key": "enlisting",
+  "title": "Enlisting",
+  "description": "El alistamiento en la Marina se realiza en una base con la aprobación de un oficial. A cada integrante se le asignan rango, unidad e identificación.",
+  "climate": "normal",
+  "hazards": [
+    "aprobación del mando",
+    "asignación a una unidad",
+    "identificación naval"
+  ],
+  "newsSeeds": [
+    "nuevos aspirantes llegan a una base",
+    "la Marina registra reclutas",
+    "un oficial aprueba un alistamiento"
+  ],
+  "loreEn": "Definition\nMarine enlistment is the process of joining the Marines through approval by a ranking officer at a Marine base.\n\nProcess\n- Applicant reports to a Marine base\n- Enlistment approved by a commanding officer\n- Assigned rank, unit, and identification\n\nRequirements\n- No confirmed restrictions on gender\n- No confirmed restrictions on nationality\n- Primarily human, but other races accepted (e.g., giants, Longarm Tribe)\n\nStandard Issue\n- Rank assignment\n- Unit placement\n- Photo ID\n- Marine Code (identification number)\n\nMarine Code\n- Used for identification and authorization\n- Required for communication, verification, and operations (e.g., Buster Call access)\n\nSpecial Cases\n\nForced Enlistment\n- Individuals may be enlisted against their will\n\nCriminal Entry\n- Former criminals may join if pardoned or recommended by a Marine officer\n- Some infiltrators enter undetected\n\nSWORD Status\n- Members relinquish their Marine Code\n- Can be removed from the Marines at any time\n\nAge\n- No confirmed minimum age\n- Known enlistments include teenagers and younger recruits\n\nSecurity\n- Background checks may be conducted\n- Not fully reliable against infiltration"
+}

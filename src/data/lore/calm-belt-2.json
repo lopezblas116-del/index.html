@@ -1,0 +1,17 @@
+{
+  "key": "calm-belt-2",
+  "title": "Calm Belt",
+  "description": "Las Franjas de Calma bordean la Grand Line y carecen de viento y corrientes. Sus aguas son zona de cría de grandes Reyes Marinos.",
+  "climate": "calm-belt",
+  "hazards": [
+    "ausencia de viento",
+    "ausencia de corrientes",
+    "Reyes Marinos"
+  ],
+  "newsSeeds": [
+    "las velas permanecen inmóviles",
+    "una sombra aparece bajo el casco",
+    "los barcos evitan la Franja de Calma"
+  ],
+  "loreEn": "Definition\nThe Calm Belts are two ocean regions bordering the north and south of the Grand Line.\n\nRole\nThey act as natural barriers preventing entry and exit from the Grand Line.\n\nEnvironment\n- No wind or ocean currents\n- Ships without propulsion cannot move\n\nDangers\n- Nesting grounds of massive Sea Kings\n- Sea Kings attack any ship attempting to cross\n\nNavigation\n\nStandard Route\n- Reverse Mountain is the primary method to enter or exit the Grand Line\n\nMarine Method\n- Ships use Seastone lining to avoid detection by Sea Kings\n- Method is not completely reliable\n\nLocations\n\nIslands\n- Scattered, highly dangerous\n\nKnown Locations\n- Amazon Lily (inhabited, Kuja tribe)\n- Rusukaina (natural island)\n- Impel Down (underwater prison)\n\nSecurity\n- Natural protection from isolation and Sea Kings\n- Impel Down is reinforced with extreme security, making escape nearly impossible"
+}

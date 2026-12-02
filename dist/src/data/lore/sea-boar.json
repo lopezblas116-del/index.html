@@ -1,0 +1,17 @@
+{
+  "key": "sea-boar",
+  "title": "Sea Boar",
+  "description": "Los jabalíes marinos son enormes bestias acuáticas semejantes a cerdos salvajes. Aunque no son inherentemente hostiles, pueden tragarse presas enteras.",
+  "climate": "normal",
+  "hazards": [
+    "tamaño considerable",
+    "presas tragadas accidentalmente",
+    "alimentación oportunista"
+  ],
+  "newsSeeds": [
+    "un jabalí marino es avistado",
+    "los navegantes observan una gran bestia",
+    "una criatura se aleja asustada"
+  ],
+  "loreEn": "Definition\nSea Boars are a type of Sea Beast resembling wild pigs, characterized by massive bodies and the ability to swallow large prey whole.\n\nClassification\n- Species: Sea Beast\n- Type: A (\"Big Friendly\")\n\nAppearance\n- Boar-like head (flat snout, large nostrils, small mane)\n- Two upward-curving tusks\n- Scaled body with dorsal fin and fan-like tail\n\nSize\n- Large Sea Beast class\n- Estimated range: ~50–55 meters\n- Capable of swallowing multiple human-sized targets\n\nBehavior\n- Feeding: Opportunistic, swallows prey whole\n- Aggression: Not inherently hostile; accidental predation possible\n- Fear Response: Easily intimidated; may regurgitate prey and lose consciousness\n\nNotable Example\n- Appears in Hatchan’s Sea-Floor Stroll (Chapter 191)\n- Regurgitated Camie and Pappag after being rescued"
+}

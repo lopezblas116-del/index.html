@@ -1,0 +1,17 @@
+{
+  "key": "sea-dog",
+  "title": "Sea Dog",
+  "description": "Los perros marinos son bestias acuáticas de aspecto canino. Algunos interactúan con comunidades submarinas y desempeñan tareas similares a las humanas.",
+  "climate": "normal",
+  "hazards": [
+    "formas físicas variadas",
+    "encuentros en poblaciones submarinas",
+    "comportamiento inteligente"
+  ],
+  "newsSeeds": [
+    "un perro marino es visto en una ciudad submarina",
+    "los viajeros conocen a una bestia acuática",
+    "una comunidad comenta su presencia"
+  ],
+  "loreEn": "Definition\nSea Dog is a Sea Beast resembling a dog.\n\nAppearance\n- Can vary in form (e.g., standard canine, bulldog-like)\n- May display human-like traits (facial hair, expressions)\n\nBehavior\n- Capable of human-like roles and interaction\n- Example: functioning as a police officer\n\nOccurrences\n- Seen in underwater towns alongside other Sea Beasts\n- Documented example includes a Sea Dog acting in law enforcement\n\nEtymology\n- Derived from mythological “sea dog” (dog-like creature with aquatic traits)"
+}

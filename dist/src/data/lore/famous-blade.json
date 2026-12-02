@@ -1,0 +1,17 @@
+{
+  "key": "famous-blade",
+  "title": "Famous Blade",
+  "description": "Las espadas célebres son armas reconocidas por su calidad y su artesanía. Cada una tiene nombre e identidad propios.",
+  "climate": "normal",
+  "hazards": [
+    "armas de gran calidad",
+    "combates entre espadachines",
+    "piezas reconocibles y valiosas"
+  ],
+  "newsSeeds": [
+    "una espada célebre llama la atención",
+    "los artesanos hablan de antiguas hojas",
+    "un espadachín muestra su arma"
+  ],
+  "loreEn": "Definition\nFamous Blades (Meitō) are high-quality weapons, primarily swords, known for superior craftsmanship and use by notable combatants. \n\nNature\n- Individually forged by master craftsmen\n- Possess distinct names, designs, and identities\n- Known for sharpness, durability, and overall quality\n- Often wielded by highly skilled fighters\n\nGraded Blades\nBlades with officially recognized quality rankings.\n\nRecognition\n- Can be identified by experts\n- Catalogued in official records\n- High market value depending on grade\n\nGrades\n- Supreme Grade (12 total)\n- Great Grade (21 total)\n- Skillful Grade (50 total)\n- Grade (unknown total)\n\nUngraded Blades\nSome Famous Blades have no official rank but are still well-known.\n\nScope\nWhile primarily swords, the term may extend to:\n- spears\n- halberds\n- similar high-quality weapons\n\nBlade-Wielder Relationship\n- High-grade blades require advanced skill to use\n- Some blades are difficult or dangerous to wield (e.g. cursed blades)\n- It is often implied a blade \"chooses\" its wielder\n\nBlack Blades\nA rare evolved state of a blade.\n\nProperties\n- Permanently blackened through extensive combat\n- Significantly increased durability and strength\n- Retains state regardless of wielder\n\nMechanism\n- Linked to Armament Haki (exact process unknown)\n- May increase a blade’s rank upon transformation"
+}

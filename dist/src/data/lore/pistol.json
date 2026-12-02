@@ -1,0 +1,17 @@
+{
+  "key": "pistol",
+  "title": "Pistol",
+  "description": "Las pistolas son armas de fuego compactas que se usan con una mano. Algunas variantes incorporan dos cañones u otros mecanismos especiales.",
+  "climate": "normal",
+  "hazards": [
+    "disparos a corta distancia",
+    "munición limitada",
+    "mecanismos que requieren mantenimiento"
+  ],
+  "newsSeeds": [
+    "un armero ofrece una pistola de dos cañones",
+    "un viajero guarda su arma en el cinturón",
+    "un taller revisa una pistola antigua"
+  ],
+  "loreEn": "Definition\nPistols are one-handed firearms, typically defined by an integrated ammunition chamber within the barrel.\n\nRole\nThey are the smallest and most accessible firearm type, commonly used by civilians but also utilized by experienced combatants.\n\nCharacteristics\n- Lightweight and compact\n- Simple operation\n- Designed for single-hand use\n\nCombat Usage\n- Widely used due to ease of handling\n- Advanced users may employ specialized variants (e.g., dual-barrel pistols)\n\nVariants\n- Standard Pistols\n- Dual-Barrel Pistols (multi-shot capability)\n- Modified or stylized designs\n\nExamples\n\nFlash Guns\n- Dual-barreled flintlocks\n- Use Flash Dials to conceal shots"
+}

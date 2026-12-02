@@ -1,0 +1,17 @@
+{
+  "key": "wotan",
+  "title": "Wotan",
+  "description": "Los wotan descienden de gigantes y gyojin. Combinan gran tamaño y fuerza con rasgos propios de los habitantes del mar.",
+  "climate": "normal",
+  "hazards": [
+    "gran tamaño",
+    "fuerza considerable",
+    "rasgos acuáticos heredados"
+  ],
+  "newsSeeds": [
+    "un wotan llega al puerto",
+    "los viajeros hablan de familias de distintos pueblos",
+    "una tripulación recibe un visitante"
+  ],
+  "loreEn": "Definition\nWotans are a hybrid race formed from giants and fish-men.\n\nClassification\n- Giant / Fish-Man hybrid\n\nCharacteristics\n- Large size (smaller than full giants, larger than humans)\n- Possess both giant strength and fish-man traits\n\nBiology\n- Inherit fish-man abilities, including enhanced strength and underwater capability\n- Display fewer visible fish-man features (e.g., reduced gills or webbing)\n\nScale\n- Below full giants in size\n- Comparable to oversized human variants"
+}

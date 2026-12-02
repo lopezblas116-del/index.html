@@ -1,0 +1,17 @@
+{
+  "key": "native-hunting-competition",
+  "title": "Native Hunting Competition",
+  "description": "La Competencia de Caza Nativa es una persecución organizada por el Gobierno Mundial contra habitantes de islas no afiliadas. Se repite cada tres años y cuenta con apoyo de la Marina y participación de los Nobles Mundiales.",
+  "climate": "normal",
+  "hazards": [
+    "captura de civiles",
+    "bloqueo de rutas de escape",
+    "violencia organizada contra la población"
+  ],
+  "newsSeeds": [
+    "una isla queda aislada por fuerzas militares",
+    "desaparecen habitantes de una isla no afiliada",
+    "un secreto de la nobleza sale a la luz"
+  ],
+  "loreEn": "Definition\nThe Native Hunting Competition is a World Government-run event where populations of unaffiliated islands are hunted for sport.\n\nType\n- genocide\n- competitive event\n\nFrequency\n- occurs every three years\n\nProcess\n\n1. Island Selection\nAn unaffiliated island is chosen and targeted.\n\n2. Population Capture\n- civilians are captured and labeled as \"Rabbits\"\n- restrained and prepared for release\n\n3. Hunt\n- victims are released and hunted by World Nobles\n- given a false survival condition (survive duration)\n\n4. Containment\n- Marines surround the island to prevent escape\n- intervention or rescue is prohibited\n\nScoring System\n- standard targets grant points\n- rare and super rare targets grant higher points\n- bonuses for efficiency (e.g., single-hit kills)\n- penalties for rule violations\n\nCompetition Types\n- Family Competition (clan-based scoring)\n- Individual Competition\n\nParticipants\n- World Nobles (primary hunters)\n- Knights of God (elite participants)\n- Marines (support role, limited knowledge)\n\nRules\n- Marines cannot interfere or save civilians\n- information about the event is strictly classified\n- disclosure results in execution\n\nOutcome\n- zero expected survivors\n- island is claimed by the World Government\n\nPurpose\n- reinforces World Government dominance\n- coerces nations into submission through fear\n\nRewards\n- Devil Fruits\n- high-value treasures\n- rare individuals (e.g., slaves)"
+}

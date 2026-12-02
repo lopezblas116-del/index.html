@@ -1,0 +1,17 @@
+{
+  "key": "admiral",
+  "title": "Admiral",
+  "description": "Almirante es el segundo rango más alto de la Marina, por debajo del almirante de flota. Existen tres puestos activos y sus titulares dirigen grandes fuerzas.",
+  "climate": "normal",
+  "hazards": [
+    "mando de grandes fuerzas",
+    "autoridad para iniciar una Buster Call",
+    "oficiales de gran poder"
+  ],
+  "newsSeeds": [
+    "un almirante recibe órdenes",
+    "la Marina despliega sus fuerzas",
+    "el mando naval anuncia una misión"
+  ],
+  "loreEn": "Definition\nAdmiral is the second-highest rank in the Marines, positioned below Fleet Admiral and above Vice Admiral.\n\nRank Structure\n- Limited to three active positions\n- Among the highest authorities within the Marine organization\n\nStatus\n- Considered the World Government’s greatest military powers\n- Represent the strongest active Marine officers\n- Feared and respected globally\n\nAuthority\n\nCommand\n- Control large-scale Marine forces\n- Operate as top field commanders\n\nBuster Call\n- Authorized to initiate Buster Calls\n- Can grant permission to others to use it\n\nGovernment Authority\n- Can revoke Warlord status with sufficient cause\n- Can authorize exceptions or pardons under government systems\n\nChain of Command\n- Directly subordinate to:\n  - Fleet Admiral\n  - Five Elders\n  - World Government Commander-in-Chief\n\nSpecial Obligation\n- Serve as enforcers for the World Nobles\n- Must prioritize the safety and authority of the World Nobles\n\nDuties\n\nDeployment\n- Assigned to major threats (high-level pirates, large-scale incidents)\n- Act as reinforcement for Marine operations when required\n\nProtection\n- Serve as escorts or defense for high-ranking government figures\n\nMobility\n- Typically stationed at Marine Headquarters\n- Can operate independently when not on assignment\n\nRestrictions\n- Must follow Marine and World Government directives\n- Actions cannot endanger World Nobles\n- Subject to consequences if acting outside authority"
+}

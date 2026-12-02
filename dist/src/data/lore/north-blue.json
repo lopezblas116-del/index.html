@@ -1,0 +1,17 @@
+{
+  "key": "north-blue",
+  "title": "North Blue",
+  "description": "North Blue es uno de los cuatro mares del Blue Sea, separado de otros mares por la Red Line y la Grand Line. Es conocido por sus conflictos, sus condiciones generalmente frías y su desarrollo militar.",
+  "climate": "normal",
+  "hazards": [
+    "conflictos armados",
+    "competencia entre piratas",
+    "clima generalmente frío"
+  ],
+  "newsSeeds": [
+    "las tripulaciones navegan por el North Blue",
+    "se habla de la tecnología militar del norte",
+    "un barco cruza las aguas frías"
+  ],
+  "loreEn": "Definition\nNorth Blue is one of the four seas of the Blue Sea, located in the northern region divided by the Red Line and the Grand Line.\n\nLocation\n- Separated from East Blue by the Red Line\n- Separated from West Blue by the Grand Line (New World side)\n\nNature\nNorth Blue is considered a “strong” and dangerous sea with high levels of conflict and competition.\n\nCharacteristics\n- High danger level compared to other seas\n- Produces powerful pirates and marines\n- Often associated with warfare and harsh conditions\n\nEnvironment\n- Generally colder climate\n\nTechnology\n- Known for advanced technology and military development"
+}

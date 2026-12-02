@@ -1,0 +1,17 @@
+{
+  "key": "little-garden",
+  "title": "Little Garden",
+  "description": "Little Garden es una isla prehistórica del Paraíso con selvas y dinosaurios. El Log Pose tarda un año en registrar su siguiente rumbo.",
+  "climate": "grand-line",
+  "hazards": [
+    "dinosaurios",
+    "selva húmeda",
+    "espera prolongada del Log Pose"
+  ],
+  "newsSeeds": [
+    "una tripulación avista dinosaurios",
+    "la humedad cubre la selva",
+    "el Log Pose continúa registrando la isla"
+  ],
+  "loreEn": "Definition\nLittle Garden is a prehistoric island in Paradise where dinosaurs and ancient ecosystems still exist.\n\nType\n- Prehistoric Island\n- Jungle Environment\n\nLog Pose\n- Reset Time: 1 year\n\nOverview\nThe island remains in a prehistoric state due to its stable, unchanging climate and long Log Pose reset time, making long-term survival difficult for humans.\n\nClimate\n- Dense jungle with extreme humidity\n- Supports dinosaurs and ancient species\n- Harsh conditions and diseases limit human survival\n\nGeography\n- Circular island structure\n- Covered in prehistoric flora and fauna\n\nKey Features\n\nSea King Mountains\n- Two massive skull formations from ancient Sea Kings\n- Located on opposite ends of the island\n\nVolcano System\n- Multiple volcanoes across the island\n- One volcano erupts every hour (used as a timing signal)\n\nGiants' Camps\n- Located at the base of each Sea King skull\n- Simple camps with weapons, food, and fire\n\nInhabitants\n- Dinosaurs and prehistoric creatures\n- Giant warriors (Dorry and Brogy)"
+}

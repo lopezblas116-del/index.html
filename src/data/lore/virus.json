@@ -1,0 +1,17 @@
+{
+  "key": "virus",
+  "title": "Virus",
+  "description": "Los virus descritos en el lorebook pueden emplearse como armas biológicas para debilitar, incapacitar o matar. Algunos se transmiten rápidamente y pueden dispersarse mediante proyectiles.",
+  "climate": "normal",
+  "hazards": [
+    "contagio entre individuos",
+    "dispersión mediante proyectiles",
+    "enfermedad grave"
+  ],
+  "newsSeeds": [
+    "los médicos investigan un brote",
+    "la Marina inspecciona munición sospechosa",
+    "un laboratorio busca contener un virus"
+  ],
+  "loreEn": "Definition\nViruses are biological agents used as weapons, functioning as a form of biochemical warfare.\n\nUsage\n- Employed in combat to infect and spread among targets\n- Can be weaponized through delivery systems such as bullets\n\nApplication\n- Capable of rapid transmission between individuals\n- Designed to weaken, incapacitate, or kill targets\n\nNotable User\n- Queen: specializes in viral weapon development"
+}

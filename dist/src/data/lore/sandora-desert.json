@@ -1,0 +1,17 @@
+{
+  "key": "sandora-desert",
+  "title": "Sandora Desert",
+  "description": "El desierto de Sandora cubre Arabasta y alberga ciudades y grandes dunas. El calor diurno, el frío nocturno y las tormentas de arena dificultan la travesía.",
+  "climate": "grand-line",
+  "hazards": [
+    "calor abrasador de día",
+    "frío nocturno",
+    "tormentas de arena"
+  ],
+  "newsSeeds": [
+    "una caravana avanza entre las dunas",
+    "una tormenta de arena cruza Sandora",
+    "los viajeros buscan sombra"
+  ],
+  "loreEn": "Definition\nSandora Desert is the massive desert covering the entire Arabasta Kingdom, containing its towns and major landmarks.\n\nRegion\n- Arabasta Kingdom\n\nEnvironment\n- Ancient desert with dunes reaching extreme heights\n- Extremely harsh climate:\n  - scorching heat during the day\n  - freezing temperatures at night\n- Frequent sandstorms\n- Sparse terrain with limited shade\n\nNatural Features\n- Sandora River divides the desert\n- Scattered oases support settlements\n\nGeography\nWest of River\n- Rainbase\n- Yuba\n- Erumalu (ruins)\n\nEast of River\n- Alubarna (capital)\n- Nanohana\n- Katorea\n- Tamarisk\n\nHazards\n- Intense heat (can superheat surfaces)\n- Sandstorms (some artificially caused)\n- Hallucinogenic Mescal Cactus\n\nWildlife\nDangerous\n- Warusagi Birds (deceptive scavengers)\n- Sandora Lizards (large predators)\n\nNeutral / Non-hostile\n- Yasa Camels\n- Giant crabs\n\nPopulation\n- Sparse outside established towns\n- Most inhabitants reside in settlements"
+}

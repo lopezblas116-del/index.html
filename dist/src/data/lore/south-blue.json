@@ -1,0 +1,17 @@
+{
+  "key": "south-blue",
+  "title": "South Blue",
+  "description": "South Blue es uno de los cuatro mares, separado de sus vecinos por la Red Line y la Grand Line. Sus navegantes usan brújulas corrientes y sus aguas albergan especies de gran tamaño.",
+  "climate": "normal",
+  "hazards": [
+    "especies marinas de gran tamaño",
+    "aves gigantes",
+    "separación de otros mares por la Red Line"
+  ],
+  "newsSeeds": [
+    "los navegantes avistan fauna del South Blue",
+    "una brújula marca el rumbo entre islas",
+    "se habla de la presencia revolucionaria en el sur"
+  ],
+  "loreEn": "Definition\nSouth Blue is one of the four oceans of the Blue Sea, located south of the Grand Line and Red Line. \n\nStructure\n- Divided from other seas by the Red Line and Grand Line\n- West Blue lies across the Red Line\n- East Blue lies across the Paradise half of the Grand Line\n\nNavigation\n- Uses standard compasses (unlike the Grand Line)\n\nNotable Origin\nBirthplace or origin of multiple notable figures.\n\nWildlife\n- Known for large and exotic species\n\nExamples\n- Giant birds\n- Blue-Finned Elephant Tunas\n- Super Sparrows\n- Gryphons\n\nInfluence\n- Strong presence of the Revolutionary Army\n- Involved in overthrowing multiple kingdoms"
+}

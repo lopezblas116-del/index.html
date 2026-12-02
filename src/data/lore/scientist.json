@@ -1,0 +1,17 @@
+{
+  "key": "scientist",
+  "title": "Scientist",
+  "description": "Un científico investiga y desarrolla conocimientos, herramientas y tecnologías. Sus innovaciones pueden influir en la sociedad y sus organizaciones.",
+  "climate": "normal",
+  "hazards": [
+    "experimentos",
+    "desarrollo de tecnologías",
+    "aplicaciones de la investigación"
+  ],
+  "newsSeeds": [
+    "un científico presenta su investigación",
+    "un laboratorio trabaja en nuevas herramientas",
+    "se estudia una tecnología"
+  ],
+  "loreEn": "Definition\nA scientist is a specialist who uses knowledge and research to develop technology, systems, or innovations.\n\nRole\nScientists create tools, weapons, and advancements that shape environments, societies, and power structures.\n\nFunctions\n- research and experiment\n- design and engineer creations\n- develop technologies for practical or strategic use\n- modify existing systems or organisms\n\nNature\n- Specialization is common (e.g. robotics, biology, chemistry)\n- Some individuals operate across multiple fields\n\nApplications\n- technological weapons and tools\n- artificial life and enhancements\n- environmental and structural manipulation\n\nEthics\n- Outcomes vary based on intent and affiliation\n- Research may be beneficial or harmful\n\nRestrictions\n- Certain fields are outlawed by governing powers\n- Illegal research can lead to punishment or enforcement actions\n\nSupport Structure\nScientists often operate with:\n- funding or sponsors\n- laboratories or facilities\n- teams or assistants\n\nVariation\n- Skill, knowledge, and reliability vary widely between individuals"
+}

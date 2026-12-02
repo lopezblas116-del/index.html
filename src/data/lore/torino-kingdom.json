@@ -1,0 +1,17 @@
+{
+  "key": "torino-kingdom",
+  "title": "Torino Kingdom",
+  "description": "El Reino Torino es una pequeña isla del South Blue conocida por su árbol gigante y sus plantas medicinales. Sus habitantes poseen amplios conocimientos de medicina y comparten la isla con grandes aves.",
+  "climate": "normal",
+  "hazards": [
+    "vegetación densa",
+    "aves de gran tamaño",
+    "terreno dominado por un árbol gigante"
+  ],
+  "newsSeeds": [
+    "los habitantes consultan su biblioteca médica",
+    "grandes aves sobrevuelan el árbol central",
+    "se estudian plantas medicinales en Torino"
+  ],
+  "loreEn": "Definition\nTorino Kingdom is a small island in the South Blue, known for its massive central tree and medicinal plant resources.\n\nAlias\n- Treasure Island\n\nGeography\n- Located in South Blue\n- Features a giant central tree covered in medicinal النباتات\n- Small island with dense vegetation\n\nInhabitants\n- Human residents appear primitive (grass clothing, simple lifestyle)\n- Physically short with distinct markings (tattoos, necklaces)\n\nTrue Nature\n- Possess advanced knowledge of medicine and herbs\n- Maintain a large library of medicinal research\n- Culture is more developed than outward appearance suggests\n\nFauna\n- Inhabited by large bird species\n\nNotable Resident\n- Shanba"
+}

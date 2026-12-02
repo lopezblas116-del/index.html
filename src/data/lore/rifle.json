@@ -1,0 +1,17 @@
+{
+  "key": "rifle",
+  "title": "Rifle",
+  "description": "El rifle es un arma larga diseñada para disparos precisos a distancia. Suele apoyarse en el hombro y lo emplean fuerzas militares y tiradores especializados.",
+  "climate": "normal",
+  "hazards": [
+    "disparos a larga distancia",
+    "recarga y transporte del arma",
+    "tiradores ocultos"
+  ],
+  "newsSeeds": [
+    "un tirador vigila el horizonte",
+    "la Marina equipa a sus soldados",
+    "un armero calibra un rifle"
+  ],
+  "loreEn": "Definition\nA rifle is a long-barreled firearm designed for accurate long-distance shooting.\n\nUsage\n- Operated with two hands\n- Typically braced against the shoulder or a stable surface\n\nFunction\n- Optimized for precision and range over standard firearms\n\nTerminology\n- Technically refers to barrels with spiral grooves (rifling) that spin projectiles\n- Commonly used to describe most long-barreled firearms, including smoothbore types\n\nRole\n- Standard-issue weapon for military forces\n- Commonly used by snipers for long-range combat"
+}

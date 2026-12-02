@@ -1,0 +1,17 @@
+{
+  "key": "mescal-cactus",
+  "title": "Mescal Cactus",
+  "description": "El cactus mescal crece en el desierto de Sandora. Su consumo provoca alteraciones de la percepción y alucinaciones.",
+  "climate": "normal",
+  "hazards": [
+    "planta tóxica",
+    "alucinaciones al consumirla",
+    "entorno desértico"
+  ],
+  "newsSeeds": [
+    "un viajero describe el cactus mescal",
+    "los habitantes advierten sobre una planta del desierto",
+    "una expedición cruza Sandora"
+  ],
+  "loreEn": "Definition\nMescal Cactus is a small, round cactus native to the Sandora Desert that induces hallucinations when consumed.\n\nProperties\n- Psychoactive effect on ingestion\n- Causes sensory distortion and hallucination-like experiences\n\nClassification\n- Desert plant\n- Toxic / hallucinogenic organism\n\nNotes\n- Name likely derived from mescaline, a real-world psychoactive compound found in some cactus species"
+}

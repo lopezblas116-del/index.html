@@ -1,0 +1,17 @@
+{
+  "key": "justice",
+  "title": "Justice",
+  "description": "La justicia es un principio utilizado por la Marina y el Gobierno Mundial para fundamentar la aplicación de la ley. Su interpretación varía según la persona y su posición.",
+  "climate": "normal",
+  "hazards": [
+    "interpretaciones diferentes de la justicia",
+    "aplicación de la ley",
+    "autoridad del Gobierno Mundial"
+  ],
+  "newsSeeds": [
+    "los marines debaten el sentido de la justicia",
+    "un oficial explica su postura",
+    "la ley genera debate en el puerto"
+  ],
+  "loreEn": "Definition\nJustice is the moral principle of punishing wrongdoing, primarily upheld by the Marines and World Government, though its meaning varies by perspective and position. \n\nRole\nIt functions as the ideological basis of law enforcement, punishment, and state authority.\n\nNature\n- Interpreted differently by different individuals\n- Often shaped by power, ideology, and institutional position\n- Commonly used to justify punishment, control, and public order\n\nJustice in Practice\nThe World Government and its forces apply justice through criminal prosecution, punishment, and military force.\n\nCore Traits\n- Criminals are judged by threat level, not only by actions\n- Guilt by association is widely enforced\n- Collective punishment is accepted\n- Pirates are treated as inherent enemies of justice\n\nInterpretation\nJustice is not singular and may change depending on who defines it.\n\nAbsolute Justice\nDefinition\nAbsolute Justice is the World Government’s preferred doctrine of justice.\n\nBelief\n- Evil must be eradicated completely\n- Ends justify the means\n- Innocent casualties may be accepted to eliminate perceived threats\n\nEffect\nThis form of justice enables extreme enforcement, state violence, and moral hypocrisy.\n\nUpheld Justice\nDefinition\nMany Marines follow personal justice mottos that shape how they enforce the law.\n\nExamples\n- Lazy Justice\n- Dark Justice\n- Thorough Justice\n- Humane Justice\n- My Justice\n- Moderate Justice\n- Unclear Justice\n- Cleansing Justice\n- Reigning Justice\n- Determi"
+}

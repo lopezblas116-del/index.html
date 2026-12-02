@@ -1,0 +1,17 @@
+{
+  "key": "50-skillful-grade-blades",
+  "title": "50 Skillful Grade Blades",
+  "description": "Las cincuenta espadas de grado hábil superan a las espadas de grado ordinario. Se sitúan por debajo de las categorías de gran grado y grado supremo.",
+  "climate": "normal",
+  "hazards": [
+    "clasificación por calidad",
+    "armas de colección",
+    "combates con espadas"
+  ],
+  "newsSeeds": [
+    "un herrero explica las categorías de espadas",
+    "una hoja de grado hábil atrae interés",
+    "los viajeros hablan de armas célebres"
+  ],
+  "loreEn": "Definition\nThe 50 Skillful Grade Blades are high-quality swords superior to standard Grade Blades but below Great Grade and Supreme Grade blades.\n\nRank\n- Below: 21 Great Grade Blades, 12 Supreme Grade Blades\n- Above: standard Grade Blades\n\nCharacteristics\n- High sharpness and durability\n- Balanced strength and resilience\n- Commonly lightweight, favoring speed-based combat\n\nCombat Use\n- Optimized for fast attacks\n- Effective for handling multiple opponents in succession\n\nKnown Count\n- 50 total blades"
+}

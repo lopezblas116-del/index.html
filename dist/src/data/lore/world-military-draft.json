@@ -1,0 +1,17 @@
+{
+  "key": "world-military-draft",
+  "title": "World Military Draft",
+  "description": "El reclutamiento militar mundial es una orden del Gobierno Mundial para incorporar combatientes poderosos a la Marina. La salida de estos soldados puede debilitar las defensas de sus países.",
+  "climate": "normal",
+  "hazards": [
+    "reclutamiento de soldados",
+    "defensas nacionales debilitadas",
+    "tensiones en los países participantes"
+  ],
+  "newsSeeds": [
+    "el Gobierno anuncia un reclutamiento",
+    "la Marina recibe nuevos soldados",
+    "los reinos evalúan sus defensas"
+  ],
+  "loreEn": "Definition\nThe World Military Draft is a World Government order to recruit powerful soldiers from affiliated nations to strengthen the Marines.\n\nPurpose\n- Increase overall Marine military power\n- Acquire high-level fighters from across member countries\n\nConsequences\n- Weakened national militaries of participating countries\n- Contributed to the Eight-Nation Revolution due to reduced defenses"
+}

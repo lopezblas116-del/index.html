@@ -1,0 +1,17 @@
+{
+  "key": "five-day-disease",
+  "title": "Five-Day Disease",
+  "description": "La enfermedad de los cinco días es una dolencia rara transmitida por la picadura de una garrapata Kestia. Requiere atención médica especializada y no se conoce transmisión entre humanos.",
+  "climate": "normal",
+  "hazards": [
+    "picaduras de garrapata Kestia",
+    "fiebre intensa",
+    "enfermedad grave"
+  ],
+  "newsSeeds": [
+    "un médico identifica una enfermedad rara",
+    "los viajeros consultan por una picadura",
+    "una expedición informa sobre fauna tropical"
+  ],
+  "loreEn": "Definition\nFive-Day Disease is a rare, fatal zoonotic illness caused by the bite of a Kestia tick.\n\nSource\n- Kestia: a prehistoric tick species found in tropical, ancient-fauna environments\n\nTransmission\n- Triggered by a Kestia bite\n- Not known to spread between humans\n\nEffects\n- Causes rapid systemic failure leading to death within five days\n\nSymptoms\n- Early: fatigue, sweating\n- Progression: high fever, headache, loss of consciousness\n- Advanced: escalating fever and organ failure (heart, brain, full body)\n\nPhysical Mark\n- Distinct bite pattern of multiple circles surrounding a central mark\n\nCure\n- Requires specialized medical treatment\n- Recovery time varies depending on treatment effectiveness"
+}

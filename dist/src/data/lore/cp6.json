@@ -1,0 +1,17 @@
+{
+  "key": "cp6",
+  "title": "CP6",
+  "description": "CP6 es una unidad oficial de inteligencia del Gobierno Mundial. Participa en investigaciones y operaciones de apoyo.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones de inteligencia",
+    "investigaciones",
+    "actividades de apoyo gubernamental"
+  ],
+  "newsSeeds": [
+    "CP6 recibe órdenes",
+    "una investigación sigue su curso",
+    "los agentes prestan apoyo"
+  ],
+  "loreEn": "Definition\nCP6 (Cipher Pol Number 6) is an official intelligence unit under the World Government.\n\nRole\nThey function as a mid-tier Cipher Pol branch responsible for investigative and support operations.\n\nSpecialty\n- Unknown / not publicly defined\n- Operate in both intelligence gathering and field support roles\n\nFunctions\n- Information collection and documentation\n- Infiltration and covert surveillance\n- Support for higher Cipher Pol units during operations\n\nStructure\n- Composed of multiple field agents\n- Operates under World Government authority\n- Functions as part of the broader Cipher Pol network hierarchy\n\nPosition in Cipher Pol\n- Lower than elite units such as CP9 and CP0\n- Utilized for auxiliary and investigative assignments"
+}

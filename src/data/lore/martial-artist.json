@@ -1,0 +1,17 @@
+{
+  "key": "martial-artist",
+  "title": "Martial Artist",
+  "description": "Un artista marcial utiliza técnicas de combate entrenadas. Puede aportar capacidad ofensiva y defensiva a una tripulación.",
+  "climate": "normal",
+  "hazards": [
+    "combate cuerpo a cuerpo",
+    "entrenamiento exigente",
+    "enfrentamientos físicos"
+  ],
+  "newsSeeds": [
+    "un artista marcial entrena",
+    "la tripulación practica su defensa",
+    "un luchador llega al puerto"
+  ],
+  "loreEn": "Definition\nA martial artist is a combat specialist who uses trained fighting techniques, either structured or improvised.\n\nRole\nThey serve as primary combatants, contributing offensive and defensive capability within a group or crew.\n\nCombat Types\n- Style-Based: Uses defined techniques, forms, and systems (e.g. formal martial arts)\n- Free-Form: Uses adaptable, unstructured combat without fixed techniques\n\nApplication\n- Utilizes body-based combat (striking, grappling, movement)\n- May incorporate weapons as part of a martial system\n- Can combine multiple fighting styles\n\nCharacteristics\n- Skill levels vary widely between individuals\n- Combat ability depends on training, experience, and physical capability\n- Styles differ in structure, discipline, and adaptability\n\nDistinction\nNot all combatants are martial artists; some rely purely on instinct or role-based combat without formal training."
+}

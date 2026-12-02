@@ -1,0 +1,17 @@
+{
+  "key": "awakening",
+  "title": "Awakening",
+  "description": "El despertar es un estado avanzado y poco común de una fruta del diablo. Sus efectos varían según el tipo de fruta y pueden extender su influencia.",
+  "climate": "normal",
+  "hazards": [
+    "poder incrementado",
+    "efectos que varían según la fruta",
+    "estado avanzado poco común"
+  ],
+  "newsSeeds": [
+    "los usuarios hablan del despertar",
+    "un poder alcanza una nueva etapa",
+    "los estudiosos investigan una habilidad rara"
+  ],
+  "loreEn": "Definition\nAwakening is a rare advanced state where a Devil Fruit’s full potential is unlocked.\n\nCondition\nOccurs when the user’s mind and body align with their Devil Fruit power.\n\nEffects\n- Significant increase in power and control\n- Grants new abilities beyond normal limits\n- Allows influence beyond the user’s body (varies by type)\n\nType Variation\n- Effects differ depending on the Devil Fruit category\n\nAdvanced Interaction\n- Can override or resist high-level Haki in certain cases\n\nLimitations\n- Requires time to master\n- High stamina consumption if unrefined"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "samurai",
+  "title": "Samurai",
+  "description": "Los samuráis son combatientes de Wano asociados especialmente al manejo de la espada. Forman parte de las fuerzas que defienden el país.",
+  "climate": "normal",
+  "hazards": [
+    "combate con espada",
+    "defensa de Wano",
+    "lealtad a sus autoridades"
+  ],
+  "newsSeeds": [
+    "los samuráis custodian Wano",
+    "un guerrero practica con su espada",
+    "el país mantiene sus tradiciones"
+  ],
+  "loreEn": "Definition\nSamurai are warrior-class members of Wano Country, primarily associated with swordsmanship but broadly referring to its trained combatants.\n\nRole\nThey serve as Wano’s primary military force, upholding order, loyalty, and cultural traditions.\n\nStatus\n- High social class within Wano\n- Historically tied to ruling families and leadership structures\n- Includes ronin (masterless samurai)\n\nCode\n- Strong emphasis on honor, discipline, and loyalty\n- Expected to serve their master or family until death\n- Reputation reflects both individual and affiliated authority\n- Cultural focus on dignity, duty, and sacrifice\n\nVariations\n- Traditional Samurai (sword-based warriors)\n- Ronin (unaffiliated samurai)\n- Broader classification may include ninja and other Wano fighters\n\nAbilities\n- Primarily skilled in swordsmanship and combat techniques\n- May utilize martial arts or specialized styles\n- Some possess advanced combat techniques such as Haki (Ryuo)\n- Occasional use of Devil Fruit abilities (interpreted as sorcery within Wano)\n\nSystem Note\nAbility, skill, and adherence to the samurai code vary widely between individuals; not all samurai share the same level of strength, discipline, or technique."
+}

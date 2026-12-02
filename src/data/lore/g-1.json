@@ -1,0 +1,17 @@
+{
+  "key": "g-1",
+  "title": "G-1",
+  "description": "La base G-1 es un importante bastión de la Marina en Paraíso, ubicado en el antiguo emplazamiento de Marineford. Fue trasladada allí tras la Guerra de Marineford para mantener presencia en la ruta.",
+  "climate": "grand-line",
+  "hazards": [
+    "fuerte presencia de la Marina",
+    "operaciones militares",
+    "tráfico estratégico cerca de Red Port"
+  ],
+  "newsSeeds": [
+    "G-1 moviliza sus barcos",
+    "la Marina refuerza Paraíso",
+    "un vicealmirante recibe órdenes en la base"
+  ],
+  "loreEn": "Definition\nG-1 is a Marine base currently located in Paradise at the former site of Marine Headquarters (Marineford).\n\nAffiliation\n- Marines\n\nLocation\n- Current: Paradise (former Marineford)\n- Former: New World (now New Marineford)\n\nRole\n- Major Marine stronghold\n- Positioned near Red Port (Paradise side)\n\nCommand\n- Stationed officer: Vice Admiral Momonga\n\nHistory\n- Relocated after the Summit War of Marineford\n- Swapped positions with Marine Headquarters\n\nStrategic Purpose\n- Marine Headquarters moved to the New World to confront the Four Emperors\n- G-1 now maintains Marine presence in Paradise"
+}

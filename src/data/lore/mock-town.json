@@ -1,0 +1,17 @@
+{
+  "key": "mock-town",
+  "title": "Mock Town",
+  "description": "Mock Town es un puerto de Jaya frecuentado por piratas. La economía local depende del gasto de las tripulaciones que se reúnen allí.",
+  "climate": "grand-line",
+  "hazards": [
+    "presencia de piratas",
+    "violencia en el puerto",
+    "disputas por reputación"
+  ],
+  "newsSeeds": [
+    "las tripulaciones se reúnen en Mock Town",
+    "los comercios reciben visitantes del mar",
+    "un barco pirata llega al puerto"
+  ],
+  "loreEn": "Mock Town is a pirate-dominated port town on the western coast of Jaya.\n\nAlias\n- \"Town of Ridicule\"\n\nRole\nIt functions as a pirate hub where crews gather, spend money, and establish reputation.\n\nEnvironment\n- Appears like a resort town\n- Economy is driven by pirate spending\n- Violence exists but civilians are rarely targeted due to economic reliance\n\nSocial Structure\n- Status is determined by bounty level\n- Higher bounties = higher respect and influence\n- Culture favors strength, reputation, and mockery of weakness\n\nLayout\n- Coastal port town with multiple bars and lodging facilities\n- Designed to accommodate transient pirate activity\n\nKey Locations\n\nPub and Pies\n- Major pirate bar and Bellamy Pirates’ base\n- Site of Luffy’s encounter with Blackbeard and Bellamy\n\nTropical Hotel\n- Residence of the Bellamy Pirates\n- Access restricted due to crew dominance\n\nWild Cherry\n- Bar used for gambling and pirate gatherings\n- Known for violent disputes among pirates"
+}

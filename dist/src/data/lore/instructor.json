@@ -1,0 +1,17 @@
+{
+  "key": "instructor",
+  "title": "Instructor",
+  "description": "Los instructores de la Marina preparan a los reclutas para progresar. Entre ellos puede haber veteranos y antiguos marinos.",
+  "climate": "normal",
+  "hazards": [
+    "entrenamiento de reclutas",
+    "disciplina naval",
+    "exigencias para ascender"
+  ],
+  "newsSeeds": [
+    "un instructor recibe nuevos reclutas",
+    "comienza el entrenamiento en la base",
+    "un veterano enseña a los marinos"
+  ],
+  "loreEn": "Definition\nInstructor (教官 Kyōkan) is a Marine rank responsible for training recruits.\n\nRole\nThey develop recruits’ strength and prepare them for advancement within the Marines.\n\nSelection\n- Often high-prestige or veteran Marines\n- Retired or resigned members may be retained as instructors"
+}

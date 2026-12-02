@@ -1,0 +1,17 @@
+{
+  "key": "cook",
+  "title": "Cook",
+  "description": "El cocinero prepara alimentos y administra ingredientes para una persona o grupo. Su tarea ayuda a mantener la alimentación de la tripulación.",
+  "climate": "normal",
+  "hazards": [
+    "gestión de provisiones",
+    "necesidad de ingredientes",
+    "alimentación durante los viajes"
+  ],
+  "newsSeeds": [
+    "el cocinero prepara la comida",
+    "una tripulación revisa sus provisiones",
+    "los ingredientes llegan al barco"
+  ],
+  "loreEn": "Definition\nA cook is a specialist responsible for preparing food for consumption.\n\nRole\nCooks provide meals, manage food resources, and maintain nutrition for individuals or groups.\n\nFunctions\n- prepare and cook food\n- manage ingredients and supplies\n- maintain nutritional balance\n- identify safe and edible materials (especially in unknown environments)\n\nEnvironment\n\nSea Cooks\n- operate aboard ships\n- ration limited resources during travel\n- adapt to unpredictable conditions\n- evaluate unfamiliar food sources for safety\n\nStandards\n- expected to minimize waste\n- improper handling or waste of food is heavily frowned upon\n\nSkill Variation\n- skill levels vary widely between individuals\n- professional cooks exceed basic cooking ability\n\nHierarchy\n\n- Head Chef: leads kitchen operations and oversees cooks\n- Sous Chef: second-in-command, assists leadership\n- Executive Chef: oversees multiple kitchens or head chefs\n\nSpecializations\n- Artisan: focuses on presentation and design\n- Pâtissier: specializes in baked goods and desserts\n- Field Specialists: focus on specific food types (e.g., seafood, ramen, regional cuisine)"
+}

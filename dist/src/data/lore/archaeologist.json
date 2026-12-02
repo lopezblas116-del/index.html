@@ -1,0 +1,17 @@
+{
+  "key": "archaeologist",
+  "title": "Archaeologist",
+  "description": "Un arqueólogo estudia civilizaciones antiguas mediante ruinas, objetos y registros. Sus investigaciones ayudan a reconstruir la historia perdida.",
+  "climate": "normal",
+  "hazards": [
+    "registros incompletos",
+    "investigación de ruinas",
+    "interpretación de objetos antiguos"
+  ],
+  "newsSeeds": [
+    "un arqueólogo examina una ruina",
+    "un objeto antiguo despierta interés",
+    "los estudiosos comparan registros históricos"
+  ],
+  "loreEn": "Definition\nAn archaeologist is a scholar who studies ancient civilizations by analyzing ruins, artifacts, and historical records.\n\nRole\nThey reconstruct lost history and uncover information about past cultures, events, and structures.\n\nFunctions\n- ruins and ancient sites\n- analyze artifacts and relics\n- interpret historical records and scripts\n- reconstruct timelines and civilizations\n\nValue\nArchaeologists provide rare historical knowledge and can reveal hidden information tied to locations, cultures, or lost events.\n\nSkill Variation\nAbility, knowledge, and reliability vary between individuals.\nNot all archaeologists can interpret ancient languages or high-level historical data.\n\nSpecial Knowledge\nCertain archaeologists possess rare skills such as reading ancient scripts, making them highly valuable but also high-risk targets.\n\nRisk\n- rare knowledge can attract attention from powerful groups\n- involvement with forbidden history may lead to persecution"
+}

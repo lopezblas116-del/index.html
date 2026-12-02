@@ -1,0 +1,17 @@
+{
+  "key": "whisky-peak",
+  "title": "Whisky Peak",
+  "description": "Whisky Peak es una localidad de Cactus Island habitada por cazarrecompensas vinculados a Baroque Works. Sus residentes reciben a los piratas antes de intentar capturarlos y quedarse con sus bienes.",
+  "climate": "grand-line",
+  "hazards": [
+    "cazarrecompensas",
+    "hospitalidad engañosa",
+    "captura de visitantes"
+  ],
+  "newsSeeds": [
+    "una tripulación llega a Whisky Peak",
+    "los habitantes preparan una bienvenida",
+    "Baroque Works mantiene actividad en la localidad"
+  ],
+  "loreEn": "Definition\nWhisky Peak is a town on Cactus Island inhabited by bounty hunters affiliated with Baroque Works.\n\nRole\nIt operates as a trap settlement that captures incoming pirates to fund Baroque Works activities.\n\nDeception System\n- Residents pose as friendly civilians\n- Pirates are welcomed with hospitality and celebration\n- Targets are subdued (often via alcohol) and captured once vulnerable\n- Ships and valuables are seized\n\nPopulation\n- Entirely composed of bounty hunters (Baroque Works agents)\n\nEnvironment\n- Limited supplies due to its singular purpose as a capture hub\n- Known for liquor (used as part of its deception strategy)\n\nLayout\n- Town resembles a western-style settlement with clustered structures"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "dagger-knife",
+  "title": "Dagger/Knife",
+  "description": "Las dagas y los cuchillos son armas compactas para ataques cercanos o arrojadizos. También pueden llevarse como apoyo o permanecer ocultos en otras herramientas.",
+  "climate": "normal",
+  "hazards": [
+    "armas ocultas",
+    "ataques a corta distancia",
+    "proyectiles arrojadizos"
+  ],
+  "newsSeeds": [
+    "un guardia descubre una hoja escondida",
+    "un mercader vende cuchillos de viaje",
+    "un luchador prepara su equipo secundario"
+  ],
+  "loreEn": "Definition\nDaggers/Knives are small, portable combat weapons used for close-range or thrown attacks.\n\nRole\nThey function as secondary or backup weapons, complementing a user's primary fighting style.\n\nUsage\n- Close combat (stabbing, slashing)\n- Ranged attacks (throwing)\n\nCharacteristics\n- Compact and easy to carry\n- Fast and versatile\n- Often concealed or integrated into other weapons\n\nApplications\n- Support weapon alongside primary combat methods\n- Used when a stronger weapon is unnecessary or excessive\n\nVariants\n- Standard daggers/knives\n- Hidden blades (e.g., concealed in weapons or tools)"
+}

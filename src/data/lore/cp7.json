@@ -1,0 +1,17 @@
+{
+  "key": "cp7",
+  "title": "CP7",
+  "description": "CP7 es una unidad de inteligencia de la red Cipher Pol. Apoya las operaciones de otras unidades del Gobierno Mundial.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones de inteligencia",
+    "apoyo a otras unidades",
+    "autoridad gubernamental"
+  ],
+  "newsSeeds": [
+    "CP7 prepara una operación",
+    "Cipher Pol coordina sus unidades",
+    "el Gobierno moviliza agentes"
+  ],
+  "loreEn": "Definition\nCP7 (Cipher Pol Number 7) is a World Government intelligence unit within the Cipher Pol network.\n\nRole\nThey function as a mid-tier branch supporting higher Cipher Pol units in operations.\n\nSpecialty\n- Unknown / not publicly defined\n\nFunctions\n- Support for higher-tier units (e.g., CP9)\n- Assistance in transport and escort operations\n- General intelligence and field support duties\n\nStructure\n- Composed of multiple agents\n- Operates under World Government authority\n- Integrated within the Cipher Pol hierarchy\n\nPosition in Cipher Pol\n- Below elite units such as CP9 and CP0\n- Utilized for auxiliary and support assignments"
+}

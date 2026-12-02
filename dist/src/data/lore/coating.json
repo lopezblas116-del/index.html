@@ -1,0 +1,17 @@
+{
+  "key": "coating",
+  "title": "Coating",
+  "description": "El recubrimiento utiliza resina del manglar Yarukiman para formar una burbuja alrededor de un barco. Permite descender a gran profundidad con aire y protección frente a la presión.",
+  "climate": "grand-line",
+  "hazards": [
+    "presión de las profundidades",
+    "necesidad de aire respirable",
+    "travesía submarina"
+  ],
+  "newsSeeds": [
+    "los artesanos recubren un barco",
+    "una tripulación prepara el descenso",
+    "una burbuja rodea el casco"
+  ],
+  "loreEn": "Definition\nCoating is a process that applies Yarukiman Mangrove resin to a ship, creating a protective bubble that allows underwater travel.\n\nFunction\n- Enables ships to descend to extreme ocean depths (e.g., Fish-Man Island ~10,000m)\n- Provides breathable air and pressure resistance\n\nMechanism\n- Resin forms a bubble membrane around the ship\n- Air is transferred into the coating to inflate it\n- The bubble protects against water pressure but not solid impacts\n\nRequirements\n- Performed by Coating Mechanics (specialized craftsmen)\n- Expensive and time-consuming process\n- Requires precision; failure can cause bubble collapse\n\nBehavior\n- Coated ships lose buoyancy and begin to sink\n- Temporary air bags are used to keep ships afloat before departure\n- Bubble will burst upon resurfacing outside proper conditions\n\nNavigation\n\n1. Sea Currents\nShips move using underwater currents, similar to wind-based sailing\n\n2. Sea Creatures\n- Ships can be pulled by tamed sea monsters\n- More efficient but difficult to execute\n\nCombat & Durability\n- Bubble allows objects (people, cannon fire) to pass through without breaking\n- Vulnerable to:\n  - multiple punctures\n  - large impacts (rocks, Sea Kings)\n  - sharp damage (blades)\n\nRisks\n- High failure rate during descent (~70% sink before reaching destination)\n- Bubble compromise results in pressure destruction\n\nLimitations\n- Protection applies only to water pressure\n- Ships remain vulnerable to physical collisions\n\nApplications\n- Primarily used to bypas"
+}

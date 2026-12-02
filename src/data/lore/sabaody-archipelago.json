@@ -1,0 +1,17 @@
+{
+  "key": "sabaody-archipelago",
+  "title": "Sabaody Archipelago",
+  "description": "Sabaody es un archipiélago formado por manglares gigantes, última parada del Paraíso antes del Nuevo Mundo. Sus raíces producen burbujas y en sus muelles se preparan barcos para la travesía submarina.",
+  "climate": "grand-line",
+  "hazards": [
+    "zonas con escasa vigilancia",
+    "actividad del mercado ilegal",
+    "ausencia de señal magnética para el Log Pose"
+  ],
+  "newsSeeds": [
+    "los artesanos recubren un barco para la travesía",
+    "las burbujas ascienden entre los manglares",
+    "las tripulaciones se preparan para cruzar la Red Line"
+  ],
+  "loreEn": "Definition\nSabaody Archipelago is a massive mangrove forest at sea that serves as the final island in Paradise before the New World.\n\nRole\nIt functions as the primary staging and preparation point for crossing the Red Line.\n\nLocation\n- Positioned near the Red Line\n- Located at the only crossing point between Paradise and the New World\n\nStructure\n- Composed of 79 Yarukiman Mangrove trees\n- Each tree (grove) functions as an individual island\n- Connected by bridges across roots\n\nNavigation\n- Does not produce magnetic signals\n- Cannot be tracked by Log Pose\n\nEnvironment\n- Mangrove-based ecosystem producing natural bubbles\n- Bubble properties influence transportation, structures, and tools\n\nLayout\n- Divided into numbered groves (GR system)\n- Different groves serve different functions (residential, commercial, lawless zones)\n\nConnectivity\n- Directly linked to:\n  - Red Port (surface crossing via Mary Geoise)\n  - Fish-Man Island (submerged crossing route)\n\nFunctionality\n\n1. Transit Preparation\n- Primary location for ship coating required for underwater travel\n- Used by travelers preparing to enter the New World\n\n2. Trade and Activity Hub\n- High traffic area due to strategic location\n- Supports commerce, services, and black-market activity\n\nControl and Stability\n- Presence of Marine forces (limited enforcement range)\n- Law enforcement weakens further from controlled groves\n- Overall stability fluctuates due to traffic and location\n\nSocietal Conditions\n- Influenced by proximity to Mary"
+}

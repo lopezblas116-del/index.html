@@ -1,0 +1,17 @@
+{
+  "key": "three-great-powers",
+  "title": "Three Great Powers",
+  "description": "Las Tres Grandes Potencias son la Marina, los Cuatro Emperadores y los Siete Guerreros del Mar. Su equilibrio influye en la estabilidad de los mares.",
+  "climate": "normal",
+  "hazards": [
+    "rivalidad entre potencias",
+    "equilibrio de fuerzas",
+    "influencia militar sobre los mares"
+  ],
+  "newsSeeds": [
+    "la Marina vigila los mares",
+    "los emperadores mantienen sus dominios",
+    "los navegantes comentan el equilibrio de poder"
+  ],
+  "loreEn": "Definition\nThe Three Great Powers are the three dominant military forces that maintain global balance across the seas.\n\nComposition\n- Marines (Marine Headquarters)\n- Four Emperors (Yonko)\n- Seven Warlords of the Sea\n\nRole\nThey function as a power balance system that stabilizes the world and prevents large-scale conflict.\n\nPower Structure\n- Marines: Central military force under the World Government\n- Four Emperors: Independent pirate forces controlling vast territories\n- Seven Warlords: Government-aligned pirates acting as a counterbalance\n\nBalance System\n- The three forces are maintained in relative equilibrium\n- Each force offsets the others to prevent dominance\n- Disruption of one force destabilizes the entire system\n\nCharacteristics\n- Marines represent order and authority\n- Four Emperors represent chaos and independent power\n- Seven Warlords operate between both sides\n\nImpact\n- Maintains control over the Grand Line\n- Suppresses large-scale piracy escalation\n- Establishes the Grand Line as a high-risk zone (\"Pirate Graveyard\")\n\nExternal Pressure\nOther powerful groups can threaten the balance by introducing additional instability."
+}

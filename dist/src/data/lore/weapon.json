@@ -1,0 +1,17 @@
+{
+  "key": "weapon",
+  "title": "Weapon",
+  "description": "Las armas son herramientas diseñadas para el combate y suelen reflejar la personalidad o el estilo de quien las usa. Su eficacia depende también de la habilidad y creatividad del portador.",
+  "climate": "normal",
+  "hazards": [
+    "heridas en combate",
+    "armas de diseño poco convencional",
+    "eficacia dependiente de la destreza"
+  ],
+  "newsSeeds": [
+    "un armero presenta una pieza singular",
+    "un luchador adapta su arma a su estilo",
+    "un mercado exhibe equipo de combate"
+  ],
+  "loreEn": "Definition\nWeapons are tools designed for combat, used to inflict damage or harm.\n\nCore Concept\nWeapons function as extensions of a user’s personality, fighting style, or physical traits rather than purely standard tools.\n\nScope\nThis includes objects specifically intended for combat, not improvised items.\n\nCharacteristics\n- Wide variety of designs (realistic and fictional)\n- Often exaggerated or unconventional\n- Can reflect the user’s abilities or individuality\n\nPrinciple\nEffectiveness depends on the user’s skill, creativity, and application rather than the weapon alone."
+}

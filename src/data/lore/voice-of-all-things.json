@@ -1,0 +1,17 @@
+{
+  "key": "voice-of-all-things",
+  "title": "Voice of All Things",
+  "description": "La Voz de Todas las Cosas es una habilidad excepcional para percibir mensajes sin palabras. Esos mensajes pueden proceder de seres u objetos.",
+  "climate": "normal",
+  "hazards": [
+    "habilidad poco frecuente",
+    "mensajes sin lenguaje hablado",
+    "percepción de voces de distintas fuentes"
+  ],
+  "newsSeeds": [
+    "un viajero habla de voces inexplicables",
+    "una historia menciona una habilidad excepcional",
+    "los marineros escuchan relatos sobre el mar"
+  ],
+  "loreEn": "Definition\nThe Voice of All Things is a rare ability that allows a user to perceive messages from beings and objects without spoken language.\n\nType\nRare Skill\n\nFunction\n- Enables communication beyond normal speech\n- Messages originate from animals, objects, or individuals\n- Perceived mentally (telepathic-like), not audible to others\n\nScope\n- Not universal to all entities\n- Observed in:\n  - intelligent creatures (humans, Sea Kings, Zunesha)\n  - significant objects (e.g., Poneglyphs)\n\nPerception\n- Can manifest as overwhelming or unintelligible noise\n- Proficiency varies by user\n- Some users constantly sense it, others only in specific situations\n\nCapabilities\n- Understanding intent or meaning without direct translation\n- Does not guarantee full comprehension (e.g., cannot read Poneglyph text)\n\nAdvanced Use (Unconfirmed)\n- Some users can respond or transmit messages\n- May extend to communication with others, including non-users\n\nInheritance\n- Can be hereditary\n- Also associated with specific races (e.g., Three-Eye Tribe, requires awakening)\n\nLimitations\n- Extremely rare\n- Inconsistent clarity and control between users"
+}

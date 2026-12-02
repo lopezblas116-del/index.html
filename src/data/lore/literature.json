@@ -1,0 +1,17 @@
+{
+  "key": "literature",
+  "title": "Literature",
+  "description": "La literatura abarca libros, periódicos y registros históricos. Estos escritos informan a la sociedad y pueden orientar la exploración.",
+  "climate": "normal",
+  "hazards": [
+    "información incompleta",
+    "interpretación de registros",
+    "influencia de los textos en la opinión pública"
+  ],
+  "newsSeeds": [
+    "un libro llega al puerto",
+    "los lectores consultan el periódico",
+    "un registro despierta interés"
+  ],
+  "loreEn": "Definition\nLiterature refers to written media in the One Piece world that informs, records, and influences society.\n\nTypes\n- books\n- newspapers\n- historical records\n\nFunction\n- shape public knowledge and perception\n- guide exploration and discovery\n- preserve or conceal historical information\n\nImpact\nLiterature can influence events and reveal hidden truths, including restricted knowledge tied to the world’s history."
+}

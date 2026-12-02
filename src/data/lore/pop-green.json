@@ -1,0 +1,17 @@
+{
+  "key": "pop-green",
+  "title": "Pop Green",
+  "description": "Las Pop Green son semillas del bosque Greenstone del archipiélago Boin que crecen rápidamente. Cada variedad produce una planta con efectos distintos.",
+  "climate": "normal",
+  "hazards": [
+    "crecimiento repentino",
+    "efectos distintos según la semilla",
+    "plantas usadas en combate"
+  ],
+  "newsSeeds": [
+    "un navegante encuentra semillas en Boin",
+    "una planta crece ante los viajeros",
+    "los exploradores estudian Pop Green"
+  ],
+  "loreEn": "Definition\nPop Greens are organic seeds that instantly grow into fully developed plants upon activation.\n\nOrigin\n- Native to the Greenstone forest on the Boin Archipelago\n\nType\n- Organic seed-based weapon and tool system\n\nGrowth Mechanics\n- Rapid growth from seed to full plant in moments\n- Activation varies by type (impact, proximity, mid-air, etc.)\n\nProperties\n- Each seed produces a different plant with unique effects\n- Identifiable by color and type\n- Effects include:\n  - piercing\n  - explosive growth\n  - shockwave generation\n  - environmental manipulation\n\nUsage\n- Can be thrown or launched as ammunition\n- Commonly used with slingshot-type weapons\n- Integrated into other tools via growth expansion mechanics\n\nFunction\n- Serves as both offensive and utility-based equipment\n- Adaptable for combat, support, and environmental control"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "combatant",
+  "title": "Combatant",
+  "description": "Un combatiente se ocupa principalmente de luchar y proteger los objetivos de su grupo. Su función incluye tanto el ataque como la defensa.",
+  "climate": "normal",
+  "hazards": [
+    "enfrentamientos directos",
+    "defensa del grupo",
+    "riesgo de heridas"
+  ],
+  "newsSeeds": [
+    "una tripulación prepara su defensa",
+    "los combatientes entrenan",
+    "un grupo reúne a sus integrantes"
+  ],
+  "loreEn": "Definition\nA combatant is a member whose primary role is to fight and protect the group’s objectives.\n\nRole\nCombatants serve as the main offensive and defensive force within a group.\n\nFunctions\n- engage enemies in direct combat\n- defend crew members and assets\n- enforce the group’s goals through force\n\nScope\n- Can exist at any rank (elite fighters to standard soldiers)\n- Strength and skill vary widely between individuals\n\nAbilities\n- utilize diverse combat styles (melee, weapons, hybrid)\n- adapt to different combat situations and roles\n\nDistinction\n- Snipers: specialize in long-range combat\n- Assassins: focus on targeted elimination\n- Roles may overlap depending on the individual\n\nOrganization\nSome groups structure combatants into ranked systems based on strength or role."
+}

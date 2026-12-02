@@ -1,0 +1,17 @@
+{
+  "key": "marineford",
+  "title": "Marineford",
+  "description": "Marineford fue la isla sede del cuartel general de la Marina en el Paraíso. Su bahía estaba protegida por cañones y una muralla retráctil, y el acceso se controlaba mediante las Puertas de la Justicia.",
+  "climate": "grand-line",
+  "hazards": [
+    "entrada restringida",
+    "cañones costeros",
+    "muralla retráctil en la bahía"
+  ],
+  "newsSeeds": [
+    "la Marina vigila los accesos a Marineford",
+    "las Puertas de la Justicia controlan la ruta",
+    "los barcos se acercan a la bahía fortificada"
+  ],
+  "loreEn": "Definition\nMarineford is the former headquarters island of the Marines, serving as the central base of operations for Marine Headquarters.\n\nRole\nIt functions as the primary military command center of the Marines, housing leadership, forces, and operational infrastructure.\n\nLocation\n- Located in Paradise\n- Positioned near Sabaody Archipelago\n- Adjacent to Mary Geoise on the Red Line\n\nAccess\n- Primary access controlled through the Gates of Justice\n- Highly restricted and fortified entry system\n\nStructure\n- Crescent-shaped island constructed of brick and steel\n- Perimeter lined with cannons for coastal defense\n\nCentral Facility\n\nMarine Headquarters\n- Main command building of the Marines\n- Multi-story structure with traditional architectural influence\n- Serves as residence and operations center for high-ranking officers\n\nDefense System\n\nEncircling Wall\n- Massive retractable steel walls surrounding the bay\n- Emerges from the sea to trap and contain targets\n- Equipped with mounted cannons for bombardment\n\nKey Areas\n\nMarineford Bay\n- Central harbor area\n- Enclosed by the Encircling Wall system\n\nMarineford Town\n- Large residential district\n- Inhabited primarily by Marine personnel families\n\nOris Plaza\n- Central open area of the island\n- Contains the execution platform\n- Acts as a primary gathering and operational space"
+}

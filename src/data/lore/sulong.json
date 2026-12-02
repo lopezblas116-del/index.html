@@ -1,0 +1,17 @@
+{
+  "key": "sulong",
+  "title": "Sulong",
+  "description": "Sulong es una transformación temporal de los mink que se activa al mirar la luna llena. Aumenta sus capacidades físicas y fortalece su Electro.",
+  "climate": "normal",
+  "hazards": [
+    "transformación bajo luna llena",
+    "gran aumento de fuerza",
+    "descargas de Electro"
+  ],
+  "newsSeeds": [
+    "los mink observan la luna llena",
+    "un viajero escucha hablar del Sulong",
+    "Zou prepara la noche"
+  ],
+  "loreEn": "Definition\nSulong is a temporary full-moon transformation of the Mink Tribe that drastically enhances physical abilities and Electro, considered their true form.\n\nActivation\n- Triggered by directly viewing the full moon\n- Requires continuous exposure during transformation\n- Can be prevented if moonlight is obstructed\n\nTransformation Effects\n- Fur turns pure white and grows significantly\n- Body size increases\n- Eyes change (red coloration)\n- Constant electrical discharge (Electro)\n\nEnhancements\n- Massive increase in strength, speed, and agility\n- Electro output becomes significantly stronger\n- Instincts become heightened and more primal\n- Combat capability increases exponentially\n\nControl\n- Untrained users lose rationality and enter a berserk state\n- Trained users can retain awareness and control\n\nLimitations\n- Extremely short duration (minutes)\n- Heavy physical strain on the body\n- Overuse leads to exhaustion or death\n\nDeactivation\n- Occurs when:\n  - moonlight is blocked\n  - time limit is reached\n  - user is incapacitated\n\nWeaknesses\n- Requires full moon (limited availability)\n- Requires direct line of sight to the moon\n- Transformation time is not instant (can be interrupted)\n- Does not significantly increase durability\n\nRole\n- Considered the Mink Tribe’s primary combat trump card\n- Used for high-level or decisive battles"
+}

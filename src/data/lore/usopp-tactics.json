@@ -1,0 +1,17 @@
+{
+  "key": "usopp-tactics",
+  "title": "Usopp Tactics",
+  "description": "Las tácticas de Usopp recurren al engaño, los artilugios y las armas a distancia. Su estrategia privilegia la creatividad frente a la fuerza directa.",
+  "climate": "normal",
+  "hazards": [
+    "engaños en combate",
+    "proyectiles a distancia",
+    "herramientas variadas"
+  ],
+  "newsSeeds": [
+    "Usopp prepara sus herramientas",
+    "un tirador sorprende a sus rivales",
+    "los viajeros escuchan una historia ingeniosa"
+  ],
+  "loreEn": "Definition\nUsopp Tactics is a trick-based fighting style that relies on deception, gadgets, and ranged weaponry rather than direct combat strength.\n\nUser\n- Usopp\n\nFocus\n- Weapons and tools\n- Marksmanship\n- Psychological manipulation\n\nCore Principle\nVictory is achieved through strategy, misdirection, and exploiting opponent weaknesses rather than overpowering force.\n\nStructure\n\n1. Deception (Primary Mechanic)\n- Lies function as combat tools\n- Used to confuse, intimidate, or mislead opponents\n- Includes false attack calls and misinformation\n\nEffect\n- Effective against gullible or unprepared targets\n- Can create openings or force mistakes\n\n2. Ranged Combat\n- Focus on long-distance attacks using specialized weapons\n- Utilizes trick ammunition and varied projectiles\n\n3. Equipment-Based Combat\n- Relies heavily on tools, gadgets, and ammunition types\n- Arsenal determines versatility and adaptability\n\n4. Tactical Improvisation\n- Adjusts strategy mid-combat based on situation\n- Combines deception + tools dynamically\n\nVariants\n\nSogeking Tactics\n- Alternate identity version of the same style\n- Techniques named differently but functionally identical\n\nCharacteristics\n- Low physical reliance, high strategic dependence\n- Unpredictable and non-linear combat flow\n- Effectiveness scales with preparation and creativity"
+}

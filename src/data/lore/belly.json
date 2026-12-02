@@ -1,0 +1,17 @@
+{
+  "key": "belly",
+  "title": "Belly",
+  "description": "El beli es la moneda principal utilizada en el mundo. Circula en monedas y billetes, sin unidades fraccionarias.",
+  "climate": "normal",
+  "hazards": [
+    "uso de distintas denominaciones",
+    "ausencia de unidades fraccionarias",
+    "pagos en efectivo o cheque"
+  ],
+  "newsSeeds": [
+    "las monedas circulan por el puerto",
+    "un comerciante cuenta sus belis",
+    "un viajero paga con un cheque"
+  ],
+  "loreEn": "Definition\nBelly (Beli) is the primary global currency used across the world.\n\nStructure\n\nDenominations\n- Coins: 1, 5, 10, 50, 100, 500\n- Paper: 1,000, 5,000, 10,000\n\nProperties\n- No fractional units\n- Exists for over 100 years\n- Can be used in physical or check form\n\nValue System\n\nGeneral Scale\n- 10,000 Beli: expensive everyday item\n- 100,000 Beli: small savings\n- 1,000,000+: high-value transaction\n- 100,000,000+: major wealth / large operations\n- 1,000,000,000+: extreme wealth\n\nEconomic Range\n- Standard goods: low thousands\n- Ships: 100M+ Beli\n- Rare materials: 200M+ Beli\n- Slaves: 500K–100M+ Beli\n- Top bounties / assets: billions\n\nWealth Distribution\n- Common people: limited funds, survival-based economy\n- Guilds / pirates: access to large liquid sums\n- World Nobles: virtually unlimited wealth (tax-based income)\n\nInflation\n- Currency value has decreased over time\n- Older bounties scale significantly higher when reissued\n\nConversion (Approximate)\n- Common estimate: 1 Beli ≈ 1 Yen\n- Simplified: ~100 Beli ≈ 1 USD (variable by context)\n\nOther Currencies\n\nExamples\n- Extol (Skypiea): 10,000 Extol = 1 Beli\n- Gor (Amazon Lily)\n- Wano Currency System:\n  - Gold\n  - Silver\n  - Platinum"
+}

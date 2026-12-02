@@ -1,10 +1,6575 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
-    { "key": "red-line", "aliases": ["Red Line", "Línea Roja", "Continente de la Red Line"], "file": "lore/red-line.json" },
-    { "key": "grand-line", "aliases": ["Grand Line", "Paraíso", "Nuevo Mundo"], "file": "lore/grand-line.json" },
-    { "key": "calm-belt", "aliases": ["Calm Belt", "Franja de Calma", "Cinturón de la Calma"], "file": "lore/calm-belt.json" },
-    { "key": "log-pose", "aliases": ["Log Pose", "Brújula de la Grand Line"], "file": "lore/log-pose.json" },
-    { "key": "reverse-mountain", "aliases": ["Reverse Mountain", "Montaña Invertida"], "file": "lore/reverse-mountain.json" }
+    {
+      "key": "50-skillful-grade-blades",
+      "aliases": [
+        "Fine Grade Blades",
+        "Ryōwazamono",
+        "Skillful Grade Sword",
+        "50 Skillful Grade Blades",
+        "Skillful Grade Blades",
+        "Ryōwazamono Gojūkō",
+        "Fine Grade Swords",
+        "Skillful Grade Swords",
+        "Skillful Grade Blade"
+      ],
+      "file": "lore/50-skillful-grade-blades.json"
+    },
+    {
+      "key": "abyss",
+      "aliases": [
+        "Abisu",
+        "Abyss",
+        "Abyss Pentagram"
+      ],
+      "file": "lore/abyss.json"
+    },
+    {
+      "key": "admiral",
+      "aliases": [
+        "Marine Admiral",
+        "Navy Admiral",
+        "Taishō",
+        "Admiral"
+      ],
+      "file": "lore/admiral.json"
+    },
+    {
+      "key": "all-blue",
+      "aliases": [
+        "Ultimate Sea for Cooking",
+        "Sea of Rare Ingredients",
+        "Meeting Point of the Four Seas",
+        "Sea Containing All Fish",
+        "Dream Sea of Chefs",
+        "Ocean of All Blues",
+        "Sea of All Blues",
+        "Ōru Burū",
+        "Sea Where All Seas Meet",
+        "Sea of Every Fish",
+        "All Blue",
+        "Chef’s Dream Sea",
+        "Ocean Where All Seas Meet",
+        "Ocean of All Fish",
+        "Great Blue",
+        "Ocean of Every Fish",
+        "Sea of All Marine Life",
+        "Sea of Exotic Fish"
+      ],
+      "file": "lore/all-blue.json"
+    },
+    {
+      "key": "alubarna",
+      "aliases": [
+        "Alubarna",
+        "Arabasta Capital",
+        "Arubana",
+        "Arubāna",
+        "Capital of Arabasta",
+        "Royal City of Arabasta"
+      ],
+      "file": "lore/alubarna.json"
+    },
+    {
+      "key": "amazon-lily",
+      "aliases": [
+        "Nyōgashima",
+        "Kuja Island",
+        "Snake Warrior Island",
+        "Island of Snakes",
+        "Maiden Island",
+        "Women Warrior Nation",
+        "Island of Women Warriors",
+        "Kuja Homeland",
+        "Amazon Lily",
+        "Kuja Empire",
+        "Island of Women",
+        "Women-Only Island",
+        "Amazon Rirī",
+        "Warrior Women Society",
+        "Land of the Kuja",
+        "Kuja Tribe Island"
+      ],
+      "file": "lore/amazon-lily.json"
+    },
+    {
+      "key": "amber-lead",
+      "aliases": [
+        "Hakuen",
+        "Amber Lead",
+        "White Lead"
+      ],
+      "file": "lore/amber-lead.json"
+    },
+    {
+      "key": "amiudake",
+      "aliases": [
+        "Amiudake"
+      ],
+      "file": "lore/amiudake.json"
+    },
+    {
+      "key": "ancient-weapons",
+      "aliases": [
+        "Weapons that Raised the Sea Level",
+        "Uranus",
+        "Ancient Weapons",
+        "Forbidden Weapons",
+        "Lost Weapons of History",
+        "God-Like Weapons",
+        "Weapons Named After Gods",
+        "Kodai Heiki",
+        "Poseidon",
+        "Hidden Weapons",
+        "Weapons of Mass Destruction",
+        "Weapons of the Void Century",
+        "Global Destruction Weapons",
+        "World-Destroying Weapons",
+        "Weapons of Destruction",
+        "Pluton"
+      ],
+      "file": "lore/ancient-weapons.json"
+    },
+    {
+      "key": "ancient-zoan",
+      "aliases": [
+        "Ancient Species Zoan",
+        "Prehistoric Zoan",
+        "Ancient Zoan",
+        "Ancient Zoan Devil Fruit",
+        "Ancient Zoan Fruit",
+        "Ancient-Zoan Fruit",
+        "Ancient Zoan-Type",
+        "Ancient Zoan Type",
+        "Ancient Zoan Devil-Fruit",
+        "Kodaishu",
+        "Ancient-Zoan"
+      ],
+      "file": "lore/ancient-zoan.json"
+    },
+    {
+      "key": "animal",
+      "aliases": [
+        "Beasts",
+        "Beast",
+        "Creatures",
+        "Animals",
+        "Creature",
+        "Fauna",
+        "Animal"
+      ],
+      "file": "lore/animal.json"
+    },
+    {
+      "key": "arabasta",
+      "aliases": [
+        "Alabasta Kingdom",
+        "Sandora River",
+        "Arabasta Kingdom",
+        "Sandora Desert",
+        "Alubarna",
+        "Desert Kingdom",
+        "Alabaster",
+        "Arabasuta Ōkoku",
+        "Rainbase",
+        "Arabasta",
+        "Reino de Arabasta"
+      ],
+      "file": "lore/arabasta.json"
+    },
+    {
+      "key": "archaeologist",
+      "aliases": [
+        "Ruins Explorer",
+        "Researcher of the Past",
+        "Ancient History Researcher",
+        "Poneglyph Scholar",
+        "Void Century Researcher",
+        "Treasure Ruin Researcher",
+        "Ancient Civilization Scholar",
+        "Relic Researcher",
+        "Ruin Explorer",
+        "Archaeologist",
+        "Artifact Researcher",
+        "Civilization Researcher",
+        "Lost History Researcher",
+        "Forbidden History Researcher",
+        "Poneglyph Researcher",
+        "Ohara Scholar",
+        "History Scholar",
+        "Ancient Ruins Researcher",
+        "Kōkogakusha",
+        "Ancient Scholar",
+        "Archaeologists"
+      ],
+      "file": "lore/archaeologist.json"
+    },
+    {
+      "key": "armament-haki",
+      "aliases": [
+        "Blackened Body",
+        "Haki Armor",
+        "Internal Damage Haki",
+        "Emission Haki",
+        "Haki Infusion",
+        "Haki Projection",
+        "Logia Intangibility Bypass",
+        "Partial Body Coating",
+        "Haki Flow",
+        "Offensive Haki",
+        "Black Haki Coating",
+        "Invisible Armor",
+        "Busoshoku Haki",
+        "Haki Coating",
+        "Hitting True Body",
+        "Bypassing Devil Fruit Defenses",
+        "Advanced Armament",
+        "Flowing Haki",
+        "Haki Imbued Weapons",
+        "Blackened Weapons",
+        "Armament Haki",
+        "Full Body Coating",
+        "Color of Armament",
+        "Aura Armor",
+        "Invisible Force Haki",
+        "Armament-Type Haki",
+        "Physical Enhancement Haki",
+        "Ryuo",
+        "Internal Destruction",
+        "Defensive Haki",
+        "Busōshoku no Haki"
+      ],
+      "file": "lore/armament-haki.json"
+    },
+    {
+      "key": "art-of-weather",
+      "aliases": [
+        "Weather Art",
+        "Weather Manipulation Style",
+        "Weather Fighting Style",
+        "Art of Weather",
+        "Weather-Based Combat",
+        "Climate Manipulation Style",
+        "Tenkō-jutsu"
+      ],
+      "file": "lore/art-of-weather.json"
+    },
+    {
+      "key": "assassin",
+      "aliases": [
+        "Secret Killer",
+        "Professional Killer",
+        "Assassin",
+        "Silent Eliminator",
+        "Hitman",
+        "Elimination Specialist",
+        "Targeted Killer",
+        "Ansatsu-sha",
+        "Assassins",
+        "Koroshi-ya"
+      ],
+      "file": "lore/assassin.json"
+    },
+    {
+      "key": "automata",
+      "aliases": [
+        "Automaton",
+        "Automaton Race",
+        "Automata"
+      ],
+      "file": "lore/automata.json"
+    },
+    {
+      "key": "awakening",
+      "aliases": [
+        "Awakened Power",
+        "Kakusei",
+        "Awakened Devil Fruit",
+        "Devil Fruit Awakening",
+        "Awakening"
+      ],
+      "file": "lore/awakening.json"
+    },
+    {
+      "key": "axe",
+      "aliases": [
+        "Ono",
+        "Axe"
+      ],
+      "file": "lore/axe.json"
+    },
+    {
+      "key": "bandit",
+      "aliases": [
+        "Inland Criminal",
+        "Robber",
+        "Land Outlaw",
+        "Bandit",
+        "Land Bandit",
+        "Bandits",
+        "Regional Criminal",
+        "Village Raider",
+        "Community Raider",
+        "Land-Based Criminal",
+        "Land Criminal",
+        "Local Outlaw",
+        "Town Raider",
+        "Land-Bandit",
+        "Non-Seafaring Criminal",
+        "Tōzoku"
+      ],
+      "file": "lore/bandit.json"
+    },
+    {
+      "key": "baratie",
+      "aliases": [
+        "Restaurant on the Sea",
+        "Floating Restaurant",
+        "Ocean Restaurant",
+        "Dining Ship",
+        "Ship Restaurant",
+        "Restaurant Ship",
+        "Sea Restaurant",
+        "Baratie Restaurant",
+        "Baratie",
+        "Sea Dining Ship"
+      ],
+      "file": "lore/baratie.json"
+    },
+    {
+      "key": "baroque-works",
+      "aliases": [
+        "Numbered Agents",
+        "Miss Doublefinger",
+        "Mr. 4",
+        "Holiday-Named Agents",
+        "Miss Valentine",
+        "Miss Merry Christmas",
+        "Barokku Wākusu",
+        "Mr Number Agents",
+        "Miss All Sunday",
+        "Mr. 1",
+        "Mr. 5",
+        "Baroque Works",
+        "Miss Goldenweek",
+        "Code Name System",
+        "Mr. 2",
+        "Agent Code Names",
+        "Miss Holiday Agents",
+        "Mr.",
+        "Miss",
+        "Mr. 0",
+        "Mr. 3"
+      ],
+      "file": "lore/baroque-works.json"
+    },
+    {
+      "key": "base-commander",
+      "aliases": [
+        "Marine Base Commander",
+        "Kichi-chō",
+        "Base Commander",
+        "Base Commander Marine"
+      ],
+      "file": "lore/base-commander.json"
+    },
+    {
+      "key": "beasts-pirates",
+      "aliases": [
+        "Beast Pirate",
+        "Beast Army",
+        "Onigashima Pirates",
+        "Hyakujū Kaizokudan",
+        "Beasts Pirates",
+        "Animal Kingdom Pirates",
+        "Kaidou Crew",
+        "Kaidou's Crew",
+        "Wano Pirate Crew",
+        "Kaidou's Pirate Crew",
+        "Onigashima Crew",
+        "Beast Pirates"
+      ],
+      "file": "lore/beasts-pirates.json"
+    },
+    {
+      "key": "belly",
+      "aliases": [
+        "Sold",
+        "Cash",
+        "Pirate Currency",
+        "Purchase",
+        "USD",
+        "Trade",
+        "Buying",
+        "Paying",
+        "Funds",
+        "Sell",
+        "Selling",
+        "Value",
+        "Priced",
+        "Exchange",
+        "Currency",
+        "Cheap",
+        "Beli",
+        "Coins",
+        "Coin",
+        "Buy",
+        "Payment",
+        "Cost",
+        "Price",
+        "Worthless",
+        "Worth",
+        "Purchased",
+        "Belly",
+        "Berry",
+        "Pricing",
+        "Expensive",
+        "Money",
+        "Fee",
+        "One Piece Currency",
+        "Beri",
+        "World Government Currency",
+        "Wealth",
+        "Yen",
+        "Pay",
+        "Berries"
+      ],
+      "file": "lore/belly.json"
+    },
+    {
+      "key": "big-mom-pirates",
+      "aliases": [
+        "Whole Cake Island Crew",
+        "Big Mom Crew",
+        "Charlotte Family Pirates",
+        "Big Mom Pirate",
+        "Totto Land Fleet",
+        "Charlotte Linlin Crew",
+        "Mama Pirates",
+        "Charlotte Family Crew",
+        "Whole Cake Island Pirates",
+        "Big Mom Pirate Crew",
+        "Charlotte Officers",
+        "Sweet Commanders",
+        "Three Sweet Commanders",
+        "Mama's Crew",
+        "Charlotte Family Officers",
+        "Big Mom Family",
+        "Mama's Pirate Crew",
+        "Big Mom Pirates",
+        "Totto Land Ruling Crew",
+        "Four Sweet Commanders",
+        "Totto Land Pirates",
+        "Charlotte Pirates",
+        "Biggu Mamu Kaizokudan"
+      ],
+      "file": "lore/big-mom-pirates.json"
+    },
+    {
+      "key": "birdy",
+      "aliases": [
+        "Birdy",
+        "Birdy Sea King",
+        "Tori",
+        "Bird Neptunian"
+      ],
+      "file": "lore/birdy.json"
+    },
+    {
+      "key": "birkan",
+      "aliases": [
+        "Birkan",
+        "People of Birka",
+        "Birkans",
+        "Birka People",
+        "Inhabitants of Birka"
+      ],
+      "file": "lore/birkan.json"
+    },
+    {
+      "key": "black-leg-style",
+      "aliases": [
+        "Black Leg Combat",
+        "Kuroashi no Waza",
+        "Black Leg Fighting",
+        "Black Leg Technique",
+        "Black Leg Style",
+        "Black-Leg Style"
+      ],
+      "file": "lore/black-leg-style.json"
+    },
+    {
+      "key": "blood-type",
+      "aliases": [
+        "XF Type Blood",
+        "S Blood Type",
+        "S (RH-) Blood",
+        "Ketsuekigata",
+        "FSX System",
+        "RH Negative",
+        "X Type Blood",
+        "X Blood Type",
+        "Fish-Man Blood Type",
+        "Matching Blood Type",
+        "Rare Blood Type",
+        "Blood Transfusion",
+        "Blood Loss. Blood Transfer",
+        "Blood Matching",
+        "Blood Type",
+        "Blood Type System",
+        "Blood Types",
+        "RH-",
+        "Blood Transfer",
+        "Blood Classification",
+        "Human Blood Type",
+        "Shared Blood Between Humans and Fish-Men",
+        "F Blood Type",
+        "F Type Blood",
+        "S Type Blood",
+        "Same Blood Type Requirement",
+        "Blood Compatibility",
+        "Blood Group",
+        "XF Blood Type"
+      ],
+      "file": "lore/blood-type.json"
+    },
+    {
+      "key": "blue-sea",
+      "aliases": [
+        "Main Ocean of the World",
+        "Global Ocean",
+        "Sea that Covers the Planet",
+        "Ocean that Covers the World",
+        "Blue Sea",
+        "Ocean of the Blue World",
+        "Ocean of the Grand Line",
+        "Ocean of Nations",
+        "Sea of the World",
+        "Sea of Islands",
+        "Sea Under World Government Control",
+        "Planet-Wide Ocean",
+        "World Government Sea",
+        "Ocean of the Blue Planet",
+        "Ocean that Spans the Planet",
+        "Sea Beneath the Sky",
+        "Sea of Civilizations",
+        "Sea Beneath the White Sea",
+        "Sea Divided by the Calm Belt",
+        "Sea of Countless Islands",
+        "Island-Filled Ocean",
+        "World Ocean",
+        "Surface World Sea",
+        "Sea of the Surface World",
+        "Divided Sea",
+        "Ocean of the Four Blues",
+        "Seikai",
+        "Sea Below the Sky Islands",
+        "Sea Divided by the Red Line",
+        "Four Blues and Grand Line"
+      ],
+      "file": "lore/blue-sea.json"
+    },
+    {
+      "key": "boin-archipelago",
+      "aliases": [
+        "Flower-Shaped Islands",
+        "Archipelago of Living Plants",
+        "Boin Archipelago",
+        "Bowin Islands",
+        "Food Forest Island",
+        "Living Island Archipelago",
+        "Forest of Gluttony",
+        "Forest Made of Food",
+        "Bōin Rettō",
+        "Archipiélago Boin"
+      ],
+      "file": "lore/boin-archipelago.json"
+    },
+    {
+      "key": "bondola",
+      "aliases": [
+        "Lift Ship",
+        "Vertical Transport Vessel",
+        "Vessel to the Holy Land",
+        "Bondora",
+        "Lift Vessel",
+        "Red Line Lift",
+        "Bondola",
+        "Lift to the Red Line",
+        "Transport to Mary Geoise",
+        "Red Line Transport"
+      ],
+      "file": "lore/bondola.json"
+    },
+    {
+      "key": "bounty",
+      "aliases": [
+        "Wanted Poster Reward",
+        "Wanted-Poster",
+        "Alive or Dead",
+        "Bounty",
+        "Bounties",
+        "Price on Someone’s Head",
+        "Only Alive Reward",
+        "Bounty Value",
+        "Wanted Criminal Reward",
+        "Frozen Bounty",
+        "Wanted",
+        "Capture Reward",
+        "Kill Reward",
+        "Issued by the Marines",
+        "Bounty Poster Reward",
+        "Marine Bounty",
+        "Rising Bounty",
+        "Wanted Person Reward",
+        "Kenshōkin",
+        "Wanted Poster",
+        "World Government Bounty",
+        "Low Bounty Target",
+        "Reward for Capture",
+        "Wanted Reward",
+        "Pirate Bounty",
+        "Dead or Alive",
+        "Head Price",
+        "Increased Bounty",
+        "Active Bounty",
+        "Government-Issued Reward",
+        "Price on a Head",
+        "Reward for Capture or Kill",
+        "Criminal Bounty",
+        "High Bounty Target",
+        "Bounty Amount",
+        "Bounty Head",
+        "Dead or Alive Reward"
+      ],
+      "file": "lore/bounty.json"
+    },
+    {
+      "key": "bounty-hunter",
+      "aliases": [
+        "Criminal Hunter",
+        "Pirate Hunter",
+        "Unaffiliated Hunter",
+        "Bounty Collector",
+        "Bounty Hunting",
+        "Bounty Pursuer",
+        "Bounty Hunters",
+        "Bounty Work",
+        "Bounty Chaser",
+        "Shōkin Kasegi",
+        "Freelance Hunter",
+        "Independent Hunter",
+        "Wanted Criminal Hunter",
+        "Cash Hunter",
+        "Turning in Bounties",
+        "Hunter for Reward",
+        "Hunter for Bounties",
+        "Bounty Hunter",
+        "Hunter of Wanted Men",
+        "Capturing Criminals for Money",
+        "Bounty Capture",
+        "Reward Hunter",
+        "Hunter Outside the Law"
+      ],
+      "file": "lore/bounty-hunter.json"
+    },
+    {
+      "key": "bow",
+      "aliases": [
+        "Archery Bow",
+        "Bow",
+        "Curved Bow",
+        "Projectile Bow",
+        "Bows",
+        "Bow Weapon",
+        "Arrow"
+      ],
+      "file": "lore/bow.json"
+    },
+    {
+      "key": "broker",
+      "aliases": [
+        "Illegal Dealer",
+        "Underground Merchant",
+        "Black Market Broker",
+        "Burōkā",
+        "Middleman",
+        "Information Broker",
+        "Connection-Based Dealer",
+        "Intermediary",
+        "Slave Trader",
+        "Criminal Broker",
+        "Underworld Broker",
+        "Broker",
+        "Network Broker",
+        "Black Market Dealer",
+        "Illegal Broker",
+        "Black Market Middleman",
+        "Brokers",
+        "Deal Maker",
+        "Deal Broker",
+        "Weapons Dealer",
+        "Supplier of Illegal Goods",
+        "Trade Broker",
+        "Underworld Dealer"
+      ],
+      "file": "lore/broker.json"
+    },
+    {
+      "key": "buccaneer",
+      "aliases": [
+        "Bakkania-zoku",
+        "Buccaneers",
+        "Buccaneer"
+      ],
+      "file": "lore/buccaneer.json"
+    },
+    {
+      "key": "buster-call",
+      "aliases": [
+        "Buster-Call",
+        "Call for Destruction",
+        "Island Destruction Order",
+        "Ultimate Marine Attack",
+        "Total Eradication Order",
+        "Basutā Kōru",
+        "World Government Attack Order",
+        "Absolute Justice Strike",
+        "Golden Den Den Mushi Call",
+        "Golden Den Den Mushi",
+        "Annihilation Order",
+        "Marine Military Operation",
+        "Buster Call",
+        "Highest Level Marine Operation"
+      ],
+      "file": "lore/buster-call.json"
+    },
+    {
+      "key": "cactus-island",
+      "aliases": [
+        "irst Island of the Grand Line",
+        "Island of Giant Cactus Rocks",
+        "Saboten-jima",
+        "Island of Grave Mountains",
+        "Whisky Peak",
+        "First Stop in the Grand Line",
+        "Cactus Island",
+        "Island of Cactus-Shaped Mountains",
+        "Isla Cactus",
+        "Whiskey Peak"
+      ],
+      "file": "lore/cactus-island.json"
+    },
+    {
+      "key": "calm-belt",
+      "aliases": [
+        "Calm Belt",
+        "Franja de Calma",
+        "Cinturón de la Calma"
+      ],
+      "file": "lore/calm-belt.json"
+    },
+    {
+      "key": "calm-belt-2",
+      "aliases": [
+        "Nesting Ground of Sea Kings",
+        "Windless Sea",
+        "No Current Sea",
+        "No Wind Sea",
+        "Isolated Sea",
+        "Calm-Belt",
+        "Ocean Barrier",
+        "Ocean Where Ships Cannot Move",
+        "Natural Barrier of the Grand Line",
+        "Dangerous Sea King Waters",
+        "Sea of Giant Sea Kings",
+        "Sea King Territory",
+        "Uncrossable Sea",
+        "Calm Belt",
+        "Barrier Around the Grand Line",
+        "Trapped Sea",
+        "Sea with No Waves",
+        "Still Ocean",
+        "Sea Without Wind or Currents",
+        "Kāmu Beruto",
+        "Motionless Sea",
+        "Sea of Monsters",
+        "Impassable Sea",
+        "Dead Calm Sea"
+      ],
+      "file": "lore/calm-belt-2.json"
+    },
+    {
+      "key": "captain",
+      "aliases": [
+        "Marine Captain",
+        "Marine Captain Rank",
+        "Captain Rank",
+        "Marine Rank Captain",
+        "Taisa",
+        "Captain"
+      ],
+      "file": "lore/captain.json"
+    },
+    {
+      "key": "centaur",
+      "aliases": [
+        "Centaurs",
+        "Kentaurosu",
+        "Centaur"
+      ],
+      "file": "lore/centaur.json"
+    },
+    {
+      "key": "charlotte-family",
+      "aliases": [
+        "Totto Land Royal Family",
+        "Charlotte",
+        "Big Mom Pirates Family",
+        "Big Mom Family",
+        "Totto Land Rulers",
+        "Charlotte Family One Piece",
+        "Linlin Family",
+        "Shārotto-ke",
+        "Big Mom’s Family",
+        "Ruling Family of Totto Land",
+        "Core of the Big Mom Pirates",
+        "Charlotte Family"
+      ],
+      "file": "lore/charlotte-family.json"
+    },
+    {
+      "key": "chemical",
+      "aliases": [
+        "Toxic Substances",
+        "Toxic Chemicals",
+        "Harmful Chemicals",
+        "Chemicals",
+        "Chemical",
+        "Chemical Substances"
+      ],
+      "file": "lore/chemical.json"
+    },
+    {
+      "key": "chief-petty-officer",
+      "aliases": [
+        "Chief Petty Officer",
+        "Gunsō",
+        "Petty Officer Second Class"
+      ],
+      "file": "lore/chief-petty-officer.json"
+    },
+    {
+      "key": "chore-boy",
+      "aliases": [
+        "Zatsuyō",
+        "Marine Chore Boy",
+        "Odd Jobs",
+        "Chore Boy",
+        "Marine Chore-Boy",
+        "Chore-Boy"
+      ],
+      "file": "lore/chore-boy.json"
+    },
+    {
+      "key": "cipher-pol",
+      "aliases": [
+        "Cipher Pol Units",
+        "CP9",
+        "CP",
+        "CP4",
+        "CP1",
+        "CP6",
+        "Cipher Pol",
+        "World Government Intelligence Agency",
+        "CP7",
+        "CP Units",
+        "CP3",
+        "CP8",
+        "World Government Cipher Pol",
+        "CP2",
+        "Cipher Pol Agencies",
+        "CP0",
+        "CP5"
+      ],
+      "file": "lore/cipher-pol.json"
+    },
+    {
+      "key": "cloning",
+      "aliases": [
+        "Duplicate Human",
+        "Lineage Factor Duplication",
+        "Man-Made Human",
+        "Clones",
+        "Lab-Created Human",
+        "Clone",
+        "Duplicate Organism",
+        "Artificial Life Creation",
+        "Living Duplicate",
+        "Kurōn",
+        "Genetic Copy",
+        "Artificial Replication",
+        "Replication",
+        "Artificial Duplicate",
+        "Cloning",
+        "Creating a Duplicate",
+        "Lineage Factor Copying",
+        "Exact Copy of a Person"
+      ],
+      "file": "lore/cloning.json"
+    },
+    {
+      "key": "cloud",
+      "aliases": [
+        "Atmospheric Cloud",
+        "Floating Cloud",
+        "Sky Formation",
+        "Floating Mass in the Sky",
+        "Weather Formation",
+        "Mass of Clouds",
+        "Clouds",
+        "Cloud",
+        "Condensed Water Cloud",
+        "Weather Cloud",
+        "Sky Mass",
+        "Sky Cloud",
+        "Kumo",
+        "Clouds in the Sky"
+      ],
+      "file": "lore/cloud.json"
+    },
+    {
+      "key": "coating",
+      "aliases": [
+        "Ship Coating",
+        "Bubble Coating",
+        "Kōtingu",
+        "Ship Bubble Coating",
+        "Bubble Membrane Coating",
+        "Coating",
+        "Underwater Coating",
+        "Resin Coating",
+        "Ship Submersion Coating",
+        "Yarukiman Resin Coating"
+      ],
+      "file": "lore/coating.json"
+    },
+    {
+      "key": "combatant",
+      "aliases": [
+        "Fighting Role",
+        "Combatant",
+        "Fighters",
+        "Primary Fighter",
+        "Battle Fighter",
+        "Combat Role in Group",
+        "Melee Fighter",
+        "Direct Combat Role",
+        "Force Enforcer",
+        "Offensive Fighter",
+        "Defensive Fighter",
+        "Active Combatant",
+        "Combat Fighter",
+        "Battle Enforcer",
+        "Combatants",
+        "Crew Combatant",
+        "Combat Specialist",
+        "Weapon Fighter",
+        "Team Fighter",
+        "Frontline Combat Role",
+        "Group Fighter",
+        "Enforcer",
+        "Main Fighter",
+        "Fighter",
+        "Frontline Fighter",
+        "Close Combat Fighter",
+        "Hybrid Fighter"
+      ],
+      "file": "lore/combatant.json"
+    },
+    {
+      "key": "commodore",
+      "aliases": [
+        "Commodore",
+        "Marine Commodore",
+        "Junshō"
+      ],
+      "file": "lore/commodore.json"
+    },
+    {
+      "key": "conomi-islands",
+      "aliases": [
+        "Konomi Shotō",
+        "Conomi Islands",
+        "Commi Island",
+        "Parque Arlong",
+        "Arlong Park"
+      ],
+      "file": "lore/conomi-islands.json"
+    },
+    {
+      "key": "cook",
+      "aliases": [
+        "Head Chef",
+        "Chefs",
+        "Professional Chef",
+        "Cook",
+        "Kitchen Staff",
+        "Pirate Cook",
+        "Crew Cook",
+        "Baker",
+        "Kokku",
+        "Ship Chef",
+        "Food Specialist",
+        "Cook at Sea",
+        "Executive Chef",
+        "Ship Cook",
+        "Kitchen Cook",
+        "Ship Kitchen Cook",
+        "Sous Chef",
+        "Sea Cook",
+        "Ryōrinin",
+        "Ship’s Cook",
+        "Ocean Cook",
+        "Marine Cook",
+        "Cooks",
+        "Traveling Cook",
+        "Food Maker",
+        "Pastry Chef",
+        "Meal Preparer",
+        "Culinary Specialist",
+        "Crew Chef",
+        "Chef"
+      ],
+      "file": "lore/cook.json"
+    },
+    {
+      "key": "coral-hill",
+      "aliases": [
+        "Coral Hill",
+        "Port Town on Fish-Man Island",
+        "Sango ga Oka"
+      ],
+      "file": "lore/coral-hill.json"
+    },
+    {
+      "key": "covenant",
+      "aliases": [
+        "Imu Covenant",
+        "Pact with Imu",
+        "Keiyaku",
+        "Contract with Imu",
+        "Covenant"
+      ],
+      "file": "lore/covenant.json"
+    },
+    {
+      "key": "cp0",
+      "aliases": [
+        "Cipher Pol Zero",
+        "CP0",
+        "CP-0",
+        "Cipher Pol 0"
+      ],
+      "file": "lore/cp0.json"
+    },
+    {
+      "key": "cp5",
+      "aliases": [
+        "CP-5",
+        "CP5",
+        "Cipher Pol 5",
+        "Cipher Pol Five"
+      ],
+      "file": "lore/cp5.json"
+    },
+    {
+      "key": "cp6",
+      "aliases": [
+        "Saifā Pōru Nanbā Shikkusu",
+        "CP-6",
+        "Cipher Pol Number 6",
+        "CP6",
+        "Cipher Pol 6"
+      ],
+      "file": "lore/cp6.json"
+    },
+    {
+      "key": "cp7",
+      "aliases": [
+        "Cipher Pol No. 7",
+        "CP7",
+        "CP-7",
+        "Cipher Pol Number 7",
+        "Cipher Pol 7"
+      ],
+      "file": "lore/cp7.json"
+    },
+    {
+      "key": "cp9",
+      "aliases": [
+        "CP9",
+        "CP-9",
+        "Cipher Pol 9",
+        "Cipher Pol Number 9"
+      ],
+      "file": "lore/cp9.json"
+    },
+    {
+      "key": "cross-guild",
+      "aliases": [
+        "Anti-Marine Organization",
+        "Cross Guild",
+        "Marine Hunting Organization",
+        "Organization that Places Bounties on Marines",
+        "Kurosu Girudo"
+      ],
+      "file": "lore/cross-guild.json"
+    },
+    {
+      "key": "cyborg",
+      "aliases": [
+        "Saibōgu",
+        "Cybernetic Organism",
+        "Cyborg",
+        "Cybernetic Lifeform",
+        "Cyborgs"
+      ],
+      "file": "lore/cyborg.json"
+    },
+    {
+      "key": "dagger-knife",
+      "aliases": [
+        "Fighting Knife",
+        "Blade Knife",
+        "Daggers",
+        "Short-Blade",
+        "Dagger",
+        "Knives",
+        "Combat Knife",
+        "Short Blade",
+        "Knife",
+        "Dagger/Knife"
+      ],
+      "file": "lore/dagger-knife.json"
+    },
+    {
+      "key": "davy-family",
+      "aliases": [
+        "Descendants of Davy D. Jones",
+        "Davy Lineage",
+        "D Clan Bloodline",
+        "Davy Clan",
+        "Will of D Bloodline",
+        "Davy Bloodline",
+        "Bloodline of Davy D. Jones",
+        "Family of the Will of D",
+        "Lineage of the D",
+        "Davy D. Bloodline",
+        "Davy Family"
+      ],
+      "file": "lore/davy-family.json"
+    },
+    {
+      "key": "dawn-island",
+      "aliases": [
+        "Home of Luffy",
+        "Island in the East Blue",
+        "Mt. Colubo",
+        "Goa Kingdom Capital",
+        "Luffy’s Village",
+        "East Blue Island",
+        "Dōn-tō",
+        "Dawn Island",
+        "Goa Kingdom Island",
+        "Birthplace of Luffy",
+        "Foosha Village",
+        "Capital City of Goa",
+        "Windmill Village",
+        "Starting Point of Luffy’s Journey",
+        "Colubo Mountain",
+        "Doan Island",
+        "Island of the Goa Kingdom",
+        "Luffy’s Home Island",
+        "Isla Dawn",
+        "Villa Foosha"
+      ],
+      "file": "lore/dawn-island.json"
+    },
+    {
+      "key": "dawn-of-the-world",
+      "aliases": [
+        "World’s Dawn",
+        "Dawn of the World Event",
+        "The World’s Morning",
+        "New Dawn of the World",
+        "Arrival of the Dawn",
+        "Dawn of the World",
+        "Sekai no Yoake",
+        "Coming of the Dawn",
+        "Beginning of a New World"
+      ],
+      "file": "lore/dawn-of-the-world.json"
+    },
+    {
+      "key": "demon",
+      "aliases": [
+        "Demon",
+        "Demonized",
+        "Demonic Being",
+        "Demonized Being",
+        "Demons"
+      ],
+      "file": "lore/demon.json"
+    },
+    {
+      "key": "den-den-mushi",
+      "aliases": [
+        "Radio Snail",
+        "Snail Network",
+        "Visual Transmission Snail",
+        "Communication Snail",
+        "Living Telephone",
+        "Telephone Snail",
+        "Talking Snail",
+        "Marine Communication Snail",
+        "Signal Snail",
+        "Pirate Communication Snail",
+        "Snail Communication Device",
+        "Recording Snail",
+        "Voice Transmission Snail",
+        "Telepathic Snail",
+        "Surveillance Snail",
+        "Call Snail",
+        "Snail Phone",
+        "Long-Distance Communication Snail",
+        "Den Den Mushi",
+        "Messaging Snail",
+        "Transponder Snail",
+        "Electric Transmission Bug"
+      ],
+      "file": "lore/den-den-mushi.json"
+    },
+    {
+      "key": "devil-fruit",
+      "aliases": [
+        "Demon Fruit",
+        "Offspring of the Devil",
+        "Paramecia",
+        "No-Mi",
+        "Devil-Fruit",
+        "Fruits of the Devil",
+        "Fruit of the Devil",
+        "Logia",
+        "Zoan",
+        "Akuma no Mi",
+        "Cursed-Fruit",
+        "Devil's Fruit",
+        "Devil Fruit",
+        "Curse Fruit",
+        "No Mi",
+        "Cursed Fruit"
+      ],
+      "file": "lore/devil-fruit.json"
+    },
+    {
+      "key": "devil-fruit-benefits",
+      "aliases": [
+        "Devil Fruit Advantages",
+        "Misunderstood Powers",
+        "Power Depends on User Skill",
+        "Psychological Advantage",
+        "Life-Altering Abilities",
+        "Healing Powers",
+        "Power Scaling Through Skill",
+        "Strength Through Mastery",
+        "Reality-Altering Abilities",
+        "Devil Fruit Benefits",
+        "Disease Cure Powers",
+        "Benefits of Devil Fruit Consumption",
+        "Island-Altering Powers",
+        "Body Transformation Powers",
+        "Limit-Breaking Powers",
+        "Creative Use of Powers",
+        "Fear-Inducing Abilities",
+        "Ability Versatility",
+        "Control Over Nature",
+        "Utility Powers",
+        "Weak Powers Become Strong",
+        "Unpredictable Powers",
+        "Climate-Altering Abilities",
+        "Support Abilities",
+        "Devil Fruit Power Benefits",
+        "Environmental Impact Powers",
+        "Tactical Advantage",
+        "Devil Fruit Power Gain",
+        "Powers Seen as Magic",
+        "Elemental Control",
+        "Advantage Through Unfamiliarity",
+        "Unique Countermeasures Required",
+        "Miracle Abilities",
+        "Hard to Counter Abilities",
+        "Power Gained from Devil Fruit",
+        "World-Altering Abilities"
+      ],
+      "file": "lore/devil-fruit-benefits.json"
+    },
+    {
+      "key": "devil-fruit-consequences",
+      "aliases": [
+        "Risk of Useless Power",
+        "Awkward Power Use",
+        "Unknown Ability Until Use",
+        "Social Stigma of Devil Fruits",
+        "Power Nullified by Haki",
+        "Fear of Devil Fruit Users",
+        "Seen as Freak",
+        "Irreversible Ability",
+        "Unpredictable Ability Outcome",
+        "Devil Fruit Downsides",
+        "Power for Life",
+        "Effects After Eating a Devil Fruit",
+        "Devil Fruit Power Overridden",
+        "Dangerous Power Misuse",
+        "Permanent Change After Eating",
+        "Lack of Control Over Ability",
+        "Difficult Power to Control",
+        "Seen as Monster",
+        "Random Power Result",
+        "Requires Training to Control Power",
+        "Devil Fruit Side Effects",
+        "Painful Power Manifestation",
+        "Humiliating Ability Effects",
+        "Discrimination Against Devil Fruit Users",
+        "Struggle to Control Ability",
+        "Power You Cannot Get Rid Of",
+        "Learning Curve of Devil Fruit Powers",
+        "Social Rejection of Devil Fruit Users",
+        "Ability Suppression by Haki",
+        "Seen as Devil",
+        "Long Shot Power Outcome",
+        "Isolation Due to Powers",
+        "Devil Fruit Consequences",
+        "Life-Altering Power",
+        "Miserable Life from Powers",
+        "No Way to Remove Devil Fruit Power",
+        "Consequences of Devil Fruit Consumption",
+        "Devil Fruit Drawbacks"
+      ],
+      "file": "lore/devil-fruit-consequences.json"
+    },
+    {
+      "key": "devil-fruit-consumption",
+      "aliases": [
+        "Consuming a Devil Fruit",
+        "Eating a Devil Fruit",
+        "Instant Power Gain",
+        "Power Lost Only by Death",
+        "Remaining Fruit Becomes Normal",
+        "Bad Taste Fruit",
+        "Bite The Devil Fruit",
+        "Ate The Devil Fruit",
+        "Lineage Factor Alteration",
+        "Ability User",
+        "Extracted Devil Fruit Power",
+        "Devil Fruit Ingestion",
+        "Swallowed the Devil Fruit",
+        "Body Explosion from Second Fruit",
+        "User Creation",
+        "Fruit Loses Power After Bite",
+        "Death from Second Fruit",
+        "Devil Fruit Eating",
+        "Devil Fruit User",
+        "Power User",
+        "Devil Fruit Power Activation",
+        "Immediate Devil Fruit Effect",
+        "Swallow the Devil Fruit",
+        "One Bite Activation",
+        "Eat The Devil Fruit",
+        "Genetic Change from Devil Fruit",
+        "First Bite of a Devil Fruit",
+        "Devil Fruit Consumption",
+        "Single Devil Fruit Limit",
+        "Permanent Power After Eating",
+        "Second Devil Fruit Death",
+        "Nōryoku-sha",
+        "Devil Fruit Intake",
+        "One Fruit Per Person",
+        "Power Granted on First Bite",
+        "One Power Per Body",
+        "Power Upon Consumption",
+        "Cannot Eat Two Devil Fruits",
+        "Power Given Without Eating",
+        "Multiple Devil Fruit Exception",
+        "Irreversible Power Gain",
+        "Exception Blackbeard",
+        "Devil Fruit Bite",
+        "No Removal of Devil Fruit Power",
+        "Powerless After First Bite",
+        "Artificial Devil Fruit Transfer",
+        "Terrible Taste Fruit",
+        "Power Through Consumption Method",
+        "Devil Fruit Taste",
+        "Infant Devil Fruit Injection",
+        "Lifetime Ability from Fruit"
+      ],
+      "file": "lore/devil-fruit-consumption.json"
+    },
+    {
+      "key": "devil-fruit-growth",
+      "aliases": [
+        "Finding a Devil Fruit",
+        "Fruit Transforms into Devil Fruit",
+        "Devil Fruit Respawns After Death",
+        "Existing Fruit Conversion",
+        "SMILE Fruit Ripening",
+        "Artificial Fruits Do Not Reincarnate",
+        "Power Reborn After Death",
+        "Power Enters a Fruit",
+        "Random Devil Fruit Location",
+        "SMILE Tree Growth",
+        "Fruit Ability Reappears",
+        "Artificial Fruit Ripening",
+        "Devil Fruit Spawn Location",
+        "Eternal Fresh Fruit",
+        "Fruit Appears Somewhere in the World",
+        "Devil Fruit Growth",
+        "Devil Fruit Appearing in Nature",
+        "Devil Fruit Reincarnation",
+        "Power Returns to the World",
+        "Devil Fruit Rebirth",
+        "Where to Find a Devil Fruit",
+        "Artificial Devil Fruit Growth",
+        "SMILE Fruit Growth",
+        "SMILE Fruits on Trees",
+        "Artificial Devil Fruit Creation",
+        "Devil Fruit Under a Tree",
+        "New Devil Fruit Appears",
+        "Artificial Devil Fruit Cultivation",
+        "Fruit Taken Over by Power",
+        "Devil Fruit Stays Fresh",
+        "No Rebirth for Artificial Fruits",
+        "No Rot Devil Fruit",
+        "Normal Fruit Becomes Devil Fruit",
+        "Found a Devil Fruit",
+        "SMILE Production",
+        "Devil Fruit Cycle",
+        "Ability Rebirth",
+        "Fruit Rebirth Cycle",
+        "Devil Fruit Respawn",
+        "Devil Fruit Does Not Rot"
+      ],
+      "file": "lore/devil-fruit-growth.json"
+    },
+    {
+      "key": "devil-fruit-proficiency",
+      "aliases": [
+        "Low Proficiency User",
+        "Time to Master Devil Fruit",
+        "Training Devil Fruit Abilities",
+        "High Proficiency User",
+        "Misunderstanding Powers",
+        "Skill Ceiling of Devil Fruits",
+        "Awakening Through Mastery",
+        "Devil Fruit Skill",
+        "Wasted Devil Fruit Potential",
+        "Mastery Through Practice",
+        "Poor Devil Fruit Control",
+        "Skill Development with Devil Fruits",
+        "Untapped Power Potential",
+        "Misuse of Devil Fruit Powers",
+        "Learning Devil Fruit Powers",
+        "Full Potential of Devil Fruit",
+        "Devil Fruit Proficiency",
+        "Expanding Devil Fruit Usage",
+        "Incorrect Power Usage",
+        "Unskilled Devil Fruit User",
+        "Creative Use of Devil Fruits",
+        "Power Drain Limits",
+        "Experience with Devil Fruit",
+        "Power Growth Through Training",
+        "Devil Fruit Usage Skill",
+        "Versatile Power Use",
+        "Devil Fruit Control",
+        "Mastering Devil Fruit Abilities",
+        "Advanced Devil Fruit Techniques",
+        "Learning Power Limits",
+        "Exhaustion from Devil Fruit Use",
+        "Stamina-Based Usage",
+        "Efficient Power Usage",
+        "Skilled Devil Fruit User",
+        "Devil Fruit Mastery",
+        "Power Understanding",
+        "Unlocking Full Power",
+        "Learning Curve of Devil Fruits",
+        "Understanding Fruit Mechanics",
+        "Improving Devil Fruit Powers",
+        "Fast Learner vs Slow Mastery",
+        "Combat Skill with Devil Fruits",
+        "Training Limitations",
+        "Devil Fruit Training"
+      ],
+      "file": "lore/devil-fruit-proficiency.json"
+    },
+    {
+      "key": "devil-fruit-superiority",
+      "aliases": [
+        "Devil Fruit Power Superiority",
+        "Ability Advantage Over Another",
+        "Natural Superiority of Devil Fruits",
+        "Magma Over Fire",
+        "Power Countering Another Power",
+        "Power Reaction Differences",
+        "Powers React Differently",
+        "Natural Counter Between Abilities",
+        "Unpredictable Ability Reactions",
+        "Random Ability Interactions",
+        "Non-Linear Power Interaction",
+        "Superior Ability Over Another",
+        "Devil Fruit Superiority",
+        "Elemental Superiority",
+        "Ability Interaction",
+        "Devil Fruit Interaction",
+        "Ability Superiority",
+        "Ability Matchups",
+        "Power Superiority Between Fruits",
+        "Power Hierarchy Between Fruits",
+        "Ability Overriding Another",
+        "Devil Fruit Power Clash",
+        "Fire vs Ice Interaction",
+        "Power Overpowering Another",
+        "Power Cancellation",
+        "Abilities Cancel Each Other Out",
+        "Elemental Clash",
+        "Conflicting Abilities",
+        "One Power Stronger Than Another",
+        "Stronger Element vs Weaker Element",
+        "Ability Behavior Variance",
+        "Power Matchups",
+        "Devil Fruit Power Interaction",
+        "Unpredictable Power Interaction"
+      ],
+      "file": "lore/devil-fruit-superiority.json"
+    },
+    {
+      "key": "devil-fruit-weakness-to-water",
+      "aliases": [
+        "Sea Drains Power",
+        "Kanazuchi",
+        "Energy Loss in Water",
+        "Water as Extension of the Sea",
+        "Rain Does Not Affect",
+        "Weakness in Rivers and Pools",
+        "Helpless in Water",
+        "Deep Water Weakness",
+        "Curse of the Sea",
+        "Becoming a Hammer",
+        "Half Submerged Weakness",
+        "Cannot Move Underwater",
+        "Drowning Risk",
+        "Submersion Weakness",
+        "Weakness to Seawater and Freshwater",
+        "Sink in Water",
+        "Loss of Swimming Ability",
+        "Weakening in Water",
+        "Water Nullifies Strength",
+        "Partial Submersion Effect",
+        "Devil Fruit Weakness to Water",
+        "Devil Fruit Water Weakness",
+        "Fully Submerged Weakness",
+        "Ocean Weakness",
+        "Loss of Mobility in Water",
+        "Cannot Swim",
+        "Powerless in Water",
+        "Incapacitated in Water",
+        "Sea Weakness",
+        "Shallow Water Weakening",
+        "Strength Drained in Water",
+        "Sea Rejection",
+        "Shower Does Not Affect",
+        "Water Exposure Limits",
+        "Weakness to the Sea",
+        "Weakness in Any Body of Water",
+        "Risk of Drowning"
+      ],
+      "file": "lore/devil-fruit-weakness-to-water.json"
+    },
+    {
+      "key": "doctor",
+      "aliases": [
+        "Emergency Medic",
+        "Ship Doctor",
+        "Medical Professional",
+        "Medic",
+        "Healer",
+        "Medical Specialist",
+        "Crew Doctor",
+        "Disease Treatment",
+        "Medical Treatment",
+        "Medicine User",
+        "Field Medic",
+        "Medical Expert",
+        "Health Care Provider",
+        "Surgeon",
+        "Battle Medic",
+        "Combat Medic",
+        "Wound Treatment",
+        "Caregiver",
+        "Medical Support",
+        "Doctor",
+        "Illness Treatment",
+        "Healing Specialist",
+        "Physician",
+        "Life Saver",
+        "Ship's Doctor",
+        "Isha",
+        "Injury Treatment"
+      ],
+      "file": "lore/doctor.json"
+    },
+    {
+      "key": "donquixote-pirates",
+      "aliases": [
+        "Donquixote Pirate Crew",
+        "Crew of Doflamingo",
+        "Dressrosa Ruling Crew",
+        "Donquixote Crew",
+        "Doflamingo Pirates",
+        "Donquixote Family",
+        "Doflamingo’s Crew",
+        "Donquixote Pirates",
+        "Donquixote Pirates Crew",
+        "Donquixote Pirate"
+      ],
+      "file": "lore/donquixote-pirates.json"
+    },
+    {
+      "key": "doriki",
+      "aliases": [
+        "Strength Rating",
+        "CP9 Power Measurement",
+        "Power Rating",
+        "Power Level",
+        "Numeric Strength Level",
+        "Doriki",
+        "Dōriki",
+        "Te-awase Measurement",
+        "Measured Combat Strength",
+        "Six Powers Scaling"
+      ],
+      "file": "lore/doriki.json"
+    },
+    {
+      "key": "downs",
+      "aliases": [
+        "Birthplace of Doflamingo’s Crew",
+        "Island in the North Blue",
+        "Downs",
+        "North Blue Island",
+        "Birthplace of the Donquixote Pirates",
+        "Daunzu"
+      ],
+      "file": "lore/downs.json"
+    },
+    {
+      "key": "dream",
+      "aliases": [
+        "Wish",
+        "Dreams of Freedom",
+        "Achieving a Dream",
+        "Pirate Dreams",
+        "Freedom Dream",
+        "Dream to Become Something",
+        "Goal",
+        "Dreams of the Sea",
+        "Dreams that Shape the World",
+        "Life Dream",
+        "Dreams",
+        "Dream Never Ends",
+        "Ambition",
+        "Personal Dream",
+        "Life Goal",
+        "Dream to Find Something",
+        "Dream",
+        "Desire",
+        "Endless Dreams",
+        "Aspiration",
+        "Yume",
+        "Living for a Dream",
+        "Chasing a Dream",
+        "Pursuing a Dream",
+        "Dream to Change the World",
+        "Dreams of Adventure",
+        "Following a Dream",
+        "Hope",
+        "Dreams of the New Era"
+      ],
+      "file": "lore/dream.json"
+    },
+    {
+      "key": "dressrosa",
+      "aliases": [
+        "Underground Trade Port",
+        "Flower Hill",
+        "Balsa",
+        "SMILE Factory",
+        "Sebio",
+        "Officer's Tower",
+        "New King's Plateau",
+        "Donquixote Kingdom",
+        "Land of Love and Passion",
+        "Dressrosa Royal Palace",
+        "Acacia",
+        "Old King's Plateau",
+        "King's Plateau",
+        "Corrida Colosseum",
+        "Toys House",
+        "Dressrosa",
+        "Primula",
+        "Doresurōza",
+        "Scrap Heap",
+        "Carta"
+      ],
+      "file": "lore/dressrosa.json"
+    },
+    {
+      "key": "drum-island",
+      "aliases": [
+        "Drum Island",
+        "Former Drum Kingdom",
+        "Drum-Island",
+        "Former Kingdom of Wapol",
+        "Doramu-tō",
+        "Sakura Kingdom",
+        "Drum Kingdom",
+        "Drum"
+      ],
+      "file": "lore/drum-island.json"
+    },
+    {
+      "key": "east-blue",
+      "aliases": [
+        "Ocean of the East",
+        "The Weakest Sea",
+        "Eastern Ocean",
+        "Eastern Sea",
+        "Īsuto Burū",
+        "East Side of the Blue Sea",
+        "Sea of the East",
+        "Eastern Region of the Blue Sea",
+        "Ocean East of the Grand Line",
+        "Sea of Schemes",
+        "East Blue",
+        "East-Blue"
+      ],
+      "file": "lore/east-blue.json"
+    },
+    {
+      "key": "edd-war",
+      "aliases": [
+        "Edd War",
+        "Edd War Ocean",
+        "Eddo Wō",
+        "Edd War Bay",
+        "New World Sea"
+      ],
+      "file": "lore/edd-war.json"
+    },
+    {
+      "key": "egghead",
+      "aliases": [
+        "Future Island",
+        "Egghead",
+        "Egg Head",
+        "Vegapunk’s Island",
+        "Egguheddo",
+        "Vegapunk Laboratory Island"
+      ],
+      "file": "lore/egghead.json"
+    },
+    {
+      "key": "electro",
+      "aliases": [
+        "Electro",
+        "Erekutoro",
+        "Bio-Electric Ability",
+        "Electricity-Based Combat",
+        "Electric Fighting Style"
+      ],
+      "file": "lore/electro.json"
+    },
+    {
+      "key": "energy",
+      "aliases": [
+        "Stored Energy",
+        "Machine Power",
+        "Limited Energy Source",
+        "Fuel Source",
+        "Technology Power Source",
+        "Energy Supply",
+        "Energy Use",
+        "Power for Machines",
+        "Energy Production",
+        "Fuel",
+        "Energy Output",
+        "Light and Heat",
+        "Energy for Machines",
+        "Generated Energy",
+        "Natural Energy",
+        "Energy Generation",
+        "Energy",
+        "Source of Power",
+        "Power Source",
+        "Energy for Contraptions",
+        "Enerugī",
+        "Usable Energy",
+        "Power",
+        "Energy for Devices",
+        "Energy for Technology",
+        "Energy Resource",
+        "Powering Machines"
+      ],
+      "file": "lore/energy.json"
+    },
+    {
+      "key": "enies-lobby",
+      "aliases": [
+        "Eniesu Robī",
+        "Enies Lobby",
+        "Cipher Pol Base",
+        "CP9 Headquarters",
+        "Never-Night Island",
+        "Bridge of Hesitation",
+        "Afternoon Island",
+        "Shihō no Shima",
+        "Tower of Justice",
+        "Judicial Island"
+      ],
+      "file": "lore/enies-lobby.json"
+    },
+    {
+      "key": "enlisting",
+      "aliases": [
+        "Marine Induction",
+        "Becoming a Marine",
+        "Signing Up for the Marines",
+        "Marine Recruitment Process",
+        "Marine Enlistment",
+        "Join the Marines",
+        "Marine Sign-Up",
+        "Joining the Marines",
+        "Marine Background Check",
+        "Approved by Marine Officer",
+        "Marine Identification Code",
+        "Entering Marine Service",
+        "Marine Base Enrollment",
+        "Enlist at a Marine Base",
+        "Marine Acceptance",
+        "Marine Service Entry",
+        "Marine Registration Process",
+        "Marine Entry Process",
+        "Marine Identity Code",
+        "Marine Code",
+        "Marine Enrollment",
+        "Marine Registration",
+        "Marine Approval",
+        "Enlisting",
+        "Accepted into the Marines",
+        "Marine Recruitment"
+      ],
+      "file": "lore/enlisting.json"
+    },
+    {
+      "key": "ensign",
+      "aliases": [
+        "Marine Ensign",
+        "Ensign",
+        "Shōi",
+        "Marine Rank Ensign"
+      ],
+      "file": "lore/ensign.json"
+    },
+    {
+      "key": "epithet",
+      "aliases": [
+        "Reputation Name",
+        "Name Based on Reputation",
+        "Fear-Inducing Title",
+        "Famous Title",
+        "Notorious Name",
+        "Epithets",
+        "Tōrina",
+        "Title on Wanted Poster",
+        "Well-Known Title",
+        "Nickname",
+        "Reputation Title",
+        "Name Based on Deeds",
+        "Earned Title",
+        "Marine Title",
+        "Title",
+        "Epithet",
+        "Name Based on Traits",
+        "Pirate Title",
+        "Bounty Title",
+        "World-Given Title",
+        "Title Based on Reputation",
+        "Government-Given Title",
+        "Given Title",
+        "Infamous Title",
+        "Public Reputation Name"
+      ],
+      "file": "lore/epithet.json"
+    },
+    {
+      "key": "eternal-pose",
+      "aliases": [
+        "Etānaru Pōsu",
+        "Eternal Compass",
+        "Eternal Pose"
+      ],
+      "file": "lore/eternal-pose.json"
+    },
+    {
+      "key": "explorer",
+      "aliases": [
+        "Knowledge Explorer",
+        "Artifact Seeker",
+        "Island Discoverer",
+        "Discovery Seeker",
+        "World Explorer",
+        "Explorer",
+        "Island Explorer",
+        "Adventurer",
+        "Explorers",
+        "Knowledge Seeker",
+        "Non-Pirate Explorer",
+        "Expedition Traveler",
+        "Territory Discoverer",
+        "Lawful Explorer",
+        "Sea Explorer",
+        "Tanken-ka",
+        "Territory Explorer",
+        "Discovery Traveler",
+        "Exploration Traveler",
+        "Exploration Specialist",
+        "Sponsored Explorer",
+        "Legal Explorer",
+        "Expeditionist",
+        "Research Explorer",
+        "Resource Explorer",
+        "Land Discoverer",
+        "Treasure Explorer",
+        "Government-Sponsored Explorer"
+      ],
+      "file": "lore/explorer.json"
+    },
+    {
+      "key": "famous-blade",
+      "aliases": [
+        "Priceless Blade",
+        "Sword of Legendary Users",
+        "Blade of Great Quality",
+        "High Value Sword",
+        "Cursed Blade",
+        "Individually Forged Blade",
+        "Black Blade",
+        "Master Forged Blade",
+        "Legendary Blades",
+        "High Quality Blade",
+        "Renowned Blade",
+        "Named Blade",
+        "Superior Blade",
+        "Blade of Famous Swordsmen",
+        "Meitō",
+        "Wazamono",
+        "Famous Blade",
+        "Legendary Sword",
+        "Weapon of Renown",
+        "Blade of Great Value",
+        "Ranked Blade",
+        "Great Grade Blade",
+        "Graded Blade",
+        "Famous Blades",
+        "Exceptional Sword",
+        "Blade of Legendary Status",
+        "Legendary Blade",
+        "Supreme Grade Blade",
+        "Blade of High Craftsmanship",
+        "Master-Crafted Blade",
+        "Skillful Grade Blade",
+        "Renowned Sword",
+        "Yōtō",
+        "Legendary Swords",
+        "Blade Ranking System",
+        "Kokutō",
+        "Famous Sword",
+        "Famous Swords",
+        "Famed Blades",
+        "Grade Blade",
+        "Famed Blade"
+      ],
+      "file": "lore/famous-blade.json"
+    },
+    {
+      "key": "fighting-style",
+      "aliases": [
+        "Way of Fighting",
+        "Adaptive Fighting Style",
+        "Absurd Fighting Style",
+        "Combat Style",
+        "Combat",
+        "Unique Fighting Style",
+        "Hybrid Fighting Style",
+        "Combat Styles",
+        "Creative Combat Style",
+        "Personality-Based Combat",
+        "Free-Style Fighting",
+        "Environment-Based Combat",
+        "Personalized Combat",
+        "Environmental Fighting Style",
+        "Weapon-Based Fighting Style",
+        "Martial Arts Fighting Style",
+        "Combat Method",
+        "Unorthodox Fighting Style",
+        "Formal Combat Style",
+        "Fighting Method",
+        "Mixed Combat Style",
+        "Evolving Fighting Style",
+        "Physiology-Based Fighting Style",
+        "Exaggerated Combat Style",
+        "Character-Based Fighting Style",
+        "Body-Based Combat",
+        "Fighting Style",
+        "Style-Based Fighting",
+        "Structured Fighting Style",
+        "Species-Based Fighting Style",
+        "Devil Fruit Fighting Style",
+        "Race-Based Combat Style",
+        "Battle Style",
+        "Upgraded Fighting Style",
+        "Haki-Enhanced Fighting Style",
+        "Ability-Driven Combat",
+        "Fighting Styles",
+        "Battle Styles",
+        "Ability-Based Fighting Style",
+        "Technique-Based Fighting",
+        "Improvised Combat",
+        "Developing Combat Style",
+        "Individual Combat Style",
+        "Personal Fighting Style",
+        "Caricature Fighting Style",
+        "Unpredictable Fighting Style"
+      ],
+      "file": "lore/fighting-style.json"
+    },
+    {
+      "key": "firearm",
+      "aliases": [
+        "Jū",
+        "High-Speed Projectile Weapon",
+        "Gun Weapon",
+        "Weapon that Shoots Projectiles",
+        "Gunpowder Weapon",
+        "Handheld Gun",
+        "Projectile Weapon",
+        "Guns",
+        "Bullet Weapon",
+        "Shooting Weapon",
+        "Weapon that Fires Bullets",
+        "Powder Weapon",
+        "Firearms",
+        "Firearm",
+        "Ranged Weapon",
+        "Flintlock Gun",
+        "Barrel Weapon",
+        "Gun",
+        "Flintlock Weapon"
+      ],
+      "file": "lore/firearm.json"
+    },
+    {
+      "key": "first-twenty",
+      "aliases": [
+        "Twenty Monarchs",
+        "Kings Who Defeated the Great Kingdom",
+        "Founders of the World Government",
+        "First 20",
+        "First Twenty",
+        "Creators of the World Government",
+        "Alliance of Twenty Kingdoms",
+        "Void Century Alliance",
+        "Founding Monarchs",
+        "The Creators",
+        "Twenty Kings",
+        "World Government Founders",
+        "Saisho no Nijū-nin",
+        "Ancient Royal Alliance",
+        "Ancestors of the Celestial Dragons",
+        "Royal Alliance",
+        "Origin of the World Nobles",
+        "Sōzō-shu"
+      ],
+      "file": "lore/first-twenty.json"
+    },
+    {
+      "key": "fish-man-biology",
+      "aliases": [
+        "Fish-Man Traits",
+        "Fish-Man Biology",
+        "Gills on Neck",
+        "Fishman Physiology",
+        "Webbed Hands",
+        "Fish-Man Physiology",
+        "Fish-Like Features",
+        "Gills Between Shoulders",
+        "Webbed Feet",
+        "Fishman Biology",
+        "Fishman Traits"
+      ],
+      "file": "lore/fish-man-biology.json"
+    },
+    {
+      "key": "fish-man-district",
+      "aliases": [
+        "Fish-Man District",
+        "Fish-Man Slums",
+        "Fish-Man Settlement District",
+        "Gyojin-gai",
+        "Outcast Gathering Area",
+        "Gathering Place of Fish-Men",
+        "District of Fish-Man Island",
+        "Fish-Man Community District",
+        "Fish-Man Living District"
+      ],
+      "file": "lore/fish-man-district.json"
+    },
+    {
+      "key": "fish-man-island",
+      "aliases": [
+        "Fish-Man District",
+        "Underwater Kingdom",
+        "000 Meters Below Sea Level",
+        "Gyojin-tō",
+        "Ryugu Kingdom",
+        "Island 10",
+        "Fish Man Island",
+        "Fish-Man-Island",
+        "Kingdom of the Sea",
+        "Island at the Bottom of the Ocean",
+        "Fish-Man Island",
+        "Coral Hill",
+        "Isla del Hombre-Pez"
+      ],
+      "file": "lore/fish-man-island.json"
+    },
+    {
+      "key": "fish-man-jujutsu",
+      "aliases": [
+        "Fish-Man Jujutsu",
+        "Fish-Man Martial Art",
+        "Fish-Man Judo",
+        "Gyojin Jūjutsu",
+        "Fish-Man Jiu-Jitsu"
+      ],
+      "file": "lore/fish-man-jujutsu.json"
+    },
+    {
+      "key": "fish-man-karate",
+      "aliases": [
+        "Gyojin Karate",
+        "Merman Karate",
+        "Fish-Man Karate",
+        "Fish Man Karate"
+      ],
+      "file": "lore/fish-man-karate.json"
+    },
+    {
+      "key": "fish-men-and-humans",
+      "aliases": [
+        "Human Fear of Fish-Men",
+        "Fish-Men Viewed as Fish",
+        "Coexistence Attempts",
+        "Cycle of Hatred",
+        "Human Discrimination Against Fish-Men",
+        "Human-Fishman Peace Efforts",
+        "Mixed Relations Between Humans and Fish-Men",
+        "Oppression of Fish-Men",
+        "Fish-Man Equality Struggle",
+        "Broken Relations Between Humans and Fish-Men",
+        "Human Exploitation of Fish-Men",
+        "Fish-Man Hybrids with Humans",
+        "Fish-Man Integration Efforts",
+        "Fish-Men Human Conflict",
+        "Fish-Men Slavery",
+        "Fish-Man Slave Trade",
+        "Human Hatred of Fish-Men",
+        "Fish-Man Discrimination",
+        "Fishmen and Humans",
+        "Fish-Man Island Alliance",
+        "Human Superiority Beliefs",
+        "Fish-Man Inferiority Perception",
+        "Fish-Man and Human Relations",
+        "Racism Toward Fish-Men",
+        "Fish-Men Treated as Non-Human",
+        "Fishman Human Relationship",
+        "Racial Conflict Between Humans and Fish-Men",
+        "Fish-Man & Human",
+        "Human and Fish-Man Coexistence",
+        "Inter-Species Discrimination",
+        "Human and Fish-Man Relations",
+        "Attempted Reconciliation",
+        "Fishmen & Humans",
+        "Racial Tension",
+        "Fish-Man Hatred of Humans",
+        "Fish-Men Persecution",
+        "Discrimination Against Fish-Men",
+        "Fishman Racism",
+        "Inter-Species Conflict",
+        "Fish-Man Revenge Against Humans",
+        "Fish-Men and Humans",
+        "Enslavement of Fish-Men"
+      ],
+      "file": "lore/fish-men-and-humans.json"
+    },
+    {
+      "key": "fishman",
+      "aliases": [
+        "Fish Boy",
+        "Mermen",
+        "Fish-Boy",
+        "Fish-Men",
+        "Fishpeople",
+        "Fish Girl",
+        "Fish-Like Humans",
+        "Race of the Sea",
+        "Fish-Featured Humans",
+        "Sea People",
+        "Fishperson",
+        "Fishboy",
+        "Fishmen",
+        "Human-Fish Hybrid",
+        "Fish Man",
+        "Fish-Human Hybrids",
+        "Fish-Man",
+        "Sea-Dwelling Humanoids",
+        "Fish Woman",
+        "Underwater Race",
+        "Gills on Neck",
+        "Gyojin",
+        "Fish-Woman",
+        "Fish Kind",
+        "Half Fish",
+        "Fish-men",
+        "Fish Person",
+        "Ocean-Dwelling Race",
+        "People of the Ocean",
+        "Humanoids with Fish Traits",
+        "Gilled Humans",
+        "Fishkind",
+        "Fish Men",
+        "Fish-Kind",
+        "Fish-Person",
+        "Fishwoman",
+        "Gills Between Shoulders",
+        "Fishman",
+        "Fishgirl",
+        "Half-Fish",
+        "Fish-Girl",
+        "Fish-People Fish People"
+      ],
+      "file": "lore/fishman.json"
+    },
+    {
+      "key": "five-day-disease",
+      "aliases": [
+        "Itsuka-byō",
+        "Five-Day Sickness",
+        "Five Day Disease",
+        "Five Day Sickness",
+        "Grand Line Fever",
+        "Five-Day Disease"
+      ],
+      "file": "lore/five-day-disease.json"
+    },
+    {
+      "key": "five-elders",
+      "aliases": [
+        "World Government Highest Authorities",
+        "Highest Authority of the World Government",
+        "Gorosei",
+        "Gorōsei",
+        "Highest Authorities of the World Government",
+        "Five Elder Stars",
+        "Five Elders"
+      ],
+      "file": "lore/five-elders.json"
+    },
+    {
+      "key": "five-families-of-the-west",
+      "aliases": [
+        "Five Families of the West",
+        "Nishi no Go-dai Famirī"
+      ],
+      "file": "lore/five-families-of-the-west.json"
+    },
+    {
+      "key": "fleet",
+      "aliases": [
+        "Large Group of Ships",
+        "Subordinate Crews",
+        "Parent Crew",
+        "Fleet Admiral",
+        "Naval Group",
+        "Multiple Ships",
+        "Ship Organization",
+        "Fleet",
+        "Fleet Command Structure",
+        "Organized Maritime Force",
+        "Fleet Hierarchy",
+        "Group of Ships",
+        "Fleet Formation",
+        "Fleet Alliance",
+        "Sea Fleet",
+        "Fleet of Ships",
+        "Fleet Structure",
+        "Ship Group",
+        "Multi-Ship Organization",
+        "Child Crews",
+        "Fleet Leader",
+        "Division Ships",
+        "Sendan",
+        "Armada",
+        "Large-Scale Ship Group",
+        "Chain of Command",
+        "Seafaring Fleet",
+        "Kantai",
+        "Organized Ships",
+        "Maritime Fleet"
+      ],
+      "file": "lore/fleet.json"
+    },
+    {
+      "key": "fleet-admiral",
+      "aliases": [
+        "Marine Supreme Commander",
+        "Gensui",
+        "Highest Marine Rank",
+        "Fleet Admiral",
+        "Head of the Marine Organization",
+        "Marine Fleet Admiral",
+        "Leader of the Marines",
+        "Commander of the Marines"
+      ],
+      "file": "lore/fleet-admiral.json"
+    },
+    {
+      "key": "flevance",
+      "aliases": [
+        "White City",
+        "Law’s Homeland",
+        "Birthplace of Trafalgar Law",
+        "Furebansu",
+        "White Land of Amber Lead",
+        "White Lead City",
+        "Shiroi Machi",
+        "Flevance"
+      ],
+      "file": "lore/flevance.json"
+    },
+    {
+      "key": "florian-triangle",
+      "aliases": [
+        "Florian Triangle",
+        "Furorian Toraianguru",
+        "Devil’s Triangle Zone"
+      ],
+      "file": "lore/florian-triangle.json"
+    },
+    {
+      "key": "flower-capital",
+      "aliases": [
+        "Central City of Wano",
+        "Prosperous City of Wano",
+        "Flower Capital",
+        "Hana no Miyako",
+        "Wano Capital",
+        "Sakyo",
+        "Capital of Wano",
+        "Ebisu Town",
+        "City of Wano",
+        "Shogun Castle",
+        "Mt. Fuji",
+        "Wealthiest City in Wano"
+      ],
+      "file": "lore/flower-capital.json"
+    },
+    {
+      "key": "food-beverage",
+      "aliases": [
+        "Edible",
+        "Beverage",
+        "Cooking",
+        "Cuisine",
+        "Cook",
+        "Food",
+        "Dishes",
+        "Foods",
+        "Drink",
+        "Meal",
+        "Cooked",
+        "Dish",
+        "Edibles",
+        "Meals",
+        "Food/Beverage"
+      ],
+      "file": "lore/food-beverage.json"
+    },
+    {
+      "key": "four-emperors",
+      "aliases": [
+        "Great Pirate Powers",
+        "Pirate Emperors",
+        "Four Great Pirates",
+        "Four Emperors",
+        "Four Pirate Emperors",
+        "Yonkou",
+        "Kings of the New World",
+        "Emperors of the Sea",
+        "Dominators of the New World",
+        "Sovereigns of the Sea",
+        "New World Rulers",
+        "Yonkō",
+        "Sea Sovereigns",
+        "Four-Emperors",
+        "Sea Emperors",
+        "Four Ruling Pirates",
+        "Four Greatest Pirates",
+        "Pirate Sovereigns",
+        "Four Great Pirate Emperors",
+        "Pirate Lords of the New World",
+        "Rulers of the New World",
+        "Four Most Powerful Pirates",
+        "Emperor of the Sea",
+        "Four Strongest Pirates"
+      ],
+      "file": "lore/four-emperors.json"
+    },
+    {
+      "key": "g-1",
+      "aliases": [
+        "Kaigun Gurando Rain Dai-Ichi Shibu",
+        "海軍G・L第1支部",
+        "G-1 Base",
+        "Marine Base G-1",
+        "G-1",
+        "G1"
+      ],
+      "file": "lore/g-1.json"
+    },
+    {
+      "key": "g-5",
+      "aliases": [
+        "Marine Fifth Branch",
+        "G-5",
+        "G-5 Marine Base",
+        "海軍G・L第5支部",
+        "Kaigun Gurando Rain Dai-Go Shibu",
+        "Grand Line Fifth Branch",
+        "G5",
+        "Marine G-5",
+        "Base G-5"
+      ],
+      "file": "lore/g-5.json"
+    },
+    {
+      "key": "galleila",
+      "aliases": [
+        "Galleila Band",
+        "Galleila",
+        "Gareira",
+        "Great Hammer War Band"
+      ],
+      "file": "lore/galleila.json"
+    },
+    {
+      "key": "germa-66",
+      "aliases": [
+        "Germa Double Six",
+        "Germa 66",
+        "Germa Kingdom Military",
+        "Jeruma 66",
+        "Warmongers",
+        "Sensōya"
+      ],
+      "file": "lore/germa-66.json"
+    },
+    {
+      "key": "germa-kingdom",
+      "aliases": [
+        "Kingdom of the Vinsmoke Family",
+        "insmoke Kingdom",
+        "Germa",
+        "Germa 66",
+        "Kingdom of Science",
+        "Jeruma Ōkoku",
+        "Germa 66 Kingdom",
+        "Kagaku no Kuni",
+        "Germa Kingdom",
+        "Kingdom of Germa",
+        "Germa Six Six",
+        "Reino Germa"
+      ],
+      "file": "lore/germa-kingdom.json"
+    },
+    {
+      "key": "giant",
+      "aliases": [
+        "Race of Giants",
+        "Giant Humanoids",
+        "Giant",
+        "Giant People",
+        "Giants",
+        "Giant Race",
+        "Kyojin-zoku"
+      ],
+      "file": "lore/giant.json"
+    },
+    {
+      "key": "giant-jack",
+      "aliases": [
+        "Skypiea Beanstalk",
+        "Giant-Jack",
+        "Sky Beanstalk",
+        "Giant Jack",
+        "Giant Beanstalk"
+      ],
+      "file": "lore/giant-jack.json"
+    },
+    {
+      "key": "giant-squad",
+      "aliases": [
+        "Kyojin Butai",
+        "Giant Unit",
+        "Giant Squad",
+        "Giant Team"
+      ],
+      "file": "lore/giant-squad.json"
+    },
+    {
+      "key": "gigantification",
+      "aliases": [
+        "Gigantification",
+        "Kyodai-ka"
+      ],
+      "file": "lore/gigantification.json"
+    },
+    {
+      "key": "god-valley",
+      "aliases": [
+        "Goddo Barē",
+        "God Valley"
+      ],
+      "file": "lore/god-valley.json"
+    },
+    {
+      "key": "googly-eyed",
+      "aliases": [
+        "Googly Eyed",
+        "Googly-Eyed",
+        "Googly",
+        "Bulge-Eyed Neptunian",
+        "Gyoro-me"
+      ],
+      "file": "lore/googly-eyed.json"
+    },
+    {
+      "key": "grade-blades",
+      "aliases": [
+        "Grade-Blade",
+        "Grade Sword",
+        "Graded Sword",
+        "Grade-Sword",
+        "Graded-Sword",
+        "Wazamono Blades",
+        "Graded-Blade",
+        "Wazamono",
+        "Graded Blade",
+        "Wazamono Swords",
+        "Grade Blades",
+        "Grade Blade"
+      ],
+      "file": "lore/grade-blades.json"
+    },
+    {
+      "key": "grand-line",
+      "aliases": [
+        "Grand Line",
+        "Paraíso",
+        "Nuevo Mundo"
+      ],
+      "file": "lore/grand-line.json"
+    },
+    {
+      "key": "grand-line-2",
+      "aliases": [
+        "Sea Route Around the World",
+        "Ocean Route Around the Planet",
+        "Gurando Rain",
+        "Pirates' Graveyard",
+        "Sea that Wraps Around the World",
+        "Great Sea Route",
+        "Ocean that Circles the Globe",
+        "Pirate Graveyard",
+        "Grand Line"
+      ],
+      "file": "lore/grand-line-2.json"
+    },
+    {
+      "key": "great-grade-blades",
+      "aliases": [
+        "Ōwazamono Nijūikkō",
+        "Great Grade Blades",
+        "Great-Grade Blade",
+        "Great Grade Blade",
+        "Ō Wazamono",
+        "Excellent Grade Sword",
+        "Excellent Grade Blades",
+        "21 Great Grade Blades",
+        "Great-Grade Blades"
+      ],
+      "file": "lore/great-grade-blades.json"
+    },
+    {
+      "key": "green-bit",
+      "aliases": [
+        "Tontatta Kingdom",
+        "Greenbit",
+        "Green Bit",
+        "Gurīn Bitto"
+      ],
+      "file": "lore/green-bit.json"
+    },
+    {
+      "key": "guardians",
+      "aliases": [
+        "Chivalrous Squad",
+        "Zou Guardians",
+        "Mokomo Guardians",
+        "Guardians of Zou",
+        "Guardians",
+        "Whale Forest Guardians",
+        "Gādianzu",
+        "Mink Guardians"
+      ],
+      "file": "lore/guardians.json"
+    },
+    {
+      "key": "hachinosu",
+      "aliases": [
+        "Beehive",
+        "Pirate Haven",
+        "Hachinosu",
+        "Hachinosu Island",
+        "Paradise of Pirates",
+        "Kaizoku-jima",
+        "Pirate Island",
+        "Island of Pirates",
+        "Fullalead",
+        "Pirates’ Paradise",
+        "Pirate Paradise"
+      ],
+      "file": "lore/hachinosu.json"
+    },
+    {
+      "key": "haki",
+      "aliases": [
+        "Spiritual Will",
+        "Domineering Spirit",
+        "Spiritual Energy",
+        "Kenbunshoku Haki",
+        "Power of Will",
+        "Observation Haki",
+        "Conqueror’s Haki",
+        "Force of Will",
+        "Willpower",
+        "Fighting Spirit",
+        "Willpower Power",
+        "Busoshoku Haki",
+        "Presence of Will",
+        "Haki",
+        "Manifestation of Will",
+        "Armament Haki",
+        "Haoshoku Haki"
+      ],
+      "file": "lore/haki.json"
+    },
+    {
+      "key": "harley",
+      "aliases": [
+        "Elbaph Scripture",
+        "Nika Legend Source",
+        "Harley",
+        "Giants' Scripture",
+        "Sun God Records",
+        "Hārei"
+      ],
+      "file": "lore/harley.json"
+    },
+    {
+      "key": "helmsman",
+      "aliases": [
+        "Boat Steerer",
+        "Guides the Ship",
+        "One Who Steers the Ship",
+        "Controls the Ship’s Course",
+        "Steering the Ship",
+        "Helmsmen",
+        "Keeps Course at Sea",
+        "Controls the Helm",
+        "Ship Pilot",
+        "Directs Ship Movement",
+        "Ship Navigator Role",
+        "Ship Steerer",
+        "Ship Controller",
+        "Sōda-shu",
+        "Ship Steering Role",
+        "Helmsman",
+        "Vessel Steerer",
+        "Boat Pilot",
+        "Vessel Pilot",
+        "Handles the Helm"
+      ],
+      "file": "lore/helmsman.json"
+    },
+    {
+      "key": "homie",
+      "aliases": [
+        "Homie",
+        "Hōmīzu",
+        "Living Things",
+        "Living Items",
+        "Homies",
+        "Living Objects"
+      ],
+      "file": "lore/homie.json"
+    },
+    {
+      "key": "hot-hot-sea",
+      "aliases": [
+        "Boiling Sea",
+        "Hot Hot Sea",
+        "Netsu-netsu kai",
+        "Hot-Hot Sea"
+      ],
+      "file": "lore/hot-hot-sea.json"
+    },
+    {
+      "key": "human",
+      "aliases": [
+        "Homo-Sapien",
+        "Human Species",
+        "Humanity",
+        "Human being",
+        "Mankind",
+        "Homo sapiens",
+        "Humanbeing",
+        "Human-Tribe",
+        "Human Tribe",
+        "Ningen-zoku",
+        "Humankind",
+        "Human",
+        "Homo Sapien",
+        "Human Race",
+        "Man-kind",
+        "Humans",
+        "Human-being"
+      ],
+      "file": "lore/human.json"
+    },
+    {
+      "key": "ice-oni",
+      "aliases": [
+        "Ice Oni",
+        "Oni Virus",
+        "Ice Virus"
+      ],
+      "file": "lore/ice-oni.json"
+    },
+    {
+      "key": "ilisia-kingdom",
+      "aliases": [
+        "Ilisia Nation",
+        "Kingdom of Ilisia",
+        "Ilisia",
+        "Irishia Ōkoku",
+        "Ilisia Kingdom"
+      ],
+      "file": "lore/ilisia-kingdom.json"
+    },
+    {
+      "key": "immortality",
+      "aliases": [
+        "Deathless",
+        "Immortality",
+        "Undying",
+        "Unkillable",
+        "Fujimi",
+        "Cannot Die"
+      ],
+      "file": "lore/immortality.json"
+    },
+    {
+      "key": "impel-down",
+      "aliases": [
+        "Desert Hell",
+        "Freezing Hell",
+        "Undersea Jail",
+        "Burning Hell",
+        "Fire Hell",
+        "Blade Forest",
+        "Fifth Hell",
+        "Needle Grass Hell",
+        "Cold Hell",
+        "Frost Hell",
+        "Underwater Fortress",
+        "Government Prison",
+        "Stronghold Prison",
+        "Prison Beneath the Sea",
+        "Sixth Hell",
+        "Guren Jigoku",
+        "Wild Beast Floor",
+        "Sixth Level",
+        "Level Two",
+        "Fourth Level",
+        "Hidden Level of Impel Down",
+        "Third Floor of Impel Down",
+        "Newkama Paradise",
+        "Sea Prison",
+        "Prison Beast Level",
+        "Snow Hell",
+        "Level One",
+        "Animal Hell",
+        "Heat Hell",
+        "Paradise Within Hell",
+        "Level 5.5",
+        "Prison for Dangerous Pirates",
+        "Level Four",
+        "Level 6",
+        "New Kama Land",
+        "Monster Hell",
+        "Hell Prison",
+        "First Level",
+        "Mugen Jigoku",
+        "Secret Floor",
+        "Prison Fortress",
+        "First Hell",
+        "Blood Forest Hell",
+        "Level 4",
+        "Marine Prison",
+        "Fifth Floor of Impel Down",
+        "Second Level",
+        "Mōjū Jigoku",
+        "Undersea Prison",
+        "Tarai Current Prison",
+        "World Government Prison",
+        "Hunger Hell",
+        "Prison in the Calm Belt",
+        "Boiling Hell",
+        "Thirst Hell",
+        "Hidden Paradise",
+        "Okama Paradise",
+        "Calm Belt Prison",
+        "Third Hell",
+        "Prison of the Most Dangerous Criminals",
+        "Deep Sea Prison",
+        "Beast Hell",
+        "Blazing Hell",
+        "Inperu Daun",
+        "Level 2",
+        "Underwater Jail",
+        "Level 5",
+        "Underwater Government Prison",
+        "Escape-Proof Prison",
+        "First Floor of Impel Down",
+        "Crimson Hell",
+        "Second Floor of Impel Down",
+        "Gokkan Jigoku",
+        "Ice Hell",
+        "Secret Level",
+        "Starvation Hell",
+        "Kiga Jigoku",
+        "Fourth Floor of Impel Down",
+        "Nyūkamā Rando",
+        "Third Level",
+        "Level 1",
+        "Eternal Hell",
+        "Newkama Land",
+        "Wild Beast Hell",
+        "Inescapable Prison",
+        "Great Underwater Prison",
+        "Inferno Hell",
+        "Red Hell",
+        "Impel Down",
+        "Prisoners' Secret Flower Garden",
+        "Hidden Level",
+        "Dry Hell",
+        "Fourth Hell",
+        "Level Five",
+        "Maximum-Security Prison",
+        "Level Six",
+        "Maximum Security Prison",
+        "Great Prison",
+        "Forest of Blades",
+        "Underwater Prison",
+        "Fifth Level",
+        "Level Five Point Five",
+        "Beast Floor",
+        "Hidden Floor",
+        "Great Prison of the Government",
+        "Secret Prisoner Paradise",
+        "Level Three",
+        "Frozen Hell",
+        "Shōnetsu Jigoku",
+        "Second Hell",
+        "Level 3"
+      ],
+      "file": "lore/impel-down.json"
+    },
+    {
+      "key": "inherited-will",
+      "aliases": [
+        "Flow of the Ages",
+        "Carrying On Someone’s Will",
+        "Will Passed Through Generations",
+        "Legacy of Will",
+        "Inherited Will",
+        "Inheriting Ideals",
+        "Will of the Next Generation",
+        "Carrying On Dreams",
+        "Unbroken Will",
+        "Dreams of the Next Generation",
+        "Will Beyond Death",
+        "Living Will",
+        "People’s Dreams",
+        "Dreams Passed Down",
+        "Passing on Will",
+        "Ideals That Never Die",
+        "Will Beyond Bloodline",
+        "Will of Freedom",
+        "Generational Will",
+        "Uketsugareru Ishi",
+        "Inherited-Will",
+        "Endless Will",
+        "Dreams That Never Die",
+        "Carrying On Ideals",
+        "Ideals Passed Down",
+        "Not Bound by Bloodline",
+        "Will Passed Down",
+        "Passing on Ideals",
+        "Inheriting Dreams",
+        "Passing on Dreams",
+        "Will That Lives On"
+      ],
+      "file": "lore/inherited-will.json"
+    },
+    {
+      "key": "inspector-general",
+      "aliases": [
+        "Inspector General",
+        "Marine Inspector General",
+        "Ōmetsuke"
+      ],
+      "file": "lore/inspector-general.json"
+    },
+    {
+      "key": "instructor",
+      "aliases": [
+        "Marine Instructor",
+        "Instructor",
+        "Kyōkan"
+      ],
+      "file": "lore/instructor.json"
+    },
+    {
+      "key": "island-climatic-types",
+      "aliases": [
+        "Island Climate Classification",
+        "Climate of the Grand Line",
+        "Island Weather Types",
+        "Autumn Island",
+        "Climate-Based Regions",
+        "Single-Season Islands",
+        "Grand Line Seasonal Climate",
+        "Seasonal Islands",
+        "Winter Island",
+        "Seasonal Climate Zones",
+        "Season-Based Islands",
+        "Island Climate Zones",
+        "Grand Line Island Climate",
+        "Spring Island",
+        "Climate-Based Islands",
+        "Island Climate Types",
+        "Islands with Fixed Seasons",
+        "Climate-Locked Islands",
+        "Island Climatic Types",
+        "Summer Island",
+        "Climate Types of Islands",
+        "Year-Round Seasonal Islands",
+        "Island Climate",
+        "Islands with Constant Climate",
+        "Weather-Based Islands"
+      ],
+      "file": "lore/island-climatic-types.json"
+    },
+    {
+      "key": "jaya",
+      "aliases": [
+        "Skull-Shaped Island",
+        "Jaya",
+        "South Bird Island",
+        "Island of South Birds",
+        "Skull Island",
+        "Jaya Island",
+        "Broken Skull Island",
+        "Jaya · Mock Town"
+      ],
+      "file": "lore/jaya.json"
+    },
+    {
+      "key": "jolly-roger",
+      "aliases": [
+        "Pirate Flag Symbol",
+        "Pirate Emblem",
+        "Mark of Pirates",
+        "Jolly Roger",
+        "Sign of a Pirate Crew",
+        "Flag of Pirates",
+        "Crew Identity Symbol",
+        "Pirate Crew Symbol",
+        "Skull and Crossbones",
+        "Pirate Crew Flag",
+        "Flag of the Crew",
+        "Pirate Skull Flag",
+        "Crossbones Flag",
+        "Pirate Flag",
+        "Symbol of a Pirate Crew",
+        "Mark of a Pirate Crew",
+        "Pirate Identity Mark",
+        "Skull Mark",
+        "Jorī Rojā",
+        "Crew Emblem",
+        "Symbol of Piracy"
+      ],
+      "file": "lore/jolly-roger.json"
+    },
+    {
+      "key": "justice",
+      "aliases": [
+        "Upheld Justice",
+        "Justice in Practice",
+        "Justice Philosophy",
+        "Moral Principle",
+        "Law and Order",
+        "Punishment for Evil Deeds",
+        "Justice of the Marines",
+        "Justice of the Victors",
+        "Moral Code",
+        "Interpretation of Justice",
+        "Punishment of Evil",
+        "Absolute Justice",
+        "Righteousness",
+        "So-Called Justice",
+        "Personal Justice",
+        "Justice Doctrine",
+        "Justice in the World",
+        "Right and Wrong",
+        "What Is Right",
+        "Enforcement of Justice",
+        "Justice of the Strong",
+        "World Government Justice",
+        "Rule of Justice",
+        "Moral Ideal",
+        "Seigi",
+        "Government Justice",
+        "Marine Justice",
+        "Marine Motto",
+        "Justice",
+        "Justice Motto"
+      ],
+      "file": "lore/justice.json"
+    },
+    {
+      "key": "kano-country",
+      "aliases": [
+        "Kano Kuni",
+        "Kano Country",
+        "Country of Flowers",
+        "Kano",
+        "Kano Kingdom"
+      ],
+      "file": "lore/kano-country.json"
+    },
+    {
+      "key": "karakuri-island",
+      "aliases": [
+        "Karakuri-jima",
+        "Future Country",
+        "Mechanical Island",
+        "Karakuri Island",
+        "Baldimore",
+        "Birthplace of Vegapunk"
+      ],
+      "file": "lore/karakuri-island.json"
+    },
+    {
+      "key": "kenzan-island",
+      "aliases": [
+        "Kenzan Island",
+        "Sword Mountain Island",
+        "Kenzan-tō",
+        "Tehna Gehna Kingdom",
+        "Longarm Kingdom",
+        "Island of Longarm People",
+        "Longarm Tribe Homeland",
+        "Home of the Longarm Tribe"
+      ],
+      "file": "lore/kenzan-island.json"
+    },
+    {
+      "key": "knights-of-god",
+      "aliases": [
+        "Knights of God",
+        "Holy Knights",
+        "Kami no Kishidan",
+        "God Knights",
+        "Holy Knights of God"
+      ],
+      "file": "lore/knights-of-god.json"
+    },
+    {
+      "key": "kuja",
+      "aliases": [
+        "Tribe of Amazon Lily",
+        "All Female Warriors",
+        "All-Female Tribe",
+        "Kuja People",
+        "Women-Only Tribe",
+        "Amazon Lily Tribe",
+        "Kuja",
+        "Kuja Tribe"
+      ],
+      "file": "lore/kuja.json"
+    },
+    {
+      "key": "kumate-tribe",
+      "aliases": [
+        "Kumate-zoku",
+        "Kumate",
+        "Kumate Tribe",
+        "Bear Claw Tribe"
+      ],
+      "file": "lore/kumate-tribe.json"
+    },
+    {
+      "key": "kuraigana-island",
+      "aliases": [
+        "Mihawk’s Island",
+        "Kuraigana",
+        "Kuraigana Island",
+        "Gloom Island",
+        "Island of Humandrills"
+      ],
+      "file": "lore/kuraigana-island.json"
+    },
+    {
+      "key": "kuri",
+      "aliases": [
+        "Kuri Wano",
+        "Paradise Farm",
+        "Okobore Town",
+        "Amigasa Village",
+        "Itachi Port",
+        "Kuri Castle",
+        "Kuri",
+        "Kuri Region",
+        "Mt. Atama",
+        "Bakura Town",
+        "Region of Kuri"
+      ],
+      "file": "lore/kuri.json"
+    },
+    {
+      "key": "laugh-tale",
+      "aliases": [
+        "End of the New World",
+        "Roger’s Final Island",
+        "Island of the Ultimate Treasure",
+        "Island Named by Roger",
+        "Final Destination of the Grand Line",
+        "Island of One Piece",
+        "Rafuteru",
+        "Raftel",
+        "Last Island of the Grand Line",
+        "Island at the End of the Sea",
+        "One Piece Island",
+        "Final Island",
+        "Island of Roger",
+        "Laugh Tale",
+        "Laughtale"
+      ],
+      "file": "lore/laugh-tale.json"
+    },
+    {
+      "key": "levely",
+      "aliases": [
+        "League of the Kings",
+        "World Meeting",
+        "Reverī",
+        "Reverie",
+        "World Council",
+        "Meeting of Kings",
+        "Gathering of World Leaders",
+        "World Summit",
+        "Gathering of Kings",
+        "Council of Kings",
+        "Levely"
+      ],
+      "file": "lore/levely.json"
+    },
+    {
+      "key": "liar-noland",
+      "aliases": [
+        "Liar Noland",
+        "King of Liars Noland",
+        "Noland the Liar",
+        "Usotsuki Nōrando"
+      ],
+      "file": "lore/liar-noland.json"
+    },
+    {
+      "key": "lineage-factor",
+      "aliases": [
+        "Power Duplication",
+        "Life Structure",
+        "Lineage Factor",
+        "Genetic Information",
+        "Life Blueprint",
+        "Cloning Source",
+        "SAD Creation",
+        "Blueprint of Life",
+        "Replication of Abilities",
+        "Biological Code",
+        "Devil Fruit Alteration",
+        "Genetic Manipulation",
+        "Present in All Living Things",
+        "Green Blood Source",
+        "Core of Living Beings",
+        "Power Within Bloodline",
+        "Living Organism Structure",
+        "Bloodline Power Source",
+        "Biological Modification",
+        "Source of Traits",
+        "All Lifeforms Share",
+        "Modified Human Source",
+        "Artificial Life Modification",
+        "Source of Power",
+        "Origin of Abilities",
+        "Artificial Devil Fruit Basis",
+        "Kettō Inshi",
+        "Biological Power Source",
+        "Manipulation of Life",
+        "Altering Growth",
+        "Bloodline Elements",
+        "Life Information",
+        "Composition of Life",
+        "Genetic Makeup",
+        "Devil Fruit Replication"
+      ],
+      "file": "lore/lineage-factor.json"
+    },
+    {
+      "key": "literature",
+      "aliases": [
+        "Publications",
+        "World Books",
+        "Forbidden History",
+        "Literature",
+        "Written Material",
+        "Encyclopedias",
+        "Books",
+        "Stories",
+        "Written Texts",
+        "Ancient Texts",
+        "Historical Texts",
+        "Texts",
+        "Void Century Records",
+        "History Books",
+        "News Articles",
+        "Devil Fruit Encyclopedia",
+        "Legends",
+        "Written Works",
+        "Tales",
+        "Recorded History",
+        "In-Universe Books",
+        "Newspapers",
+        "True History",
+        "World Economy News Paper",
+        "Noland the Liar",
+        "Reports"
+      ],
+      "file": "lore/literature.json"
+    },
+    {
+      "key": "little-garden",
+      "aliases": [
+        "Island Where Dinosaurs Live",
+        "Island of Dinosaurs",
+        "Island Stuck in Prehistoric Times",
+        "Ritoru Gāden",
+        "Dinosaur Island",
+        "Island from the Age of Dinosaurs",
+        "Prehistoric Island",
+        "Little Garden"
+      ],
+      "file": "lore/little-garden.json"
+    },
+    {
+      "key": "log-pose",
+      "aliases": [
+        "Log Pose",
+        "Brújula de la Grand Line"
+      ],
+      "file": "lore/log-pose.json"
+    },
+    {
+      "key": "log-pose-2",
+      "aliases": [
+        "Log-Pose",
+        "Log Pose",
+        "Compass of the Grand Line",
+        "Rogu Pōsu",
+        "Grand Compass",
+        "Grand Line Compass"
+      ],
+      "file": "lore/log-pose-2.json"
+    },
+    {
+      "key": "logia",
+      "aliases": [
+        "Elemental Body",
+        "Intangibility",
+        "Body of an Element",
+        "Body of Ice",
+        "Invulnerable Body",
+        "Element User",
+        "Elemental Body Control",
+        "Natural Element Type",
+        "Body of Sand",
+        "Elemental Regeneration",
+        "Elemental Intangibility",
+        "Logia Fruit",
+        "Physical Attacks Pass Through",
+        "Transform into an Element",
+        "Split Body and Reform",
+        "Elemental Transformation",
+        "Merge with Element",
+        "Body of Fire",
+        "Control an Element",
+        "Logia Type",
+        "Natural Force Fruit",
+        "Body of Smoke",
+        "Nature Power User",
+        "Force of Nature Fruit",
+        "Body of Snow",
+        "Become Nature",
+        "Create Control and Become",
+        "Logia Devil Fruit",
+        "Nature Element User",
+        "Elemental Invulnerability",
+        "Body of Gas",
+        "Body Reforms",
+        "Become an Element",
+        "Natural Group",
+        "Elemental Human",
+        "Logia-Fruit",
+        "Natural Element Fruit",
+        "Attacks Pass Through Body",
+        "Create Control Transform",
+        "Turn into an Element",
+        "Element Transformation",
+        "Rogia-kei",
+        "Logia",
+        "Element Body",
+        "Create and Control an Element",
+        "Intangible Body",
+        "Logia Devil-Fruit",
+        "Body of Darkness",
+        "Create and Become an Element",
+        "Body of Light",
+        "Body of Lightning",
+        "Elemental Power",
+        "Reforming Body",
+        "Logia-Type"
+      ],
+      "file": "lore/logia.json"
+    },
+    {
+      "key": "loguetown",
+      "aliases": [
+        "Port of the East Blue",
+        "Entry Port to the Grand Line",
+        "Final Stop Before the Grand Line",
+        "Roguetown",
+        "Logue Town",
+        "East Blue Port",
+        "Island City",
+        "City on the Polestar Islands",
+        "Rōgutaun",
+        "Port City",
+        "Last Stop Before the Grand Line",
+        "Gateway to the Grand Line",
+        "Major Port Town",
+        "Loague Town",
+        "Loguetown"
+      ],
+      "file": "lore/loguetown.json"
+    },
+    {
+      "key": "long-ring-long-land",
+      "aliases": [
+        "Chain of Islands in a Ring",
+        "Ronguringu Rongurando",
+        "Ring Island Archipelago",
+        "Ring-Shaped Island Chain",
+        "Long Ring Long Land",
+        "Circular Island Chain"
+      ],
+      "file": "lore/long-ring-long-land.json"
+    },
+    {
+      "key": "longarm-tribe",
+      "aliases": [
+        "Longarm People",
+        "Longarms",
+        "Longarm Tribe",
+        "Longarm Race",
+        "Tenaga-zoku",
+        "Long-Arm",
+        "Longarm"
+      ],
+      "file": "lore/longarm-tribe.json"
+    },
+    {
+      "key": "longleg-tribe",
+      "aliases": [
+        "Longfeet Tribe",
+        "Longleg Tribe",
+        "Long-Leg",
+        "Ashinaga-zoku",
+        "Longleg"
+      ],
+      "file": "lore/longleg-tribe.json"
+    },
+    {
+      "key": "longlimb-humans",
+      "aliases": [
+        "Longlimb Human",
+        "Longlimb Humans",
+        "Longarmleg Humans",
+        "Teashinaga Ningen",
+        "LongLimb",
+        "Long-Limb"
+      ],
+      "file": "lore/longlimb-humans.json"
+    },
+    {
+      "key": "love-sickness",
+      "aliases": [
+        "Love Sickness",
+        "Koi no yamai",
+        "Illness of Love",
+        "Lovesickness",
+        "Love Disease"
+      ],
+      "file": "lore/love-sickness.json"
+    },
+    {
+      "key": "lunarian",
+      "aliases": [
+        "Lunarian",
+        "Lunarians",
+        "People with Black Wings",
+        "Black-Winged People",
+        "Lunarian Race",
+        "Flame-Generating Humans",
+        "Fire-Generating Race",
+        "Black Feathered Wings"
+      ],
+      "file": "lore/lunarian.json"
+    },
+    {
+      "key": "lvneel-kingdom",
+      "aliases": [
+        "Lvneel",
+        "Execution Site of Noland",
+        "Affiliated Kingdom",
+        "Kingdom of False Legend",
+        "Kingdom of Lvneel",
+        "Kingdom in the North Blue",
+        "Noland’s Birthplace",
+        "Noland’s Homeland",
+        "Lvneel Kingdom",
+        "Noland’s Kingdom",
+        "Rubunīru Ōkoku",
+        "Origin of the Liar Noland Tale",
+        "Homeland of Mont Blanc Noland",
+        "Kingdom of the Liar Noland Story",
+        "World Government Kingdom",
+        "North Blue Kingdom",
+        "Land of Noland",
+        "Reino Lvneel"
+      ],
+      "file": "lore/lvneel-kingdom.json"
+    },
+    {
+      "key": "map",
+      "aliases": [
+        "Chizu",
+        "Cartography",
+        "Travel Map",
+        "Using Maps",
+        "Map of the World",
+        "Charts",
+        "Map of the Sea",
+        "Route Map",
+        "Map",
+        "Mapper",
+        "Map of an Island",
+        "Map with X Mark",
+        "Island Map",
+        "Mapping",
+        "Treasure Map",
+        "Maps",
+        "Direction Map",
+        "World Map",
+        "Navigation Map",
+        "Reading Maps",
+        "Sea Chart",
+        "Navigation Chart",
+        "Map Drawing",
+        "Treasure Maps",
+        "Map Making",
+        "Chart",
+        "Sea Charts",
+        "Guide Map",
+        "Location Map",
+        "Ocean Map"
+      ],
+      "file": "lore/map.json"
+    },
+    {
+      "key": "marine-headquarters",
+      "aliases": [
+        "Marine Operations Center",
+        "Military Fortress",
+        "Marine Stronghold",
+        "Marine Defense Stronghold",
+        "Seat of Marine Authority",
+        "Marine Headquarters",
+        "Center of Marine Power",
+        "High Rank Marine Base",
+        "Central Marine Base",
+        "Navy Headquarters",
+        "Marine Central Command",
+        "Main Marine Base",
+        "Headquarters of the Marines",
+        "Elite Marine Base",
+        "World Government Military Base",
+        "Marine Command Center",
+        "Marine Fortress",
+        "Naval Fortress",
+        "Fortified Marine Base",
+        "Government Naval Base",
+        "Grand Line Marine Base",
+        "Red Line Marine Base",
+        "Coastal Marine Base",
+        "Naval Deployment Base",
+        "Marine HQ",
+        "Strategic Marine Base",
+        "Kaigun Honbu",
+        "Gatekeeping Marine Force"
+      ],
+      "file": "lore/marine-headquarters.json"
+    },
+    {
+      "key": "marine-headquarters-court",
+      "aliases": [
+        "Court of the Marines",
+        "Marine Court",
+        "Marine Justice Court",
+        "Kaigun Honbu Saibansho",
+        "Marine Headquarters Court"
+      ],
+      "file": "lore/marine-headquarters-court.json"
+    },
+    {
+      "key": "marine-ranks",
+      "aliases": [
+        "Commodore",
+        "Marine Ranks",
+        "Lieutenant",
+        "Petty Officer",
+        "Navy Ranks",
+        "Rank in the Marines",
+        "Marine Ranking",
+        "Fleet Admiral",
+        "Marine Commissioned Officer",
+        "Vice Admiral",
+        "Warrant Officer",
+        "Chief Petty Officer",
+        "Captain",
+        "Ensign",
+        "Commander",
+        "Chore Boy",
+        "Admiral",
+        "Marine Title",
+        "Rear Admiral",
+        "Lieutenant Commander",
+        "Marine Authority Ranks",
+        "Seaman Recruit",
+        "Marine Hierarchy",
+        "Rank of Marine",
+        "Recruit",
+        "Ranks of the Marines",
+        "Master Chief Petty Officer",
+        "Marine Positions",
+        "Rank of a Marine",
+        "Marine Rank Structure",
+        "Marine Rank",
+        "Marine Ranking System",
+        "Seaman First Class",
+        "Marine Titles",
+        "Marine Chain of Command",
+        "Seaman Apprentice",
+        "Marine Officer Ranks"
+      ],
+      "file": "lore/marine-ranks.json"
+    },
+    {
+      "key": "marineford",
+      "aliases": [
+        "Marine Base Headquarters",
+        "Marineford",
+        "Marine Stronghold",
+        "Headquarters of the Marines",
+        "Oris Plaza",
+        "Marinfōdo",
+        "Marine Headquarters"
+      ],
+      "file": "lore/marineford.json"
+    },
+    {
+      "key": "marines",
+      "aliases": [
+        "Navy",
+        "Kaigun",
+        "Enforcers of Justice",
+        "Naval Authority",
+        "Army of Justice",
+        "Neo Navy",
+        "Bastions of Peace",
+        "Law Enforcement at Sea",
+        "World Government Marines",
+        "Sea Military",
+        "Followers of Absolute Justice",
+        "Global Military Force",
+        "World Government Military",
+        "Marine",
+        "Neo Marines",
+        "Government Navy",
+        "Sea Force",
+        "Military Sea Force",
+        "Marines",
+        "The World Government's Military Sea Force",
+        "Sea Authority"
+      ],
+      "file": "lore/marines.json"
+    },
+    {
+      "key": "martial-artist",
+      "aliases": [
+        "Martial Artists",
+        "Martial Arts Practitioner",
+        "Mixed Combat Fighter",
+        "Martial Arts User",
+        "Kakutōka",
+        "Weapon-Based Martial Artist",
+        "Hand-to-Hand Fighter",
+        "Martial Artist",
+        "Practitioner of Martial Arts"
+      ],
+      "file": "lore/martial-artist.json"
+    },
+    {
+      "key": "mary-geoise",
+      "aliases": [
+        "Land of the Celestial Dragons",
+        "Place of the Levely",
+        "City Above the Sea",
+        "Center of World Authority",
+        "Seichi Marījoa",
+        "Kingdom Above the World",
+        "Marijoa",
+        "Mary Geoise",
+        "Home of the Celestial Dragons",
+        "Capital of the World Government",
+        "Land of Nobles",
+        "World Government Capital",
+        "City in the Sky Above the Sea",
+        "City Above the Red Line",
+        "Holy Land",
+        "City of Nobles",
+        "Marījoa",
+        "City on Top of the Red Line",
+        "Government Seat of Power",
+        "Mariejois",
+        "Holy Land Mary Geoise"
+      ],
+      "file": "lore/mary-geoise.json"
+    },
+    {
+      "key": "master-chief-petty-officer",
+      "aliases": [
+        "Sōchō",
+        "Petty Officer First Class",
+        "Master Chief",
+        "Master Chief Petty Officer Rank",
+        "Master Chief Petty Officer"
+      ],
+      "file": "lore/master-chief-petty-officer.json"
+    },
+    {
+      "key": "mercenary",
+      "aliases": [
+        "Blade for Hire",
+        "Hired Gun",
+        "Gun for Hire",
+        "Mercenary",
+        "Freelance Fighter",
+        "Paid Soldier",
+        "Hired Soldier",
+        "Contract Fighter",
+        "Fighter for Hire",
+        "Yōhei",
+        "Contract Warrior",
+        "Mercenaries",
+        "Paid Fighter",
+        "Paid Combatant",
+        "Soldier for Hire"
+      ],
+      "file": "lore/mercenary.json"
+    },
+    {
+      "key": "merfolk",
+      "aliases": [
+        "Mer-",
+        "Merman",
+        "Mermen",
+        "Mermaid",
+        "Fish-Tailed Humans",
+        "Mermaids",
+        "Human Upper Body Fish Tail",
+        "Merfolk",
+        "Humanoids with Fish Tails",
+        "Mer"
+      ],
+      "file": "lore/merfolk.json"
+    },
+    {
+      "key": "merman-combat",
+      "aliases": [
+        "Merman Combat",
+        "Merman Way of Yielding",
+        "Māman Konbatto"
+      ],
+      "file": "lore/merman-combat.json"
+    },
+    {
+      "key": "mescal-cactus",
+      "aliases": [
+        "Wacky Cactus",
+        "Mezcal Cactus",
+        "Crazy Cactus",
+        "Mesukaru Saboten",
+        "Mescal Cactus",
+        "Wacky Cacti"
+      ],
+      "file": "lore/mescal-cactus.json"
+    },
+    {
+      "key": "mink",
+      "aliases": [
+        "Animal People",
+        "ribe of Zou",
+        "Senjū-minzoku",
+        "Minks",
+        "Fur-Covered Human",
+        "Beast Tribe",
+        "Warrior Beast Tribe",
+        "Mokomo Dukedom Residents",
+        "Minku-zoku",
+        "Beast-Humans",
+        "Mink",
+        "Furry Humanoids",
+        "Anthropomorphic Animal",
+        "Mammalian Humanoids",
+        "Animal-Human Hybrids",
+        "Mink Tribe",
+        "Electro Users",
+        "Zou Inhabitants",
+        "Battlebeast Tribe"
+      ],
+      "file": "lore/mink.json"
+    },
+    {
+      "key": "mock-town",
+      "aliases": [
+        "Mokku Taun",
+        "Town of Ridicule",
+        "Port Town of Jaya",
+        "Town on Jaya",
+        "Mock Town",
+        "Azakeri no Machi",
+        "Western Jaya Town"
+      ],
+      "file": "lore/mock-town.json"
+    },
+    {
+      "key": "modified-human",
+      "aliases": [
+        "Modified Human",
+        "Artificially Enhanced Human",
+        "Kaizō Ningen",
+        "Augmented Human",
+        "Genetically Modified Human",
+        "Exoskeleton Body"
+      ],
+      "file": "lore/modified-human.json"
+    },
+    {
+      "key": "momoiro-island",
+      "aliases": [
+        "Momoiro Island",
+        "Momoiro",
+        "Peachy Island",
+        "Momoiro Airando",
+        "Isla Momoiro"
+      ],
+      "file": "lore/momoiro-island.json"
+    },
+    {
+      "key": "mottled",
+      "aliases": [
+        "Madara",
+        "Spotted Neptunian",
+        "Mottled"
+      ],
+      "file": "lore/mottled.json"
+    },
+    {
+      "key": "mummy-virus",
+      "aliases": [
+        "Miira",
+        "Mummy (Virus)",
+        "Mummy Virus"
+      ],
+      "file": "lore/mummy-virus.json"
+    },
+    {
+      "key": "musician",
+      "aliases": [
+        "Crew Entertainer",
+        "Musicians",
+        "Ship Musician",
+        "Songwriter",
+        "Ongakuka",
+        "Performer of Music",
+        "Crew Musician",
+        "Composer",
+        "Musician",
+        "Morale Booster",
+        "Pirate Musician",
+        "Music Performer",
+        "Song Performer",
+        "Music Artist",
+        "Music Player",
+        "Singer",
+        "Instrumentalist",
+        "Instrument Player"
+      ],
+      "file": "lore/musician.json"
+    },
+    {
+      "key": "mythical-zoan",
+      "aliases": [
+        "Mythical-Zoan Fruit",
+        "Mythical Beast Zoan",
+        "Mythical Zoan",
+        "Genjūshu",
+        "Mythical Zoan Type",
+        "Mythical Zoan Devil Fruit",
+        "Mythical-Zoan",
+        "Mythical Zoan Devil-Fruit",
+        "Legendary Zoan",
+        "Mythical Zoan Fruit",
+        "Mythical Zoan-Type"
+      ],
+      "file": "lore/mythical-zoan.json"
+    },
+    {
+      "key": "namakura-island",
+      "aliases": [
+        "Lazy Bones Island",
+        "Namakura-tō",
+        "Namakura Island",
+        "Namakura"
+      ],
+      "file": "lore/namakura-island.json"
+    },
+    {
+      "key": "native-hunting-competition",
+      "aliases": [
+        "Enslavement and Hunting Event",
+        "Senjūmin Issō Taikai",
+        "Government Cleansing Event",
+        "Local-Hunting Competition",
+        "Native Hunting Competition"
+      ],
+      "file": "lore/native-hunting-competition.json"
+    },
+    {
+      "key": "navigator",
+      "aliases": [
+        "Weather Watcher",
+        "Ship Navigator",
+        "Ship Navigators",
+        "Navigators",
+        "Navigation",
+        "Weather Reader",
+        "Sea Wayfinder",
+        "Vessel Navigator",
+        "Wayfinder",
+        "Ship Direction Handler",
+        "Compass User",
+        "Helms Navigator",
+        "Map Reader",
+        "Travel Guide at Sea",
+        "Sea Navigator",
+        "Navigator",
+        "Path Finder",
+        "Navigation Specialist",
+        "Chart Reader",
+        "Course Navigator"
+      ],
+      "file": "lore/navigator.json"
+    },
+    {
+      "key": "new-world",
+      "aliases": [
+        "Path to the Pirate King",
+        "Shinsekai",
+        "Territory of the Four Emperors",
+        "New World",
+        "End of the Grand Line",
+        "Sea After Paradise",
+        "Far Side of the Grand Line",
+        "Sea Beyond Paradise",
+        "Beyond Paradise",
+        "Final Sea of the Grand Line",
+        "Second Half of the Grand Line",
+        "New-World"
+      ],
+      "file": "lore/new-world.json"
+    },
+    {
+      "key": "newspaper",
+      "aliases": [
+        "Information Paper",
+        "Global News",
+        "Shinbun",
+        "Wanted Posters in Newspapers",
+        "Bounty Posters in Newspapers",
+        "News Publication",
+        "Printed Information",
+        "News by Birds",
+        "News Delivery",
+        "World News",
+        "Flying News Delivery",
+        "Local News",
+        "Newspaper",
+        "News Paper",
+        "News Distribution",
+        "News Around the World",
+        "News Across the Seas",
+        "News Reports",
+        "Printed News",
+        "Newspapers",
+        "News Coo Delivery",
+        "News Print"
+      ],
+      "file": "lore/newspaper.json"
+    },
+    {
+      "key": "ninja",
+      "aliases": [
+        "Ninja",
+        "Kunoichi"
+      ],
+      "file": "lore/ninja.json"
+    },
+    {
+      "key": "ninjutsu",
+      "aliases": [
+        "Ninjutsu",
+        "Ninpō",
+        "Ninpo"
+      ],
+      "file": "lore/ninjutsu.json"
+    },
+    {
+      "key": "north-blue",
+      "aliases": [
+        "Northern Ocean",
+        "Sea of the North",
+        "North of Blue",
+        "Ocean of the North",
+        "North-Blue",
+        "Northern Region of the Blue Sea",
+        "Blue-North",
+        "The North of The Blue",
+        "ɴ",
+        "Nōsu Burū",
+        "Ocean North of the Grand Line",
+        "North Side of the Blue Sea",
+        "Northern Sea",
+        "North Blue"
+      ],
+      "file": "lore/north-blue.json"
+    },
+    {
+      "key": "observation-haki",
+      "aliases": [
+        "Combat Awareness",
+        "Sensing from a Distance",
+        "Reading Intentions",
+        "Reaction Prediction",
+        "Sensing Invisible Targets",
+        "Kenbunshoku Haki",
+        "Predicting Movements",
+        "Kenbunshoku no Haki",
+        "Observation Haki",
+        "Spatial Awareness",
+        "Sense Presence",
+        "Short-Term Foresight",
+        "Power Sensing",
+        "Attack Prediction",
+        "Predicting Attacks",
+        "Killing Intent Detection",
+        "Sense from Afar",
+        "Seeing the Future",
+        "Presence Detection",
+        "Sixth Sense",
+        "Long-Range Sensing",
+        "Future Sight",
+        "Color of Observation",
+        "Advanced Observation Haki",
+        "Awareness of Surroundings",
+        "Detecting People",
+        "Sensing Others",
+        "Emotion Sensing",
+        "Sense Strength",
+        "Detecting Hidden Enemies",
+        "Intent Sensing"
+      ],
+      "file": "lore/observation-haki.json"
+    },
+    {
+      "key": "occupations",
+      "aliases": [
+        "Role",
+        "Chosen Path",
+        "World Role",
+        "Occupations",
+        "What You Do",
+        "Job",
+        "Personal Role",
+        "Livelihood",
+        "Roles",
+        "How One Survives",
+        "Way of Living",
+        "Place in Society",
+        "Work",
+        "Career",
+        "Way of Life",
+        "Living in the World",
+        "Position in the World",
+        "How You Live",
+        "Professions",
+        "Responsibility",
+        "Life Path",
+        "Duty",
+        "Means of Survival",
+        "Profession",
+        "Social Role",
+        "How One Lives",
+        "Line of Work",
+        "Role in the World",
+        "Jobs",
+        "Life Role",
+        "Careers",
+        "Identity Through Work",
+        "Life Purpose",
+        "Daily Work",
+        "Occupation"
+      ],
+      "file": "lore/occupations.json"
+    },
+    {
+      "key": "ohara",
+      "aliases": [
+        "Island of the Tree of Knowledge",
+        "Tree of Knowledge Island",
+        "Ohara Island",
+        "Birthplace of Nico Robin",
+        "Ohara",
+        "Island of Archaeologists",
+        "Home of Scholars",
+        "Land of Knowledge",
+        "Island of Scholars",
+        "Archaeologist Island",
+        "Island of Knowledge"
+      ],
+      "file": "lore/ohara.json"
+    },
+    {
+      "key": "okama",
+      "aliases": [
+        "Kamabakka Kingdom Residents",
+        "Male-to-Female Expression",
+        "Okama Culture",
+        "Okama Fighters",
+        "Okama",
+        "Newkama People",
+        "Feminine Expression",
+        "Okama Way",
+        "Okama Society",
+        "People with a Maiden’s Heart",
+        "Crossdressing Individuals",
+        "Okama Kenpo Users",
+        "Okama Community",
+        "Okama Individuals",
+        "Okama Lifestyle",
+        "Heart of a Maiden",
+        "Okama People",
+        "Gender-Switching Individuals",
+        "Gender-Bending Individuals",
+        "People of Kamabakka Kingdom",
+        "Newkama",
+        "People with Female Traits"
+      ],
+      "file": "lore/okama.json"
+    },
+    {
+      "key": "organization",
+      "aliases": [
+        "Influential Group",
+        "Entities",
+        "Organizations",
+        "Pirate Empire",
+        "Political Group",
+        "Organisation",
+        "Underworld Organization",
+        "Group",
+        "Crime Organization",
+        "Power Group",
+        "Groups",
+        "Pirate Crew",
+        "Organization",
+        "Major Power",
+        "Organisations",
+        "Hidden Organization",
+        "Pirate Organization",
+        "Military Organization",
+        "Entity",
+        "Factions",
+        "Cartel",
+        "World Power",
+        "Syndicate",
+        "Secret Organization",
+        "Military Force",
+        "Governing Body",
+        "Global Power",
+        "Major Organization",
+        "World Organization",
+        "Powerful Organization",
+        "Government",
+        "Faction"
+      ],
+      "file": "lore/organization.json"
+    },
+    {
+      "key": "pacifista",
+      "aliases": [
+        "Kuma Clones",
+        "Pacifista",
+        "Kuma-Based Units",
+        "Pashifisuta",
+        "Bartholomew Kuma Clones"
+      ],
+      "file": "lore/pacifista.json"
+    },
+    {
+      "key": "paradise",
+      "aliases": [
+        "First Half of the Grand Line",
+        "Sea Compared to the New World",
+        "Paradise",
+        "First Half of the Grand Line Route",
+        "Early Grand Line",
+        "Easier Half of the Grand Line",
+        "“Paradise” of the Grand Line",
+        "Grand Line First Half",
+        "Pirate “Paradise”",
+        "Grand Line Entry Region",
+        "Beginning of the Grand Line",
+        "Sea Before the New World",
+        "Paradaisu"
+      ],
+      "file": "lore/paradise.json"
+    },
+    {
+      "key": "paramecia",
+      "aliases": [
+        "Paramishia-kei",
+        "Paramecia Type",
+        "Superhuman Group",
+        "Non-Zoan Fruit",
+        "Paramecia Fruit",
+        "Superhuman Ability Fruit",
+        "nything but Zoan or Logia",
+        "Non-Logia Fruit",
+        "Superhuman Fruit",
+        "Not Zoan",
+        "Paramecia-Type",
+        "Paramythia",
+        "Paramecia Devil-Fruit",
+        "Superhuman Type",
+        "Paramecia-Fruit",
+        "Paramecia",
+        "Paramecia Devil Fruit",
+        "Not Logia"
+      ],
+      "file": "lore/paramecia.json"
+    },
+    {
+      "key": "paramecia-awakening",
+      "aliases": [
+        "Paramecia Awakening",
+        "Paramecia Awakened",
+        "Paramecia-Type Awakening",
+        "Awakening of a Paramecia",
+        "Awakened Paramecia"
+      ],
+      "file": "lore/paramecia-awakening.json"
+    },
+    {
+      "key": "pet",
+      "aliases": [
+        "Sentient Animal Companion",
+        "Loyal Companion",
+        "Animal Partner",
+        "Companion Animal",
+        "Riding Animal",
+        "Guard Animal",
+        "Animal Fighter",
+        "Pet",
+        "Petto",
+        "Emotional Support Animal",
+        "Animal Companion",
+        "Domesticated Animal",
+        "Owner’s Animal",
+        "Mount Animal",
+        "Protective Animal",
+        "Trusted Animal",
+        "Master’s Companion",
+        "Animal Companion of a Person",
+        "Sidekick Animal",
+        "Animal Friend",
+        "Animal Companion of a Pirate",
+        "Loyal Animal",
+        "Combat Pet",
+        "Intelligent Animal Companion",
+        "Support Animal",
+        "Tamed Animal"
+      ],
+      "file": "lore/pet.json"
+    },
+    {
+      "key": "petty-officer",
+      "aliases": [
+        "Petty Officer",
+        "Gochō",
+        "Petty Officer Third Class"
+      ],
+      "file": "lore/petty-officer.json"
+    },
+    {
+      "key": "pirate",
+      "aliases": [
+        "Plunderer",
+        "Sea Robber",
+        "Seafaring Outlaw",
+        "Sea Raider",
+        "Marauder",
+        "Maritime Outlaw",
+        "Treasure Hunter",
+        "New World Pirate",
+        "Naval Raider",
+        "Flagged Vessel Crew",
+        "Ocean Outlaw",
+        "Sea Bandit",
+        "Jolly Roger Crew",
+        "Sea-Bandit",
+        "Sea-Robber",
+        "Picaroon",
+        "High Seas Criminal",
+        "Rogue of the Sea",
+        "Grand Line Pirate",
+        "Piracy",
+        "Outlaw Sailor",
+        "Bounty-Bearing Criminal",
+        "Treasure Plunderer",
+        "Ship Raider",
+        "Jolly Roger Captain",
+        "Swashbuckler",
+        "Buccaneer",
+        "Freebooter",
+        "Corsair",
+        "Pirate",
+        "Rover"
+      ],
+      "file": "lore/pirate.json"
+    },
+    {
+      "key": "pirate-alliance",
+      "aliases": [
+        "Pirate Collaboration",
+        "Pirate Alliance",
+        "Pirate Partnership",
+        "Pirate Agreement",
+        "Pirate Treason",
+        "Crew Alliance",
+        "Alliance to Conquer",
+        "Joint Pirate Operation",
+        "Pirate Union",
+        "Alliance Betrayal",
+        "Pirate Alliances",
+        "Alliance Between Pirate Crews",
+        "Pirate Rival Alliance",
+        "Pirate Team-Up",
+        "Temporary Pirate Alliance",
+        "Alliance to Defeat an Enemy",
+        "Shared Goal Alliance",
+        "Pirate Betrayal",
+        "Fragile Alliance",
+        "Kaizoku Dōmei",
+        "Alliance for Treasure",
+        "Pirate Coalition",
+        "Alliance Conflict",
+        "Pirate Pact",
+        "Unstable Alliance",
+        "Pirate Cooperation",
+        "Alliance of Pirates",
+        "Alliance Between Captains",
+        "Mutual Pirate Alliance"
+      ],
+      "file": "lore/pirate-alliance.json"
+    },
+    {
+      "key": "pistol",
+      "aliases": [
+        "Handgun",
+        "Pistols",
+        "One-Handed Firearm",
+        "Handguns",
+        "Pistol",
+        "One-Handed Gun"
+      ],
+      "file": "lore/pistol.json"
+    },
+    {
+      "key": "poison",
+      "aliases": [
+        "Toxins",
+        "Toxin",
+        "Doku",
+        "Toxic Substance",
+        "Poison",
+        "Venom"
+      ],
+      "file": "lore/poison.json"
+    },
+    {
+      "key": "poneglyph",
+      "aliases": [
+        "Ancient Stone Tablet",
+        "Pōnegurifu",
+        "Ponecliff",
+        "Ponegliff",
+        "Text of History",
+        "Poneglyph"
+      ],
+      "file": "lore/poneglyph.json"
+    },
+    {
+      "key": "pop-green",
+      "aliases": [
+        "Pop Green",
+        "Pop-Green",
+        "Poppu Gurīn",
+        "Pop Greens"
+      ],
+      "file": "lore/pop-green.json"
+    },
+    {
+      "key": "poseidon",
+      "aliases": [
+        "Poseidon"
+      ],
+      "file": "lore/poseidon.json"
+    },
+    {
+      "key": "punk-hazard",
+      "aliases": [
+        "Area F-16",
+        "Punk Hazard",
+        "Panku Hazādo-tō"
+      ],
+      "file": "lore/punk-hazard.json"
+    },
+    {
+      "key": "racism",
+      "aliases": [
+        "Racial Prejudice",
+        "Discrimination",
+        "Racism",
+        "Racist",
+        "Prejudice",
+        "Bigotry",
+        "Racial Bias"
+      ],
+      "file": "lore/racism.json"
+    },
+    {
+      "key": "raid-suit",
+      "aliases": [
+        "Advanced Combat Suit",
+        "Germa Suit",
+        "Raid Suit",
+        "Battle Suit",
+        "High-Tech Suit",
+        "Vinsmoke Suit",
+        "Raid-Suit",
+        "Germa Technology Suit",
+        "Germa 66 Suit",
+        "Reido Sūtsu",
+        "Combat Suit"
+      ],
+      "file": "lore/raid-suit.json"
+    },
+    {
+      "key": "rainbase",
+      "aliases": [
+        "Baroque Works Base",
+        "Rainbase",
+        "Reinbēsu",
+        "Baroque Works Headquarters",
+        "Arabasta Casino",
+        "Crocodile’s Base"
+      ],
+      "file": "lore/rainbase.json"
+    },
+    {
+      "key": "rear-admiral",
+      "aliases": [
+        "Rear-Admiral",
+        "Shōshō",
+        "Rear Admiral"
+      ],
+      "file": "lore/rear-admiral.json"
+    },
+    {
+      "key": "red-line",
+      "aliases": [
+        "Red Line",
+        "Línea Roja",
+        "Continente de la Red Line"
+      ],
+      "file": "lore/red-line.json"
+    },
+    {
+      "key": "red-line-2",
+      "aliases": [
+        "Continent of Red Earth",
+        "Red Earth Line",
+        "Continent Around the Planet",
+        "Red Earth Continent",
+        "Land Dividing the Blues",
+        "Land that Separates the Sea",
+        "Continent that Wraps Around the World",
+        "Ring-Like Continent",
+        "Divider of the Seas",
+        "World-Spanning Continent",
+        "Continent Over the Sea",
+        "Land Above the Ocean",
+        "Land that Separates the Ocean",
+        "Reddo Rain",
+        "Red Line Over the Sea",
+        "Red Line"
+      ],
+      "file": "lore/red-line-2.json"
+    },
+    {
+      "key": "red-port",
+      "aliases": [
+        "Port of the Red Line",
+        "Passage Through the Red Line",
+        "Red Port",
+        "Gateway Across the Red Line",
+        "Official Route Across the Red Line",
+        "Legal Crossing of the Red Line",
+        "Port at the Red Line",
+        "Entrance to the Red Line",
+        "Reddo Pōto",
+        "Crossing Point of the Red Line",
+        "Red Line Port"
+      ],
+      "file": "lore/red-port.json"
+    },
+    {
+      "key": "religion",
+      "aliases": [
+        "Faith",
+        "Divine Belief",
+        "Shūkyō",
+        "Sacred Practice",
+        "Mythology",
+        "Kami",
+        "Belief in Gods",
+        "Prophecy",
+        "Religion",
+        "Deity",
+        "Sacred Text",
+        "Religious Practice",
+        "Temple",
+        "Gods",
+        "Religious Culture",
+        "Ritual",
+        "Holy Site",
+        "God",
+        "Church",
+        "Ceremony",
+        "Worship",
+        "Deities",
+        "Belief",
+        "Worship of Gods",
+        "Prayer",
+        "Religious Beliefs",
+        "Beliefs",
+        "Shrine",
+        "Spiritual Belief",
+        "Religious System"
+      ],
+      "file": "lore/religion.json"
+    },
+    {
+      "key": "reverse-mountain",
+      "aliases": [
+        "Reverse Mountain",
+        "Montaña Invertida"
+      ],
+      "file": "lore/reverse-mountain.json"
+    },
+    {
+      "key": "reverse-mountain-2",
+      "aliases": [
+        "Red Line Mountain",
+        "Reverse Mountain",
+        "One of the Entrances to the Grand Line",
+        "Mountain at the Red Line",
+        "Rivers Flowing Up the Mountain",
+        "Rivāsu Maunten",
+        "Where the Four Blues Meet",
+        "Entrance to the Grand Line",
+        "Meeting Point of the Four Blues",
+        "Grand Line Entrance",
+        "Gateway to the Grand Line",
+        "Reverse-Mountain",
+        "Twin Cape"
+      ],
+      "file": "lore/reverse-mountain-2.json"
+    },
+    {
+      "key": "revolutionary-army",
+      "aliases": [
+        "Rebel Army",
+        "Global Revolutionary Force",
+        "Government Opposition Force",
+        "Freedom Fighters",
+        "Liberation Force",
+        "Revolutionary Army",
+        "Revolutionary Force",
+        "Kakumei-gun",
+        "Liberation Army",
+        "Anti-World Government Force"
+      ],
+      "file": "lore/revolutionary-army.json"
+    },
+    {
+      "key": "revolver",
+      "aliases": [
+        "Rotating Cylinder Gun",
+        "Revolvers",
+        "Riborubā",
+        "Cylinder Gun",
+        "Multi-Chamber Gun",
+        "Revolver"
+      ],
+      "file": "lore/revolver.json"
+    },
+    {
+      "key": "rifle",
+      "aliases": [
+        "Raifuru",
+        "Long Rifle",
+        "Rifle",
+        "Long-Barreled Firearm",
+        "Rifles"
+      ],
+      "file": "lore/rifle.json"
+    },
+    {
+      "key": "royal",
+      "aliases": [
+        "Monarchs",
+        "Rulers of Nations",
+        "Heirs to the Throne",
+        "Royal Lineage",
+        "Ōzoku",
+        "Queen",
+        "Royal Power",
+        "Royal Status",
+        "Royal House",
+        "Inherited Power",
+        "Royal Bloodline",
+        "King",
+        "Prince",
+        "Heads of Kingdoms",
+        "Noble Blood",
+        "High Nobility",
+        "Princess",
+        "Royal Dynasty",
+        "Royals",
+        "Throne Holders",
+        "Royal Authority",
+        "Crowned Rulers",
+        "World Government Royals",
+        "Kings",
+        "Royal",
+        "Levely Participants",
+        "Line of Succession",
+        "Kingdom Rulers",
+        "Princesses",
+        "Elite Class",
+        "Ruling Family",
+        "Royalty",
+        "Queens",
+        "Nobility",
+        "Monarch Family",
+        "Royal Family",
+        "Princes",
+        "Born to Rule",
+        "Kingdom Leadership"
+      ],
+      "file": "lore/royal.json"
+    },
+    {
+      "key": "royal-guards",
+      "aliases": [
+        "Palace Soldiers",
+        "Protectors of the Crown",
+        "Royal Security",
+        "Guard",
+        "Castle Guards",
+        "Guards of the King",
+        "Royal Guards",
+        "Nation Guards",
+        "King’s Guards",
+        "Guards of the Royal Family",
+        "Kingdom Guards",
+        "Royal Soldiers",
+        "Palace Guards",
+        "Elite Kingdom Guards",
+        "Guards",
+        "Monarch Guards",
+        "Royal Guard",
+        "Royal Protectors",
+        "Eihei"
+      ],
+      "file": "lore/royal-guards.json"
+    },
+    {
+      "key": "rusukaina",
+      "aliases": [
+        "Island with 48 Seasons",
+        "Rusukaina",
+        "Ruskaina",
+        "Luscaina",
+        "48 Season Island"
+      ],
+      "file": "lore/rusukaina.json"
+    },
+    {
+      "key": "s-s-g",
+      "aliases": [
+        "S.S.G.",
+        "Special Science Group",
+        "S.S.G",
+        "Esu Esu Jī",
+        "SSGエスエスジー",
+        "Tokushu Kagaku-han",
+        "SSG"
+      ],
+      "file": "lore/s-s-g.json"
+    },
+    {
+      "key": "s-w-o-r-d",
+      "aliases": [
+        "S.W.O.R.D",
+        "S.W.O.R.D.",
+        "Marine SWORD",
+        "SWORD Unit",
+        "SWORD Division"
+      ],
+      "file": "lore/s-w-o-r-d.json"
+    },
+    {
+      "key": "sabaody-archipelago",
+      "aliases": [
+        "Shabondi Shotō",
+        "Grove Areas",
+        "Marine Base",
+        "Sabao Dome",
+        "Sabaody Islands",
+        "Final Island of Paradise",
+        "Sabaody",
+        "Sabaody Archipelago",
+        "Coating Facilities",
+        "Archipelago of Mangroves",
+        "Bubble Archipelago",
+        "Sabaody Park",
+        "Human Auctioning House",
+        "Entry Point to the New World",
+        "Gateway to the New World",
+        "Sabaody Mangrove",
+        "Shakky's Bar",
+        "Crossing Point of the Red Line",
+        "Last Stop Before the New World",
+        "Archipiélago Sabaody"
+      ],
+      "file": "lore/sabaody-archipelago.json"
+    },
+    {
+      "key": "sakazuki",
+      "aliases": [
+        "Sakazuki Ceremony",
+        "Ritual of Brotherhood",
+        "Sake Cups",
+        "Sakazuki",
+        "Sake Cup Ceremony",
+        "Bond Ceremony",
+        "Oath of Brotherhood"
+      ],
+      "file": "lore/sakazuki.json"
+    },
+    {
+      "key": "samurai",
+      "aliases": [
+        "Samurai",
+        "Wano Samurai",
+        "Samurai Warrior"
+      ],
+      "file": "lore/samurai.json"
+    },
+    {
+      "key": "sandora-desert",
+      "aliases": [
+        "Sandora Desert",
+        "Sandora Sabaku",
+        "Arabasta Desert",
+        "Desert of Arabasta"
+      ],
+      "file": "lore/sandora-desert.json"
+    },
+    {
+      "key": "sandora-river",
+      "aliases": [
+        "Sandora River",
+        "Arabasta River",
+        "River of Arabasta",
+        "Main River of Arabasta",
+        "River Across Arabasta",
+        "River that Splits Arabasta",
+        "Largest River in Arabasta",
+        "Sandora-gawa"
+      ],
+      "file": "lore/sandora-river.json"
+    },
+    {
+      "key": "sapphire-scales",
+      "aliases": [
+        "Sapphire Disease",
+        "Crystal Scale Disease",
+        "Seigyoku-rin",
+        "Sapphire Scales",
+        "Sapphire Skin Disease"
+      ],
+      "file": "lore/sapphire-scales.json"
+    },
+    {
+      "key": "scientist",
+      "aliases": [
+        "Lab Researcher",
+        "Technology Creator",
+        "Science Expert",
+        "Experiment Specialist",
+        "Experimenter",
+        "Engineer",
+        "Laboratory Scientist",
+        "Kagakusha",
+        "Inventor",
+        "Research Specialist",
+        "Weapon Developer",
+        "Scientist",
+        "Mad Scientist",
+        "Tool Creator",
+        "Researcher",
+        "Innovation Specialist",
+        "Scientific Mind",
+        "Creator",
+        "Scientists",
+        "Developer",
+        "Knowledge Specialist",
+        "Genius Scientist"
+      ],
+      "file": "lore/scientist.json"
+    },
+    {
+      "key": "sea-bear",
+      "aliases": [
+        "Sea-Bear",
+        "Sea Bears",
+        "Sea Bear",
+        "Umi Guma"
+      ],
+      "file": "lore/sea-bear.json"
+    },
+    {
+      "key": "sea-beast",
+      "aliases": [
+        "Marine Beast",
+        "Kaijū",
+        "Sea-Beast",
+        "Sea Beast",
+        "Ocean Beast",
+        "Sea Beasts"
+      ],
+      "file": "lore/sea-beast.json"
+    },
+    {
+      "key": "sea-boar",
+      "aliases": [
+        "Sea-Boar",
+        "Sea Boar",
+        "Ocean Boar",
+        "Sea Beast Boar",
+        "Boar Sea Beast"
+      ],
+      "file": "lore/sea-boar.json"
+    },
+    {
+      "key": "sea-cat",
+      "aliases": [
+        "Sea Cats",
+        "Cat Sharks",
+        "Cat Shark",
+        "Sea Cat",
+        "Umi Neko",
+        "Sea-Cat"
+      ],
+      "file": "lore/sea-cat.json"
+    },
+    {
+      "key": "sea-cow",
+      "aliases": [
+        "Sea Cows",
+        "Sea Cow",
+        "Sea Beast Cow",
+        "Sea-Cows",
+        "Cow Sea Beast",
+        "Sea-Cow"
+      ],
+      "file": "lore/sea-cow.json"
+    },
+    {
+      "key": "sea-dog",
+      "aliases": [
+        "Sea-Dog",
+        "Umi Inu",
+        "Sea Dog"
+      ],
+      "file": "lore/sea-dog.json"
+    },
+    {
+      "key": "sea-floor",
+      "aliases": [
+        "Underwater Civilization Area",
+        "Undersea World",
+        "Ocean Depths",
+        "Deep Ocean Floor",
+        "World Under the Ocean",
+        "Davy Jones' Locker",
+        "World Beneath the Sea",
+        "Bottom of the Ocean",
+        "Underworld of the Sea",
+        "Deep Sea Floor",
+        "High Pressure Depths",
+        "Low Oxygen Depths",
+        "Underwater Depths",
+        "Sea Floor World",
+        "Ocean Floor",
+        "Seafloor",
+        "Deep Ocean",
+        "Home of Fish-Man Island",
+        "Kaitei",
+        "Sea Floor Locations",
+        "Bottom of the Sea",
+        "Sea Floor",
+        "Deep Sea"
+      ],
+      "file": "lore/sea-floor.json"
+    },
+    {
+      "key": "sea-forest",
+      "aliases": [
+        "Forest of the Sea",
+        "Fune no Hakaba",
+        "Sea Forest",
+        "Umi no Mori"
+      ],
+      "file": "lore/sea-forest.json"
+    },
+    {
+      "key": "sea-king",
+      "aliases": [
+        "Poseidon-Link",
+        "Kaiō-rui",
+        "Poseidon Link",
+        "Colossal Sea Creature",
+        "Giant Ocean Monster",
+        "Poseidon’s Creatures",
+        "Sea Kings",
+        "Servants of Poseidon",
+        "Sea King",
+        "Creatures that Speak by Thought"
+      ],
+      "file": "lore/sea-king.json"
+    },
+    {
+      "key": "sea-lion",
+      "aliases": [
+        "Sea Lion",
+        "Umi Jishi",
+        "Sea-Lion",
+        "Sea Lions"
+      ],
+      "file": "lore/sea-lion.json"
+    },
+    {
+      "key": "sea-train",
+      "aliases": [
+        "Water Surface Train",
+        "Umi Ressha",
+        "Storm-Resistant Train",
+        "Train Over Water",
+        "Train on the Sea",
+        "Track-Based Sea Travel",
+        "Sea Track System",
+        "Underwater Rail Tracks",
+        "Sea Train",
+        "Water 7 Train",
+        "Train Between Islands",
+        "Maritime Train",
+        "Grand Line Transport Train",
+        "Train That Crosses Aqua Laguna",
+        "High-Speed Sea Train",
+        "Ocean Rail System",
+        "Paddle Steamer Train",
+        "Ocean Train",
+        "Island-to-Island Train",
+        "Train That Travels the Ocean",
+        "Ocean Transport Train",
+        "Train Across the Ocean",
+        "Sea Railway",
+        "Railway Across the Sea"
+      ],
+      "file": "lore/sea-train.json"
+    },
+    {
+      "key": "seastone",
+      "aliases": [
+        "Mineral of the Sea",
+        "Sea Watchtower Stone",
+        "Seastone",
+        "Ability-Sealing Stone",
+        "Power-Nullifying Stone",
+        "Weakens Devil Fruit Users",
+        "Ocean in Solid Form",
+        "Sea Prism Stone",
+        "Seastone Cage",
+        "Seastone Restraints",
+        "Sea in Solid Form",
+        "Capture Tool for Devil Fruit Users",
+        "Seastone Cuffs",
+        "Prison Stone",
+        "Devil Fruit Negation",
+        "Seastone Chains",
+        "Kairōseki",
+        "Devil Fruit Weakening Stone",
+        "Solid Sea",
+        "Sea Stone"
+      ],
+      "file": "lore/seastone.json"
+    },
+    {
+      "key": "seraphim",
+      "aliases": [
+        "Seraphim",
+        "Seraphim Units",
+        "Serafimu",
+        "Seraphim Weapons"
+      ],
+      "file": "lore/seraphim.json"
+    },
+    {
+      "key": "seven-warlords-of-the-sea",
+      "aliases": [
+        "Ōka Shichibukai",
+        "Seven Warlords of the Sea",
+        "Seven Warlords",
+        "Shichibukai",
+        "Warlord",
+        "Legalized Pirates",
+        "Government Approved Pirates",
+        "Controlled Pirate Force",
+        "Allied Pirates of the Government",
+        "Government-Sanctioned Pirates",
+        "World Government Pirates"
+      ],
+      "file": "lore/seven-warlords-of-the-sea.json"
+    },
+    {
+      "key": "shandia",
+      "aliases": [
+        "People of Jaya",
+        "Shandia",
+        "Ancient Tribe of Jaya",
+        "Sky Island Tribe",
+        "Jaya Natives",
+        "People of Shandia",
+        "Shandians",
+        "Tribe of Shandia"
+      ],
+      "file": "lore/shandia.json"
+    },
+    {
+      "key": "shells-town",
+      "aliases": [
+        "Shells Town",
+        "Shell Town",
+        "Sheruzu Taun"
+      ],
+      "file": "lore/shells-town.json"
+    },
+    {
+      "key": "ship",
+      "aliases": [
+        "Evacuation Ship",
+        "Sea Vessel",
+        "Marine Ship",
+        "Sea Transport",
+        "Maritime Vessel",
+        "Tanker",
+        "Merchant Ship",
+        "Prison Ship",
+        "Submarine",
+        "Galleon",
+        "Large Ship",
+        "Ark",
+        "Watercraft",
+        "Boats",
+        "Ocean Transport",
+        "Battleship",
+        "Cruise Ship",
+        "Fune",
+        "Ship",
+        "Caravel",
+        "Warship",
+        "Icebreaker",
+        "Cargo Ship",
+        "Raft",
+        "Small Ship",
+        "Ghost Ship",
+        "Sail Ship",
+        "Ships",
+        "Seafaring Vessel",
+        "Vessel",
+        "Sailing Ship",
+        "Pirate Ship",
+        "Travel Ship",
+        "Transport Ship",
+        "Passenger Ship",
+        "Government Ship",
+        "Boat"
+      ],
+      "file": "lore/ship.json"
+    },
+    {
+      "key": "shipwright",
+      "aliases": [
+        "Ship Design",
+        "Pirate Shipwright",
+        "Ship Carpenter",
+        "Ship Upkeep",
+        "Boat Builder",
+        "Shipwright",
+        "Ship Builder",
+        "Funadaiku",
+        "Shipbuilder",
+        "Ship Maintenance",
+        "Ship Construction",
+        "Ship Repair",
+        "Ship Mechanic",
+        "Ship Maintenance Crew",
+        "Vessel Repair",
+        "Vessel Builder",
+        "Crew Shipwright",
+        "Ship Repairer",
+        "Boat Repairer",
+        "Marine Shipwright",
+        "Water 7 Shipwright"
+      ],
+      "file": "lore/shipwright.json"
+    },
+    {
+      "key": "six-powers",
+      "aliases": [
+        "Six-Powers",
+        "Rokushiki Fighting Style",
+        "World Government Fighting Style",
+        "CP9 Fighting Style",
+        "Rokushiki",
+        "Six Powers",
+        "CP0 Fighting Style",
+        "Six Styles",
+        "Six Techniques",
+        "Cipher Pol Fighting Style"
+      ],
+      "file": "lore/six-powers.json"
+    },
+    {
+      "key": "sky-island-residents",
+      "aliases": [
+        "Sora no Mono",
+        "People from the Moon",
+        "Winged Humans",
+        "Lunar Descendants",
+        "Humans with Wings",
+        "Descendants of the Moon People",
+        "Sky Island People",
+        "Shandia",
+        "Sky-Dwelling Humans",
+        "Sky-Dwelling Race",
+        "Three Sky Tribes",
+        "Sky Island Residents",
+        "Moon Descendants",
+        "Birkans",
+        "Skypieans",
+        "Cloud Island Residents",
+        "Birkan",
+        "People of the Sky",
+        "Sorajima no Jūnin",
+        "Sky People",
+        "Winged Tribes",
+        "Skypiean",
+        "Sky Island Tribes",
+        "Sky Civilization",
+        "Shandians",
+        "Winged People"
+      ],
+      "file": "lore/sky-island-residents.json"
+    },
+    {
+      "key": "skypiea",
+      "aliases": [
+        "Sukaipia",
+        "Nation in the Sky",
+        "Sky Island Nation",
+        "Skypiea",
+        "Isla del Cielo"
+      ],
+      "file": "lore/skypiea.json"
+    },
+    {
+      "key": "skypiean",
+      "aliases": [
+        "People of the Sky",
+        "Skypieans",
+        "Sukaipia-jin",
+        "Sky People",
+        "Sora no Mono",
+        "Skypiean"
+      ],
+      "file": "lore/skypiean.json"
+    },
+    {
+      "key": "slavery",
+      "aliases": [
+        "Owning People",
+        "Slave Capture",
+        "Hoof of the Soaring Dragon",
+        "Buying and Selling People",
+        "Slave Market",
+        "Slave Trade",
+        "Enslavement",
+        "Slave Collar",
+        "Underground Slave Trade",
+        "Escaped Slave",
+        "Slave Branding",
+        "Forced Servitude",
+        "Illegal Slave Trade",
+        "Human Trafficking",
+        "Celestial Dragon Slaves",
+        "Explosive Collar",
+        "Forced Labor",
+        "Slave Hunting",
+        "Slave System",
+        "Slave Brand",
+        "Human Auctioning House",
+        "Human Ownership",
+        "Slavery",
+        "Slave Torture",
+        "Slave Auction",
+        "Slave",
+        "Slave Punishment",
+        "Mark of Slavery",
+        "Returning Slaves",
+        "Bomb Collar",
+        "Slave Trade Market",
+        "Nobles Owning Slaves",
+        "Dorei-sei",
+        "Slave Abuse",
+        "Slave Ownership",
+        "People as Property",
+        "World Government Slavery"
+      ],
+      "file": "lore/slavery.json"
+    },
+    {
+      "key": "slingshot",
+      "aliases": [
+        "Slingshot",
+        "Slingshots",
+        "Handheld Slingshot",
+        "Hand Slingshot",
+        "Sling Launcher",
+        "Sling Weapon"
+      ],
+      "file": "lore/slingshot.json"
+    },
+    {
+      "key": "snakeneck-tribe",
+      "aliases": [
+        "Snakeneck",
+        "Snakeneck Tribe",
+        "SnakeNeck",
+        "Snake-Neck Tribe",
+        "Jakubi-zoku",
+        "Snake Neck Tribe"
+      ],
+      "file": "lore/snakeneck-tribe.json"
+    },
+    {
+      "key": "sniper",
+      "aliases": [
+        "Precision Marksman",
+        "Sogekishu",
+        "Ranged Weapon User",
+        "Expert Marksman",
+        "Sharpshooting Specialist",
+        "Projectile Weapon User",
+        "Snipers",
+        "Ranged Specialist",
+        "Long-Distance Shooter",
+        "Sniper",
+        "Sharpshooter",
+        "Precision Shooter",
+        "Long Range Combatant",
+        "Marksman",
+        "Long-Range Fighter"
+      ],
+      "file": "lore/sniper.json"
+    },
+    {
+      "key": "soul",
+      "aliases": [
+        "Souls",
+        "Human Soul",
+        "Soul",
+        "Tamashii",
+        "Life Essence"
+      ],
+      "file": "lore/soul.json"
+    },
+    {
+      "key": "south-blue",
+      "aliases": [
+        "South-Blue",
+        "Southern Region of the Blue Sea",
+        "South Side of the Blue Sea",
+        "Ocean of the South",
+        "Sea of the South",
+        "Southern Ocean",
+        "Ocean South of the Grand Line",
+        "South Blue",
+        "Sausu Burū",
+        "Southern Sea"
+      ],
+      "file": "lore/south-blue.json"
+    },
+    {
+      "key": "stomach-baron",
+      "aliases": [
+        "Stomach Barons",
+        "Boin Island Plant",
+        "Boin Archipelago Plant",
+        "Sutomakku Baron",
+        "Stomach Baron"
+      ],
+      "file": "lore/stomach-baron.json"
+    },
+    {
+      "key": "substance",
+      "aliases": [
+        "Material",
+        "Reactive Substance",
+        "Explosive Substance",
+        "Substance",
+        "Weaponized Substance",
+        "Chemical",
+        "Dangerous Substance",
+        "Poison",
+        "Gas",
+        "Chemical Agent",
+        "Hazardous Material",
+        "Substances",
+        "Liquid Weapon",
+        "Harmful Substance",
+        "Corrosive Substance",
+        "Poisonous Substance",
+        "Dangerous Material",
+        "Toxin",
+        "Venom",
+        "Chemicals",
+        "Compound Substance",
+        "Materials",
+        "Harmful Material",
+        "Toxic Agent",
+        "Toxic Substance",
+        "Powder Substance"
+      ],
+      "file": "lore/substance.json"
+    },
+    {
+      "key": "sulong",
+      "aliases": [
+        "Sulong",
+        "Mink Awakening Form",
+        "Full Moon Transformation",
+        "Mink True Form",
+        "Transformation Under the Full Moon",
+        "Moon Form",
+        "Sūron",
+        "Moonlight Transformation",
+        "Mink Transformation",
+        "Full Moon Form",
+        "Lunar Transformation",
+        "Moon Lion"
+      ],
+      "file": "lore/sulong.json"
+    },
+    {
+      "key": "sunacchi",
+      "aliases": [
+        "Throw Away Your Name",
+        "Sunatchi",
+        "Throw Away Your Name and Wits",
+        "Sunacchi"
+      ],
+      "file": "lore/sunacchi.json"
+    },
+    {
+      "key": "super-rookie",
+      "aliases": [
+        "Rookie with Massive Bounty",
+        "Over 100 Million Rookie",
+        "Powerful Rookie Pirate",
+        "Rookie with 100 Million Bounty",
+        "Sūpā Rūkī",
+        "Notorious Rookie",
+        "Rising Pirate Star",
+        "Infamous Rookie",
+        "Super Rookie",
+        "Elite Rookie",
+        "New Pirate with High Bounty",
+        "High Bounty Rookie",
+        "Chōshinsei",
+        "100 Million Rookie",
+        "Famous Rookie Pirate",
+        "Supernova",
+        "Top Rookie Pirate"
+      ],
+      "file": "lore/super-rookie.json"
+    },
+    {
+      "key": "supreme-king-haki",
+      "aliases": [
+        "Haki Clash that Splits the Sky",
+        "Aura of Domination",
+        "Aura Pressure",
+        "Born with Conqueror’s Haki",
+        "Overpowering Presence",
+        "Rare Haki",
+        "Intimidating Presence",
+        "Conqueror’s Haki",
+        "Haki of Kings",
+        "Willpower Pressure",
+        "Supreme King Haki",
+        "Presence of a King",
+        "Color of the Supreme King",
+        "Suppressive Aura",
+        "Conquerors Haki",
+        "Clash of Conquerors",
+        "Knockout Aura",
+        "Kingly Aura",
+        "Overwhelming Willpower",
+        "Sky Splitting Clash",
+        "Natural King’s Disposition",
+        "Presence Pressure",
+        "Chosen by the King’s Will",
+        "Heavens Splitting Haki",
+        "Conqueror’s Spirit",
+        "Instant Knockout Haki",
+        "Crushing Will",
+        "One in a Million Haki",
+        "King’s Haki",
+        "Domineering Will",
+        "Haōshoku no Haki",
+        "Haoshoku Haki"
+      ],
+      "file": "lore/supreme-king-haki.json"
+    },
+    {
+      "key": "sword",
+      "aliases": [
+        "Battle Weapon",
+        "Bladed Weapon",
+        "Steel Weapon",
+        "Weapon of Swordsmanship",
+        "Handheld Weapon",
+        "Curved Blade",
+        "Metal Blade",
+        "Straight Blade",
+        "Slashing Weapon",
+        "Combat Blade",
+        "Swords",
+        "Sword",
+        "Katana",
+        "Single-Bladed Weapon",
+        "Sword with Hilt",
+        "Sabre",
+        "Sharp Blade",
+        "Melee Weapon",
+        "Tōken",
+        "Weapon for Cutting",
+        "Weapon for Slashing",
+        "Cutting Weapon",
+        "Sword with Guard",
+        "Close Combat Weapon",
+        "Weapon for Thrusting",
+        "Thrusting Weapon",
+        "Blade Weapon"
+      ],
+      "file": "lore/sword.json"
+    },
+    {
+      "key": "swordsman",
+      "aliases": [
+        "Blade Master",
+        "Practitioner of Swordsmanship",
+        "Kenshi",
+        "Sword Combatant",
+        "Blade Fighter",
+        "Swordsmanship User",
+        "Sword User",
+        "Swordsmanship Fighter",
+        "Kentōshi",
+        "Swordsman",
+        "Blade Warrior",
+        "Sword Duelist",
+        "Swordmaster",
+        "Master Swordsman",
+        "Blade User",
+        "Samurai",
+        "Sword Fighter",
+        "Trained in Swordsmanship",
+        "Duelist",
+        "Swordsmen",
+        "Skilled Swordsman",
+        "Sword Warrior",
+        "Elite Swordsman",
+        "Sword Specialist"
+      ],
+      "file": "lore/swordsman.json"
+    },
+    {
+      "key": "technology",
+      "aliases": [
+        "Mechanical Devices",
+        "Scientific Tools",
+        "Modern Technology",
+        "Engineered Systems",
+        "Engineering",
+        "Lost Technology",
+        "Innovations",
+        "Technological",
+        "Systems",
+        "Ancient Technology",
+        "Scientific Creation",
+        "Devices",
+        "Technology",
+        "Tools",
+        "Advanced Ancient Tech",
+        "High Technology",
+        "Superior Past Technology",
+        "Tech",
+        "Machinery",
+        "Great Kingdom Technology",
+        "Scientific Advancement",
+        "Technological Development",
+        "Science-Based Tools",
+        "Inventions",
+        "Advanced Technology",
+        "Equipment",
+        "Applied Science"
+      ],
+      "file": "lore/technology.json"
+    },
+    {
+      "key": "three-eye-tribe",
+      "aliases": [
+        "Three-Eyed Race",
+        "Mitsume-zoku",
+        "Three Eyed Person",
+        "Three-Eyed Tribe",
+        "Three-Eye Tribe",
+        "Three Eyed Race",
+        "Three-Eyed Person",
+        "Three-Eyed People",
+        "Three Eye Tribe"
+      ],
+      "file": "lore/three-eye-tribe.json"
+    },
+    {
+      "key": "three-great-powers",
+      "aliases": [
+        "Global Power Balance",
+        "3 Powers of the Sea",
+        "3 Great Powers",
+        "3 Powers",
+        "Three Powers of the Sea",
+        "Three Powers",
+        "Balance of the World",
+        "Balance of the Seas",
+        "Three Great Powers"
+      ],
+      "file": "lore/three-great-powers.json"
+    },
+    {
+      "key": "three-sword-style",
+      "aliases": [
+        "Three Blade Style",
+        "Three-Sword Style",
+        "Santōryū",
+        "Three Sword Style",
+        "Three Swords Style",
+        "Santoryu",
+        "Three Blade Technique"
+      ],
+      "file": "lore/three-sword-style.json"
+    },
+    {
+      "key": "thriller-bark",
+      "aliases": [
+        "Zombie-Filled Island",
+        "Shadow-Stealing Island",
+        "Island of the Dead",
+        "Home of Zombies",
+        "Surirā Bāku",
+        "Undead Ship",
+        "Thriller-Bark",
+        "Gothic Island",
+        "Nightmare Island",
+        "Horror-Themed Island",
+        "Zombie Ship",
+        "Thriller Bark"
+      ],
+      "file": "lore/thriller-bark.json"
+    },
+    {
+      "key": "thriller-bark-pirates",
+      "aliases": [
+        "Thriller Bark Crew",
+        "Thriller Bark Pirate Crew",
+        "Surirā Bāku Kaizokudan",
+        "Thriller Bark Pirates"
+      ],
+      "file": "lore/thriller-bark-pirates.json"
+    },
+    {
+      "key": "tontatta-kingdom",
+      "aliases": [
+        "Dwarf Kingdom",
+        "Tontatta Ōkoku",
+        "Kingdom Under Green Bit",
+        "Tontatta Kingdom",
+        "Dwarf Homeland",
+        "Tontatta Tribe Homeland",
+        "Kingdom of Tontatta",
+        "Home of the Tontatta",
+        "Kingdom of Dwarves"
+      ],
+      "file": "lore/tontatta-kingdom.json"
+    },
+    {
+      "key": "tontatta-tribe",
+      "aliases": [
+        "Fairy Tribe",
+        "Tontatta",
+        "Tontattas",
+        "Little People",
+        "Tontatta Tribe",
+        "Tontatta-zoku",
+        "Dwarves",
+        "Dwarf"
+      ],
+      "file": "lore/tontatta-tribe.json"
+    },
+    {
+      "key": "torino-kingdom",
+      "aliases": [
+        "Island of Giant Tree",
+        "Bird Kingdom",
+        "Birdie Kingdom",
+        "Tree-Centered Island",
+        "Kingdom with Giant Tree",
+        "Treasure Island",
+        "Torino Ōkoku",
+        "Torino Kingdom",
+        "Island of Giant Birds",
+        "South Blue Island",
+        "Bird-Inhabited Island",
+        "Island in the South Blue",
+        "Isla Torino",
+        "Reino Torino"
+      ],
+      "file": "lore/torino-kingdom.json"
+    },
+    {
+      "key": "torino-tribe",
+      "aliases": [
+        "People of Torino",
+        "Torino People",
+        "Torino Tribe",
+        "Torino Kingdom People"
+      ],
+      "file": "lore/torino-tribe.json"
+    },
+    {
+      "key": "totto-land",
+      "aliases": [
+        "Chips Town",
+        "Nuuru Town",
+        "Love Town",
+        "Peanuts Town",
+        "100% Island",
+        "Biscuit Island",
+        "Cacao Island",
+        "Margarine Island",
+        "Fruits Island",
+        "Chocolat Town",
+        "Sweet Nation",
+        "Komugi Island",
+        "Noko Island",
+        "Kimi Island",
+        "Flavor Island",
+        "Piepie Island",
+        "Land of Sweets",
+        "Big Mom Territory",
+        "Sweet City",
+        "Jelly Island",
+        "Rokumitsu Island",
+        "Mirro-World",
+        "Milenge Island",
+        "Punch Town",
+        "Futoru Island",
+        "Oshimuna Town",
+        "Candy Kingdom",
+        "Totto Land",
+        "Tanega Island",
+        "Funwari Island",
+        "Sakkuri Town",
+        "Muringe Town",
+        "Kibo Island",
+        "Jam Island",
+        "Fancy Town",
+        "Deco Town",
+        "Shiromi Town",
+        "Yakigashi Island",
+        "Ice Island",
+        "Kinko Island",
+        "Whole Cake Island",
+        "Mix Town",
+        "Essence Town",
+        "Topping Island",
+        "Candy Island",
+        "Package Island",
+        "Kaju Town",
+        "Totto Rando",
+        "Poripori Island",
+        "Seed Town",
+        "Cheese Town",
+        "White Town",
+        "Cutlery Island",
+        "Sanshoku Island",
+        "Table Town",
+        "Butter Town",
+        "Cheese Island",
+        "Fuwarin Town",
+        "Sherbet Town",
+        "Green Town",
+        "Whole Cake Archipelago",
+        "Kubo Town",
+        "Gin Town",
+        "Liqueur Island",
+        "Fukkura Town",
+        "Loving Island",
+        "Mame Mame Town",
+        "Hakuriki Town",
+        "Cookie Town",
+        "Perori Town",
+        "Shiwake Town",
+        "Unique Island",
+        "Pururun Town",
+        "New World Archipelago",
+        "Kossori Town",
+        "Territory of the Big Mom Pirates",
+        "Nuts Island",
+        "Potato Island",
+        "Nanamitsu Town",
+        "Black Island"
+      ],
+      "file": "lore/totto-land.json"
+    },
+    {
+      "key": "toy",
+      "aliases": [
+        "Toy",
+        "Living Toys",
+        "Omocha"
+      ],
+      "file": "lore/toy.json"
+    },
+    {
+      "key": "treasure",
+      "aliases": [
+        "Ancient Treasure",
+        "Riches",
+        "Precious Items",
+        "Treasures",
+        "Legendary Treasure",
+        "Treasure of Pirates",
+        "Something You Would Risk Your Life For",
+        "Treasure Worth Fighting For",
+        "Thing of Great Value",
+        "Sacred Treasure",
+        "Pirate Treasure",
+        "Priceless Items",
+        "Treasure Find",
+        "Thing Worth Protecting",
+        "Something Valuable",
+        "Treasure Storage",
+        "Irreplaceable Item",
+        "Priceless Item",
+        "Most Valuable Possession",
+        "Valuables",
+        "Treasure Vault",
+        "Wealth Items",
+        "Item of Value",
+        "Valuable Items",
+        "Personal Treasure",
+        "Object of Desire",
+        "Hidden Treasure",
+        "Treasure Collection",
+        "Precious Item",
+        "Sentimental Treasure",
+        "Treasure Reward",
+        "Valuable Item",
+        "Takara",
+        "Valuable Goods",
+        "Meaningful Item",
+        "Treasure Hoard",
+        "Treasure Cache",
+        "Takaramono",
+        "Treasure Stash",
+        "Treasure of the Sea",
+        "Rare Goods",
+        "Object of Worth",
+        "Rare Item",
+        "Something Precious",
+        "Forbidden Treasure",
+        "Valued Possession",
+        "Treasure Discovery",
+        "Object of Pursuit",
+        "Treasure",
+        "Something Worth Protecting",
+        "Treasure Object",
+        "Precious Object",
+        "Treasure Goods",
+        "Lost Treasure",
+        "Rare Items",
+        "Buried Treasure"
+      ],
+      "file": "lore/treasure.json"
+    },
+    {
+      "key": "treasure-tree-adam",
+      "aliases": [
+        "Treasure Tree Adam",
+        "Jewel Tree Adam",
+        "Tree Adam",
+        "Adam Tree",
+        "Hōju Adamu"
+      ],
+      "file": "lore/treasure-tree-adam.json"
+    },
+    {
+      "key": "tree-of-knowledge",
+      "aliases": [
+        "Tree of Knowledge",
+        "Tree of Omniscience",
+        "Zenchi no Ki"
+      ],
+      "file": "lore/tree-of-knowledge.json"
+    },
+    {
+      "key": "type-of-devil-fruits",
+      "aliases": [
+        "Fruit Type",
+        "Devil Fruit Typing",
+        "Kind of Devil Fruit",
+        "Devil Fruit Types",
+        "Devil Fruit Classification",
+        "Devil Fruit Class System",
+        "Devil Fruit Classes",
+        "Type of Devil Fruit",
+        "Devil Fruit Type",
+        "Devil Fruit Categories",
+        "Devil Fruit Type System",
+        "Type of Devil Fruits"
+      ],
+      "file": "lore/type-of-devil-fruits.json"
+    },
+    {
+      "key": "underbite",
+      "aliases": [
+        "Shakure",
+        "Long Jaw Neptunian",
+        "Underbite",
+        "Chin"
+      ],
+      "file": "lore/underbite.json"
+    },
+    {
+      "key": "underworld",
+      "aliases": [
+        "Hitman Network",
+        "Illegal Operations",
+        "Mercenary Network",
+        "Broker Network",
+        "World of Crime Syndicates",
+        "World of Illegal Deals",
+        "Slave Trade Network",
+        "Underworld",
+        "Black Market Deals",
+        "Hidden Alliances",
+        "Underground Network",
+        "Underground Economy",
+        "Weapons Smuggling Network",
+        "Criminal Connections",
+        "Secret Criminal Network",
+        "Hidden World of Crime",
+        "Shadow World",
+        "Network Outside the Law",
+        "World of Trafficking",
+        "Illegal World",
+        "Black Market World",
+        "Anonymous Network",
+        "Secret Identities",
+        "Secret Dealings",
+        "Alias-Based Network",
+        "Illegal Trade Network",
+        "World Beyond Government Control",
+        "Criminal Underworld",
+        "World of Smuggling",
+        "Hidden Criminal Society",
+        "Urashakai"
+      ],
+      "file": "lore/underworld.json"
+    },
+    {
+      "key": "usopp-tactics",
+      "aliases": [
+        "Usopp Tactics",
+        "Usoppu Senpō",
+        "Sogekingu Takutikusu",
+        "Sogeking Tactics"
+      ],
+      "file": "lore/usopp-tactics.json"
+    },
+    {
+      "key": "vice-admiral",
+      "aliases": [
+        "Vice Admiral",
+        "Marine Vice Admiral",
+        "Chūjō",
+        "Vice-Admiral",
+        "Navy Vice Admiral"
+      ],
+      "file": "lore/vice-admiral.json"
+    },
+    {
+      "key": "vinsmoke-family",
+      "aliases": [
+        "Germa Royal Family",
+        "Germa Kingdom Rulers",
+        "Vinsmoke Family",
+        "Vinsumōku-ke",
+        "Rulers of Germa Kingdom",
+        "Vinsmoke Royal Family",
+        "Vinsmoke",
+        "Royal Family of Germa"
+      ],
+      "file": "lore/vinsmoke-family.json"
+    },
+    {
+      "key": "virus",
+      "aliases": [
+        "Disease Agent",
+        "Virus",
+        "Viral Infection",
+        "Viruses",
+        "Pathogen",
+        "Viral Agent"
+      ],
+      "file": "lore/virus.json"
+    },
+    {
+      "key": "vivre-card",
+      "aliases": [
+        "Life Force Indicator",
+        "Burning Life Paper",
+        "Person Tracking Card",
+        "Biburu Kādo",
+        "Navigation to a Person",
+        "Vivre Card",
+        "Life Paper",
+        "Card That Leads to Someone",
+        "Bond Paper",
+        "Life Indicator Paper",
+        "Tracking Paper",
+        "Connection Between People",
+        "Paper That Leads to Someone",
+        "Life-Linked Paper",
+        "Paper That Burns with Life",
+        "Paper That Tracks a Person",
+        "Inochi no Kami",
+        "Card That Points to a Person",
+        "Life Connection Paper",
+        "Paper of Life",
+        "Direction to a Person",
+        "Soul-Linked Paper",
+        "Shared Life Paper"
+      ],
+      "file": "lore/vivre-card.json"
+    },
+    {
+      "key": "voice-of-all-things",
+      "aliases": [
+        "Voice of the Sea",
+        "Hearing the Voices of the World",
+        "Banbutsu no Koe",
+        "Voice of the Universe",
+        "Voice of Living Things",
+        "Voice of Animals",
+        "Voice of the Poneglyphs",
+        "Voice of Objects",
+        "Voice of All Things",
+        "Hearing All Things",
+        "Voice of Creatures",
+        "Voice of the World"
+      ],
+      "file": "lore/voice-of-all-things.json"
+    },
+    {
+      "key": "void-century",
+      "aliases": [
+        "Government Erased History",
+        "World Government Cover-Up",
+        "Lost History of the World",
+        "Kūhaku no Rekishi",
+        "Forbidden History",
+        "Unknown Century",
+        "Erased History",
+        "Hidden Century",
+        "Banned History",
+        "Hidden Past",
+        "Hidden Truth of the World",
+        "Crime to Research",
+        "Century of Secrets",
+        "Void Century",
+        "100-Year Void",
+        "Blank Century",
+        "Lost Century",
+        "Secret History of the World",
+        "Void in History",
+        "Century Removed from History",
+        "Forbidden Century",
+        "Illegal History",
+        "Kūhaku no Hyaku-nen",
+        "Century with No Records",
+        "Forbidden Knowledge",
+        "Century of Lost History",
+        "Century of Mystery",
+        "Missing Century",
+        "True History",
+        "Forgotten Century",
+        "Erased Past"
+      ],
+      "file": "lore/void-century.json"
+    },
+    {
+      "key": "wano-country",
+      "aliases": [
+        "Land of Samurai",
+        "Wano Kingdom",
+        "Wano Country",
+        "Flower Capital",
+        "Wano",
+        "Onigashima",
+        "Hakumai",
+        "Samurai Nation",
+        "Land of Wano",
+        "Samurai Country",
+        "Kibi",
+        "Ōgon no Kuni",
+        "Country of Gold",
+        "Ringo",
+        "Kuri",
+        "Nation of Samurai",
+        "Wano Kuni",
+        "País de Wano"
+      ],
+      "file": "lore/wano-country.json"
+    },
+    {
+      "key": "water-7",
+      "aliases": [
+        "Dock 1",
+        "City of Shipwrights",
+        "City with Water Streets",
+        "Rocky Cape",
+        "Galley-La Company",
+        "City of Boats",
+        "Canal City",
+        "Water Seven",
+        "City Like a Fountain",
+        "Wōtā Sebun",
+        "City of Water",
+        "Aqua Laguna City",
+        "Franky House",
+        "Capital of Water",
+        "Shipbuilding City",
+        "Island of Shipbuilders",
+        "Rental Bull Shop",
+        "Water 7",
+        "Water City",
+        "Storm-Flooded City",
+        "Sea Train Station",
+        "Main Street",
+        "Mizu no Miyako",
+        "Galley-La Headquarters",
+        "Blueno’s Bar",
+        "Sea Train City",
+        "Blue Station",
+        "Sinking City",
+        "Tsui Village",
+        "Shipwright City",
+        "Shipbuilding Island",
+        "Yagara Bull City",
+        "Scrap Island",
+        "City of Canals",
+        "Bull Ride City"
+      ],
+      "file": "lore/water-7.json"
+    },
+    {
+      "key": "weapon",
+      "aliases": [
+        "Chain Weapon",
+        "Trap Weapon",
+        "Spears",
+        "Weapon Set",
+        "Arrows",
+        "Weaponized Tool",
+        "Hatchet",
+        "Halberd",
+        "Hook",
+        "Grenades",
+        "Guns",
+        "Throwing Weapon",
+        "Pike",
+        "Polearm",
+        "Bow",
+        "Blades",
+        "Crossbow",
+        "Firearms",
+        "Blade",
+        "Clubs",
+        "Arsenal",
+        "Multi-Weapon",
+        "Bat",
+        "Dual Blades",
+        "Launcher",
+        "Throwing Knife",
+        "Arrow",
+        "Knife",
+        "Longbow",
+        "Long Range Weapon",
+        "Pistols",
+        "Saber",
+        "Club",
+        "Cannon",
+        "Polearms",
+        "Bombs",
+        "Artillery",
+        "Sword",
+        "Mechanical Weapon",
+        "Lance",
+        "Dagger",
+        "Rocket Launcher",
+        "Dual Weapons",
+        "Shuriken",
+        "Bazooka",
+        "Shotgun",
+        "Fighting Tool",
+        "Warhammer",
+        "Explosive Weapon",
+        "Cannonball",
+        "Close Combat Weapon",
+        "Greatsword",
+        "Projectile",
+        "Rifle",
+        "Staff",
+        "Armament",
+        "Slingshot",
+        "Net Weapon",
+        "Spear",
+        "Hook Blade",
+        "Hidden Blade",
+        "Battle Axe",
+        "Weapon",
+        "Katana",
+        "Axe",
+        "Projectile Weapon",
+        "Twin Weapons",
+        "Throwing Star",
+        "Revolver",
+        "Sabre",
+        "Bomb",
+        "Sniping Weapon",
+        "Lances",
+        "Cutlass",
+        "Daggers",
+        "Quarterstaff",
+        "Grenade",
+        "Melee Weapon",
+        "Flail",
+        "Capture Weapon",
+        "Mace",
+        "Firearm",
+        "Ranged Weapon",
+        "Boomerang",
+        "Rifles",
+        "Bows",
+        "Hammer",
+        "Weapons",
+        "Battle Weapon",
+        "Arm",
+        "Sniper Rifle",
+        "Shortsword",
+        "Combat Tool",
+        "Chakram",
+        "Longsword",
+        "Gunpowder Weapon",
+        "Swords",
+        "Chain",
+        "Whip",
+        "Trident",
+        "Pistol",
+        "Cannons",
+        "Bo Staff",
+        "Scythe",
+        "Arms",
+        "Machine Weapon",
+        "Improvised Weapon",
+        "Concealed Weapon",
+        "Hidden Weapon",
+        "Gun",
+        "Knives",
+        "Rapier",
+        "Axes"
+      ],
+      "file": "lore/weapon.json"
+    },
+    {
+      "key": "weather-ball",
+      "aliases": [
+        "Climate Orb",
+        "Wezā Bōru",
+        "Climate Sphere",
+        "Weather Ball",
+        "Weather Sphere",
+        "Weather Globe",
+        "Weather Orb",
+        "Weather Balls"
+      ],
+      "file": "lore/weather-ball.json"
+    },
+    {
+      "key": "west-blue",
+      "aliases": [
+        "Uesuto Burū",
+        "West Blue",
+        "Western Ocean",
+        "Ocean of the West",
+        "West-Blue",
+        "Western Sea",
+        "Sea of the West",
+        "Ocean West of the Grand Line",
+        "West Side of the Blue Sea",
+        "Western Region of the Blue Sea"
+      ],
+      "file": "lore/west-blue.json"
+    },
+    {
+      "key": "whisky-peak",
+      "aliases": [
+        "Uisukī Pīku",
+        "City of Bounty Hunters",
+        "City on Cactus Island",
+        "Pirate Trap City",
+        "Pirate Trap Town",
+        "Town of Bounty Hunters",
+        "Town that Tricks Pirates",
+        "Bounty Hunter City",
+        "Whisky Peak",
+        "Bounty Hunter Town",
+        "Island that Tricks Pirates",
+        "Town on Cactus Island",
+        "Baroque Works City",
+        "Baroque Works Town",
+        "Misty Peak"
+      ],
+      "file": "lore/whisky-peak.json"
+    },
+    {
+      "key": "whole-cake-island",
+      "aliases": [
+        "Seducing Woods",
+        "Hōru Kēki Airando",
+        "Lake Aprico",
+        "Whole Cake Island",
+        "Whole Cake Chateau"
+      ],
+      "file": "lore/whole-cake-island.json"
+    },
+    {
+      "key": "will-of-d",
+      "aliases": [
+        "D Bearers",
+        "Carriers of the Ancient Will",
+        "Fate of the D",
+        "Will of D.",
+        "Will of D",
+        "Unextinguished Will",
+        "Legacy of D",
+        "Will That Never Dies",
+        "Clan of D",
+        "The Will of D",
+        "Storm-Bringers",
+        "D Clan",
+        "Mystery of D",
+        "D Initial",
+        "Secret of D",
+        "Destiny of the D",
+        "Bloodline of D",
+        "Those with D",
+        "Meaning of D",
+        "Those Who Bring the Storm",
+        "D.",
+        "Lineage of D",
+        "Flame of D",
+        "Carriers of D",
+        "Bearers of D"
+      ],
+      "file": "lore/will-of-d.json"
+    },
+    {
+      "key": "world-government-organizations",
+      "aliases": [
+        "World Ruling Power",
+        "Government Rule",
+        "World Government",
+        "World Control",
+        "Founding Kingdoms",
+        "Justice of the World",
+        "Global Authority",
+        "Organization that Rules the World",
+        "Celestial Dragon Authority",
+        "World-Government",
+        "20 Kingdom Alliance",
+        "Authority Over Nations",
+        "Global Government",
+        "Control of the Seas",
+        "Sekai Seifu",
+        "Seat of World Power",
+        "Rulers of the World",
+        "Government of the World",
+        "World Power",
+        "Allied Nations Government",
+        "Supreme Authority",
+        "United World Nations",
+        "World Authority",
+        "Coalition of Kingdoms",
+        "Law of the World",
+        "Global Order",
+        "Political Power of the World",
+        "World Leadership",
+        "Governing Body of the World",
+        "World Government Organizations"
+      ],
+      "file": "lore/world-government-organizations.json"
+    },
+    {
+      "key": "world-military-draft",
+      "aliases": [
+        "World Government Recruitment",
+        "Global Military Draft",
+        "Marine Draft",
+        "World Government Draft",
+        "Government Military Recruitment",
+        "Military Draft",
+        "World Military Draft",
+        "Marine Recruitment",
+        "Marine"
+      ],
+      "file": "lore/world-military-draft.json"
+    },
+    {
+      "key": "world-noble",
+      "aliases": [
+        "Hoof of the Soaring Dragon",
+        "Descendants of the First Twenty",
+        "Dragon Hoof Mark",
+        "Heavenly Tribute",
+        "World Nobles",
+        "Tenryūbito",
+        "Celestial Dragon Mark",
+        "Celestial Dragon",
+        "Sekai Kizoku",
+        "Celestial Dragons",
+        "Heavenly Dragon Folk",
+        "World Rulers",
+        "Absolute Authority Nobles",
+        "Royal Bloodline Nobles",
+        "World Noble",
+        "elf-Proclaimed Gods",
+        "Descendants of the Founders"
+      ],
+      "file": "lore/world-noble.json"
+    },
+    {
+      "key": "world-noble-2",
+      "aliases": [
+        "World Nobles",
+        "Tenryūbito",
+        "World Noble",
+        "Celestial Dragon",
+        "Celestial Dragons"
+      ],
+      "file": "lore/world-noble-2.json"
+    },
+    {
+      "key": "worst-generation",
+      "aliases": [
+        "Saiaku no Sedai",
+        "Worst Generation",
+        "Worst Generation Group",
+        "Worst Generation Pirates"
+      ],
+      "file": "lore/worst-generation.json"
+    },
+    {
+      "key": "wotan",
+      "aliases": [
+        "Fish-Man Giant Hybrid",
+        "Giant and Fish-Man Hybrid",
+        "Giant Fish-Man Hybrid",
+        "Giant-Fishman Hybrid",
+        "Wotan",
+        "Wotans",
+        "Fish-Man Giant",
+        "Mixed Giant and Fish-Man",
+        "Hybrid of Giants and Fish-Men",
+        "Wōtan",
+        "Fishman Giant"
+      ],
+      "file": "lore/wotan.json"
+    },
+    {
+      "key": "yakuza",
+      "aliases": [
+        "Organized Crime of Wano",
+        "Wano Crime Families",
+        "Yakuza",
+        "Wano Crime Syndicates",
+        "Wano Underworld",
+        "Underworld Organizations of Wano"
+      ],
+      "file": "lore/yakuza.json"
+    },
+    {
+      "key": "yarukiman-mangrove",
+      "aliases": [
+        "Sabaody Archipelago Trees",
+        "Yarukiman Mangurōbu",
+        "Sabaody Archipelago Tree",
+        "Yarukiman Mangrove",
+        "Yarukiman Mangrove Trees",
+        "Hustle Muscle Mangrove"
+      ],
+      "file": "lore/yarukiman-mangrove.json"
+    },
+    {
+      "key": "zoan",
+      "aliases": [
+        "Zoan Devil Fruit",
+        "Become an Animal",
+        "Zoan-Fruit",
+        "Zoan Devil-Fruit",
+        "Zōn-kei",
+        "Animal Type",
+        "Turn into an Animal",
+        "Transform into an Animal",
+        "Zoan Transformation",
+        "Animal Group",
+        "Beast Fruit",
+        "Zoan Type",
+        "Animal Form",
+        "Human-Beast Form",
+        "Animal Transformation",
+        "Hybrid Form",
+        "Zoan",
+        "Animal-Human Hybrid",
+        "Animal Fruit",
+        "Beast Transformation",
+        "Zoan-Type",
+        "Beast Type",
+        "Zoan Fruit",
+        "Beast Form"
+      ],
+      "file": "lore/zoan.json"
+    },
+    {
+      "key": "zoan-awakening",
+      "aliases": [
+        "Awakened Zoan",
+        "Zoan Awakened",
+        "Zoan Awakening",
+        "Awakening of a Zoan",
+        "Zoan-Type Awakening"
+      ],
+      "file": "lore/zoan-awakening.json"
+    },
+    {
+      "key": "zombie",
+      "aliases": [
+        "Corpses Brought to Life",
+        "Army of the Dead",
+        "Animated Corpse",
+        "Zombie",
+        "Bodies Given Shadows",
+        "Reanimated Corpse",
+        "Horde of Zombies",
+        "Zonbi",
+        "Living Dead",
+        "Thriller Bark Zombies",
+        "Undead",
+        "Zombies"
+      ],
+      "file": "lore/zombie.json"
+    }
   ]
 }

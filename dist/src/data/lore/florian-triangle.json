@@ -1,0 +1,17 @@
+{
+  "key": "florian-triangle",
+  "title": "Florian Triangle",
+  "description": "El Triángulo Florian es una región del Paraíso cubierta por una niebla tan densa que dificulta distinguir la hora del día. La zona es conocida por la desaparición de barcos y por figuras enormes ocultas en la bruma.",
+  "climate": "grand-line",
+  "hazards": [
+    "niebla densa",
+    "desorientación",
+    "desaparición de barcos"
+  ],
+  "newsSeeds": [
+    "la niebla oculta el horizonte del Triángulo Florian",
+    "se busca una embarcación desaparecida",
+    "los vigías distinguen una sombra entre la bruma"
+  ],
+  "loreEn": "Florian Triangle is a fog-covered sea region in Paradise known for frequent ship disappearances.\n\nRole\nIt is a required route between Water 7 and Fish-Man Island.\n\nCharacteristics\n- Covered in extremely dense fog that blocks sunlight\n- Visibility is severely limited; time of day is indistinguishable\n\nPhenomena\n- Over 100 ships disappear annually\n- Ships are often found later without crews\n- Activity predates known human interference\n\nUnknown Entities\n- Massive unidentified beings inhabit the area\n- Large enough to dwarf island-sized ships\n- Possess glowing red eyes\n- Capable of remaining concealed within the fog\n\nThreat Factors\n- Natural hazard (fog, disorientation)\n\nHistorical Activity\n\nThriller Bark Presence\n- Gecko Moria established Thriller Bark within the region\n- Targeted passing ships to steal shadows\n- Used traffic flow to sustain operations\n\nPre-Moria Activity\n- Disappearances occurred long before Thriller Bark\n- Indicates independent underlying cause"
+}

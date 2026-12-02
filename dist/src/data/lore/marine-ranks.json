@@ -1,0 +1,17 @@
+{
+  "key": "marine-ranks",
+  "title": "Marine Ranks",
+  "description": "Los rangos de la Marina organizan su cadena de mando. Los oficiales del Cuartel General suelen ser más fuertes que sus equivalentes de otras bases.",
+  "climate": "normal",
+  "hazards": [
+    "jerarquía militar",
+    "diferencias entre bases",
+    "autoridad de los oficiales"
+  ],
+  "newsSeeds": [
+    "la Marina anuncia ascensos",
+    "un oficial recibe destino en una base",
+    "los reclutas conocen la jerarquía naval"
+  ],
+  "loreEn": "Definition\nMarine Ranks define the hierarchical structure of the Marines under the World Government. Known as Marine Commissioned Officer. \n\nHierarchy\nRanks are clearly delineated, with Marine Headquarters officers considered significantly stronger than equivalent ranks at other bases.\n\nTraining\n- Ranks from Lieutenant and above are typically trained at Headquarters\n- Exceptions include officers assigned to external bases\n\nUniform System\n\nGeneral Rules\n- No strict insignia system\n- Uniforms vary by rank and personal choice\n- Marines may use any weapon or fight unarmed\n\nStandard Uniform (Low Ranks)\n- White shirt with Marine emblem\n- Blue neckerchief\n- Dark trousers\n- \"MARINE\" cap\n\nCustomization\n- Petty Officer and above may wear personal clothing\n- Higher ranks adopt more formal or symbolic attire\n\nJustice Coat\n- Worn by Ensign and above\n- Displays \"Justice\" on the back\n- Often worn as a cape\n\nFormal Attire\n- Lieutenant Commander and above commonly wear suits beneath the coat\n\nRank Structure (Highest to Lowest)\n\nCommissioned Officers\n- Fleet Admiral\n- Admiral\n- Vice Admiral\n- Rear Admiral\n- Commodore\n- Captain\n- Commander\n- Lieutenant Commander\n- Lieutenant\n- Ensign\n\nInfantry / Sailor Division\n- Warrant Officer\n- Master Chief Petty Officer\n- Chief Petty Officer\n- Petty Officer\n- Seaman First Class\n- Seaman Apprentice\n- Seaman Recruit\n- Chore Boy\n\nSupport Roles\n- Base Commander\n- Inspector General\n- Cook\n- Doctor\n- Scientist"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "conomi-islands",
+  "title": "Conomi Islands",
+  "description": "Las islas Conomi forman un archipiélago agrícola del East Blue, con arrozales, plantaciones de naranjas y numerosas aldeas. La región estuvo ocupada por los piratas de Arlong, cuya base era Arlong Park.",
+  "climate": "normal",
+  "hazards": [
+    "ocupación de los piratas de Arlong",
+    "tributos impuestos a las aldeas",
+    "violencia contra quienes no podían pagar"
+  ],
+  "newsSeeds": [
+    "las aldeas de Conomi cultivan arroz y naranjas",
+    "los vecinos recuerdan el dominio de Arlong",
+    "la división 16 de la Marina tiene jurisdicción en la región"
+  ],
+  "loreEn": "Definition\nConomi Islands are an archipelago located in the northwestern region of the East Blue.\n\nRole\nPrimarily agricultural islands consisting of multiple small communities.\n\nStructure\n- Contains 20+ settlements\n- Known for rice fields and orange plantations\n\nGovernance\n- Under jurisdiction of Marine Branch 16\n- Other branches (e.g., 77) may operate when needed\n\nNotable Areas\n- Cocoyasi Village: central settlement and Nami’s home\n- Arlong Park: former base of the Arlong Pirates\n\nHistory\nThe islands were originally peaceful until the Arlong Pirates occupied the region.\n\nArlong Rule\n- Imposed monthly tribute:\n  - 100,000 Beli per adult\n  - 50,000 Beli per child\n- Non-payment resulted in violence or destruction of settlements"
+}

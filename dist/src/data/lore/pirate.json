@@ -1,0 +1,17 @@
+{
+  "key": "pirate",
+  "title": "Pirate",
+  "description": "Los piratas son navegantes que operan al margen de la ley, habitualmente en tripulaciones. Su actividad se enfrenta a la autoridad del Gobierno Mundial.",
+  "climate": "normal",
+  "hazards": [
+    "actividad ilegal",
+    "persecución gubernamental",
+    "enfrentamientos entre tripulaciones"
+  ],
+  "newsSeeds": [
+    "una tripulación pirata zarpa",
+    "un barco cruza el horizonte",
+    "la Marina sigue la pista de piratas"
+  ],
+  "loreEn": "Definition\nPirates are sea-based criminals who operate in crews, engaging in piracy and opposing the World Government.\n\nRole\nThey represent the primary criminal force on the seas and a major opposition to global authority.\n\nCore Traits\n- Operate at sea in organized crews\n- Identified by a Jolly Roger (crew-specific symbol)\n- Typically hold bounties based on threat level\n\nNature\nPirates vary widely:\n- Criminal Type: pursue power, violence, and plunder\n- Adventurer Type: pursue freedom, dreams, or personal goals\n\nPerception\n- Feared by civilians as dangerous criminals\n- Sometimes tolerated or admired depending on actions\n- Often misrepresented or scapegoated by the World Government\n\nSystem Mechanics\n\nBounties\n- Assigned based on strength, influence, and crimes\n- Higher bounty = higher threat recognition\n\nPunishment\n- Capture leads to imprisonment (e.g. Impel Down) or execution\n\nCrew Structure\n\nHierarchy\n- Captain: leader and primary authority\n- First Mate / Vice-Captain: second-in-command\n- Officers: elite members with authority\n- Crew Members: general roles and specialists\n\nCommon Roles\n- Combatants (swordsmen, snipers, martial artists, assassins)\n- Navigator\n- Cook\n- Doctor\n- Shipwright\n- Helmsman\n- Lookout\n- Musician\n- Scholar (archaeologist, scientist)\n\nAdditional Roles\n- Apprentice\n- Ship Guard\n- Gunner\n- Intelligence / Information roles\n- Pets (companions or combat support)\n\nCrew Mechanics\n- Members join under captain’s discretion\n- Crews may recruit, force, or acquire me"
+}

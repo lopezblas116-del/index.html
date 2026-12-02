@@ -1,0 +1,17 @@
+{
+  "key": "eternal-pose",
+  "title": "Eternal Pose",
+  "description": "Un Eternal Pose es una brújula que apunta permanentemente a una isla concreta de la Grand Line. Registra una única señal magnética en lugar de cambiar de destino.",
+  "climate": "grand-line",
+  "hazards": [
+    "destino fijo",
+    "dependencia de la señal de una isla",
+    "uso limitado a la isla registrada"
+  ],
+  "newsSeeds": [
+    "un Eternal Pose señala su isla",
+    "un navegante consulta la aguja",
+    "una tripulación prepara una ruta fija"
+  ],
+  "loreEn": "Definition\nAn Eternal Pose is a specialized compass that permanently points to a specific island in the Grand Line.\n\nRole\nIt provides a fixed navigation route to a designated island, unlike standard navigation systems that change over time.\n\nFunction\n- Records the magnetic signature of a single island\n- Always points to that island regardless of location or time spent elsewhere\n\nComparison\n\nLog Pose\n- Resets after reaching an island\n- Redirects to a new island over time\n\nEternal Pose\n- Does not reset\n- Maintains a constant target indefinitely\n\nUsage\n- Used by individuals with a fixed destination or home island\n- Commonly utilized by the Marines for missions and navigation\n\nAcquisition\n- Available for purchase\n- Typically expensive and less common than standard compasses"
+}

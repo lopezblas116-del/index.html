@@ -1,0 +1,17 @@
+{
+  "key": "coral-hill",
+  "title": "Coral Hill",
+  "description": "Coral Hill es una ciudad portuaria de la Isla Gyojin, conocida por el Mermaid Café. El local sirve platos y postres marinos y es atendido por sirenas.",
+  "climate": "normal",
+  "hazards": [
+    "entorno submarino",
+    "gran afluencia al café",
+    "rutas de acceso a la ciudad portuaria"
+  ],
+  "newsSeeds": [
+    "el Mermaid Café recibe visitantes",
+    "un barco llega a Coral Hill",
+    "los habitantes recomiendan postres marinos"
+  ],
+  "loreEn": "coral_hill>\nDefinition\nCoral Hill is a port town located on Fish-Man Island.\n\nNotable Locations\n\nMermaid Cafe\nA popular restaurant owned by Madam Shyarly and staffed by mermaids.\n\nStaff\n- Employees live together in Mermaid Cove\n- Known for charm-based service style\n\nMenu\n- Sea-based dishes and desserts (no meat or fish)\nExamples\n- sea fruits\n- seaweed desserts\n- shellfish meals\n\nNotes\n- Highly popular destination"
+}

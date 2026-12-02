@@ -1,0 +1,17 @@
+{
+  "key": "birkan",
+  "title": "Birkan",
+  "description": "Los birkan son un pueblo de las islas del cielo originario de Birka. Se distinguen por sus alas grandes orientadas hacia abajo.",
+  "climate": "normal",
+  "hazards": [
+    "origen en Birka",
+    "tradiciones ceremoniales",
+    "vida en las islas del cielo"
+  ],
+  "newsSeeds": [
+    "un relato recuerda Birka",
+    "los habitantes hablan de sus tradiciones",
+    "una expedición busca una isla del cielo"
+  ],
+  "loreEn": "Definition\nBirkans are a Sky Island tribe originating from the island of Birka.\n\nTraits\n- Large wings angled downward (distinct from other sky tribes)\n- Some individuals display animal-like features (horns, ear-like growths)\n\nAppearance\n- Wide physical variation within the population\n- Common use of simple robes or ceremonial attire\n\nCulture\n- Structured, discipline-oriented society\n- Strong alignment with religious or ceremonial practices\n- Emphasis on power, hierarchy, and devotion-based systems\n\nBeliefs\n- Elevated reverence for “Vearth” (soil) as a sacred concept\n\nSociety\n- Organized with clear rank distinctions\n- Higher-ranking individuals display greater autonomy and variation in appearance and attire"
+}

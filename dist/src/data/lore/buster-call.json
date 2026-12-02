@@ -1,0 +1,17 @@
+{
+  "key": "buster-call",
+  "title": "Buster Call",
+  "description": "Una Buster Call es una operación militar de gran escala de la Marina. Busca destruir un objetivo designado sin consideración por los daños colaterales.",
+  "climate": "normal",
+  "hazards": [
+    "destrucción del objetivo",
+    "daños colaterales",
+    "flota militar de gran escala"
+  ],
+  "newsSeeds": [
+    "la Marina moviliza una gran flota",
+    "los puertos temen una Buster Call",
+    "las autoridades ordenan una operación"
+  ],
+  "loreEn": "Definition\nBuster Call is the highest-level Marine military operation used to completely annihilate a designated target.\n\nRole\nIt serves as the ultimate enforcement of Absolute Justice, eliminating threats to the World Government without regard for collateral damage.\n\nScale\n- Standard force equals a nation-level military\n- Default composition:\n  - 10 battleships\n  - 5 Vice Admirals\n- Can be expanded depending on threat level\n\nAuthority\nOnly top-ranking authorities can initiate a Buster Call.\n\nAuthorized Individuals\n- Fleet Admiral\n- Admirals\n- Five Elders\n- Commander-in-Chief\n- Possible: Imu\n\nDelegation\nLower-ranking individuals may initiate it only if granted authority and a Golden Den Den Mushi.\n\nInitiation\n- Triggered using a Golden Den Den Mushi\n- Signal is received by Marine Headquarters via a Silver Den Den Mushi\n- Target location is immediately confirmed\n\nProcedure\n1. Fleet Deployment\n- Nearest fleet is mobilized toward the target\n\n2. Encirclement\n- Target area is surrounded by battleships\n\n3. Bombardment\n- Coordinated artillery fire is launched\n- Fire is triangulated to ensure full coverage\n\n4. Total Destruction\n- All life and structures within the target zone are eliminated\n\nRules\n- Cannot be rescinded once confirmed\n- Priority is total eradication of the target\n- Collateral damage is disregarded\n\nTarget Scope\n- Individuals\n- Groups (e.g., pirate crews)\n- Entire islands\n\nDoctrine\n- Based on Absolute Justice\n- Eliminates current and potential threats preemptively"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "zoan-awakening",
+  "title": "Zoan Awakening",
+  "description": "El despertar de una Zoan potencia las capacidades físicas y la recuperación del usuario. También puede cambiar sus transformaciones.",
+  "climate": "normal",
+  "hazards": [
+    "fuerza y resistencia aumentadas",
+    "transformaciones avanzadas",
+    "recuperación acelerada"
+  ],
+  "newsSeeds": [
+    "un usuario Zoan alcanza una nueva forma",
+    "los combatientes hablan del despertar",
+    "un estudioso investiga las transformaciones"
+  ],
+  "loreEn": "Definition\nZoan Awakening enhances physical abilities and grants advanced recovery, with potential transformation changes.\n\nCore Effects\n- Massive increase in strength, speed, and durability\n- Accelerated recovery (can function even while unconscious)\n- Access to enhanced or new transformation forms\n\nAwakened Form\n- Advanced transformation state\n- Often marked by a flame-like aura\n- Provides significantly higher combat capability\n\nRisk Factor\nZoan awakenings carry the risk of the animal nature overtaking the user.\n\nFailure Case\n- Loss of personality and higher thought\n- User becomes instinct-driven and beast-like\n- May remain in a permanent hybrid/beast state\n\nSuccess Case\n- User retains full consciousness and control\n- Gains enhanced power without mental loss\n\nMythical Variation\n- Generally retain user personality\n- May alter behavior or mindset depending on the fruit\n- Can display unique or hybrid effects beyond standard Zoan traits\n\nLimitations\n- Requires strong mental control\n- Improper awakening leads to loss of self"
+}

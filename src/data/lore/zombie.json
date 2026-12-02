@@ -1,0 +1,17 @@
+{
+  "key": "zombie",
+  "title": "Zombie",
+  "description": "Los zombis son cuerpos animados mediante sombras por el poder de la Kage Kage no Mi. La sombra aporta personalidad y habilidades al cuerpo.",
+  "climate": "normal",
+  "hazards": [
+    "sombras separadas de sus dueños",
+    "cuerpos animados",
+    "poder de una fruta del diablo"
+  ],
+  "newsSeeds": [
+    "los marineros hablan de zombis",
+    "una sombra desaparecida causa inquietud",
+    "se recuerda el poder de la Kage Kage no Mi"
+  ],
+  "loreEn": "Definition\nZombies are artificial sentient corpses animated by shadows through the Kage Kage no Mi.\n\nClassification\n- Artificial Race\n- Devil Fruit By-Product\n- Antagonist Group\n\nCreation\n- Formed by inserting a human shadow into a corpse\n- Shadows are separated from their original owner and implanted into a body\n- Creation method depends on the Kage Kage no Mi user\n\nComponents\n- Shadow: provides personality, skills, and behavior\n- Corpse: determines physical strength and durability\n\nResult\nA zombie’s overall power is based on the combination of:\n- shadow strength\n- corpse quality\n\nCharacteristics\n- Retain personality and combat abilities of the shadow’s owner\n- Gradually lose individuality and become fully obedient\n- Capable of independent movement and action\n- Do not feel pain, fatigue, or standard physical limits\n- Appear stitched or modified, often marked by identifiers\n\nStrength\n- Tireless and highly durable\n- Cannot be stopped by conventional damage\n- Continue functioning despite severe physical damage\n- Strong combinations (powerful shadow + strong body) create high-tier units\n\nLimitations\n- Cannot use Devil Fruit powers from the original body or shadow\n- Effectiveness depends on compatibility between shadow and body\n- Poor combinations reduce combat potential\n\nWeaknesses\n- Salt disrupts the shadow, causing deactivation\n- Complete destruction of the body releases the shadow\n- If the original shadow owner dies, the zombie ceases to function\n- Structural damage can event"
+}

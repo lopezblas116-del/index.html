@@ -1,0 +1,17 @@
+{
+  "key": "shandia",
+  "title": "Shandia",
+  "description": "Los shandia son un pueblo de tradición guerrera que vivió originalmente en Jaya. Mantienen una fuerte identidad ligada a sus antepasados.",
+  "climate": "normal",
+  "hazards": [
+    "historia de conflictos",
+    "territorios del cielo",
+    "tradiciones guerreras"
+  ],
+  "newsSeeds": [
+    "los shandia recuerdan a sus antepasados",
+    "un viajero escucha historias de Jaya",
+    "una comunidad celebra su herencia"
+  ],
+  "loreEn": "Definition\nShandia are a Sky Island tribe known for their warrior-based culture and strong ancestral identity.\n\nOrigin\n- Originally settled on Jaya (Blue Sea)\n- Later inhabit Sky Islands\n\nTraits\n- Wings larger than Skypieans, angled upward\n- Physically oriented toward combat and endurance\n\nCulture\n- Warrior-centric society valuing strength and heritage\n- Emphasis on ancestral reverence\n- Retain elements of traditional practices and identity\n\nSociety\n- Highly combat-capable population\n- Structured around warriors and defense roles\n\nAdaptation\n- Integrated some modern practices and lifestyle elements from other Sky Island cultures"
+}

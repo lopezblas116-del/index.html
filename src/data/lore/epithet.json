@@ -1,0 +1,17 @@
+{
+  "key": "epithet",
+  "title": "Epithet",
+  "description": "Un epíteto es un sobrenombre asociado a los hechos o características de una persona. Piratas y marines conocidos pueden ser identificados por él.",
+  "climate": "normal",
+  "hazards": [
+    "reputación asociada al sobrenombre",
+    "notoriedad pública",
+    "identificación por acciones conocidas"
+  ],
+  "newsSeeds": [
+    "un nuevo sobrenombre aparece en la prensa",
+    "los marineros reconocen un epíteto",
+    "una hazaña da fama a su protagonista"
+  ],
+  "loreEn": "Definition\nAn epithet is a reputational title given to an individual based on notable traits, actions, or characteristics.\n\nPurpose\n- Identifies and distinguishes individuals\n- Amplifies reputation (fear, fame, notoriety)\n\nUsage\n- Common among prominent figures (pirates, Marines, etc.)\n- May replace a person’s name in recognition or reference\n- Sometimes included on wanted posters\n\nOrigin\n- Assigned by authorities (e.g., World Government)\n- Earned through reputation and public perception\n\nEvolution\n- Epithets can change as an individual’s reputation develops\n\nDistinction\n- Not an alias or codename\n- Does not conceal identity; reinforces it"
+}

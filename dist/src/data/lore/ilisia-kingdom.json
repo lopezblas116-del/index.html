@@ -1,0 +1,17 @@
+{
+  "key": "ilisia-kingdom",
+  "title": "Ilisia Kingdom",
+  "description": "El Reino de Ilisia es una nación afiliada al Gobierno Mundial situada en el West Blue. Su monarca puede participar en la Levely.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad monárquica",
+    "afiliación al Gobierno Mundial",
+    "decisiones políticas de la Levely"
+  ],
+  "newsSeeds": [
+    "Ilisia prepara su delegación",
+    "un emisario del West Blue viaja a la Levely",
+    "el reino recibe noticias de la capital"
+  ],
+  "loreEn": "Definition\nIlisia Kingdom is a World Government-affiliated nation located in the West Blue.\n\nStatus\n- Recognized member of the World Government\n- Granted participation in the Levely\n\nLocation\n- West Blue\n\nGovernance\n- Ruled by a monarch eligible to attend the Levely"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "axe",
+  "title": "Axe",
+  "description": "El hacha es un arma de hoja cuyo peso permite dar golpes potentes. Sus ataques suelen ser más lentos y pueden dejar al portador expuesto.",
+  "climate": "normal",
+  "hazards": [
+    "golpes de gran fuerza",
+    "ataques más lentos",
+    "exposición durante el movimiento"
+  ],
+  "newsSeeds": [
+    "un herrero forja un hacha de combate",
+    "un leñador adapta su herramienta",
+    "los combatientes comparan armas pesadas"
+  ],
+  "loreEn": "Definition\nAn axe is a bladed weapon consisting of a handle with a single or double-edged head, used primarily for chopping.\n\nUsage\nA user of an axe is referred to as an axeman.\n\nCharacteristics\n- Designed for chopping using weight and swing force\n- Can be single- or double-bladed\n- Some variants include secondary functions (e.g., hammer side)\n\nCombat Properties\n\nStrengths\n- High damage per strike (capable of lethal blows)\n- Effective even when blunt (can bludgeon)\n- Some variants can be thrown\n\nWeaknesses\n- Slower attack speed due to swing requirement\n- Leaves wielder open to faster weapons (e.g., swords, daggers)\n\nTypes\n\nTool-Based\n- Originally designed for labor (e.g., woodcutting)\n- Can be used as improvised weapons\n\nWeapon-Based\n- Specifically designed for combat\n- Heavier with larger blades for increased damage"
+}

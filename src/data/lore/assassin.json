@@ -1,0 +1,17 @@
+{
+  "key": "assassin",
+  "title": "Assassin",
+  "description": "Un asesino actúa de forma encubierta y puede trabajar para una organización o por encargo. Sus actividades se relacionan con conflictos políticos o criminales.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones encubiertas",
+    "encargos criminales",
+    "amenazas contra objetivos"
+  ],
+  "newsSeeds": [
+    "las autoridades investigan una amenaza",
+    "se habla de actividad encubierta",
+    "un encargo despierta sospechas"
+  ],
+  "loreEn": "Definition\nAn assassin is a specialist who eliminates targets through stealth, strategy, and indirect methods, often operating for hire or under an organization.\n\nRole\nAssassins carry out covert eliminations, often tied to political, criminal, or strategic objectives.\n\nFunctions\n- eliminate designated targets\n- conduct infiltration and undercover operations\n- utilize stealth-based tactics (ambush, disguise, poison)\n- execute missions with minimal detection\n\nOperational Style\n- favors indirect and calculated methods over open combat\n- relies on planning, precision, and efficiency\n- often integrates with roles like mercenary or bounty hunter\n\nAffiliation\n- may operate independently or within organizations\n- commonly classified as criminals\n- some are employed covertly by governing bodies (e.g. intelligence units)\n\nCapability Variation\nSkill, methods, and effectiveness vary widely between individuals.\n\nExamples\n- differences in techniques, tools, and execution style\n- not all assassins share the same approach or level of proficiency"
+}

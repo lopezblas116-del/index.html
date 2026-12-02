@@ -1,0 +1,17 @@
+{
+  "key": "red-port",
+  "title": "Red Port",
+  "description": "Red Port es el paso controlado por el Gobierno Mundial para cruzar la Red Line entre las dos mitades de la Grand Line. Las bondolas conectan los puertos con Mary Geoise, y el trayecto requiere autorización y el pago de una tarifa.",
+  "climate": "grand-line",
+  "hazards": [
+    "autorización obligatoria",
+    "tarifa de paso",
+    "necesidad de conseguir otro barco al cruzar"
+  ],
+  "newsSeeds": [
+    "una bondola parte hacia Mary Geoise",
+    "los viajeros solicitan permiso para cruzar",
+    "los puertos reciben embarcaciones a ambos lados"
+  ],
+  "loreEn": "Definition\nRed Port is a World Government-controlled transit hub used to legally cross the Red Line on the Grand Line.\n\nRole\nIt functions as the official passage point between the two halves of the Grand Line.\n\nAccess\n- Requires World Government approval\n- Travel involves a fee\n- Travelers must abandon their ship and obtain a new one on the opposite side\n\nStructure\n- Two ports exist (one on each side of the Red Line)\n- Located behind Marine strongholds\n\nLocations\n- Paradise Side: behind G-1 (former Marineford)\n- New World Side: behind New Marineford\n\nTransport System\nBondolas\n- Large bubble-based lift vessels\n- Transport people between Red Port and Mary Geoise\n- Capable of carrying large groups and massive individuals\n\nLayout\n- Built on Yarukiman Mangrove (bubble-producing environment)\n- Features floating bubbles similar to Sabaody Archipelago\n- Contains docking areas and small structures (shops, facilities)"
+}

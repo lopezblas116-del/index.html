@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-weakness-to-water",
+  "title": "Devil Fruit Weakness to Water",
+  "description": "La inmersión en agua debilita a los usuarios de frutas del diablo. Cuanto mayor es la inmersión, más difícil les resulta moverse.",
+  "climate": "normal",
+  "hazards": [
+    "pérdida de fuerza al sumergirse",
+    "movilidad reducida",
+    "peligro en aguas profundas"
+  ],
+  "newsSeeds": [
+    "una tripulación advierte sobre el agua",
+    "un usuario necesita ayuda en el mar",
+    "los navegantes recuerdan una debilidad conocida"
+  ],
+  "loreEn": "Definition\nWater is the universal weakness of Devil Fruit users, draining their strength and impairing movement when they are sufficiently submerged.\n\nCore Effect\n- Users lose energy and muscle control in water\n- The deeper the submersion, the greater the weakness\n- Full or near-full submersion leaves the user physically helpless\n\nScope\n- Applies to seawater and other sufficiently deep bodies of water\n- Rivers, pools, baths, and Sea Clouds can trigger the weakness\n- Scattered water such as rain or splashes does not\n\nSubmersion Rule\n- Partial submersion weakens the user\n- Greater submersion causes greater loss of strength\n- Complete escape usually requires outside help once fully submerged\n\nLimits\n- Being wet alone is not enough\n- Water inside the body does not trigger the weakness\n- Shallow bathing may weaken the user without fully immobilizing them\n\nProtection\n- Users can function underwater if enough of the body is kept airtight\n- Direct exposure to surrounding water still causes weakness\n\nPower Interaction\n- Devil Fruit abilities are not always fully negated by water\n- Some powers or passive traits can remain active underwater\n- Some powers can still affect water if the user is not fully incapacitated\n\nSpecial Cases\n- Some Devil Fruit abilities are more vulnerable to water than normal\n- In certain cases, even contact can weaken or disrupt the power\n- Salt can interfere with some abilities under specific conditions\n\nDanger\n- Most users are at risk of drowning if submerged\n-"
+}

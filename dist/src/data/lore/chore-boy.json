@@ -1,0 +1,17 @@
+{
+  "key": "chore-boy",
+  "title": "Chore Boy",
+  "description": "El personal de tareas ocupa el rango más bajo de la Marina. Se encarga de trabajos básicos y de apoyo.",
+  "climate": "normal",
+  "hazards": [
+    "tareas básicas",
+    "servicio de apoyo",
+    "rango inicial de la Marina"
+  ],
+  "newsSeeds": [
+    "un nuevo recluta llega a la base",
+    "el personal prepara las instalaciones",
+    "la Marina incorpora ayudantes"
+  ],
+  "loreEn": "Definition\nChore Boy (雑用 Zatsuyō) is the lowest rank in the Marines.\n\nRole\nEntry-level personnel responsible for basic tasks and support duties.\n\nRank\n- Lowest Marine rank\n\nAppearance\n- White Marine shirt (no insignia)\n- Blue Marine trousers"
+}

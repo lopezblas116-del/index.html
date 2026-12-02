@@ -1,0 +1,17 @@
+{
+  "key": "abyss",
+  "title": "Abyss",
+  "description": "El Abismo es un sistema de círculos mágicos que permite viajar o convocar a distancia. Su uso está ligado a un pacto concedido por Imu.",
+  "climate": "normal",
+  "hazards": [
+    "traslados instantáneos",
+    "uso limitado a personas marcadas",
+    "poder vinculado a Imu"
+  ],
+  "newsSeeds": [
+    "circulan rumores sobre círculos extraños",
+    "los estudiosos hablan del Abismo",
+    "una aparición sorprende a los testigos"
+  ],
+  "loreEn": "Definition\nAbyss is a magic circle-based teleportation system that enables instantaneous travel or summoning between locations.\n\nSource\n- Originates from Nerona Imu\n- Granted via Abyssal/Depths Covenant\n\nUsers\n- Nerona Imu\n- Five Elders\n- Knights of God\n\nRequirement\n- Only individuals marked by the Covenant can use or travel through the Abyss\n- Non-marked individuals cannot be transported\n\nFunction\n\n1. Teleportation\nUsers can:\n- transport themselves to another location\n- summon other marked users to their location\n\n2. Activation\n- Conjured instantly by will\n- Emits black lightning and energy upon use\n- Functions as a portal between locations\n\nMechanics\n\nDestination Condition\n- Long-distance travel requires:\n  - an existing Abyss at the destination, or\n  - a user present at the destination to summon others\n\nSummoning System\n- Users can be transported without awareness or preparation\n- Multiple users can be summoned simultaneously\n- Linked circles appear at origin and destination\n\nLimitations\n- Travel is restricted to marked individuals only\n- External forces (e.g. strong Haki) can disrupt or reverse transport\n- Users may be returned to their origin under certain conditions\n\nAdvanced Usage (Imu Only)\n- Can summon objects (e.g. weapons) through the Abyss\n- Can send targets into the Abyss for transformation\n\nDesign\n- Circular magic array with a pentagram structure\n- Outer ring contains inscriptions\n- Five-point structure with embedded markings\n- Elder-specific circles include num"
+}

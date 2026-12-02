@@ -1,0 +1,17 @@
+{
+  "key": "sniper",
+  "title": "Sniper",
+  "description": "Un francotirador se especializa en el combate a distancia y la precisión con proyectiles. Ofrece apoyo sin depender del enfrentamiento cercano.",
+  "climate": "normal",
+  "hazards": [
+    "proyectiles a distancia",
+    "combate a largo alcance",
+    "objetivos bajo vigilancia"
+  ],
+  "newsSeeds": [
+    "un tirador practica su puntería",
+    "una tripulación prepara su defensa a distancia",
+    "un vigía observa el horizonte"
+  ],
+  "loreEn": "Definition\nA sniper is a specialist in ranged combat, skilled in precision targeting and the use of projectile-based weapons.\n\nRole\nSnipers provide long-range support, eliminating threats while avoiding direct confrontation.\n\nFunctions\n- engage targets from distance\n- provide cover and support for allies\n- control battlefield positioning through range advantage\n\nCombat Style\n- relies on accuracy, timing, and positioning\n- utilizes vantage points (elevated or concealed)\n- emphasizes precision over direct force\n\nCapabilities\n- high accuracy and target tracking\n- effective use of various projectile weapons\n- adaptable to different combat conditions\n\nLimitations\n- reduced effectiveness in close combat\n- reliance on equipment (ammo, maintenance, function)\n- exposure risk through positioning or weapon use\n\nVariations\n- Firearm-based (rifles, pistols)\n- Projectile-based (bows, slingshots, blowguns)\n- Artillery-based (cannons, heavy weapons)\n\nSkill Requirement\nUse of ranged weapons alone does not define a sniper; the role requires consistent precision and control.\n\nSkill Variance\nAbility, accuracy, and effectiveness vary widely between individuals."
+}

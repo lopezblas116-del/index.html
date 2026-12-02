@@ -1,0 +1,17 @@
+{
+  "key": "poison",
+  "title": "Poison",
+  "description": "El veneno puede presentarse como líquido, gas o sólido, y provenir de fuentes naturales o artificiales. Sus efectos van desde la enfermedad hasta la parálisis y pueden ser mortales; los antídotos no siempre están disponibles.",
+  "climate": "normal",
+  "hazards": [
+    "intoxicación",
+    "parálisis o daño orgánico",
+    "antídotos difíciles de conseguir"
+  ],
+  "newsSeeds": [
+    "un médico busca un antídoto",
+    "un puerto advierte sobre una sustancia tóxica",
+    "un investigador analiza un veneno desconocido"
+  ],
+  "loreEn": "Definition\nPoison is a toxic substance or chemical weapon that harms organic life through biological disruption.\n\nForms\n- Liquid\n- Gas\n- Solid\n- Naturally secreted or artificially engineered\n\nEffects\n- Illness\n- Paralysis\n- Organ failure\n- Death\n\nSources\n- Chemical production\n- Plants\n- Animals\n\nCombat Role\n- Weakens targets over time\n- Bypasses conventional defenses\n- Provides advantage by reducing opponent capability\n\nResistance and Immunity\n- Most individuals lack natural resistance\n- Repeated exposure can build partial resistance\n- Some abilities grant full immunity or absorption\n\nTreatment\n\nAntidotes\n- Substances that neutralize poison effects\n- Not always available or easily produced\n\nAlternative Methods\n- Ability-based extraction or neutralization\n- Includes absorption, removal, or biological alteration\n\nLimitations\n- Some poisons have no cure\n- Effectiveness varies by toxicity and target durability\n- Highly lethal toxins can bypass resistance"
+}

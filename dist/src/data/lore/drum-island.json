@@ -1,0 +1,17 @@
+{
+  "key": "drum-island",
+  "title": "Drum Island",
+  "description": "Drum es una isla invernal del Paraíso conocida por sus médicos. Sus tierras presentan nieve constante, hielo y riesgo de avalanchas.",
+  "climate": "grand-line",
+  "hazards": [
+    "frío extremo",
+    "nieve profunda",
+    "avalanchas"
+  ],
+  "newsSeeds": [
+    "la nieve cubre Drum",
+    "los médicos atienden a los habitantes",
+    "los viajeros avanzan entre el hielo"
+  ],
+  "loreEn": "Definition\nDrum Island is a Winter Island in Paradise, formerly ruled as the Drum Kingdom.\n\nState\n- Governed by Wapol’s monarchy prior to collapse\n- Later destabilized after Wapol abandoned the country\n\nRole\n- Known for producing elite medical practitioners\n- Home to the Isshi-100 doctor group\n\nGeography\n- Extreme winter climate with constant snowfall\n- Terrain covered in deep snow and ice\n- Central river with a snow-based waterfall\n- Avalanches triggered by environmental and wildlife factors\n\nLand Features\n- Drum Rockies: drum-shaped mountain range\n- Drum Rock: central and tallest peak\n\nStructure\n\nDrum Castle\n- Royal seat of the kingdom\n- Located atop Drum Rock\n- Later repurposed (post-era)\n\nDrum Ropeway\n- Transport system connecting the castle to lower regions\n\nSettlements\n- Bighorn\n- Cocoa Weed\n- Gyasta\n- Robelle\n\nTransport\n- Travel primarily via sleds or animal transport\n\nGovernance\n- Ruler: Wapol\n- Centralized monarchy controlling national systems\n\nMedical System\n- Isshi-100: primary doctor organization\n- Led by Kureha"
+}

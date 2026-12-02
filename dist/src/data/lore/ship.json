@@ -1,0 +1,17 @@
+{
+  "key": "ship",
+  "title": "Ship",
+  "description": "Los barcos son el medio principal de transporte por los mares. Existen embarcaciones civiles, de carga y de combate, desde pequeños botes hasta grandes navíos.",
+  "climate": "normal",
+  "hazards": [
+    "travesías marítimas",
+    "distintos tamaños de embarcación",
+    "necesidades de transporte y navegación"
+  ],
+  "newsSeeds": [
+    "un barco zarpa del puerto",
+    "los marineros preparan las velas",
+    "una embarcación llega con carga"
+  ],
+  "loreEn": "Definition\nShips are water-based vessels used for transportation across the seas.\n\nRole\nThey are the primary mode of travel in an ocean-dominated world and serve combat, transport, and civilian functions.\n\nDesign\n- Typically based on sail-ship structures\n- Range from small single-person vessels to massive ship-sized structures\n- Built and maintained by shipwrights\n\nTypes\n\nCore Types\n- Caravel: small, fast, fragile\n- Galleon: large, multi-deck, armed\n- Brig Sloop: combat-focused, navigation-reliant\n- Submarine: underwater vessel using engines\n- Tanker: transports liquids or gases\n- Icebreaker: designed for frozen waters\n- Raft: simple, makeshift structure\n- Ark: massive vessel for large-scale transport\n- Cruise Ship: passenger-focused luxury vessel\n\nClassification by Use\n\nPirate Ships\n- Defined by usage, not design\n- Often feature figureheads and crew symbols\n- Equipped with cannons for combat\n\nMarine Ships\n- Operated by Marines\n- Identified by seagull insignia\n- Heavily armed with adjustable weapon systems\n\nGovernment Ships\n- Used by World Government and Cipher Pol\n- Marked by government insignia\n- Includes specialized vessels (e.g. judicial ships)\n\nMerchant Ships\n- Transport goods for trade\n\nCargo Ships\n- Carry large quantities of materials or resources\n\nPassenger Ships\n- Transport civilians\n- Includes cruise ships\n\nEvacuation Ships\n- Used for emergency civilian extraction\n\nPrison Ships\n- Transport prisoners and convicts\n\nGhost Ships\n- Ships found without active crews\n- May "
+}

@@ -1,0 +1,17 @@
+{
+  "key": "longlimb-humans",
+  "title": "Longlimb Humans",
+  "description": "Las personas de extremidades largas descienden de las tribus de brazos largos y de piernas largas. Combinan rasgos físicos de ambos linajes.",
+  "climate": "normal",
+  "hazards": [
+    "brazos alargados",
+    "piernas alargadas",
+    "herencia de dos linajes"
+  ],
+  "newsSeeds": [
+    "una familia cuenta sus orígenes",
+    "un viajero de extremidades largas llega al puerto",
+    "las tripulaciones conocen a nuevos habitantes"
+  ],
+  "loreEn": "Definition\nLonglimb Humans are hybrids between the Longarm Tribe and the Longleg Tribe.\n\nTraits\n- Extended limbs (arms and legs)\n- Combination of both parent tribe characteristics\n\nArm Structure\n- Longarms: double-jointed arms\n\nLeg Structure\n- Longlegs: elongated legs\n\nBiology\n- Hybrid inheritance combines traits from both lineages\n- Likely retain full functionality of both limb types\n\nClassification\n- Hybrid Race\n- Subtype of Human lineage"
+}
