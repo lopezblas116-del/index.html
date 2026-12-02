@@ -194,6 +194,8 @@ import { svgIcon } from '../ui/icons.js';
     if (!i) { pop.classList.add('oculto'); islaAbierta = null; document.body.classList.remove('mil-pop-open'); document.body.classList.remove('mil-isla-viva'); return; }
     pop.classList.remove('oculto');
     document.body.classList.add('mil-pop-open'); // el chrome cede el paso a la carta (móvil)
+    // la carta y el diálogo principal no coexisten: si había un panel abierto, se cierra
+    document.dispatchEvent(new CustomEvent('onepiece:force-close-modal'));
     const cambio = !islaAbierta || islaAbierta.id !== i.id;
     islaAbierta = i;
     if (cambio) {
@@ -384,7 +386,7 @@ import { svgIcon } from '../ui/icons.js';
   const LUGARES = [
     ['mercado', 'coin', 'Mercado del puerto', 'Los precios que respiran con el mar', 'oro'],
     ['taberna', 'mug', 'Taberna del puerto', 'Rumores que se cuentan hoy', 'vida'],
-    ['tablón', 'news', 'Tablón de encargos', 'El puerto paga por hacer', 'tierra'],
+    ['tablon', 'news', 'Tablón de encargos', 'El puerto paga por hacer', 'tierra'],
     ['coliseo', 'arena', 'Coliseo', 'La arena paga al que aguantó', 'peligro'],
     ['astillero', 'anchor', 'Astillero', 'El casco que te salva el viaje', 'mar'],
     ['almas', 'captain', 'Almas presentes', 'Quien anda por el puerto ahora', 'arcano']

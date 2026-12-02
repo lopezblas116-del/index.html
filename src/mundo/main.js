@@ -44,7 +44,7 @@
   J.guardar = function (silencioso) {
     if (!J.sim) return;
     try {
-      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: J.sim.agents, crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: J.sim.feed, archive: J.sim.archive, pop: J.sim.pop, charlasActivas: J.sim.charlasActivas || [], charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null };
+      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: J.sim.agents, crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null };
       localStorage.setItem(CLAVE, JSON.stringify(datos));
       if (!silencioso) UI.toast('Partida guardada.');
     } catch (e) { UI.toast('No se pudo guardar (almacenamiento lleno)'); }
@@ -162,7 +162,11 @@
     }
     requestAnimationFrame(animaMapa);
     window.dispatchEvent(new CustomEvent('mil-almas:ready'));
-    setInterval(() => J.guardar(true), 8000);
+    // autoguardado cada 45s (serializar ~500KB cada 8s era un drenaje constante
+    // en móvil); el cierre de pestaña siempre vacía antes de dormir: no se pierde nada.
+    setInterval(() => J.guardar(true), 45000);
+    addEventListener('pagehide', () => J.guardar(true));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) J.guardar(true); });
   };
 
   function arrancaTimer() {
