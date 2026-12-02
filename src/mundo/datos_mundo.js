@@ -4,17 +4,19 @@ import { getMapIslands } from '../map.js';
 (function (G) {
   const D = (G.D = G.D || {});
 
-  // ── Geografía (mapa 2600×1400: océano respirable, islas espaciadas) ──
+  // ── Geografía (mapa cilíndrico 2600×1400: los bordes horizontales se unen) ──
   D.W = 2600; D.H = 1400;
-  D.RL_X = 1300;                 // Muralla Roja (vertical, continente ancho)
+  D.RL_X = 1300;                 // Primer cruce; el segundo cae en la costura x=0/D.W.
+  D.GL_SEAM_X = 0;
   D.GL_Y0 = 550; D.GL_Y1 = 900; // Gran Ruta (franja central amplia)
+  D.GL_MID_Y = (D.GL_Y0 + D.GL_Y1) / 2;
   D.CB_T = 490; D.CB_B = 960;   // Franjas de Calma
 
   D.REGIONS = {
-    NB: { name: 'North Blue', x0: 40, x1: 1260, y0: 20, y1: 470 },
-    WB: { name: 'West Blue', x0: 40, x1: 1260, y0: 980, y1: 1380 },
-    EB: { name: 'East Blue', x0: 1340, x1: 2560, y0: 20, y1: 470 },
-    SB: { name: 'South Blue', x0: 1340, x1: 2560, y0: 980, y1: 1380 },
+    NB: { name: 'Mar del Norte', x0: 40, x1: 1260, y0: 20, y1: 470 },
+    WB: { name: 'Mar del Oeste', x0: 40, x1: 1260, y0: 980, y1: 1380 },
+    EB: { name: 'Mar del Este', x0: 1340, x1: 2560, y0: 20, y1: 470 },
+    SB: { name: 'Mar del Sur', x0: 1340, x1: 2560, y0: 980, y1: 1380 },
     PAR: { name: 'Paraíso (1.ª mitad de la Gran Ruta)', x0: 1340, x1: 2560, y0: 565, y1: 885 },
     NW: { name: 'Nuevo Mundo (2.ª mitad)', x0: 40, x1: 1260, y0: 565, y1: 885 }
   };
@@ -54,9 +56,11 @@ import { getMapIslands } from '../map.js';
     I('impel', 'Impel Down', 'CB', 1205, 512, 39, 'prision', { noNav: 1, prision: 1 }),
     I('rusukaina', 'Rusukaina', 'CB', 1580, 520, 33, 'jungla', { noNav: 1 }),
     // Línea Roja
-    I('reverse', 'Monte Contracorriente', 'RL', 1321, 600, 41, 'rocosa', { entrada: 1 }),
+    I('reverse', 'Monte Contracorriente', 'RL', 1300, D.GL_MID_Y, 41, 'rocosa', { entrada: 1 }),
     I('redport', 'Puerto Rojo', 'RL', 1300, 935, 30, 'ciudad', { ferryl: 1 }),
-    I('geoise', 'Mary Geoise', 'RL', 1300, 520, 33, 'ciudad', { noNav: 1, gobierno: 1 }), // en la cima del muro, JUSTO sobre el cruce: el paso por arriba queda vedado; el único paso es el túnel de la Isla Gyojin, debajo
+    // En el mapa plano se separan en vertical para leer los dos niveles; comparten
+    // longitud en la costura (x=0/D.W), donde ocurre el segundo cruce de la Muralla.
+    I('geoise', 'Mary Geoise', 'RL', D.GL_SEAM_X, D.GL_MID_Y - 42, 33, 'ciudad', { noNav: 1, gobierno: 1, cruce: 'segundo', nivel: 'superficie' }),
     // Paraíso (Gran Ruta, mitad este)
     I('cactus', 'Isla Cactus', 'PAR', 1412, 634, 30, 'desierto'),
     I('karakuri', 'Isla Karakuri', 'PAR', 1490, 845, 30, 'industrial'),
@@ -76,7 +80,7 @@ import { getMapIslands } from '../map.js';
     I('sabaody', 'Archipiélago Sabaody', 'PAR', 2485, 795, 39, 'burbujas', { tienda: 1, cruce: 1 }),
     I('marineford', 'Marineford', 'PAR', 2520, 650, 41, 'fortaleza', { base: 1, cuartel: 1, tribunal: 1 }),
     // Bajo el Mar
-    I('fishman', 'Isla del Hombre-Pez', 'BM', 1300, 711, 36, 'mar', { bajoMar: 1, noNav: 1 }),
+    I('fishman', 'Isla del Hombre-Pez', 'BM', D.GL_SEAM_X, D.GL_MID_Y + 42, 36, 'mar', { bajoMar: 1, noNav: 1, cruce: 'segundo', nivel: 'submarino' }),
     // Nuevo Mundo (mitad oeste)
     I('g5', 'Base G-5', 'NW', 110, 620, 39, 'fortaleza', { base: 1 }),
     I('hachinosu', 'Hachinosu', 'NW', 265, 765, 36, 'oscuro', { pirata: 1 }),
@@ -158,7 +162,7 @@ import { getMapIslands } from '../map.js';
   };
   const REGION_MAR = { 'East Blue': 'EB', 'West Blue': 'WB', 'North Blue': 'NB', 'South Blue': 'SB', 'Grand Line': 'PAR', 'Paraíso': 'PAR', 'Nuevo Mundo': 'NW' };
   // nombre legible de cada región del mapa (etiqueta del feed, filtros)
-  D.NOMBRE_MAR = { EB: 'East Blue', WB: 'West Blue', NB: 'North Blue', SB: 'South Blue', PAR: 'Paraíso', NW: 'Nuevo Mundo', RL: 'Línea Roja', BM: 'Bajo el Mar' };
+  D.NOMBRE_MAR = { EB: 'Mar del Este', WB: 'Mar del Oeste', NB: 'Mar del Norte', SB: 'Mar del Sur', PAR: 'Paraíso', NW: 'Nuevo Mundo', RL: 'Línea Roja', BM: 'Bajo el Mar' };
   // canon: gobernantes establecidos — el sim los respeta al narrar golpes de estado
   D.GOBERNANTES = {
     water7: 'Iceburg', arabasta: 'Nefertari Cobra', dressrosa: 'Riku Dold III',

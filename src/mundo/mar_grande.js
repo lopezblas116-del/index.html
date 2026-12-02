@@ -20,12 +20,14 @@
   // ruido determinista con semilla fija: nada de estado por frame, nada de GC
   function ruido(k) { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
 
-  // ── el cruce canónico: donde la Gran Ruta choca con la Muralla Roja ──
+  // La Red Line cruza la Gran Ruta en Reverse Mountain y, al cerrar el mapa
+  // cilíndrico, en la costura donde Mary Geoise domina el paso submarino.
   const CRUCE_X = D.RL_X;
-  const CRUCE_Y = (D.GL_Y0 + D.GL_Y1) / 2;
-  const GYOJIN = D.ISLA.fishman || { x: CRUCE_X, y: CRUCE_Y + 11, r: 36 };
-  const GEOISE = D.ISLA.geoise || { x: CRUCE_X, y: D.GL_Y0 - 14, r: 33 };
-  const MONTE = D.ISLA.reverse || { x: CRUCE_X + 21, y: D.GL_Y0 + 50, r: 41 };
+  const CRUCE_Y = D.GL_MID_Y;
+  const PASO_X = D.GL_SEAM_X;
+  const GYOJIN = D.ISLA.fishman || { x: PASO_X, y: CRUCE_Y + 42, r: 36 };
+  const GEOISE = D.ISLA.geoise || { x: PASO_X, y: CRUCE_Y - 42, r: 33 };
+  const MONTE = D.ISLA.reverse || { x: CRUCE_X, y: CRUCE_Y, r: 41 };
   const enCalma = (y) => (y >= D.CB_T && y <= D.GL_Y0) || (y >= D.GL_Y1 && y <= D.CB_B);
   const enNuevoMundo = (x) => x < CRUCE_X - 60; // mitad oeste de la Gran Ruta
 
@@ -90,31 +92,31 @@
     ctx.restore();
     // el Monte Contracorriente se yergue ANTES de las islas: es el pedestal del
     // cruce — la isla de la cumbre y sus vecinas dibujan ENCIMA de su roca
-    if (CRUCE_X + 130 > vx0 && CRUCE_X - 130 < vx1 && D.GL_Y0 + 110 > vy0 && D.GL_Y0 - 80 < vy1) pintaMonte(ctx, t);
+    if (MONTE.x + 130 > vx0 && MONTE.x - 130 < vx1 && MONTE.y + 110 > vy0 && MONTE.y - 80 < vy1) pintaMonte(ctx, t);
   };
 
   // ═══ 2. EL TÚNEL DE LA ISLA GYOJIN: el ÚNICO paso al Nuevo Mundo, por debajo ═══
   // Bajo el cruce, un cauce bioluminiscente atraviesa la Muralla: burbujas que
   // corren hacia el Nuevo Mundo, rayos de luz desde la superficie y un anillo
   // de vida alrededor de la isla del Hombre-Pez.
-  function pintaTunel(ctx, t) {
-    const y = GYOJIN.y;
+  function pintaTunel(ctx, t, pasoX) {
+    const y = CRUCE_Y;
     const pulso = 0.5 + 0.5 * Math.sin(t / 1800);
     // resplandor del cauce bajo el muro
-    const g = ctx.createRadialGradient(CRUCE_X, y, 10, CRUCE_X, y, 150);
+    const g = ctx.createRadialGradient(pasoX, y, 10, pasoX, y, 150);
     g.addColorStop(0, 'rgba(70,215,225,' + (0.16 + pulso * 0.07).toFixed(3) + ')');
     g.addColorStop(0.55, 'rgba(50,180,200,0.08)');
     g.addColorStop(1, 'rgba(50,180,200,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.ellipse(CRUCE_X, y, 150, 66, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(pasoX, y, 150, 66, 0, 0, TAU); ctx.fill();
     // cauce horizontal con bordes vivos: la corriente corre hacia el Nuevo Mundo
     const cauce = (dy, col, lw, dash) => {
       ctx.save();
       ctx.strokeStyle = col; ctx.lineWidth = lw;
       if (dash) { ctx.setLineDash([16, 13]); ctx.lineDashOffset = t / 26; }
       ctx.beginPath();
-      ctx.moveTo(CRUCE_X - 104, y + dy);
-      ctx.quadraticCurveTo(CRUCE_X, y + dy * 1.9, CRUCE_X + 104, y + dy);
+      ctx.moveTo(pasoX - 104, y + dy);
+      ctx.quadraticCurveTo(pasoX, y + dy * 1.9, pasoX + 104, y + dy);
       ctx.stroke();
       ctx.restore();
     };
@@ -123,7 +125,7 @@
     cauce(0, 'rgba(180,250,250,0.13)', 9, false);
     // rayos de luz que bajan de la superficie al túnel
     for (const dx of [-38, 0, 38]) {
-      const lx = CRUCE_X + dx + Math.sin(t / 2100 + dx) * 5;
+      const lx = pasoX + dx + Math.sin(t / 2100 + dx) * 5;
       const lr = ctx.createLinearGradient(0, y - 130, 0, y + 10);
       lr.addColorStop(0, 'rgba(190,245,250,0)');
       lr.addColorStop(0.7, 'rgba(190,245,250,' + (0.07 + pulso * 0.05).toFixed(3) + ')');
@@ -134,10 +136,10 @@
       ctx.lineTo(lx + 15, y + 8); ctx.lineTo(lx - 15, y + 8);
       ctx.closePath(); ctx.fill();
     }
-    // burbujas: la ruta submarina está viva y fluye hacia el oeste (Nuevo Mundo)
+    // El Nuevo Mundo queda al este de esta costura, en el mapa desplegado.
     for (let k = 0; k < 14; k++) {
       const u = ((t / 2600 + k / 14) % 1);
-      const bx = CRUCE_X + 96 - u * 192 + Math.sin(t / 400 + k * 2.1) * 6;
+      const bx = pasoX - 96 + u * 192 + Math.sin(t / 400 + k * 2.1) * 6;
       const by = y + Math.sin(t / 300 + k * 3.3) * 7 - u * 8;
       const rr = 1.1 + u * 2.3;
       ctx.fillStyle = 'rgba(210,250,252,' + ((1 - u) * 0.5).toFixed(3) + ')';
@@ -149,14 +151,14 @@
     const rg = GYOJIN.r * (1.55 + Math.sin(t / 1100) * 0.08);
     ctx.strokeStyle = 'rgba(110,235,235,' + (0.22 + pulso * 0.12).toFixed(3) + ')';
     ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(GYOJIN.x, GYOJIN.y, rg, rg * 0.8, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(GYOJIN.x + pasoX - PASO_X, GYOJIN.y, rg, rg * 0.8, 0, 0, TAU); ctx.stroke();
   }
 
   // ═══ 3. MONTE CONTRACORRIENTE: el único embudo entre los Blues y la Gran Ruta ═══
   // Cuatro corrientes (una por cuadrante) suben en cascada INVERTIDA hasta la
   // balsa de la cumbre, y de allí el mundo entero se derrama al Paraíso.
   function pintaMonte(ctx, t) {
-    const cx = CRUCE_X + 8, cy = D.GL_Y0 + 58; // el embudo se yergue bajo la isla de la cumbre
+    const cx = MONTE.x, cy = MONTE.y;
     // asiento: sombra compacta en el agua — el monte mide lo que una isla grande,
     // no un continente: sus vecinos y el pueblo de la cumbre deben respirar
     ctx.fillStyle = 'rgba(6,20,40,0.30)';
@@ -261,13 +263,29 @@
     const vx0 = cam.x - ancho / (2 * z), vx1 = cam.x + ancho / (2 * z);
     const vy0 = cam.y - alto / (2 * z), vy1 = cam.y + alto / (2 * z);
     const ver = (x, y, m) => x + m > vx0 && x - m < vx1 && y + m > vy0 && y - m < vy1;
-    if (ver(CRUCE_X, CRUCE_Y, 170)) pintaTunel(ctx, t);
-    if (ver(GEOISE.x, GEOISE.y, 90)) pintaPalacio(ctx, t);
+    for (const offset of [-D.W, 0, D.W]) {
+      const x = PASO_X + offset;
+      if (ver(x, CRUCE_Y, 170)) pintaTunel(ctx, t, x);
+      if (ver(GEOISE.x + offset, GEOISE.y, 90)) pintaPalacio(ctx, t, offset);
+      if (ver(x, CRUCE_Y, 190)) {
+        ctx.save();
+        ctx.font = '600 12px Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(5,15,32,0.82)';
+        ctx.fillStyle = 'rgba(255,239,198,0.9)';
+        ctx.strokeText('MARY GEOISE · SUPERFICIE', x + 52, GEOISE.y - 16);
+        ctx.fillText('MARY GEOISE · SUPERFICIE', x + 52, GEOISE.y - 16);
+        ctx.strokeText('ISLA GYOJIN · 10.000 M', x + 52, GYOJIN.y + 23);
+        ctx.fillText('ISLA GYOJIN · 10.000 M', x + 52, GYOJIN.y + 23);
+        ctx.restore();
+      }
+    }
   };
 
   // el palacio sagrado sobre el muro: tres cuerpos, cúpula dorada, estandartes
-  function pintaPalacio(ctx, t) {
-    const cx = GEOISE.x, baseY = GEOISE.y + GEOISE.r * 0.55;
+  function pintaPalacio(ctx, t, offset) {
+    const cx = GEOISE.x + offset, baseY = GEOISE.y + GEOISE.r * 0.55;
     const noche = (typeof document !== 'undefined' && document.body?.dataset.atmosphere === 'night');
     ctx.save();
     ctx.fillStyle = 'rgba(6,16,34,0.35)';
@@ -311,20 +329,20 @@
       ctx.closePath(); ctx.fill();
     }
     ctx.restore();
-    // EL SELLO DEL PASO PROHIBIDO: sobre el túnel, la superficie está vedada
-    const sy = D.GL_Y0 - 20;
+    // El sello marca el cruce de superficie bloqueado; el túnel es la ruta segura.
+    const sy = CRUCE_Y;
     ctx.save();
     ctx.globalAlpha = 0.85;
     ctx.fillStyle = '#d4af37';
-    ctx.beginPath(); ctx.arc(CRUCE_X, sy, 10, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, sy, 10, 0, TAU); ctx.fill();
     ctx.fillStyle = '#8a2b22';
-    ctx.beginPath(); ctx.arc(CRUCE_X, sy, 7, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, sy, 7, 0, TAU); ctx.fill();
     ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(CRUCE_X, sy, 10, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, sy, 10, 0, TAU); ctx.stroke();
     ctx.strokeStyle = '#f0dcb0'; ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(CRUCE_X - 4.4, sy - 4.4); ctx.lineTo(CRUCE_X + 4.4, sy + 4.4);
-    ctx.moveTo(CRUCE_X + 4.4, sy - 4.4); ctx.lineTo(CRUCE_X - 4.4, sy + 4.4);
+    ctx.moveTo(cx - 4.4, sy - 4.4); ctx.lineTo(cx + 4.4, sy + 4.4);
+    ctx.moveTo(cx + 4.4, sy - 4.4); ctx.lineTo(cx - 4.4, sy + 4.4);
     ctx.stroke();
     ctx.restore();
   }
@@ -388,8 +406,8 @@
   // la Muralla Roja gira con la rotación (dos pasos por vuelta), la Gran Ruta
   // y sus Franjas de Calma cruzan horizontales, y los seis sellos nombran los mares.
   const SELLOS = [
-    ['NORTH BLUE', 0.25, 0.22, 0], ['EAST BLUE', 0.75, 0.22, 0],
-    ['SOUTH BLUE', 0.75, 0.74, 0], ['WEST BLUE', 0.25, 0.74, 0],
+    ['MAR DEL NORTE', 0.25, 0.22, 0], ['MAR DEL ESTE', 0.75, 0.22, 0],
+    ['MAR DEL SUR', 0.75, 0.74, 0], ['MAR DEL OESTE', 0.25, 0.74, 0],
     ['PARAÍSO', 0.75, 0.465, 1], ['NUEVO MUNDO', 0.25, 0.465, 1],
     ['FRANJA DE CALMA', 0.5, 0.385, 2], ['FRANJA DE CALMA', 0.5, 0.615, 2]
   ];

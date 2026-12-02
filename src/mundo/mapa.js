@@ -1934,10 +1934,10 @@
       c.closePath(); c.fillStyle = '#b15f47'; c.fill();
       c.fillStyle = '#c97a5a'; c.fillRect(xs - 9, 0, 4, D.H);
     }
-    // corrientes del Reverse Mountain: las rutas del mundo convergen en el cruce (la X del mapa)
+    // Corrientes del Reverse Mountain: confluyen en el primer cruce de la Gran Ruta.
     c.save();
     c.strokeStyle = 'rgba(140,200,255,0.5)'; c.lineWidth = 3;
-    const cruce = { x: D.RL_X, y: (D.GL_Y0 + D.GL_Y1) / 2 - 15 };
+    const cruce = { x: D.RL_X, y: D.GL_MID_Y };
     for (const a of [0.62, Math.PI - 0.62, Math.PI + 0.62, -0.62]) {
       c.beginPath();
       c.moveTo(cruce.x + Math.cos(a) * 130, cruce.y + Math.sin(a) * 78);
@@ -1945,10 +1945,12 @@
       c.stroke();
     }
     c.restore();
-    // ── Estilo carta náutica: ruta dorada de la Gran Ruta ──
-    const rutaIds = ['dawn', 'shells', 'baratie', 'arlong', 'loguetown', 'sabaody', 'ohara', 'wano'];
-    const ruta = rutaIds.map(id => D.ISLAS.find(i => i.juegoId === id)).filter(Boolean);
-    if (ruta.length > 1) {
+    // Ruta canónica: Blues → Reverse Mountain → Paraíso → paso submarino → Nuevo Mundo.
+    const isla = (id) => D.ISLA[id];
+    const rutaParaiso = [isla('reverse'), ...D.RUTA_GL.PAR.map(isla).filter(Boolean), isla('fishman') && { ...isla('fishman'), x: D.W }].filter(Boolean);
+    const rutaNuevoMundo = [isla('fishman'), ...D.RUTA_GL.NW.map(isla).filter(Boolean), isla('reverse')].filter(Boolean);
+    const dibujaRuta = (ruta) => {
+      if (ruta.length < 2) return;
       c.save();
       c.strokeStyle = 'rgba(244,193,26,0.42)'; c.lineWidth = 2.5; c.setLineDash([14, 10]);
       c.beginPath();
@@ -1959,7 +1961,9 @@
       });
       c.stroke();
       c.restore();
-    }
+    };
+    dibujaRuta(rutaParaiso);
+    dibujaRuta(rutaNuevoMundo);
     // ── niebla cartográfica: el mundo se apaga en los bordes (lo que aún no navegaste) ──
     const niebla = (x0, y0, w, h, horiz, inv) => {
       const gr = horiz ? c.createLinearGradient(x0, 0, x0 + (inv ? -w : w), 0)

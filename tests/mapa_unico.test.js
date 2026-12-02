@@ -44,3 +44,31 @@ test("islaDeJuego resuelve islas conocidas", () => {
   }
   assert.equal(D.islaDeJuego("Isla Inventada"), null);
 });
+
+test("los dos cruces de la Muralla Roja ocupan extremos distintos del mundo cilíndrico", () => {
+  const reverse = D.ISLA.reverse;
+  const geoise = D.ISLA.geoise;
+  const fishman = D.ISLA.fishman;
+
+  assert.equal(reverse.x, D.RL_X);
+  assert.equal(reverse.y, D.GL_MID_Y);
+  assert.equal(geoise.x, D.GL_SEAM_X);
+  assert.equal(fishman.x, D.GL_SEAM_X);
+  assert.equal(geoise.cruce, fishman.cruce);
+  assert.equal(geoise.nivel, "superficie");
+  assert.equal(fishman.nivel, "submarino");
+  assert.ok(geoise.y < D.GL_MID_Y && fishman.y > D.GL_MID_Y);
+  assert.equal(D.GL_SEAM_X + D.W, D.W);
+});
+
+test("las rutas visibles de la Gran Ruta avanzan desde Reverse Mountain, pasan por Gyojin y entran al Nuevo Mundo", () => {
+  const paraiso = D.RUTA_GL.PAR.map((id) => D.ISLA[id]);
+  const nuevoMundo = D.RUTA_GL.NW.map((id) => D.ISLA[id]);
+
+  assert.equal(paraiso[0].reg, "PAR");
+  assert.equal(paraiso.at(-1).id, "sabaody");
+  assert.equal(nuevoMundo[0].reg, "NW");
+  assert.equal(nuevoMundo.at(-1).id, "laugh");
+  assert.ok(paraiso.every((i) => i.x > D.RL_X && i.y > D.GL_Y0 && i.y < D.GL_Y1));
+  assert.ok(nuevoMundo.every((i) => i.x < D.RL_X && i.y > D.GL_Y0 && i.y < D.GL_Y1));
+});
