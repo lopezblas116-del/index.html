@@ -1,0 +1,17 @@
+{
+  "key": "master-chief-petty-officer",
+  "title": "Master Chief Petty Officer",
+  "description": "El suboficial mayor es un rango de tropa de la Marina. Ocupa el puesto decimotercero en la jerarquía.",
+  "climate": "normal",
+  "hazards": [
+    "servicio naval",
+    "jerarquía militar",
+    "responsabilidades de suboficial"
+  ],
+  "newsSeeds": [
+    "un marino recibe un ascenso",
+    "un suboficial llega a su destino",
+    "la base anuncia nuevos nombramientos"
+  ],
+  "loreEn": "Definition\nMaster Chief Petty Officer (曹長, Sōchō) is a high-ranking enlisted Marine position.\n\nRank\n- 13th highest rank in the Marine hierarchy\n\nNotes\n- Sometimes translated as Petty Officer First Class"
+}

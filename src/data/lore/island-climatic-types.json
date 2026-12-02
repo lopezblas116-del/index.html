@@ -1,0 +1,17 @@
+{
+  "key": "island-climatic-types",
+  "title": "Island Climatic Types",
+  "description": "Las islas de la Grand Line conservan un clima dominante de invierno, primavera, verano u otoño. Los cambios entre esas zonas pueden producir condiciones extremas en el mar.",
+  "climate": "grand-line",
+  "hazards": [
+    "cambios bruscos entre climas",
+    "nieve en islas invernales",
+    "calor y sequedad en islas estivales"
+  ],
+  "newsSeeds": [
+    "una isla mantiene su estación habitual",
+    "el tiempo cambia entre dos islas",
+    "los navegantes observan el clima costero"
+  ],
+  "loreEn": "Island Climatic Types are the fixed seasonal environments of Grand Line islands, where each island maintains a dominant climate year-round. (Only Grand Line Islands).\n\nTypes\n- Winter Island — cold climate, frequent snow\n- Spring Island — mild climate, abundant plant life\n- Summer Island — hot, dry climate\n- Autumn Island — temperate climate with falling foliage\n\nCore Rule\nEach island remains in a constant seasonal state regardless of the global season.\n\nEnvironmental Effect\n- Surrounding seas reflect the island’s climate\n- Nearby waters stabilize when approaching an island\n- Intersections between climates cause extreme, unstable weather\n\nGrand Line Behavior\n- Weather between islands is chaotic due to conflicting climate zones\n- Early Grand Line seas are especially unstable due to overlapping influences\n\nNew World Variation\n- Climate effects are more intense and unpredictable\n- Magnetic fields may destabilize or disappear\n- Standard Log Pose navigation becomes unreliable"
+}

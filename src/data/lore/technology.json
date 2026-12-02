@@ -1,0 +1,17 @@
+{
+  "key": "technology",
+  "title": "Technology",
+  "description": "La tecnología aplica conocimientos científicos en máquinas, equipos y métodos. El lorebook señala que el Gran Reino poseía avances muy superiores a los de la era actual.",
+  "climate": "normal",
+  "hazards": [
+    "artefactos difíciles de comprender",
+    "desigualdad entre tecnologías",
+    "rastros del Gran Reino"
+  ],
+  "newsSeeds": [
+    "un inventor revela un nuevo mecanismo",
+    "los estudiosos examinan una reliquia tecnológica",
+    "un hallazgo reabre el debate sobre el Gran Reino"
+  ],
+  "loreEn": "Definition\nTechnology is the practical application of scientific knowledge in the form of machines, equipment, or methods.\n\nNotable Context\n- The Great Kingdom (900 years ago) possessed technology far more advanced than the current era."
+}

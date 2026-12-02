@@ -1,0 +1,17 @@
+{
+  "key": "slavery",
+  "title": "Slavery",
+  "description": "La esclavitud persiste de forma legal entre los Nobles Mundiales e ilegal en redes de comercio. Las personas esclavizadas sufren explotación y pueden ser retenidas mediante marcas y collares.",
+  "climate": "normal",
+  "hazards": [
+    "trata de personas",
+    "collares de control",
+    "redes de recaptura y explotación"
+  ],
+  "newsSeeds": [
+    "una redada descubre una subasta clandestina",
+    "un grupo busca liberar cautivos",
+    "los rumores de Mary Geoise inquietan a los puertos"
+  ],
+  "loreEn": "Definition\nSlavery is the ownership and exploitation of individuals as property for labor or other purposes. \n\nStatus\n- Officially outlawed by the World Government\n- Continues in both legal (Celestial Dragons) and illegal forms\n\nControl and Authority\n\nWorld Nobles\n- Legally allowed to own slaves\n- Can enslave anyone without consequence\n- Brand slaves with the \"Hoof of the Soaring Dragon\"\n\nWorld Government\n- Publicly prohibits slavery\n- Secretly tolerates and enables slave trade through corruption\n\nPractice\n- Slaves used for labor, status, entertainment, or personal use\n- Treated as disposable property\n- Subject to abuse, torture, and psychological conditioning\n\nIdentification\n\nSlave Brand\n- Permanent mark signifying ownership by Celestial Dragons\n\nCollars\n- Bomb Collars: explode upon escape attempts\n- Auction Collars: restraint and control devices\n\nEnforcement\n- Escaped slaves are hunted and returned\n- Marines may assist in recapture if tied to Celestial Dragons\n- Concealing/removing marks reduces detection\n\nSlave Trade\n\nAuction System\n- Slaves sold through illegal auction houses\n- Often disguised as legitimate businesses\n\nPricing Factors\n- Species\n- Strength or rarity\n- Special traits (e.g., Devil Fruit users)\n\nSources\n- Captured individuals\n- Criminals\n- Targeted races or rare species\n- Orphans trafficked by intermediaries\n\nLocations\n- Sabaody Archipelago (auction hub)\n- Mary Geoise (Celestial Dragon slaves)\n- Tequila Wolf (forced labor site)"
+}

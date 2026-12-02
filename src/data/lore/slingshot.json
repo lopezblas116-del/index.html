@@ -1,0 +1,17 @@
+{
+  "key": "slingshot",
+  "title": "Slingshot",
+  "description": "La resortera es un lanzador portátil que utiliza tensión elástica para disparar proyectiles. Usopp emplea modelos como Ginga Pachinko, Kabuto y Kuro Kabuto.",
+  "climate": "normal",
+  "hazards": [
+    "proyectiles lanzados a distancia",
+    "munición y carga especiales",
+    "precisión dependiente del usuario"
+  ],
+  "newsSeeds": [
+    "Usopp revisa su Kabuto",
+    "un tirador practica con una resortera",
+    "un taller prepara munición especial"
+  ],
+  "loreEn": "Definition\nA slingshot is a small, hand-powered projectile weapon that launches ammunition using elastic force.\n\nRole\nUsed for ranged attacks with precision and portability.\n\nUsage\n- Primarily used by Usopp\n\nKnown Weapons\n- Ginga Pachinko (standard slingshot)\n- Kabuto (enhanced version)\n- Kuro Kabuto (advanced version)\n\nCharacteristics\n- Compact and lightweight\n- Functions as a manual, elastic-based launcher\n- Larger variants retain core slingshot mechanics"
+}

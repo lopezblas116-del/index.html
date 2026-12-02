@@ -1,0 +1,17 @@
+{
+  "key": "centaur",
+  "title": "Centaur",
+  "description": "Los centauros descritos en el lorebook son seres creados mediante el poder de una fruta del diablo. Combinan una parte superior humana con una parte inferior animal.",
+  "climate": "normal",
+  "hazards": [
+    "cuerpos transformados",
+    "formas animales diversas",
+    "poder de una fruta del diablo"
+  ],
+  "newsSeeds": [
+    "un viajero describe a un centauro",
+    "una tripulación encuentra seres transformados",
+    "se habla de una fruta del diablo"
+  ],
+  "loreEn": "Definition\nCentaurs are artificial beings created by Devil Fruit ability, consisting of human upper bodies combined with animal lower bodies.\n\nClassification\n- Artificial Race\n- Devil Fruit By-Product\n\nOrigin\n- Formed by restructuring human bodies using a Devil Fruit power\n- Result from fusion or replacement of lower body with animal traits\n\nBase Composition\n- Upper Body: Human\n- Lower Body: Animal (varies by individual)\n\nVariations\n- Do not follow a fixed form\n- Lower body can be any animal type (e.g., mammal, reptile, etc.)\n- Some resemble traditional horse-based centaurs, others differ widely\n\nCharacteristics\n- Retain human intelligence and identity\n- Gain physical traits and abilities of the animal half\n- Capable of movement and combat adapted to their animal structure\n\nFunction\n- Often organized and utilized as a combat-capable force\n\nLimitations\n- Body structure is artificially altered and dependent on the originating ability\n- Physical form stability is tied to the effects of that ability"
+}

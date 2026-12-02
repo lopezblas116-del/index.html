@@ -1,0 +1,17 @@
+{
+  "key": "chief-petty-officer",
+  "title": "Chief Petty Officer",
+  "description": "El suboficial jefe ocupa un rango intermedio de la Marina. Es el decimocuarto puesto en su jerarquía.",
+  "climate": "normal",
+  "hazards": [
+    "servicio naval",
+    "jerarquía militar",
+    "responsabilidades de suboficial"
+  ],
+  "newsSeeds": [
+    "la base anuncia un ascenso",
+    "un suboficial se incorpora a la tripulación",
+    "la Marina organiza sus filas"
+  ],
+  "loreEn": "Definition\nChief Petty Officer (軍曹, Gunsō) is a mid-level Marine rank.\n\nRank\n- Fourteenth highest rank in the Marines\n\nNotes\n- Sometimes referred to as Petty Officer Second Class"
+}

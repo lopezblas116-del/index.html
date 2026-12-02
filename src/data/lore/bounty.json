@@ -1,0 +1,17 @@
+{
+  "key": "bounty",
+  "title": "Bounty",
+  "description": "Una recompensa es una suma ofrecida por una persona buscada. El Gobierno Mundial publica muchas de ellas para perseguir piratas y otros criminales.",
+  "climate": "normal",
+  "hazards": [
+    "persecución de personas buscadas",
+    "cazarrecompensas",
+    "difusión de carteles"
+  ],
+  "newsSeeds": [
+    "un cartel de recompensa llega al puerto",
+    "los cazarrecompensas estudian los avisos",
+    "la Marina publica una recompensa"
+  ],
+  "loreEn": "Definition\nA bounty is a reward placed on a wanted individual, usually for capture or confirmed death. In One Piece, bounties are mainly used to target pirates and other criminals.\n\nSystem\nMost bounties are issued by the World Government through the Marines, though other groups, such as Cross Guild, can also issue them.\n\nPurpose\n- identify dangerous criminals\n- warn the public\n- encourage capture\n- measure perceived threat level\n\nIssuing\nBounties are assigned by Marine Headquarters based on how dangerous a person is considered.\n\nWhat Affects a Bounty\n- combat ability\n- criminal actions\n- opposition to the World Government\n- associations with dangerous groups\n- public influence or notoriety\n- new crimes\n- economic change such as inflation\n\nAccuracy\nA bounty does not always reflect a person’s true danger level.\n\nReasons\n- incomplete information\n- hidden incidents\n- government censorship\n- mistaken identity\n- public misunderstanding\n\nStatus\nBounties normally remain active indefinitely unless the target is confirmed dead or placed under special protection.\n\nFrozen Bounties\nA bounty may be temporarily suspended under special circumstances.\n\nExamples\n- Seven Warlords of the Sea\n- slaves of the World Nobles\n\nIf that protection ends, the bounty becomes active again and may increase.\n\nCapture Conditions\nStandard bounties usually use:\n- Dead or Alive\n\nThis means the target can be brought in alive or killed for payment, though live capture may be valued more.\n\nSpecial Clauses\nIn rare ca"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "fish-man-biology",
+  "title": "Fish-Man Biology",
+  "description": "Los gyojin son mamíferos anfibios que respiran con branquias bajo el agua y pulmones en tierra. Sus rasgos físicos pueden proceder de antepasados distantes.",
+  "climate": "normal",
+  "hazards": [
+    "branquias obstruidas bajo el agua",
+    "entornos submarinos",
+    "rasgos hereditarios diversos"
+  ],
+  "newsSeeds": [
+    "un médico estudia la biología gyojin",
+    "una familia habla de sus antepasados",
+    "los viajeros visitan una comunidad submarina"
+  ],
+  "loreEn": "Nature\nFish-Men are amphibious humanoids with both fish-like and mammalian traits. \n\nRespiration\n- Use gills underwater and lungs on land\n- Gills must remain unobstructed in water to function\n\nPhysiology\n- Classified as mammals\n- Give birth to live young\n- Capable of human speech\n\nGenetics\n- Traits are not strictly inherited from parents\n- Features may originate from distant ancestors\n- High variation in appearance and subspecies\n\nSpecies Variation\n- Based on aquatic species (e.g., shark, cephalopod, crustacean)\n- Physical traits reflect species type\n- Size ranges from normal to extremely large\n\nCompatibility\n- Share blood types with humans and merfolk\n- Blood transfusions are possible if matched\n\nCross-Traits\n- Some Fish-Men display abilities similar to merfolk\n- Some can communicate with marine animals\n\nDiet\n- Carnivorous; may consume fish"
+}

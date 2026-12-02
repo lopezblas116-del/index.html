@@ -1,0 +1,17 @@
+{
+  "key": "zoan",
+  "title": "Zoan",
+  "description": "Las Zoan permiten transformarse en un animal y normalmente adoptar también una forma híbrida. Sus habilidades se centran en la transformación y las capacidades físicas.",
+  "climate": "normal",
+  "hazards": [
+    "transformaciones animales",
+    "capacidades físicas aumentadas",
+    "distintas formas del usuario"
+  ],
+  "newsSeeds": [
+    "un usuario Zoan muestra su forma animal",
+    "los viajeros hablan de una transformación",
+    "una fruta rara llega al puerto"
+  ],
+  "loreEn": "Definition\nZoan is a Devil Fruit type that grants the ability to transform into a specific animal, usually through a full beast form and a hybrid form.\n\nCore Traits\n- User can shift between natural form, hybrid form, and beast form\n- Powers are centered on animal transformation and physical enhancement\n- Zoan fruits are said to possess a will of their own\n- Zoans are the only Devil Fruits known to be given to objects\n\nForms\n- Natural Form: the user’s original form\n- Hybrid Form: a combined form mixing user and animal traits\n- Beast Form: full transformation into the fruit’s animal\n\nVariation\n- Hybrid and beast forms vary by user and species\n- Some users unlock additional forms through training or drugs\n- Certain Zoans function in unusual ways and do not follow the standard pattern exactly\n\nSeries\nZoan fruits are grouped into animal-based series and distinguished by specific models.\n\nExamples\n- dog series\n- snake series\n- bird series\n- human series\n\nSub-Classes\n\nAncient Zoan\n- Transforms the user into extinct species\n\nMythical Zoan\n- Transforms the user into mythical beings\n\nArtificial Zoan\n- Man-made Zoan replicas\n- Often imperfect compared to natural Zoans\n\nInanimate Object Zoan\n- An object can be made to “eat” a Zoan fruit\n- The object gains life, animal intelligence, and transformation ability\n- Object-users retain both animal traits and object properties\n\nStrengths\n- Best suited for direct physical combat\n- Greatly enhances strength, speed, toughness, and recovery\n- Train"
+}

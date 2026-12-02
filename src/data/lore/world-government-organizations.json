@@ -1,0 +1,17 @@
+{
+  "key": "world-government-organizations",
+  "title": "World Government Organizations",
+  "description": "Las organizaciones del Gobierno Mundial son grupos oficiales bajo su autoridad. Cumplen distintas funciones dentro de su estructura.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad gubernamental",
+    "funciones de seguridad",
+    "presencia de distintas organizaciones"
+  ],
+  "newsSeeds": [
+    "las organizaciones del Gobierno reciben órdenes",
+    "una delegación llega a la capital",
+    "la prensa sigue la actividad oficial"
+  ],
+  "loreEn": "Definition\nWorld Government Organizations are the official groups operating under the authority of the World Government.\n\nScope\nIncludes all named organizations that function as part of the World Government’s structure.\n\nRole\nThese organizations handle governance, enforcement, intelligence, and military operations."
+}

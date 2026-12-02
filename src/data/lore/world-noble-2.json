@@ -1,0 +1,17 @@
+{
+  "key": "world-noble-2",
+  "title": "World Noble",
+  "description": "Los Nobles Mundiales son una clase gobernante de origen humano que se considera superior a los demás. Viven aislados en Mary Geoise y mantienen un sistema de esclavitud.",
+  "climate": "normal",
+  "hazards": [
+    "esclavitud",
+    "discriminación",
+    "poder político de los nobles"
+  ],
+  "newsSeeds": [
+    "Mary Geoise recibe a los nobles",
+    "los viajeros hablan de la desigualdad",
+    "la capital mantiene su aislamiento"
+  ],
+  "loreEn": "Classification\nA human-derived ruling class that identifies itself as separate from standard humanity.\n\nDefinition\nWorld Nobles are descendants of the World Government’s founders who possess absolute political authority.\n\nNature\n- Biologically human\n- Socially self-defined as superior to all races\n\nIdeology\n- View themselves as gods\n- Regard all others as inferior beings\n- Treat other races as property or slaves\n\nLifestyle\n- Live in isolation within Mary Geoise\n- Avoid contact with the outside world\n\nPractices\n- Wear protective suits supplying purified air when outside\n- Maintain strict separation from \"lower\" populations\n\nStatus\n- Highest social and political class in the world\n- Operate above all standard laws"
+}

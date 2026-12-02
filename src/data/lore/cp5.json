@@ -1,0 +1,17 @@
+{
+  "key": "cp5",
+  "title": "CP5",
+  "description": "CP5 es una unidad oficial de Cipher Pol que actúa públicamente bajo el Gobierno Mundial. Se ocupa de investigaciones y misiones que requieren discreción.",
+  "climate": "normal",
+  "hazards": [
+    "investigaciones gubernamentales",
+    "misiones discretas",
+    "autoridad de Cipher Pol"
+  ],
+  "newsSeeds": [
+    "CP5 recibe una investigación",
+    "agentes cumplen una misión",
+    "el Gobierno consulta a Cipher Pol"
+  ],
+  "loreEn": "Definition\nCP5 is an official Cipher Pol unit operating publicly under the World Government.\n\nRole\nThey handle government investigations and high-level missions requiring discretion but not full secrecy.\n\nAuthority\n- Recognized branch of Cipher Pol\n- Operates openly compared to covert units\n\nOperations\n- Retrieval missions (e.g. Pluton blueprints)\n- Investigations into sensitive topics (e.g. Void Century research)\n\nReliability\n- Considered trusted enough for important assignments\n- Not fully effective, with recorded mission failures\n\nLeadership\n- Led by a figure with authority to influence justice-related decisions\n\nSpecialty\n- Specific specialization unknown"
+}

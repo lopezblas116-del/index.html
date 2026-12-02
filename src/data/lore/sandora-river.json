@@ -1,0 +1,17 @@
+{
+  "key": "sandora-river",
+  "title": "Sandora River",
+  "description": "El río Sandora atraviesa Arabasta de norte a sur y divide el reino. Sus canales distribuyen agua a las ciudades.",
+  "climate": "grand-line",
+  "hazards": [
+    "barrera natural entre ambas orillas",
+    "dependencia del agua del río",
+    "travesía del cauce"
+  ],
+  "newsSeeds": [
+    "el Sandora cruza Arabasta",
+    "los canales llevan agua a las ciudades",
+    "una embarcación navega por el río"
+  ],
+  "loreEn": "Definition\nSandora River is the largest river in Arabasta, running from north to south and dividing the kingdom.\n\nRole\nIt serves as a major natural barrier affecting travel and historically functioned as a primary water source.\n\nGeography\n- Flows through the center of Arabasta\n- Splits the kingdom into two sides\n- Contains canal systems for water distribution to cities\n\nCondition\n- River flow has weakened over time\n- Seawater intrusion increased salinity\n- Reduced usability for drinking and irrigation\n\nEffects\n- Forced some regions to rely on rainfall\n- Infrastructure (canals) fell into disrepair\n\nEcosystem\n- Supports marine species due to salinity\n- Inhabitants include:\n  - Kung-Fu Dugongs\n  - Sandora Catfish (hostile)"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "pet",
+  "title": "Pet",
+  "description": "Una mascota es un animal domesticado o adiestrado que acompaña a una persona. Puede ofrecer compañía o ayudar en tareas.",
+  "climate": "normal",
+  "hazards": [
+    "necesidades de cuidado",
+    "viaje junto a su acompañante",
+    "tareas según su adiestramiento"
+  ],
+  "newsSeeds": [
+    "un animal acompaña a su tripulación",
+    "una mascota llega al puerto",
+    "los viajeros cuidan a su compañero"
+  ],
+  "loreEn": "Definition\nA pet is a domesticated or tamed animal that accompanies and serves a master.\n\nRole\nPets function as companions and support units, assisting their owner in daily life or specialized tasks.\n\nFunctions\n- provide companionship and emotional support\n- guard property or assist with tasks\n- act as mounts or transport (if large enough)\n\nBehavior\n- Loyalty depends on treatment and bonding\n- Poor handling may result in aggression, fear, or disobedience\n- Some exhibit high intelligence or human-like behavior\n\nCombat Use\n- May assist in battle as attackers, support units, or intimidation\n- Effectiveness varies by species, size, and training\n\nSpecial Cases\n- Some pets possess enhanced abilities or sentience through external factors (e.g., powers, modifications)\n- Certain individuals may be misidentified as pets despite being full members\n\nStatus\n- Generally low priority in threat assessment systems\n- Recognition does not always reflect actual capability"
+}

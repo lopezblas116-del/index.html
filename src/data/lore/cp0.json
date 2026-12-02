@@ -1,0 +1,17 @@
+{
+  "key": "cp0",
+  "title": "CP0",
+  "description": "CP0 es la unidad más poderosa de la red Cipher Pol. Actúa directamente bajo los Nobles Mundiales en asuntos de gran importancia.",
+  "climate": "normal",
+  "hazards": [
+    "agentes de élite",
+    "operaciones encubiertas",
+    "autoridad de los Nobles Mundiales"
+  ],
+  "newsSeeds": [
+    "CP0 recibe una misión",
+    "la capital moviliza a sus agentes",
+    "Cipher Pol sigue un asunto importante"
+  ],
+  "loreEn": "Definition\nCP0 is the highest and strongest unit within the Cipher Pol intelligence network.\n\nAuthority\n- Operates directly under the World Nobles\n- Functions above standard World Government command structures\n\nRole\n- Executes high-level intelligence, enforcement, and covert operations\n- Acts as the direct agents of the ruling authority\n\nPosition\n- Superior to all other Cipher Pol units\n- Represents the peak of government-controlled covert power\n\nPresence\n- Their deployment signifies matters of extreme global importance\n- Associated with large-scale or world-impacting situations"
+}

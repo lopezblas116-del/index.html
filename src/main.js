@@ -255,6 +255,42 @@ if (character) {
   if (character.status !== "dead" && !character.captured) scheduleTick();
 } else showSetup();
 
+function startQuickAdventure() {
+  if (character) return;
+  const origin = generateRandomOrigin();
+  const names = ["Bruma Roja", "Nácar Libre", "Vela del Alba", "Marea Fiera"];
+  const name = names[Math.floor(Math.random() * names.length)];
+  const factions = ["Pirata", "Marine", "Aventurero", "Revolucionario"];
+  const faction = factions[Math.floor(Math.random() * factions.length)];
+  const story = HISTORIAS_DADO[Math.floor(Math.random() * HISTORIAS_DADO.length)];
+  character = createCharacter({
+    name,
+    username: `@capitan${Date.now().toString().slice(-6)}`,
+    faction,
+    originSea: origin.originSea,
+    race: origin.race,
+    allowRareRace: origin.allowRareRace,
+    starterChallenge: true,
+    profession: "Grumete",
+    dream: "Libertad",
+    alignment: "Libertad",
+    story,
+    traits: ["Valiente", "Leal"]
+  });
+  registerCharacter(character);
+  escenaIzada(character);
+  if (sharedState.status === "local") {
+    character.world.day = sharedState.world?.last_cycle_day || 0;
+    character.world.year = Math.floor(character.world.day / 365) + 1;
+  }
+  ensureBlockOneData(character);
+  persistRender(true);
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", {
+    detail: { message: "La isla está en conflicto: busca una pista. Resolverlo te dará los 3 tablones y ฿20 para construir una chalupa." }
+  }));
+}
+listen(document, "onepiece:quick-start", startQuickAdventure);
+
 listen(byId("character-form"), "submit", (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);

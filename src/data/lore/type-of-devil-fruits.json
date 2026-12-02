@@ -1,0 +1,17 @@
+{
+  "key": "type-of-devil-fruits",
+  "title": "Type of Devil Fruits",
+  "description": "Las frutas del diablo se dividen en tres tipos principales: Paramecia, Zoan y Logia. Sus poderes abarcan habilidades diversas, transformaciones animales y elementos naturales.",
+  "climate": "normal",
+  "hazards": [
+    "poderes variados",
+    "debilidades compartidas",
+    "frutas difíciles de identificar"
+  ],
+  "newsSeeds": [
+    "un estudioso clasifica una fruta",
+    "los comerciantes comparan sus hallazgos",
+    "los marineros hablan de los tres tipos"
+  ],
+  "loreEn": "Definition\nDevil Fruits are divided into three primary types based on the nature of the abilities they grant.\n\nTypes\n\nParamecia\n- Grants a wide range of superhuman or abnormal abilities\n- Most common type\n\nZoan\n- Grants transformation into animals and hybrid forms\n\nSubtypes\n- Ancient Zoan: transforms into extinct species\n- Mythical Zoan: transforms into mythical creatures with special abilities\n- Artificial Zoan: man-made; often causes permanent or unstable transformations\n\nLogia\n- Grants creation, control, and transformation into natural elements\n- Rarest type"
+}

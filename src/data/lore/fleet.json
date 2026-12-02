@@ -1,0 +1,17 @@
+{
+  "key": "fleet",
+  "title": "Fleet",
+  "description": "Una flota reúne varios barcos bajo un mando común. Permite coordinar transporte y operaciones de gran escala.",
+  "climate": "normal",
+  "hazards": [
+    "coordinación entre varios barcos",
+    "cadena de mando",
+    "operaciones de gran escala"
+  ],
+  "newsSeeds": [
+    "una flota se reúne en puerto",
+    "varios barcos siguen un mando común",
+    "los vigías cuentan las velas"
+  ],
+  "loreEn": "Definition\nA Fleet is a large-scale seafaring organization composed of multiple ships operating under a unified command.\n\nRole\nFleets enable large-scale transportation, coordination, and military or territorial influence across the seas.\n\nStructure\n- Central leader (Fleet Admiral / equivalent)\n- Subordinate captains command individual ships or divisions\n- Clear chain of command (strict in Marines, flexible in pirates)\n\nHierarchy Types\n\nSingle Crew Fleet\n- One crew divided into multiple ships or units\n- Strongest members lead divisions\n- Fully subordinate to the main leader\n\nMulti-Crew Fleet\n- Multiple independent crews united under one leader\n- “Parent–child” structure:\n  - Parent crew = dominant authority\n  - Child crews = subordinate but semi-independent\n- Crews may act freely unless it conflicts with the fleet’s interests\n\nControl\n- Orders flow from the central leader\n- Sub-units operate independently unless directed otherwise\n\nFormation\n- Often formalized through a sakazuki (sake-sharing) ceremony\n\nVariations\n\nMarine Fleets\n- Highly structured ranking system\n- Strict command hierarchy and discipline\n\nPirate Fleets\n- Looser structure\n- Authority based on strength, influence, or loyalty\n\nNavy (Suigun)\n- Country-affiliated fleets independent of the World Government\n- Not considered pirates\n- May conflict with Marines due to lack of official authority"
+}

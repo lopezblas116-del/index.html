@@ -1,0 +1,17 @@
+{
+  "key": "sea-beast",
+  "title": "Sea Beast",
+  "description": "Las bestias marinas son grandes mamíferos acuáticos presentes en la Gran Ruta y otros mares. Algunas pueden ser domesticadas y empleadas como transporte.",
+  "climate": "grand-line",
+  "hazards": [
+    "criaturas de gran tamaño",
+    "posible agresividad hacia seres pequeños",
+    "encuentros bajo el mar"
+  ],
+  "newsSeeds": [
+    "una bestia marina aparece cerca de la Isla Gyojin",
+    "los navegantes observan fauna acuática",
+    "una criatura transporta pasajeros"
+  ],
+  "loreEn": "Definition\nSea Beasts are large aquatic mammalian creatures that inhabit the Grand Line, resembling surface animals adapted for underwater life.\n\nDistinction\n- Separate from Sea Kings (larger, non-mammalian, more aggressive)\n\nHabitat\n- Grand Line\n- Areas near Fish-Man Island\n- Various ocean regions\n\nAppearance\n- Based on surface mammals (e.g., cows, cats, boars)\n- Features:\n  - scales\n  - fins and tail fin instead of limbs\n  - underwater breathing (gill-like function)\n- Size:\n  - typically massive (comparable to large sea monsters)\n  - some smaller variants exist (near human-scale)\n\nBehavior\n- Generally aggressive toward smaller creatures (including humans and merfolk)\n- Less hostile and more controllable than Sea Kings\n- Can be:\n  - intimidated\n  - domesticated\n  - used for transport (especially near Fish-Man Island)\n\nIntelligence\n- Some variants show advanced intelligence\n- Capable of forming structured communities with basic systems (e.g., settlements, order)\n\nVariants\nIncludes multiple forms based on animals:\n- Sea Cow\n- Sea Cat\n- Sea Boar\n- Sea Monkey\n- Sea Rabbit\n- Sea Bear\n- Sea Dog\n- Others\n\nSpecial Types\n\nSea Beast Weapons\n- Cyborg-modified Sea Beasts\n- Used as controlled weapons under Vegapunk"
+}

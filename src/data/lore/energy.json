@@ -1,0 +1,17 @@
+{
+  "key": "energy",
+  "title": "Energy",
+  "description": "La energía permite generar luz o calor y poner en funcionamiento máquinas. Su producción es limitada en gran parte del mundo.",
+  "climate": "normal",
+  "hazards": [
+    "producción limitada de energía",
+    "dependencia de fuentes físicas o químicas",
+    "necesidades de maquinaria"
+  ],
+  "newsSeeds": [
+    "un taller pone en marcha sus máquinas",
+    "los científicos estudian nuevas fuentes de energía",
+    "una instalación necesita energía"
+  ],
+  "loreEn": "Definition\nEnergy is power generated from physical or chemical sources used to produce light, heat, or operate machines.\n\nRole\nEnergy enables technology, machinery, and artificial systems to function continuously.\n\nGlobal Context\n- Most of the world has limited energy production\n- Technology level is generally underdeveloped (centuries behind)\n- Many societies rely on natural sources (sun, wind, living beings)\n- Advanced societies use stable energy sources to power machinery\n- Energy scarcity leads to conflict over resources\n\nConcept\nEnergy can potentially be drawn from the environment (e.g., air), though efficient methods are not yet realized.\n\nNatural Generation\nSome beings can generate energy biologically:\n- Lunarians → fire\n- Mink Tribe → electricity\n- Certain Devil Fruits (especially Logia) → large-scale energy output\n\nTypes of Energy\n\nAncient Energy\n- Lost power source from the Void Century\n- Enabled highly advanced technology (Great Kingdom)\n- Capable of powering ancient machines (e.g., Emet)\n- Knowledge largely lost; attempts to recreate have failed\n\nFire\n- Most common energy source\n- Used for light, heat, and machine power\n- Scales from basic use → advanced technology\n- Limitations:\n  - requires fuel\n  - produces smoke/pollution\n  - risk of uncontrolled destruction\n\nMother Flame\n- Artificial fire-based energy developed by Vegapunk\n- Designed as a near-limitless energy source (currently incomplete)\n- Capable of powering Ancient Weapons\n- Finite and requires production"
+}

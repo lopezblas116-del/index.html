@@ -1,0 +1,17 @@
+{
+  "key": "fish-man-jujutsu",
+  "title": "Fish-Man Jujutsu",
+  "description": "El jujutsu gyojin es un arte marcial que combina agarres con manipulación del agua. Resulta especialmente eficaz en el combate submarino.",
+  "climate": "normal",
+  "hazards": [
+    "agarres y proyecciones",
+    "agua en movimiento",
+    "combate submarino"
+  ],
+  "newsSeeds": [
+    "un gyojin enseña jujutsu",
+    "los viajeros observan una técnica acuática",
+    "una comunidad entrena bajo el agua"
+  ],
+  "loreEn": "Definition\nFish-Man Jujutsu is a grappling-based martial art used by Fish-Men that incorporates water manipulation.\n\nType\n- Style-Based\n- Species-Based\n\nCore Mechanics\n- Focuses on throws, holds, and redirection (jujutsu principles)\n- Allows manipulation of water as if it were a tangible medium\n\nAdvantages\n- Highly effective in underwater combat\n- Extends control beyond the body through surrounding water\n\nSource\n- Derived from Fish-Man physiology\n- Mechanism of water control is unknown\n\nTechniques\n- Vary by user in form and naming\n- Adapted to individual fighting styles"
+}

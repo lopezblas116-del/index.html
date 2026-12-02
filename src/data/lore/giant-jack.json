@@ -1,0 +1,17 @@
+{
+  "key": "giant-jack",
+  "title": "Giant Jack",
+  "description": "Giant Jack es un tallo gigantesco en Upper Yard que atraviesa capas de nubes. Su altura lo convierte en un punto de referencia de Skypiea.",
+  "climate": "normal",
+  "hazards": [
+    "gran altura",
+    "varios niveles de nubes",
+    "ruinas de Shandora"
+  ],
+  "newsSeeds": [
+    "los viajeros avistan Giant Jack",
+    "una expedición recorre Upper Yard",
+    "se habla de las ruinas de Shandora"
+  ],
+  "loreEn": "Definition\nGiant Jack is a massive beanstalk located at the center of Upper Yard, towering over Skypiea.\n\nRole\nIt functions as a vertical structure connecting multiple sky levels and locations.\n\nStructure\n- Extends through Upper Yard and the ruins of Shandora\n- Pierces multiple cloud layers and island clouds\n- Serves as a central landmark due to its scale and height\n\nConnections\n- Passes through the area of Shandora\n- Extends upward toward higher sky regions\n- Supports access between cloud levels\n\nAssociated Locations\n- God's Shrine (positioned on an upper island cloud along its height)\n- Golden Belfry (displaced and located on a nearby cloud)"
+}

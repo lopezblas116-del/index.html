@@ -1,0 +1,17 @@
+{
+  "key": "weather-ball",
+  "title": "Weather Ball",
+  "description": "Las bolas climáticas de Weatheria contienen fenómenos atmosféricos en miniatura. Sus contenidos pueden combinarse o liberarse.",
+  "climate": "normal",
+  "hazards": [
+    "fenómenos atmosféricos almacenados",
+    "alteraciones del clima por uso indebido",
+    "posibles descargas"
+  ],
+  "newsSeeds": [
+    "Weatheria estudia una bola climática",
+    "un científico combina fenómenos",
+    "los navegantes hablan del clima"
+  ],
+  "loreEn": "Definition\nWeather Balls are specialized weather-manipulating constructs from Weatheria that contain and reproduce atmospheric phenomena.\n\nOrigin\n- Grown in Weather Patches\n- Developed as a core technological system of Weatheria\n\nStructure\n- Spherical, similar to snow globes\n- Contain miniature weather systems within\n\nFunction\n\n1. Weather Storage\n- Can store condensed atmospheric elements (e.g., clouds)\n\n2. Weather Combination\n- Multiple Weather Balls can merge their contents\n- Produces larger, stable weather formations\n\n3. Weather Output\n- Stored phenomena can be released or activated\n- Capable of generating effects such as lightning\n\nCapabilities\n- Scalable weather manipulation (small → large systems)\n- Controlled deployment of atmospheric effects\n- Potential for wide-area environmental impact\n\nRisk\n- Improper use can cause large-scale atmospheric disruption"
+}

@@ -1539,6 +1539,16 @@ export function initWizard() {
   wizardInitialized = true;
   const form = byId("character-form");
   if (!form) return;
+  const intro = document.querySelector("#wizard-container .wizard-intro");
+  if (intro && !byId("quick-start")) {
+    const launch = document.createElement("div");
+    launch.className = "wz-quick-launch";
+    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Zarpar ahora</button><span>El mar crea tu alma y te deja frente a la primera aventura.</span>';
+    intro.append(launch);
+    launch.querySelector("button").addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("onepiece:quick-start"));
+    });
+  }
   // EL BORRADOR SOBREVIVE: recargar a mitad de la creación no te quita la cara
   // de tu pirata. Los campos se restauran ANTES del layout (los swatches leen
   // los valores al construirse); los rasgos, después (son estado del módulo).

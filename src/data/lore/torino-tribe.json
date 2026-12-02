@@ -1,0 +1,17 @@
+{
+  "key": "torino-tribe",
+  "title": "Torino Tribe",
+  "description": "La tribu Torino es un grupo humano del Reino Torino, en el South Blue. Sus integrantes conservan conocimientos médicos avanzados y una biblioteca especializada.",
+  "climate": "normal",
+  "hazards": [
+    "entorno de la isla",
+    "conocimiento médico especializado",
+    "vida de cazadores y recolectores"
+  ],
+  "newsSeeds": [
+    "los médicos de Torino consultan su biblioteca",
+    "un viajero llega al Reino Torino",
+    "el South Blue recibe noticias"
+  ],
+  "loreEn": "Definition\nThe Torino Tribe are a human sub-group native to the Torino Kingdom.\n\nClassification\n- Human Sub-Race / Tribe\n\nOrigin\n- Torino Kingdom (South Blue)\n\nCharacteristics\n- Short stature (~1.2 meters)\n- Rotund body type\n\nLifestyle\n- Hunter-gatherer society\n- Primitive appearance and living style\n\nCapabilities\n- Highly advanced in medicine\n- Maintain a medical knowledge library\n- Develop specialized weapons (e.g., missile-like spears)\n\nHistory\n- Previously in conflict with Goayu Birds (dominant island species)\n- Conflict ended through external mediation"
+}

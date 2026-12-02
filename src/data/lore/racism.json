@@ -1,0 +1,17 @@
+{
+  "key": "racism",
+  "title": "Racism",
+  "description": "El racismo en el mundo comprende prejuicios y discriminación entre pueblos. La esclavitud y las tensiones históricas han afectado especialmente las relaciones entre humanos, gyojin y sirenas.",
+  "climate": "normal",
+  "hazards": [
+    "prejuicios",
+    "esclavitud",
+    "conflictos entre comunidades"
+  ],
+  "newsSeeds": [
+    "una comunidad denuncia discriminación",
+    "los habitantes debaten su historia",
+    "viajeros de distintos pueblos buscan entendimiento"
+  ],
+  "loreEn": "Definition\nRacism refers to systemic prejudice, discrimination, and conflict between races caused by historical tension, fear, and power imbalance.\n\nCore Pattern\n- Mutual hostility often develops between groups\n- Dominant groups impose hierarchy or exploitation\n- Oppressed groups may develop resentment or counter-superiority beliefs\n\nMajor Conflicts\n\nHumans vs Fish-Men / Merfolk\n- Humans often view them as inferior or animal-like\n- Widely enslaved and persecuted\n- Legal restrictions exist (e.g., blood-sharing bans)\n- Fish-men may develop resentment or superiority beliefs\n- Ongoing hostility despite limited alliances\n\nHumans vs Giants\n- Historically strained relations\n- Integration into global systems occurred only recently\n- Potential for large-scale conflict\n\nHumans vs Minks\n- Misunderstood due to isolation\n- Viewed as savage or dangerous despite inaccurate assumptions\n\nHumans vs Dwarves\n- Exploited for labor due to trustful nature\n- Subject to manipulation and enslavement\n\nSky Races (Skypieans vs Shandia)\n- Long-term war over land ownership\n- Conflict rooted in cultural and territorial claims\n- Resolved through shared opposition to a common enemy\n\nLongarm vs Longleg Tribes\n- Ongoing conflict spanning centuries\n- Cause unknown\n- Not universally followed by all members\n\nSystemic Oppression\n\nSlave Trade\n- Non-human races often have higher value than humans\n- Widespread across multiple regions\n\nWorld Government Influence\n- Institutional prejudice exists within authority systems"
+}

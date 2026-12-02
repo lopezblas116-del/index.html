@@ -1,0 +1,17 @@
+{
+  "key": "fighting-style",
+  "title": "Fighting Style",
+  "description": "Los estilos de combate son formas personales de luchar influidas por las capacidades y el entorno de cada usuario. Algunos reciben nombres y técnicas propias.",
+  "climate": "normal",
+  "hazards": [
+    "estilos variados",
+    "habilidades particulares",
+    "entornos que afectan el combate"
+  ],
+  "newsSeeds": [
+    "un luchador muestra su estilo",
+    "dos viajeros comparan sus técnicas",
+    "un maestro recibe aprendices"
+  ],
+  "loreEn": "Definition\nFighting styles are personalized combat systems shaped by a user’s personality, abilities, species, and environment.\n\nCore Principle\nCombat is style-based rather than strictly realistic, emphasizing individuality and creative expression.\n\nBaseline vs. Unique (Patch)\n- Most fighters use standard, undeveloped combat styles\n- Distinct, named styles are primarily used by notable individuals\n- This balances realism with creative variation\n\nStructure\n\n1. Personal Expression\nFighting styles reflect the user’s personality, mindset, and identity.\n\n2. Hybridization\nStyles often combine multiple systems.\nExamples\n- martial arts + Devil Fruit abilities\n- weapons + physical combat\n\n3. Species Influence\nBiology and race directly shape combat methods.\n\nExamples\n- Fish-Man Karate (water manipulation)\n- Mink Electro (electricity-based combat)\n- Tontatta style (speed and strength emphasis)\n\n4. Style Types\n- Style-Based: structured systems (e.g. swordsmanship, Rokushiki)\n- Free-Style: improvised, unstructured combat\n\n5. Evolution\nFighting styles develop over time through experience, tools, and upgrades.\n\nCreative Factors\n\n1. Absurd Application\nUnconventional concepts are weaponized into combat styles.\n\n2. Physiological Advantage\nUnique body traits are optimized for combat efficiency."
+}

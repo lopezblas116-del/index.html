@@ -1,0 +1,17 @@
+{
+  "key": "ninja",
+  "title": "Ninja",
+  "description": "Los ninjas trabajan en operaciones encubiertas para distintos grupos. Sus funciones incluyen infiltración y obtención de información.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones encubiertas",
+    "infiltración",
+    "conflictos entre facciones"
+  ],
+  "newsSeeds": [
+    "un grupo investiga actividad encubierta",
+    "se refuerza la vigilancia",
+    "los rumores hablan de ninjas"
+  ],
+  "loreEn": "Definition\nNinja are covert operatives specializing in infiltration, espionage, and assassination. \n\nRole\nThey serve as agents for powerful groups or factions, handling stealth-based operations and security tasks.\n\nFunctions\n- infiltration and intelligence gathering\n- assassination and target elimination\n- guarding and neutralizing intruders\n- rescue and extraction missions\n\nAffiliation\nPrimarily associated with Wano and tied to its warrior system, often serving under organized groups.\n\nCombat Style\n- emphasizes stealth, deception, and surprise\n- utilizes a wide range of tools and weapons\n- capable of direct combat when necessary\n\nAbilities\n- advanced stealth and concealment\n- high mobility (walls, ceilings, rapid movement)\n- use of ninjutsu techniques for offense, distraction, or escape\n\nEquipment\nCommon tools include:\n- blades (swords, kunai)\n- projectiles (shuriken)\n- utility tools (smoke bombs, ropes, surveillance tools)\n\nVariation\n- Kunoichi: female ninja classification\n\nSkill Variation\nEffectiveness varies by individual skill, experience, and application."
+}

@@ -1,0 +1,17 @@
+{
+  "key": "namakura-island",
+  "title": "Namakura Island",
+  "description": "Namakura es una isla del Paraíso donde se encuentra Harahettania, conocida como la Tierra de la Pobreza. Su terreno es seco, con vegetación escasa y formaciones rocosas.",
+  "climate": "grand-line",
+  "hazards": [
+    "suelo seco",
+    "vegetación escasa",
+    "terreno rocoso irregular"
+  ],
+  "newsSeeds": [
+    "un barco divisa Namakura",
+    "los habitantes de Harahettania recorren la isla",
+    "el paisaje seco se extiende entre las rocas"
+  ],
+  "loreEn": "Definition\nNamakura Island is a Grand Line island located in the Paradise region.\n\nRegion\n- Paradise\n\nAssociated Nation\nHarahettania\n- Known as the “Land of Poverty”\n- Primary inhabited location on the island\n\nGeography\n- Barren terrain with dry soil and grasslands\n- Scattered jagged rock formations\n- Sparse vegetation\n\nArchitecture\n- Small, deteriorating structures\n- Feudal Japan-inspired design"
+}

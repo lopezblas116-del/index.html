@@ -1,0 +1,17 @@
+{
+  "key": "sea-lion",
+  "title": "Sea Lion",
+  "description": "Los leones marinos son bestias enormes con rostro y melena de león. Viven en el océano, a menudo cerca de ruinas submarinas.",
+  "climate": "normal",
+  "hazards": [
+    "depredadores de gran tamaño",
+    "agresividad si son provocados",
+    "uso por tripulaciones piratas"
+  ],
+  "newsSeeds": [
+    "un león marino ronda unas ruinas",
+    "un barco avista una gran bestia",
+    "los viajeros hablan de monturas marinas"
+  ],
+  "loreEn": "Definition\nSea Lions are massive Sea Beasts resembling lions, with manes and faces of a lion and fully flippered limbs.\n\nCharacteristics\n- All limbs end in flippers (no paws)\n- Approximate length: ~55 meters\n- Aquatic predator-class Sea Beast\n\nBehavior\n- Reside in oceans, often near underwater ruins\n- Can act aggressively when provoked or displaced\n\nUsage\n- Utilized by pirate crews as mounts or war assets\n- Classified among Sea Beast Weapons in some cases"
+}

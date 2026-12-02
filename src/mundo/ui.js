@@ -655,7 +655,16 @@ import { svgIcon } from '../ui/icons.js';
       // Los textos genéricos ("el mundo late…") nadie los leía: solo hablan el
       // evento vivo, el frente abierto en tu isla o la carga que ya vale más.
       let txt = null;
-      if (ev) {
+      const avatar = window.ONE_LATAM?.getCharacter?.();
+      const aventura = avatar?.world?.story?.starterAdventure;
+      const islaInicio = avatar?.location?.island || 'tu isla';
+      if (aventura?.status === 'investigating') {
+        txt = avatar.location?.atSea
+          ? 'Regresa a ' + islaInicio + ' y busca una pista.'
+          : 'Busca una pista en ' + islaInicio + ' para decidir el conflicto.';
+      } else if (aventura?.status === 'decision-ready') {
+        txt = 'Ya tienes la pista de ' + islaInicio + ': abre su carta y decide el conflicto.';
+      } else if (ev) {
         txt = '' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
       } else if (frente) {
         txt = 'Frente abierto en tu isla (' + (D.ISLA[frente.isl] ? D.ISLA[frente.isl].n : '') + '): lánzate desde el pop del puerto';

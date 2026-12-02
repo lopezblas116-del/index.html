@@ -1,0 +1,17 @@
+{
+  "key": "ice-oni",
+  "title": "Ice Oni",
+  "description": "El Oni de Hielo es un virus artificial que transforma rápidamente a las personas infectadas. Puede propagarse por contacto y provoca pérdida de razón y agotamiento extremo.",
+  "climate": "normal",
+  "hazards": [
+    "infección por contacto",
+    "pérdida de control",
+    "deterioro físico rápido"
+  ],
+  "newsSeeds": [
+    "los médicos investigan el Oni de Hielo",
+    "una infección alerta a los combatientes",
+    "se busca una respuesta médica"
+  ],
+  "loreEn": "Definition\nIce Oni is an artificial virus weapon that infects targets through chilled gas and rapidly transforms them into berserk, ice-covered oni-like entities.\n\nType\n- Biological Weapon\n- Viral Infection\n\nTransmission\n- Spreads through physical contact\n- Can be transmitted via bodily exposure (e.g., biting)\n- Requires avoiding direct contact to prevent infection\n\nInfection Process\n- Virus enters the body through cold-based medium\n- Rapidly reproduces within the host\n- Freezing effect spreads across the body\n\nEffects\n\nPhysical Transformation\n- Body covered in ice\n- Manifestation of oni traits:\n  - horns\n  - fangs\n  - claws\n\nStat Enhancement\n- Increased strength\n- Increased durability\n- Enhanced muscle mass\n- High endurance (zombie-like resilience)\n\nBehavioral Effects\n- Loss of reasoning\n- Enters berserk state\n- Attacks allies and enemies indiscriminately\n\nLimitations\n- Causes extreme strain on the body\n- Leads to death after a short duration (~1 hour)\n\nImmunities\n- Ineffective on targets without biological tissue (e.g., no skin or blood)\n\nCountermeasures\n\nAntibody\n- Direct cure requires a specific antibody to neutralize the virus\n\nCountervirus\n- Can be distributed in airborne form to treat multiple targets simultaneously\n\nHeat Suppression\n- External heat slows or halts viral progression\n- Elevated body temperature prevents further spread temporarily"
+}

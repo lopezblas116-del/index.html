@@ -1,0 +1,17 @@
+{
+  "key": "helmsman",
+  "title": "Helmsman",
+  "description": "El timonel gobierna el movimiento y la dirección de un barco. Ajusta el rumbo ante las condiciones que encuentra la embarcación.",
+  "climate": "normal",
+  "hazards": [
+    "cambios de condiciones en el mar",
+    "control del rumbo",
+    "maniobra del barco"
+  ],
+  "newsSeeds": [
+    "el timonel corrige el rumbo",
+    "el barco entra en puerto",
+    "la tripulación prepara la maniobra"
+  ],
+  "loreEn": "Definition\nA helmsman is responsible for steering and controlling a ship’s movement and direction.\n\nRole\nThey manage navigation execution, ensuring the vessel maintains course and adapts to changing conditions.\n\nFunctions\n- steer and control the ship\n- adjust course based on navigation input\n- respond to environmental factors (waves, currents, hazards)\n- coordinate movement during travel or combat\n\nImportance\nEffective control of the ship is critical for safe travel and maneuverability, especially in dangerous environments.\n\nSkill Variance\n- ability, precision, and reliability vary between individuals\n- skill level directly affects control, reaction speed, and handling efficiency"
+}

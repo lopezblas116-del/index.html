@@ -1,0 +1,17 @@
+{
+  "key": "cloud",
+  "title": "Cloud",
+  "description": "Las nubes presentan formas y propiedades diversas, algunas capaces de formar mares o sostener islas en el cielo. El cúmulo imperial cercano a Jaya es tan denso que bloquea la luz.",
+  "climate": "normal",
+  "hazards": [
+    "nubes que bloquean la luz",
+    "mares de nubes sin fondo",
+    "hundimiento rápido en nubes marinas"
+  ],
+  "newsSeeds": [
+    "una nube densa oscurece el horizonte",
+    "los viajeros hablan de mares en el cielo",
+    "una isla se sostiene sobre las nubes"
+  ],
+  "loreEn": "Definition\nClouds are masses of condensed water vapor that float in the sky and form a core part of weather systems.\n\nNature\n- Exist in many natural and abnormal forms depending on composition and environment\n- Some possess unique physical properties beyond standard clouds\n\nTypes\n\nImperial Cumulus\n- Massive, ancient cloud formation near Jaya\n- Extremely dense; blocks sunlight and darkens areas below\n- Does not produce rain or follow normal atmospheric behavior\n- Supports sky environments (Sea Clouds, Island Clouds, Skypiea)\n\nSea Clouds\n- Water-like clouds forming seas in the sky\n- Less dense than water; objects sink faster\n- No sea floor, but affect Devil Fruit users like real seas\n- Formed from pyrobloin (Seastone) reacting with water vapor\n- Normally cannot exist at Blue Sea level\n\nMilky Road\n- Artificial Sea Clouds shaped into aerial rivers\n\nIsland Clouds\n- Dense clouds capable of supporting land and structures\n- Form sky islands\n- Created similarly to Sea Clouds (pyrobloin + vapor)\n- Density determines formation type\n\nBall Clouds\n- Spherical clouds used as platforms or traps\n\nString Clouds\n- Thin, nearly invisible clouds with high tensile strength\n- Used for binding or trapping\n\nSwamp Clouds\n- Cloud mass with swamp-like properties\n- Causes sinking and drowning due to lack of air\n\nIron Clouds\n- Highly durable clouds with metallic strength\n- Retain flexibility and shape manipulation\n\nSugar Clouds\n- Produce cotton candy-like snowfall\n- Found near Totto Land regions"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "sea-forest",
+  "title": "Sea Forest",
+  "description": "El Bosque Marino se encuentra en el fondo del mar, cerca de la Isla del Hombre-Pez. Sus fuertes corrientes arrastran barcos hundidos hasta un paisaje de corales y fauna marina.",
+  "climate": "grand-line",
+  "hazards": [
+    "corrientes fuertes",
+    "barcos hundidos",
+    "presencia de Reyes Marinos"
+  ],
+  "newsSeeds": [
+    "los restos de barcos descansan entre corales",
+    "las corrientes llegan al Bosque Marino",
+    "ballenas recorren las aguas profundas"
+  ],
+  "loreEn": "Definition\nThe Sea Forest is a deep-sea region near Fish-Man Island, known as a natural ship graveyard.\n\nLocation\n- Positioned on the sea floor northeast of Fish-Man Island\n- Illuminated by light from the Sunlight Tree Eve\n\nEnvironment\n- Dense coral growth\n- Populated by marine life (fish, whales, Sea Kings)\n- Strong currents pull sunken ships into the area\n\nShip Graveyard\n- Accumulation zone of wrecked ships carried by ocean currents\n- Contains a graveyard site with notable burials\n\nNotable Site\n- Otohime’s Grave: largest marked tomb within the area\n\nPoneglyph\n- Contains an apology message from Joy Boy\n- References a broken promise to bring Fish-Man Island to the surface using Noah\n\nMissing Artifact\n- A Road Poneglyph was previously located here\n- Currently removed and considered lost\n\nSignificance\n- Serves as both a historical site and resting place for ships and figures tied to Fish-Man Island"
+}

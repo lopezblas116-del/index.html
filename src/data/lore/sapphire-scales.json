@@ -1,0 +1,17 @@
+{
+  "key": "sapphire-scales",
+  "title": "Sapphire Scales",
+  "description": "Las escamas de zafiro son una enfermedad rara y no contagiosa que produce formaciones cristalinas en la piel. La exposición a la luz acelera su avance.",
+  "climate": "normal",
+  "hazards": [
+    "enfermedad grave y rara",
+    "avance de las formaciones",
+    "exposición a la luz"
+  ],
+  "newsSeeds": [
+    "un especialista estudia una enfermedad rara",
+    "una familia busca atención médica",
+    "los médicos comparten sus conocimientos"
+  ],
+  "loreEn": "Definition\nSapphire Scales is a rare, fatal disease that causes sapphire-like stones to form on the skin.\n\nCharacteristics\n- Progressive growth of crystalline formations across the body\n- Triggered and accelerated by exposure to natural light (sunlight or moonlight)\n- Growth can be slowed by avoiding light but cannot be stopped entirely\n\nProgression\n- Stones gradually spread until the body is fully covered\n- Leads to death within a few years\n\nNature\n- Extremely rare and poorly documented\n- Not contagious\n- Likely hereditary\n\nMedical Knowledge\n- Known by very few specialists due to rarity\n\nTreatment\n- Only known method: stem cell transplantation"
+}

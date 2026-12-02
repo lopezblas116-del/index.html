@@ -1,0 +1,17 @@
+{
+  "key": "marines",
+  "title": "Marines",
+  "description": "La Marina es la fuerza naval del Gobierno Mundial. Persigue a los criminales y mantiene bases en todos los mares, con su mando principal en la Gran Ruta.",
+  "climate": "normal",
+  "hazards": [
+    "patrullas navales",
+    "persecución de piratas",
+    "operaciones militares"
+  ],
+  "newsSeeds": [
+    "la Marina envía una patrulla",
+    "una base recibe refuerzos",
+    "el Cuartel General emite órdenes"
+  ],
+  "loreEn": "Definition\nThe Marines are the World Government’s naval military force responsible for law enforcement, warfare, and global authority at sea.\n\nAffiliation\n- World Government\n\nRole\n- Enforce law and order\n- Hunt criminals (primarily pirates)\n- Protect World Government interests\n- Conduct naval and military operations\n\nStatus\n- One of the Three Great Powers\n- Major global military authority\n\nPresence\n- Active across all seas\n- Numerous branch bases worldwide\n- Main power concentrated in the Grand Line\n- Headquarters: Marine Headquarters\n\nEnlistment\n- Entry via Marine bases with officer approval\n\nSpecial Cases\n- Forced enlistment possible\n- Pardoned or recommended criminals may join\n- SWORD members relinquish Marine Code\n\nWorld Military Draft\nA recruitment program drawing strong fighters from affiliated nations.\n\nEffect\n- Strengthens Marine forces\n- Weakens contributing nations’ militaries\n\nDuties\n- Patrol and secure seas\n- Capture and process criminals\n- Transport prisoners\n- Protect World Nobles\n- Respond to large-scale threats and wars\n- Execute operations\n- Conduct intelligence and infiltration\n\nRestrictions\n- Only Rear Admirals and above may appear before the Five Elders\n- Violation results in execution\n\nRank System\n\nCommissioned Officers\n- Fleet Admiral\n- Admiral\n- Vice Admiral\n- Rear Admiral\n- Commodore\n- Captain\n- Commander\n- Lieutenant Commander\n- Lieutenant\n- Lieutenant Junior Grade\n- Ensign\n\nEnlisted / Non-Commissioned\n- Warrant Officer\n- Master Chief Petty Officer\n- "
+}

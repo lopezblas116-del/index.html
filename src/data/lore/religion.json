@@ -1,0 +1,17 @@
+{
+  "key": "religion",
+  "title": "Religion",
+  "description": "Las religiones reúnen creencias, prácticas y tradiciones compartidas. Pueden expresarse en ceremonias, lugares sagrados, relatos y principios éticos.",
+  "climate": "normal",
+  "hazards": [
+    "tensiones entre creencias",
+    "lugares de culto de acceso sensible",
+    "interpretaciones distintas de las tradiciones"
+  ],
+  "newsSeeds": [
+    "una comunidad celebra una ceremonia",
+    "un santuario recibe peregrinos",
+    "un relato sagrado vuelve a circular"
+  ],
+  "loreEn": "Definition\nReligion is an organized system of belief centered on the worship of higher powers, typically deities.\n\nCore Elements\n- rituals and ceremonies (festivals, offerings)\n- personal practices (prayer, meditation)\n- sacred sites used for worship\n- myths, prophecies, and sacred texts\n- ethical systems and precepts\n\nWorld Presence\nReligions vary widely across civilizations and are reflected through culture, architecture, symbols, and language."
+}

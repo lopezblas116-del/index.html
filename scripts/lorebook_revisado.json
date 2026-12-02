@@ -1,0 +1,4625 @@
+{
+  "6": {
+    "description": "La Red Line es un continente en forma de anillo que rodea el planeta y divide los mares. Su tierra rojiza forma una barrera continua para los navegantes.",
+    "climate": "normal",
+    "hazards": [
+      "barrera continental",
+      "separación de mares",
+      "pasos limitados"
+    ],
+    "newsSeeds": [
+      "un barco divisa la Red Line",
+      "las tripulaciones buscan un paso",
+      "el continente rojo cruza el horizonte"
+    ]
+  },
+  "7": {
+    "description": "Mary Geoise es la capital del Gobierno Mundial, situada sobre la Red Line. Allí residen las máximas autoridades y los Dragones Celestiales, y se celebra la asamblea de países aliados conocida como Levely.",
+    "climate": "normal",
+    "hazards": [
+      "acceso restringido",
+      "fuertes defensas",
+      "dependencia de suministros importados"
+    ],
+    "newsSeeds": [
+      "las delegaciones se reúnen para la Levely",
+      "las autoridades vigilan los accesos a la ciudad",
+      "los suministros llegan a la capital"
+    ]
+  },
+  "8": {
+    "description": "Red Port es el paso controlado por el Gobierno Mundial para cruzar la Red Line entre las dos mitades de la Grand Line. Las bondolas conectan los puertos con Mary Geoise, y el trayecto requiere autorización y el pago de una tarifa.",
+    "climate": "grand-line",
+    "hazards": [
+      "autorización obligatoria",
+      "tarifa de paso",
+      "necesidad de conseguir otro barco al cruzar"
+    ],
+    "newsSeeds": [
+      "una bondola parte hacia Mary Geoise",
+      "los viajeros solicitan permiso para cruzar",
+      "los puertos reciben embarcaciones a ambos lados"
+    ]
+  },
+  "9": {
+    "description": "Reverse Mountain es una entrada a la Grand Line situada en la Red Line. Cuatro corrientes ascendentes convergen en su cima antes de descender hacia el Paraíso.",
+    "climate": "grand-line",
+    "hazards": [
+      "corrientes ascendentes violentas",
+      "tormentas",
+      "riesgo de choque contra la montaña"
+    ],
+    "newsSeeds": [
+      "cuatro corrientes suben la montaña",
+      "una tripulación intenta alcanzar la cima",
+      "el agua desciende hacia el Paraíso"
+    ]
+  },
+  "10": {
+    "description": "El Blue Sea es el océano principal del mundo y contiene casi todas sus tierras. La Red Line y las Franjas de Calma separan sus mares y la Grand Line.",
+    "climate": "normal",
+    "hazards": [
+      "barreras de la Red Line",
+      "Franjas de Calma",
+      "rutas divididas entre regiones"
+    ],
+    "newsSeeds": [
+      "un barco cruza las aguas del Blue Sea",
+      "la Red Line divide los mares",
+      "los navegantes estudian las rutas"
+    ]
+  },
+  "11": {
+    "description": "North Blue es uno de los cuatro mares del Blue Sea, separado de otros mares por la Red Line y la Grand Line. Es conocido por sus conflictos, sus condiciones generalmente frías y su desarrollo militar.",
+    "climate": "normal",
+    "hazards": [
+      "conflictos armados",
+      "competencia entre piratas",
+      "clima generalmente frío"
+    ],
+    "newsSeeds": [
+      "las tripulaciones navegan por el North Blue",
+      "se habla de la tecnología militar del norte",
+      "un barco cruza las aguas frías"
+    ]
+  },
+  "12": {
+    "description": "East Blue es uno de los cuatro mares que forman el Blue Sea. Se navega con una brújula corriente y es conocido por su relativa tranquilidad, aunque también fue la cuna de Gol D. Roger.",
+    "climate": "normal",
+    "hazards": [
+      "presencia de piratas",
+      "separación de otros mares por la Red Line",
+      "separación del South Blue por la Grand Line"
+    ],
+    "newsSeeds": [
+      "un barco zarpa por las aguas del East Blue",
+      "la brújula señala el rumbo entre islas",
+      "los marineros recuerdan el origen de Gol D. Roger"
+    ]
+  },
+  "13": {
+    "description": "South Blue es uno de los cuatro mares, separado de sus vecinos por la Red Line y la Grand Line. Sus navegantes usan brújulas corrientes y sus aguas albergan especies de gran tamaño.",
+    "climate": "normal",
+    "hazards": [
+      "especies marinas de gran tamaño",
+      "aves gigantes",
+      "separación de otros mares por la Red Line"
+    ],
+    "newsSeeds": [
+      "los navegantes avistan fauna del South Blue",
+      "una brújula marca el rumbo entre islas",
+      "se habla de la presencia revolucionaria en el sur"
+    ]
+  },
+  "14": {
+    "description": "West Blue es uno de los cuatro mares y se navega con brújulas ordinarias. Sus aguas son conocidas por la presencia de organizaciones criminales, entre ellas las Cinco Familias del Oeste.",
+    "climate": "normal",
+    "hazards": [
+      "actividad criminal",
+      "presencia de las Cinco Familias",
+      "separación de otros mares por la Red Line"
+    ],
+    "newsSeeds": [
+      "un barco llega a las aguas del West Blue",
+      "se habla de las Cinco Familias del Oeste",
+      "un navegante consulta su brújula"
+    ]
+  },
+  "15": {
+    "description": "La Grand Line es una ruta oceánica rodeada por las Franjas de Calma y dividida en dos por la Red Line. Sus islas y campos magnéticos producen condiciones climáticas inestables.",
+    "climate": "grand-line",
+    "hazards": [
+      "tormentas repentinas",
+      "cambios bruscos de clima",
+      "campos magnéticos cambiantes"
+    ],
+    "newsSeeds": [
+      "una tormenta cruza la Grand Line",
+      "el Log Pose marca una nueva ruta",
+      "los capitanes estudian las corrientes"
+    ]
+  },
+  "16": {
+    "description": "El Paraíso es la primera mitad de la Grand Line, entre Reverse Mountain y Mary Geoise. Desde la entrada parten siete rutas que convergen en Sabaody.",
+    "climate": "grand-line",
+    "hazards": [
+      "clima inestable",
+      "interferencia magnética",
+      "condiciones de supervivencia diferentes en cada isla"
+    ],
+    "newsSeeds": [
+      "una tripulación elige una de las siete rutas",
+      "el Log Pose apunta a la siguiente isla",
+      "los viajeros se dirigen hacia Sabaody"
+    ]
+  },
+  "17": {
+    "description": "El Nuevo Mundo es la segunda mitad de la Grand Line y territorio de poderosos piratas. Su navegación requiere un Log Pose adaptado a campos magnéticos inestables.",
+    "climate": "grand-line",
+    "hazards": [
+      "clima impredecible",
+      "campos magnéticos inestables",
+      "territorios de los emperadores"
+    ],
+    "newsSeeds": [
+      "la aguja del Log Pose oscila",
+      "un barco entra en aguas del Nuevo Mundo",
+      "los emperadores controlan territorios insulares"
+    ]
+  },
+  "19": {
+    "description": "Las islas de la Grand Line conservan un clima dominante de invierno, primavera, verano u otoño. Los cambios entre esas zonas pueden producir condiciones extremas en el mar.",
+    "climate": "grand-line",
+    "hazards": [
+      "cambios bruscos entre climas",
+      "nieve en islas invernales",
+      "calor y sequedad en islas estivales"
+    ],
+    "newsSeeds": [
+      "una isla mantiene su estación habitual",
+      "el tiempo cambia entre dos islas",
+      "los navegantes observan el clima costero"
+    ]
+  },
+  "20": {
+    "description": "Los mapas representan lugares y ayudan a planear rutas por tierra y mar. En este mundo no existe un mapa completo de todas las regiones.",
+    "climate": "normal",
+    "hazards": [
+      "cartas incompletas",
+      "destinos sin cartografiar",
+      "riesgo de desorientación"
+    ],
+    "newsSeeds": [
+      "un cartógrafo estudia nuevas costas",
+      "los navegantes comparan sus cartas",
+      "un mapa señala una ruta desconocida"
+    ]
+  },
+  "21": {
+    "description": "Las nubes presentan formas y propiedades diversas, algunas capaces de formar mares o sostener islas en el cielo. El cúmulo imperial cercano a Jaya es tan denso que bloquea la luz.",
+    "climate": "normal",
+    "hazards": [
+      "nubes que bloquean la luz",
+      "mares de nubes sin fondo",
+      "hundimiento rápido en nubes marinas"
+    ],
+    "newsSeeds": [
+      "una nube densa oscurece el horizonte",
+      "los viajeros hablan de mares en el cielo",
+      "una isla se sostiene sobre las nubes"
+    ]
+  },
+  "23": {
+    "description": "Las Franjas de Calma bordean la Grand Line y carecen de viento y corrientes. Sus aguas son zona de cría de grandes Reyes Marinos.",
+    "climate": "calm-belt",
+    "hazards": [
+      "ausencia de viento",
+      "ausencia de corrientes",
+      "Reyes Marinos"
+    ],
+    "newsSeeds": [
+      "las velas permanecen inmóviles",
+      "una sombra aparece bajo el casco",
+      "los barcos evitan la Franja de Calma"
+    ]
+  },
+  "24": {
+    "description": "El Triángulo Florian es una región del Paraíso cubierta por una niebla tan densa que dificulta distinguir la hora del día. La zona es conocida por la desaparición de barcos y por figuras enormes ocultas en la bruma.",
+    "climate": "grand-line",
+    "hazards": [
+      "niebla densa",
+      "desorientación",
+      "desaparición de barcos"
+    ],
+    "newsSeeds": [
+      "la niebla oculta el horizonte del Triángulo Florian",
+      "se busca una embarcación desaparecida",
+      "los vigías distinguen una sombra entre la bruma"
+    ]
+  },
+  "25": {
+    "description": "El All Blue es un mar legendario donde se dice que confluyen especies de los cuatro mares. Su ubicación no está confirmada y constituye un sueño para muchos cocineros.",
+    "climate": "normal",
+    "hazards": [
+      "ubicación desconocida",
+      "existencia sin confirmar",
+      "ruta no cartografiada"
+    ],
+    "newsSeeds": [
+      "los cocineros recuerdan la leyenda del All Blue",
+      "se habla de peces de los cuatro mares",
+      "una tripulación busca el mar legendario"
+    ]
+  },
+  "26": {
+    "description": "Hot-Hot Sea es una región del Nuevo Mundo donde el calor hace hervir el océano. Sus aguas albergan especies adaptadas a ese entorno.",
+    "climate": "grand-line",
+    "hazards": [
+      "agua hirviendo",
+      "temperaturas extremas",
+      "navegación en aguas muy calientes"
+    ],
+    "newsSeeds": [
+      "el mar hierve en el Nuevo Mundo",
+      "una tripulación evita las aguas calientes",
+      "se avista fauna adaptada al calor"
+    ]
+  },
+  "27": {
+    "description": "Edd War es un mar del Nuevo Mundo donde se enfrentaron las tripulaciones de Roger y Shiki. Un huracán repentino destruyó gran parte de la flota de Shiki durante el conflicto.",
+    "climate": "grand-line",
+    "hazards": [
+      "huracanes repentinos",
+      "enfrentamientos entre flotas",
+      "aguas del Nuevo Mundo"
+    ],
+    "newsSeeds": [
+      "los marineros recuerdan la batalla de Edd War",
+      "se habla del huracán que dispersó una flota",
+      "viejas historias de Roger circulan en el puerto"
+    ]
+  },
+  "28": {
+    "description": "El fondo marino se encuentra bajo la superficie, en un entorno de presión extrema y poco oxígeno. Allí se encuentran lugares como la Isla del Hombre-Pez y el Bosque Marino.",
+    "climate": "normal",
+    "hazards": [
+      "presión extrema",
+      "poco oxígeno",
+      "gran profundidad"
+    ],
+    "newsSeeds": [
+      "los navegantes hablan del Bosque Marino",
+      "una ruta desciende hacia la Isla del Hombre-Pez",
+      "las historias de Davy Jones circulan por el puerto"
+    ]
+  },
+  "30": {
+    "aliases": [
+      "Isla Dawn",
+      "Villa Foosha"
+    ],
+    "description": "Dawn Island se encuentra en el East Blue y alberga el Reino de Goa. En ella están Villa Foosha, el monte Colubo y el Gray Terminal, junto a tierras rurales y bosques.",
+    "climate": "normal",
+    "hazards": [
+      "bandidos del monte Colubo",
+      "depredadores grandes en la montaña",
+      "criminalidad en el Gray Terminal"
+    ],
+    "newsSeeds": [
+      "los aldeanos de Foosha miran al mar",
+      "hay actividad en los bosques del monte Colubo",
+      "el Reino de Goa se prepara para un nuevo día"
+    ]
+  },
+  "31": {
+    "description": "Shells Town es una localidad del East Blue situada en la región de la isla Yotsuba. Sus torres llevan cañones y la base de la Marina alberga la división 153.",
+    "climate": "normal",
+    "hazards": [
+      "cañones en las torres",
+      "presencia de la Marina",
+      "zona bajo control militar"
+    ],
+    "newsSeeds": [
+      "la división 153 mantiene su base en Shells Town",
+      "los cañones vigilan desde las torres",
+      "el restaurante Food Foo recibe a los visitantes"
+    ]
+  },
+  "32": {
+    "description": "El Baratie es un restaurante flotante del East Blue dirigido por Zeff y su tripulación de cocineros. El barco recibe viajeros y cuenta con cañones para defenderse de clientes hostiles y piratas.",
+    "climate": "normal",
+    "hazards": [
+      "piratas hostiles",
+      "clientes violentos",
+      "cañones defensivos"
+    ],
+    "newsSeeds": [
+      "el Baratie recibe barcos hambrientos",
+      "Zeff supervisa la cocina flotante",
+      "los cocineros vigilan el horizonte"
+    ]
+  },
+  "33": {
+    "aliases": [
+      "Parque Arlong",
+      "Arlong Park"
+    ],
+    "description": "Las islas Conomi forman un archipiélago agrícola del East Blue, con arrozales, plantaciones de naranjas y numerosas aldeas. La región estuvo ocupada por los piratas de Arlong, cuya base era Arlong Park.",
+    "climate": "normal",
+    "hazards": [
+      "ocupación de los piratas de Arlong",
+      "tributos impuestos a las aldeas",
+      "violencia contra quienes no podían pagar"
+    ],
+    "newsSeeds": [
+      "las aldeas de Conomi cultivan arroz y naranjas",
+      "los vecinos recuerdan el dominio de Arlong",
+      "la división 16 de la Marina tiene jurisdicción en la región"
+    ]
+  },
+  "34": {
+    "description": "Loguetown es una ciudad portuaria del East Blue y la última parada de aprovisionamiento antes de la Grand Line. Gol D. Roger nació y fue ejecutado allí; la ciudad mantiene una fuerte presencia de la Marina.",
+    "climate": "normal",
+    "hazards": [
+      "patrullas de la Marina",
+      "controles contra piratas",
+      "tormentas excepcionales"
+    ],
+    "newsSeeds": [
+      "las tripulaciones se aprovisionan antes de partir",
+      "la Marina vigila el puerto de Loguetown",
+      "visitantes se acercan a la plataforma de ejecución"
+    ]
+  },
+  "35": {
+    "description": "Ohara fue un centro de investigación arqueológica del West Blue, célebre por el Árbol del Conocimiento y sus archivos históricos. Sus estudiosos investigaban textos antiguos y poneglyphs, incluido el Siglo Vacío.",
+    "climate": "normal",
+    "hazards": [
+      "investigación de conocimientos prohibidos",
+      "estudio de textos antiguos restringidos",
+      "búsqueda de información sobre el Siglo Vacío"
+    ],
+    "newsSeeds": [
+      "los estudiosos examinan documentos antiguos",
+      "el Árbol del Conocimiento conserva archivos históricos",
+      "una investigación apunta hacia el Siglo Vacío"
+    ]
+  },
+  "36": {
+    "description": "El Reino de Ilisia es una nación afiliada al Gobierno Mundial situada en el West Blue. Su monarca puede participar en la Levely.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad monárquica",
+      "afiliación al Gobierno Mundial",
+      "decisiones políticas de la Levely"
+    ],
+    "newsSeeds": [
+      "Ilisia prepara su delegación",
+      "un emisario del West Blue viaja a la Levely",
+      "el reino recibe noticias de la capital"
+    ]
+  },
+  "37": {
+    "description": "El País de Kano es una nación afiliada al Gobierno Mundial en el West Blue y hogar de la familia Chinjao. Sus ciudades muestran arquitectura tradicional y formaciones rocosas elevadas.",
+    "climate": "normal",
+    "hazards": [
+      "terreno de agujas rocosas",
+      "tensiones políticas regionales",
+      "rutas entre poblaciones montañosas"
+    ],
+    "newsSeeds": [
+      "un viajero llega al País de Kano",
+      "la familia Chinjao vuelve a ser noticia",
+      "un barco mercante recorre el West Blue"
+    ]
+  },
+  "38": {
+    "description": "God Valley fue una isla del West Blue donde ocurrió el incidente que lleva su nombre. La isla se hundió tras aquel suceso y antes tenía acantilados y un gran barranco.",
+    "climate": "normal",
+    "hazards": [
+      "isla hundida",
+      "acantilados",
+      "terreno de barrancos"
+    ],
+    "newsSeeds": [
+      "los marineros recuerdan God Valley",
+      "un relato describe el gran barranco",
+      "se buscan rastros de la isla desaparecida"
+    ]
+  },
+  "39": {
+    "aliases": [
+      "Reino Germa"
+    ],
+    "description": "El Reino Germa es una nación marítima móvil gobernada por la familia Vinsmoke. Sus plataformas sobre grandes caracoles pueden separarse o reunirse, y la nación mantiene la fuerza militar Germa 66.",
+    "climate": "normal",
+    "hazards": [
+      "presencia militar de Germa 66",
+      "plataformas móviles",
+      "barcos capaces de trepar la Red Line"
+    ],
+    "newsSeeds": [
+      "las plataformas de Germa se reúnen",
+      "la flota del reino cambia de posición",
+      "se habla de la tecnología de Germa 66"
+    ]
+  },
+  "40": {
+    "aliases": [
+      "Reino Lvneel"
+    ],
+    "description": "Lvneel es un reino del North Blue asociado al Gobierno Mundial. Es la tierra de Mont Blanc Noland, cuyo relato sobre Shandora fue considerado falso por el rey.",
+    "climate": "normal",
+    "hazards": [
+      "órdenes de la autoridad real",
+      "acusaciones de engaño",
+      "relatos históricos distorsionados"
+    ],
+    "newsSeeds": [
+      "los viajeros llegan al puerto de Lvneel",
+      "se cuenta la historia de Noland",
+      "un barco parte rumbo a la Grand Line"
+    ]
+  },
+  "41": {
+    "description": "Downs es una isla del North Blue relacionada con los orígenes del grupo que se convertiría en los piratas Donquixote. El lugar es descrito como pobre y poco salubre, con abundante basura.",
+    "climate": "normal",
+    "hazards": [
+      "condiciones insalubres",
+      "acumulación de basura",
+      "deterioro del entorno"
+    ],
+    "newsSeeds": [
+      "los vecinos recorren las calles de Downs",
+      "se recuerdan los orígenes de los piratas Donquixote",
+      "la basura se acumula en la isla"
+    ]
+  },
+  "42": {
+    "description": "Flevance fue un país del North Blue conocido como la Ciudad Blanca por sus construcciones y depósitos de plomo ámbar. Su hospital era un centro de atención y formación médica.",
+    "climate": "normal",
+    "hazards": [
+      "exposición al plomo ámbar",
+      "crisis del país",
+      "abandono de la familia real durante la crisis"
+    ],
+    "newsSeeds": [
+      "el hospital de Flevance forma nuevos médicos",
+      "los edificios blancos distinguen la ciudad",
+      "se habla de los depósitos de plomo ámbar"
+    ]
+  },
+  "43": {
+    "aliases": [
+      "Isla Torino",
+      "Reino Torino"
+    ],
+    "description": "El Reino Torino es una pequeña isla del South Blue conocida por su árbol gigante y sus plantas medicinales. Sus habitantes poseen amplios conocimientos de medicina y comparten la isla con grandes aves.",
+    "climate": "normal",
+    "hazards": [
+      "vegetación densa",
+      "aves de gran tamaño",
+      "terreno dominado por un árbol gigante"
+    ],
+    "newsSeeds": [
+      "los habitantes consultan su biblioteca médica",
+      "grandes aves sobrevuelan el árbol central",
+      "se estudian plantas medicinales en Torino"
+    ]
+  },
+  "45": {
+    "description": "Amazon Lily es una isla selvática de la Franja de Calma habitada por las Kuja. Su aldea se encuentra en un valle dentro de una montaña, protegida por los Reyes Marinos.",
+    "climate": "calm-belt",
+    "hazards": [
+      "ausencia de viento",
+      "Reyes Marinos",
+      "acceso restringido a la isla"
+    ],
+    "newsSeeds": [
+      "las Kuja vigilan su isla",
+      "una silueta se mueve bajo el mar",
+      "la aldea permanece entre montañas"
+    ]
+  },
+  "46": {
+    "description": "Impel Down es una prisión submarina de máxima seguridad del Gobierno Mundial en la Franja de Calma. La protegen Reyes Marinos y barcos de la Marina.",
+    "climate": "calm-belt",
+    "hazards": [
+      "Reyes Marinos",
+      "barcos de la Marina",
+      "seguridad de la prisión"
+    ],
+    "newsSeeds": [
+      "una patrulla vigila Impel Down",
+      "los barcos se acercan a la prisión submarina",
+      "la Franja de Calma rodea la fortaleza"
+    ]
+  },
+  "47": {
+    "description": "Rusukaina es una isla de la Franja de Calma donde las estaciones cambian casi cada semana. Numerosas bestias peligrosas habitan sus tierras.",
+    "climate": "calm-belt",
+    "hazards": [
+      "cambios rápidos de estación",
+      "bestias peligrosas",
+      "ausencia de viento para navegar"
+    ],
+    "newsSeeds": [
+      "otra estación llega a Rusukaina",
+      "las bestias recorren la isla",
+      "los viajeros buscan refugio junto al árbol"
+    ]
+  },
+  "49": {
+    "aliases": [
+      "Isla Cactus",
+      "Whiskey Peak"
+    ],
+    "description": "Cactus Island es una isla del Paraíso cuyas montañas parecen cactus por las tumbas que las cubren. Whisky Peak es su única localidad y fue centro de actividad de Baroque Works.",
+    "climate": "grand-line",
+    "hazards": [
+      "terreno de montaña con tumbas",
+      "actividad de Baroque Works",
+      "ascenso por formaciones rocosas"
+    ],
+    "newsSeeds": [
+      "un barco remonta el río hacia Whisky Peak",
+      "las tumbas cubren las montañas de Cactus Island",
+      "se observa actividad en la localidad"
+    ]
+  },
+  "50": {
+    "description": "Whisky Peak es una localidad de Cactus Island habitada por cazarrecompensas vinculados a Baroque Works. Sus residentes reciben a los piratas antes de intentar capturarlos y quedarse con sus bienes.",
+    "climate": "grand-line",
+    "hazards": [
+      "cazarrecompensas",
+      "hospitalidad engañosa",
+      "captura de visitantes"
+    ],
+    "newsSeeds": [
+      "una tripulación llega a Whisky Peak",
+      "los habitantes preparan una bienvenida",
+      "Baroque Works mantiene actividad en la localidad"
+    ]
+  },
+  "51": {
+    "description": "Little Garden es una isla prehistórica del Paraíso con selvas y dinosaurios. El Log Pose tarda un año en registrar su siguiente rumbo.",
+    "climate": "grand-line",
+    "hazards": [
+      "dinosaurios",
+      "selva húmeda",
+      "espera prolongada del Log Pose"
+    ],
+    "newsSeeds": [
+      "una tripulación avista dinosaurios",
+      "la humedad cubre la selva",
+      "el Log Pose continúa registrando la isla"
+    ]
+  },
+  "52": {
+    "aliases": [
+      "Drum"
+    ],
+    "description": "Drum es una isla invernal del Paraíso conocida por sus médicos. Sus tierras presentan nieve constante, hielo y riesgo de avalanchas.",
+    "climate": "grand-line",
+    "hazards": [
+      "frío extremo",
+      "nieve profunda",
+      "avalanchas"
+    ],
+    "newsSeeds": [
+      "la nieve cubre Drum",
+      "los médicos atienden a los habitantes",
+      "los viajeros avanzan entre el hielo"
+    ]
+  },
+  "53": {
+    "aliases": [
+      "Reino de Arabasta"
+    ],
+    "description": "Arabasta es un gran reino desértico del Paraíso situado en Sandy Island. El río Sandora atraviesa sus tierras y la familia Nefertari gobierna el reino.",
+    "climate": "grand-line",
+    "hazards": [
+      "extensión del desierto",
+      "escasez de oasis",
+      "calor de la isla estival"
+    ],
+    "newsSeeds": [
+      "una caravana cruza el desierto de Arabasta",
+      "el río Sandora atraviesa el reino",
+      "los viajeros buscan un oasis"
+    ]
+  },
+  "54": {
+    "description": "El desierto de Sandora cubre Arabasta y alberga ciudades y grandes dunas. El calor diurno, el frío nocturno y las tormentas de arena dificultan la travesía.",
+    "climate": "grand-line",
+    "hazards": [
+      "calor abrasador de día",
+      "frío nocturno",
+      "tormentas de arena"
+    ],
+    "newsSeeds": [
+      "una caravana avanza entre las dunas",
+      "una tormenta de arena cruza Sandora",
+      "los viajeros buscan sombra"
+    ]
+  },
+  "55": {
+    "description": "El río Sandora atraviesa Arabasta de norte a sur y divide el reino. Sus canales distribuyen agua a las ciudades.",
+    "climate": "grand-line",
+    "hazards": [
+      "barrera natural entre ambas orillas",
+      "dependencia del agua del río",
+      "travesía del cauce"
+    ],
+    "newsSeeds": [
+      "el Sandora cruza Arabasta",
+      "los canales llevan agua a las ciudades",
+      "una embarcación navega por el río"
+    ]
+  },
+  "56": {
+    "description": "Rainbase es una ciudad de Arabasta conocida por sus casinos y su actividad económica. Fue sede de Baroque Works bajo Crocodile y prosperó durante la sequía nacional.",
+    "climate": "grand-line",
+    "hazards": [
+      "actividad de Baroque Works",
+      "sequía en el reino",
+      "riesgos del juego en los casinos"
+    ],
+    "newsSeeds": [
+      "los casinos reciben visitantes en Rainbase",
+      "los comerciantes hablan de la sequía",
+      "se recuerda la antigua sede de Baroque Works"
+    ]
+  },
+  "57": {
+    "description": "Alubarna es la capital de Arabasta, construida sobre una meseta cerca de un oasis. Su palacio, plazas y distritos conviven con pasajes ocultos y una tumba real que guarda un poneglyph.",
+    "climate": "normal",
+    "hazards": [
+      "calor del desierto",
+      "accesos por escalinatas",
+      "secretos bajo la Tumba de los Reyes"
+    ],
+    "newsSeeds": [
+      "la capital recibe visitantes",
+      "un viajero busca la Tumba de los Reyes",
+      "la plaza central reúne a sus habitantes"
+    ]
+  },
+  "58": {
+    "aliases": [
+      "Jaya · Mock Town"
+    ],
+    "description": "Jaya es una isla del Paraíso conocida por su actividad pirata y por haber sido hogar de los Shandia. Una corriente ascendente dividió la isla y lanzó parte de ella hacia el cielo.",
+    "climate": "grand-line",
+    "hazards": [
+      "actividad pirata",
+      "insectos gigantes",
+      "corriente ascendente"
+    ],
+    "newsSeeds": [
+      "piratas se reúnen en Jaya",
+      "los navegantes hablan de la corriente ascendente",
+      "las aves sobrevuelan la selva"
+    ]
+  },
+  "59": {
+    "description": "Mock Town es un puerto de Jaya frecuentado por piratas. La economía local depende del gasto de las tripulaciones que se reúnen allí.",
+    "climate": "grand-line",
+    "hazards": [
+      "presencia de piratas",
+      "violencia en el puerto",
+      "disputas por reputación"
+    ],
+    "newsSeeds": [
+      "las tripulaciones se reúnen en Mock Town",
+      "los comercios reciben visitantes del mar",
+      "un barco pirata llega al puerto"
+    ]
+  },
+  "60": {
+    "description": "Long Ring Long Land es un conjunto de diez islas dispuestas en círculo en el Paraíso. Un camino entre ellas queda sumergido la mayor parte del tiempo y aparece con los cambios de marea.",
+    "climate": "grand-line",
+    "hazards": [
+      "camino cubierto por la marea",
+      "paso terrestre disponible solo periódicamente",
+      "señal magnética compartida entre las islas"
+    ],
+    "newsSeeds": [
+      "la marea descubre un camino entre islas",
+      "los viajeros esperan el paso terrestre",
+      "un barco rodea el archipiélago"
+    ]
+  },
+  "61": {
+    "description": "Water 7 es una ciudad de constructores de barcos en el Paraíso, organizada alrededor de canales y astilleros. El tren marino conecta su estación con otras islas y la estación sirve de punto de evacuación durante el Aqua Laguna.",
+    "climate": "grand-line",
+    "hazards": [
+      "hundimiento gradual de la ciudad",
+      "inundaciones del Aqua Laguna",
+      "acceso limitado de barcos a los canales"
+    ],
+    "newsSeeds": [
+      "los carpinteros trabajan en el muelle uno",
+      "el tren marino llega a Blue Station",
+      "los vecinos se preparan para el Aqua Laguna"
+    ]
+  },
+  "62": {
+    "description": "Enies Lobby es una fortaleza judicial del Gobierno Mundial en el Paraíso, donde siempre hay luz. Sus instalaciones se alzan sobre una enorme cascada y sus accesos están regulados por las Puertas de la Justicia.",
+    "climate": "grand-line",
+    "hazards": [
+      "acceso militar restringido",
+      "remolinos controlados por las puertas",
+      "gran cascada bajo la isla"
+    ],
+    "newsSeeds": [
+      "el tren marino llega a la estación de Enies Lobby",
+      "las Puertas de la Justicia regulan el paso",
+      "la fortaleza permanece bajo la luz del día"
+    ]
+  },
+  "63": {
+    "description": "Thriller Bark es un enorme barco construido a partir de una isla del West Blue. La fortaleza pirata navega oculta entre la niebla del Triángulo Florian.",
+    "climate": "grand-line",
+    "hazards": [
+      "niebla densa",
+      "emboscadas piratas",
+      "muralla exterior del barco"
+    ],
+    "newsSeeds": [
+      "una silueta gigantesca aparece entre la niebla",
+      "un barco se aproxima a la puerta de Thriller Bark",
+      "la bruma oculta el horizonte"
+    ]
+  },
+  "64": {
+    "aliases": [
+      "Archipiélago Sabaody"
+    ],
+    "description": "Sabaody es un archipiélago formado por manglares gigantes, última parada del Paraíso antes del Nuevo Mundo. Sus raíces producen burbujas y en sus muelles se preparan barcos para la travesía submarina.",
+    "climate": "grand-line",
+    "hazards": [
+      "zonas con escasa vigilancia",
+      "actividad del mercado ilegal",
+      "ausencia de señal magnética para el Log Pose"
+    ],
+    "newsSeeds": [
+      "los artesanos recubren un barco para la travesía",
+      "las burbujas ascienden entre los manglares",
+      "las tripulaciones se preparan para cruzar la Red Line"
+    ]
+  },
+  "65": {
+    "description": "Marineford fue la isla sede del cuartel general de la Marina en el Paraíso. Su bahía estaba protegida por cañones y una muralla retráctil, y el acceso se controlaba mediante las Puertas de la Justicia.",
+    "climate": "grand-line",
+    "hazards": [
+      "entrada restringida",
+      "cañones costeros",
+      "muralla retráctil en la bahía"
+    ],
+    "newsSeeds": [
+      "la Marina vigila los accesos a Marineford",
+      "las Puertas de la Justicia controlan la ruta",
+      "los barcos se acercan a la bahía fortificada"
+    ]
+  },
+  "66": {
+    "description": "Karakuri es una isla invernal del Paraíso donde se encuentra Baldimore, un centro de ciencia e ingeniería avanzada. Sus habitantes conviven con tecnología mecánica desarrollada en la región.",
+    "climate": "grand-line",
+    "hazards": [
+      "clima invernal",
+      "frío de la isla",
+      "aislamiento en la Grand Line"
+    ],
+    "newsSeeds": [
+      "los ingenieros trabajan en Baldimore",
+      "la nieve cubre Karakuri",
+      "una máquina despierta curiosidad en la isla"
+    ]
+  },
+  "67": {
+    "aliases": [
+      "Isla Momoiro"
+    ],
+    "description": "Momoiro es una isla del Paraíso donde se encuentra el Reino Kamabakka. Su flora y fauna se caracterizan por sus tonos rosados y el reino está vinculado al Ejército Revolucionario.",
+    "climate": "grand-line",
+    "hazards": [
+      "travesía por el Paraíso",
+      "proximidad al Reino de Lulusia",
+      "presencia del Ejército Revolucionario"
+    ],
+    "newsSeeds": [
+      "un barco divisa las costas rosadas",
+      "los habitantes se reúnen en Kamabakka",
+      "la fauna rosada recorre Momoiro"
+    ]
+  },
+  "68": {
+    "aliases": [
+      "Archipiélago Boin"
+    ],
+    "description": "El archipiélago Boin está formado por plantas carnívoras gigantes llamadas Stomach Baron. Su bosque contiene alimentos, insectos gigantes y plantas capaces de atrapar presas.",
+    "climate": "grand-line",
+    "hazards": [
+      "plantas carnívoras",
+      "insectos gigantes",
+      "islas que son organismos depredadores"
+    ],
+    "newsSeeds": [
+      "los exploradores divisan las islas con forma de flor",
+      "abundan los alimentos en el bosque",
+      "una planta gigante se mueve en Boin"
+    ]
+  },
+  "69": {
+    "aliases": [
+      "Namakura"
+    ],
+    "description": "Namakura es una isla del Paraíso donde se encuentra Harahettania, conocida como la Tierra de la Pobreza. Su terreno es seco, con vegetación escasa y formaciones rocosas.",
+    "climate": "grand-line",
+    "hazards": [
+      "suelo seco",
+      "vegetación escasa",
+      "terreno rocoso irregular"
+    ],
+    "newsSeeds": [
+      "un barco divisa Namakura",
+      "los habitantes de Harahettania recorren la isla",
+      "el paisaje seco se extiende entre las rocas"
+    ]
+  },
+  "70": {
+    "aliases": [
+      "Kuraigana"
+    ],
+    "description": "Kuraigana es una isla del Paraíso cubierta de bosques y niebla. Sus ruinas rodean un castillo situado junto a un pequeño lago.",
+    "climate": "grand-line",
+    "hazards": [
+      "niebla constante",
+      "bosques densos",
+      "estructuras en ruinas"
+    ],
+    "newsSeeds": [
+      "la niebla cubre Kuraigana",
+      "un castillo aparece entre los árboles",
+      "los viajeros divisan las ruinas"
+    ]
+  },
+  "71": {
+    "description": "La base G-1 es un importante bastión de la Marina en Paraíso, ubicado en el antiguo emplazamiento de Marineford. Fue trasladada allí tras la Guerra de Marineford para mantener presencia en la ruta.",
+    "climate": "grand-line",
+    "hazards": [
+      "fuerte presencia de la Marina",
+      "operaciones militares",
+      "tráfico estratégico cerca de Red Port"
+    ],
+    "newsSeeds": [
+      "G-1 moviliza sus barcos",
+      "la Marina refuerza Paraíso",
+      "un vicealmirante recibe órdenes en la base"
+    ]
+  },
+  "72": {
+    "description": "Kenzan Island es una isla montañosa del Paraíso y hogar del reino de la tribu de brazos largos. Sus picos tienen forma de espada y el mar que la rodea presenta remolinos.",
+    "climate": "grand-line",
+    "hazards": [
+      "remolinos",
+      "picos escarpados",
+      "valles entre montañas"
+    ],
+    "newsSeeds": [
+      "los navegantes divisan los picos de Kenzan",
+      "un remolino rodea la isla",
+      "la tribu de brazos largos habita el reino"
+    ]
+  },
+  "74": {
+    "description": "Hachinosu es una isla del Nuevo Mundo conocida como refugio y centro de reunión de piratas. Funciona fuera de la autoridad ordinaria del Gobierno Mundial.",
+    "climate": "grand-line",
+    "hazards": [
+      "presencia de piratas",
+      "ausencia de autoridad gubernamental ordinaria",
+      "control de fuerzas piratas"
+    ],
+    "newsSeeds": [
+      "piratas se reúnen en Hachinosu",
+      "un barco llega al refugio del Nuevo Mundo",
+      "se cuentan historias del Davy Back Fight"
+    ]
+  },
+  "75": {
+    "aliases": [
+      "Wano",
+      "País de Wano"
+    ],
+    "description": "Wano es un país independiente y aislado del Nuevo Mundo, conocido por sus samuráis y su trabajo de metales. Sus murallas y cascadas dificultan la llegada, y la política de aislamiento restringe el contacto extranjero.",
+    "climate": "grand-line",
+    "hazards": [
+      "cascadas de acceso",
+      "murallas naturales",
+      "restricciones a visitantes extranjeros"
+    ],
+    "newsSeeds": [
+      "los artesanos trabajan el metal en Wano",
+      "los samuráis custodian el país",
+      "las cascadas rodean el acceso a la nación"
+    ]
+  },
+  "76": {
+    "description": "La Capital de las Flores es el centro político, cultural y económico de Wano, y sede del shogun. Sus distritos incluyen el castillo, casas de baño y áreas que conservan las huellas de antiguos abusos.",
+    "climate": "grand-line",
+    "hazards": [
+      "control político del shogun",
+      "desigualdad y abusos históricos",
+      "pasajes ocultos en el castillo"
+    ],
+    "newsSeeds": [
+      "la Capital de las Flores recibe noticias del país",
+      "los habitantes se reúnen en los puestos de soba",
+      "un rumor circula cerca del castillo"
+    ]
+  },
+  "77": {
+    "description": "Kuri es una región de Wano con montañas, ríos, bosques y acceso a la costa. Sus aldeas y castillos se extienden entre paisajes silvestres y asentamientos de trabajo.",
+    "climate": "grand-line",
+    "hazards": [
+      "terreno montañoso",
+      "ríos y zonas silvestres",
+      "rutas costeras y poblados dispersos"
+    ],
+    "newsSeeds": [
+      "un viajero llega a la costa de Kuri",
+      "las aldeas comparten noticias",
+      "un barco busca refugio cerca de Wano"
+    ]
+  },
+  "78": {
+    "aliases": [
+      "Base G-5"
+    ],
+    "description": "G-5 es una base de la Marina en el Nuevo Mundo, cerca de la Red Line. Sus instalaciones están parcialmente dañadas y desde allí se vigila el tráfico procedente de la Isla del Hombre-Pez.",
+    "climate": "grand-line",
+    "hazards": [
+      "instalaciones deterioradas",
+      "actividad pirata peligrosa",
+      "presencia militar"
+    ],
+    "newsSeeds": [
+      "la base G-5 vigila el Nuevo Mundo",
+      "un barco emerge desde la Isla del Hombre-Pez",
+      "los marines patrullan cerca de la Red Line"
+    ]
+  },
+  "79": {
+    "description": "Laugh Tale es la isla final del Nuevo Mundo y el destino de quienes buscan el One Piece. No se alcanza con un Log Pose ordinario; su ubicación está ligada a los Road Poneglyphs.",
+    "climate": "grand-line",
+    "hazards": [
+      "ubicación oculta",
+      "ruta inaccesible mediante Log Pose",
+      "necesidad de encontrar los Road Poneglyphs"
+    ],
+    "newsSeeds": [
+      "los navegantes buscan los Road Poneglyphs",
+      "se recuerda el viaje de Gol D. Roger",
+      "la última isla sigue envuelta en misterio"
+    ]
+  },
+  "80": {
+    "description": "Totto Land es un archipiélago del Nuevo Mundo formado por una isla central y otras 34. Cada isla tiene un ministro y el conjunto constituye un territorio bajo una sola autoridad.",
+    "climate": "grand-line",
+    "hazards": [
+      "territorio controlado por una tripulación de emperador",
+      "autoridad de ministros en cada isla",
+      "navegación entre numerosas islas"
+    ],
+    "newsSeeds": [
+      "los ministros gobiernan las islas de Totto Land",
+      "un barco se acerca al archipiélago",
+      "las islas rodean el centro del territorio"
+    ]
+  },
+  "81": {
+    "description": "Whole Cake Island es el centro de Totto Land y la principal sede de su poder. Sus paisajes y edificios están hechos de dulces, y en Sweet City se alza el castillo de Whole Cake.",
+    "climate": "grand-line",
+    "hazards": [
+      "territorio bajo autoridad pirata",
+      "bosques y elementos animados",
+      "terreno de crema y estructuras comestibles"
+    ],
+    "newsSeeds": [
+      "un barco se aproxima a Totto Land",
+      "Sweet City recibe una nueva delegación",
+      "una nevada de algodón de azúcar sorprende a los visitantes"
+    ]
+  },
+  "82": {
+    "description": "Punk Hazard es una isla restringida del Nuevo Mundo utilizada para investigación y pruebas. El lugar contiene varias zonas e instalaciones científicas.",
+    "climate": "grand-line",
+    "hazards": [
+      "acceso restringido",
+      "experimentos",
+      "instalaciones de pruebas"
+    ],
+    "newsSeeds": [
+      "los navegantes rodean Punk Hazard",
+      "las instalaciones de investigación permanecen aisladas",
+      "un barco divisa la isla restringida"
+    ]
+  },
+  "83": {
+    "description": "Dressrosa es un reino insular del Nuevo Mundo rodeado por grandes formaciones rocosas. Sus puertos se encuentran entre las rocas y la isla es conocida por sus flores y su cultura.",
+    "climate": "grand-line",
+    "hazards": [
+      "rocas alrededor de la isla",
+      "acceso por puertos entre formaciones",
+      "navegación en el Nuevo Mundo"
+    ],
+    "newsSeeds": [
+      "un barco encuentra puerto entre las rocas",
+      "las flores cubren campos de Dressrosa",
+      "los viajeros visitan el reino"
+    ]
+  },
+  "84": {
+    "description": "Green Bit es una isla boscosa al norte de Dressrosa, con vegetación de gran tamaño. Un puente la conecta con Dressrosa, pero permanece cerrado por la presencia de peces luchadores.",
+    "climate": "grand-line",
+    "hazards": [
+      "peces luchadores",
+      "puente cerrado",
+      "vegetación densa y gigantesca"
+    ],
+    "newsSeeds": [
+      "la vegetación cubre Green Bit",
+      "los viajeros observan el puente cerrado",
+      "se avistan peces luchadores cerca del paso"
+    ]
+  },
+  "85": {
+    "description": "El Reino Tontatta está bajo tierra, debajo de Green Bit, y lo habita el pueblo Tontatta. Su entorno incluye vegetación, cascadas y sistemas de transporte adaptados a sus habitantes diminutos.",
+    "climate": "grand-line",
+    "hazards": [
+      "acceso subterráneo",
+      "vegetación densa",
+      "desplazamientos mediante transportes pequeños"
+    ],
+    "newsSeeds": [
+      "los Tontatta reciben noticias de Green Bit",
+      "un visitante descubre el reino subterráneo",
+      "los mensajeros preparan un viaje en insecto"
+    ]
+  },
+  "87": {
+    "description": "Egghead es una isla invernal del Nuevo Mundo donde se encuentra la base de investigación del doctor Vegapunk. Sus instalaciones se dividen en zonas industriales y de investigación.",
+    "climate": "grand-line",
+    "hazards": [
+      "clima invernal",
+      "instalaciones de investigación controladas",
+      "territorio bajo control del Gobierno Mundial"
+    ],
+    "newsSeeds": [
+      "la actividad científica continúa en Egghead",
+      "los barcos divisan la isla del futuro",
+      "los investigadores trabajan en las instalaciones"
+    ]
+  },
+  "89": {
+    "aliases": [
+      "Isla del Hombre-Pez"
+    ],
+    "description": "La Isla del Hombre-Pez se encuentra bajo la Red Line y alberga el Reino Ryugu. Situada a gran profundidad, ofrece una ruta hacia el Nuevo Mundo para quienes no cruzan por la superficie.",
+    "climate": "grand-line",
+    "hazards": [
+      "gran profundidad",
+      "presión submarina",
+      "travesía bajo la Red Line"
+    ],
+    "newsSeeds": [
+      "una tripulación desciende hacia la isla",
+      "los viajeros visitan el Reino Ryugu",
+      "un barco prepara la ruta al Nuevo Mundo"
+    ]
+  },
+  "91": {
+    "description": "Coral Hill es una ciudad portuaria de la Isla Gyojin, conocida por el Mermaid Café. El local sirve platos y postres marinos y es atendido por sirenas.",
+    "climate": "normal",
+    "hazards": [
+      "entorno submarino",
+      "gran afluencia al café",
+      "rutas de acceso a la ciudad portuaria"
+    ],
+    "newsSeeds": [
+      "el Mermaid Café recibe visitantes",
+      "un barco llega a Coral Hill",
+      "los habitantes recomiendan postres marinos"
+    ]
+  },
+  "92": {
+    "description": "El Distrito Gyojin es una comunidad separada de la Isla del Hombre-Pez, fuera del control ordinario del reino. En sus orígenes fue una institución para niños huérfanos.",
+    "climate": "grand-line",
+    "hazards": [
+      "zona sin control ordinario del reino",
+      "condiciones difíciles",
+      "aislamiento de la comunidad"
+    ],
+    "newsSeeds": [
+      "los habitantes recorren el Distrito Gyojin",
+      "se recuerda el antiguo orfanato",
+      "el distrito mantiene su comunidad"
+    ]
+  },
+  "93": {
+    "description": "El Bosque Marino se encuentra en el fondo del mar, cerca de la Isla del Hombre-Pez. Sus fuertes corrientes arrastran barcos hundidos hasta un paisaje de corales y fauna marina.",
+    "climate": "grand-line",
+    "hazards": [
+      "corrientes fuertes",
+      "barcos hundidos",
+      "presencia de Reyes Marinos"
+    ],
+    "newsSeeds": [
+      "los restos de barcos descansan entre corales",
+      "las corrientes llegan al Bosque Marino",
+      "ballenas recorren las aguas profundas"
+    ]
+  },
+  "95": {
+    "aliases": [
+      "Isla del Cielo"
+    ],
+    "description": "Skypiea es una nación insular situada sobre las nubes, a gran altura sobre el Paraíso. Sus habitantes utilizan tecnología de diales y viven rodeados por los mares de nubes.",
+    "climate": "grand-line",
+    "hazards": [
+      "gran altitud",
+      "acceso a los mares de nubes",
+      "terreno de nubes"
+    ],
+    "newsSeeds": [
+      "los viajeros hablan de una isla en el cielo",
+      "los habitantes usan diales",
+      "las nubes rodean Skypiea"
+    ]
+  },
+  "97": {
+    "description": "El beli es la moneda principal utilizada en el mundo. Circula en monedas y billetes, sin unidades fraccionarias.",
+    "climate": "normal",
+    "hazards": [
+      "uso de distintas denominaciones",
+      "ausencia de unidades fraccionarias",
+      "pagos en efectivo o cheque"
+    ],
+    "newsSeeds": [
+      "las monedas circulan por el puerto",
+      "un comerciante cuenta sus belis",
+      "un viajero paga con un cheque"
+    ]
+  },
+  "98": {
+    "description": "Un tesoro es algo que una persona o comunidad considera valioso. Puede consistir en riquezas materiales, recuerdos o ideales.",
+    "climate": "normal",
+    "hazards": [
+      "valor distinto para cada persona",
+      "tesoros materiales",
+      "tesoros de valor simbólico"
+    ],
+    "newsSeeds": [
+      "una tripulación habla de su tesoro",
+      "un objeto guarda recuerdos para su dueño",
+      "los marineros comparten historias de riqueza"
+    ]
+  },
+  "99": {
+    "description": "La Jolly Roger es el emblema que identifica a una tripulación pirata. Suele representar una calavera y puede adaptarse a la identidad del capitán.",
+    "climate": "normal",
+    "hazards": [
+      "identificación de tripulaciones piratas",
+      "señalización de territorios",
+      "variaciones del emblema según el capitán"
+    ],
+    "newsSeeds": [
+      "una bandera pirata aparece en el horizonte",
+      "una tripulación iza su emblema",
+      "los vigías reconocen una Jolly Roger"
+    ]
+  },
+  "100": {
+    "description": "Las Tres Grandes Potencias son la Marina, los Cuatro Emperadores y los Siete Guerreros del Mar. Su equilibrio influye en la estabilidad de los mares.",
+    "climate": "normal",
+    "hazards": [
+      "rivalidad entre potencias",
+      "equilibrio de fuerzas",
+      "influencia militar sobre los mares"
+    ],
+    "newsSeeds": [
+      "la Marina vigila los mares",
+      "los emperadores mantienen sus dominios",
+      "los navegantes comentan el equilibrio de poder"
+    ]
+  },
+  "101": {
+    "description": "La voluntad de la D. está vinculada al Siglo Vacío y a figuras que se opusieron a la alianza fundadora del Gobierno Mundial. Su significado continúa asociado a los misterios de la historia.",
+    "climate": "normal",
+    "hazards": [
+      "origen ligado al Siglo Vacío",
+      "oposición histórica al Gobierno Mundial",
+      "significado rodeado de secretos"
+    ],
+    "newsSeeds": [
+      "los estudiosos investigan la inicial D.",
+      "un antiguo nombre aparece en los archivos",
+      "persisten los misterios del Siglo Vacío"
+    ]
+  },
+  "102": {
+    "description": "La Peor Generación reúne a doce piratas de gran notoriedad. Incluye a once supernovas y a otro pirata reconocido a un nivel comparable.",
+    "climate": "normal",
+    "hazards": [
+      "piratas de gran notoriedad",
+      "recompensas elevadas",
+      "actividad de varias tripulaciones"
+    ],
+    "newsSeeds": [
+      "un cartel recuerda a la Peor Generación",
+      "las supernovas atraen la atención del mundo",
+      "se habla de doce piratas notorios"
+    ]
+  },
+  "103": {
+    "description": "El Siglo Vacío es un período de cien años cuya historia no figura en los registros ordinarios. El Gobierno Mundial prohíbe investigarlo.",
+    "climate": "normal",
+    "hazards": [
+      "investigación prohibida",
+      "ausencia de registros ordinarios",
+      "persecución del conocimiento histórico"
+    ],
+    "newsSeeds": [
+      "los estudiosos buscan rastros del Siglo Vacío",
+      "un archivo antiguo despierta preguntas",
+      "el Gobierno vigila las investigaciones"
+    ]
+  },
+  "104": {
+    "description": "La Voz de Todas las Cosas es una habilidad excepcional para percibir mensajes sin palabras. Esos mensajes pueden proceder de seres u objetos.",
+    "climate": "normal",
+    "hazards": [
+      "habilidad poco frecuente",
+      "mensajes sin lenguaje hablado",
+      "percepción de voces de distintas fuentes"
+    ],
+    "newsSeeds": [
+      "un viajero habla de voces inexplicables",
+      "una historia menciona una habilidad excepcional",
+      "los marineros escuchan relatos sobre el mar"
+    ]
+  },
+  "105": {
+    "description": "La clonación crea duplicados vivos a partir del factor de linaje. Los clones poseen personalidad y voluntad propias, aunque pueden recibir modificaciones genéticas.",
+    "climate": "normal",
+    "hazards": [
+      "manipulación genética",
+      "regulación de la investigación",
+      "alteraciones de rasgos"
+    ],
+    "newsSeeds": [
+      "un laboratorio investiga el factor de linaje",
+      "la clonación genera debate",
+      "los científicos estudian rasgos hereditarios"
+    ]
+  },
+  "106": {
+    "description": "El Amanecer del Mundo es un acontecimiento esperado desde hace siglos y asociado a un cambio global. Su naturaleza exacta permanece indefinida.",
+    "climate": "normal",
+    "hazards": [
+      "naturaleza desconocida",
+      "vínculos con el Siglo Vacío",
+      "interpretaciones inciertas"
+    ],
+    "newsSeeds": [
+      "los mink recuerdan el amanecer esperado",
+      "la familia Kouzuki conserva antiguas esperanzas",
+      "un relato alude al cambio del mundo"
+    ]
+  },
+  "107": {
+    "description": "El doriki es una medida numérica utilizada por CP9 para valorar la fuerza física. Se calcula mediante una técnica de medición realizada por Fukurou.",
+    "climate": "normal",
+    "hazards": [
+      "medición limitada a la fuerza física",
+      "técnica de medición de CP9",
+      "comparación numérica de combatientes"
+    ],
+    "newsSeeds": [
+      "CP9 mide la fuerza de sus agentes",
+      "se comparan valores de doriki",
+      "Fukurou realiza una medición"
+    ]
+  },
+  "108": {
+    "description": "Un sueño es una aspiración personal que impulsa a quien la persigue. Entre los piratas y aventureros puede significar descubrir lugares o cambiar el mundo.",
+    "climate": "normal",
+    "hazards": [
+      "objetivos personales diferentes",
+      "viajes hacia lo desconocido",
+      "ambiciones de cambiar el mundo"
+    ],
+    "newsSeeds": [
+      "un aventurero comparte su sueño",
+      "una tripulación zarpa hacia lo desconocido",
+      "los marineros hablan de sus aspiraciones"
+    ]
+  },
+  "109": {
+    "description": "La energía permite generar luz o calor y poner en funcionamiento máquinas. Su producción es limitada en gran parte del mundo.",
+    "climate": "normal",
+    "hazards": [
+      "producción limitada de energía",
+      "dependencia de fuentes físicas o químicas",
+      "necesidades de maquinaria"
+    ],
+    "newsSeeds": [
+      "un taller pone en marcha sus máquinas",
+      "los científicos estudian nuevas fuentes de energía",
+      "una instalación necesita energía"
+    ]
+  },
+  "110": {
+    "description": "Un epíteto es un sobrenombre asociado a los hechos o características de una persona. Piratas y marines conocidos pueden ser identificados por él.",
+    "climate": "normal",
+    "hazards": [
+      "reputación asociada al sobrenombre",
+      "notoriedad pública",
+      "identificación por acciones conocidas"
+    ],
+    "newsSeeds": [
+      "un nuevo sobrenombre aparece en la prensa",
+      "los marineros reconocen un epíteto",
+      "una hazaña da fama a su protagonista"
+    ]
+  },
+  "111": {
+    "description": "Una flota reúne varios barcos bajo un mando común. Permite coordinar transporte y operaciones de gran escala.",
+    "climate": "normal",
+    "hazards": [
+      "coordinación entre varios barcos",
+      "cadena de mando",
+      "operaciones de gran escala"
+    ],
+    "newsSeeds": [
+      "una flota se reúne en puerto",
+      "varios barcos siguen un mando común",
+      "los vigías cuentan las velas"
+    ]
+  },
+  "112": {
+    "description": "La gigantificación es un proceso artificial destinado a aumentar el tamaño de seres vivos. La fuente describe la gigantificación perfecta y estable como un objetivo aún no alcanzado.",
+    "climate": "normal",
+    "hazards": [
+      "procedimiento experimental",
+      "estabilidad imperfecta",
+      "uso militar de la investigación"
+    ],
+    "newsSeeds": [
+      "científicos investigan la gigantificación",
+      "un laboratorio estudia el crecimiento artificial",
+      "persisten dificultades de estabilidad"
+    ]
+  },
+  "113": {
+    "description": "La voluntad heredada describe cómo los ideales y sueños de una persona pueden continuar en generaciones futuras. No depende necesariamente de un parentesco de sangre.",
+    "climate": "normal",
+    "hazards": [
+      "transmisión de ideales",
+      "sueños compartidos entre generaciones",
+      "herencia que no exige parentesco"
+    ],
+    "newsSeeds": [
+      "un heredero recuerda un antiguo sueño",
+      "una tripulación conserva los ideales de su capitán",
+      "una historia pasa a otra generación"
+    ]
+  },
+  "114": {
+    "description": "El factor de linaje es la base biológica que determina rasgos de los seres vivos. Fue identificado mediante investigaciones de Vegapunk y Vinsmoke Judge.",
+    "climate": "normal",
+    "hazards": [
+      "manipulación de rasgos biológicos",
+      "investigación genética",
+      "alteraciones del factor de linaje"
+    ],
+    "newsSeeds": [
+      "los científicos estudian el factor de linaje",
+      "un investigador examina rasgos hereditarios",
+      "se habla de los trabajos de Vegapunk"
+    ]
+  },
+  "115": {
+    "description": "Los okama son personas que expresan rasgos y formas de vestir femeninas de diversas maneras. Kamabakka es un centro cultural importante, y entre los Newkama hay combatientes y cocineros especializados.",
+    "climate": "normal",
+    "hazards": [
+      "prejuicios sociales",
+      "combates de Okama Kenpo",
+      "recetas de cocina reservadas"
+    ],
+    "newsSeeds": [
+      "Kamabakka recibe viajeros",
+      "un maestro comparte una receta de combate",
+      "los Newkama preparan un encuentro"
+    ]
+  },
+  "116": {
+    "description": "Una alianza pirata es un pacto entre dos o más capitanes y sus tripulaciones. Cada capitán conserva el mando de su propia gente mientras cooperan por un objetivo.",
+    "climate": "normal",
+    "hazards": [
+      "cooperación entre capitanes",
+      "mando separado de cada tripulación",
+      "objetivos compartidos temporales"
+    ],
+    "newsSeeds": [
+      "dos capitanes anuncian una alianza",
+      "varias tripulaciones comparten un objetivo",
+      "los barcos aliados parten juntos"
+    ]
+  },
+  "117": {
+    "description": "El sakazuki es una ceremonia formal de copas de sake que establece lazos simbólicos. Puede expresar hermandad, lealtad o amistad entre sus participantes.",
+    "climate": "normal",
+    "hazards": [
+      "compromisos de lealtad",
+      "lazos simbólicos de hermandad",
+      "relaciones de jerarquía"
+    ],
+    "newsSeeds": [
+      "una tripulación comparte copas de sake",
+      "dos aliados sellan su vínculo",
+      "una ceremonia reúne a los capitanes"
+    ]
+  },
+  "118": {
+    "description": "La esclavitud persiste de forma legal entre los Nobles Mundiales e ilegal en redes de comercio. Las personas esclavizadas sufren explotación y pueden ser retenidas mediante marcas y collares.",
+    "climate": "normal",
+    "hazards": [
+      "trata de personas",
+      "collares de control",
+      "redes de recaptura y explotación"
+    ],
+    "newsSeeds": [
+      "una redada descubre una subasta clandestina",
+      "un grupo busca liberar cautivos",
+      "los rumores de Mary Geoise inquietan a los puertos"
+    ]
+  },
+  "119": {
+    "description": "El alma es la esencia inmaterial de un ser y está ligada a su esperanza de vida. Algunas habilidades permiten percibirla o interactuar con ella.",
+    "climate": "normal",
+    "hazards": [
+      "vínculo con la duración de la vida",
+      "pérdida de esencia vital",
+      "interacción mediante habilidades especiales"
+    ],
+    "newsSeeds": [
+      "un relato menciona el alma",
+      "se habla de una habilidad extraordinaria",
+      "los viajeros comparten antiguas creencias"
+    ]
+  },
+  "120": {
+    "description": "Sunacchi es un grito de batalla originario de Kuri, en Wano, que invita a abandonar el nombre y las dudas para actuar. Se transmite como una consigna de valor y determinación.",
+    "climate": "grand-line",
+    "hazards": [
+      "decisiones impulsivas",
+      "riesgo de actuar sin cautela",
+      "uso de la consigna en situaciones extremas"
+    ],
+    "newsSeeds": [
+      "un samurái pronuncia Sunacchi antes de partir",
+      "los viajeros escuchan una consigna de Wano",
+      "un grupo entrena para superar el miedo"
+    ]
+  },
+  "121": {
+    "description": "Un supernovato es un pirata al comienzo de su carrera cuya recompensa supera los cien millones de belis. El término destaca su rápido ascenso y notoriedad.",
+    "climate": "normal",
+    "hazards": [
+      "recompensas elevadas",
+      "notoriedad creciente",
+      "presencia de piratas novatos poderosos"
+    ],
+    "newsSeeds": [
+      "un novato supera los cien millones de belis",
+      "un nuevo cartel llega al puerto",
+      "la prensa sigue a las supernovas"
+    ]
+  },
+  "123": {
+    "description": "La justicia es un principio utilizado por la Marina y el Gobierno Mundial para fundamentar la aplicación de la ley. Su interpretación varía según la persona y su posición.",
+    "climate": "normal",
+    "hazards": [
+      "interpretaciones diferentes de la justicia",
+      "aplicación de la ley",
+      "autoridad del Gobierno Mundial"
+    ],
+    "newsSeeds": [
+      "los marines debaten el sentido de la justicia",
+      "un oficial explica su postura",
+      "la ley genera debate en el puerto"
+    ]
+  },
+  "124": {
+    "description": "Las religiones reúnen creencias, prácticas y tradiciones compartidas. Pueden expresarse en ceremonias, lugares sagrados, relatos y principios éticos.",
+    "climate": "normal",
+    "hazards": [
+      "tensiones entre creencias",
+      "lugares de culto de acceso sensible",
+      "interpretaciones distintas de las tradiciones"
+    ],
+    "newsSeeds": [
+      "una comunidad celebra una ceremonia",
+      "un santuario recibe peregrinos",
+      "un relato sagrado vuelve a circular"
+    ]
+  },
+  "125": {
+    "description": "La Competencia de Caza Nativa es una persecución organizada por el Gobierno Mundial contra habitantes de islas no afiliadas. Se repite cada tres años y cuenta con apoyo de la Marina y participación de los Nobles Mundiales.",
+    "climate": "normal",
+    "hazards": [
+      "captura de civiles",
+      "bloqueo de rutas de escape",
+      "violencia organizada contra la población"
+    ],
+    "newsSeeds": [
+      "una isla queda aislada por fuerzas militares",
+      "desaparecen habitantes de una isla no afiliada",
+      "un secreto de la nobleza sale a la luz"
+    ]
+  },
+  "126": {
+    "description": "La realeza reúne a los miembros de una familia que gobierna un reino. Sus representantes pueden participar en asambleas como la Levely.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad de una dinastía",
+      "gobierno monárquico",
+      "representación política del reino"
+    ],
+    "newsSeeds": [
+      "una delegación real prepara su viaje",
+      "el reino envía representantes a la Levely",
+      "la familia gobernante recibe noticias"
+    ]
+  },
+  "127": {
+    "description": "El submundo es una red descentralizada de organizaciones y operaciones ilegales. Sus actividades incluyen servicios y comercio ilícitos, especialmente en el Nuevo Mundo.",
+    "climate": "normal",
+    "hazards": [
+      "comercio ilícito",
+      "organizaciones criminales",
+      "operaciones fuera del control gubernamental"
+    ],
+    "newsSeeds": [
+      "los rumores apuntan al mercado ilegal",
+      "un corredor busca contactos",
+      "las autoridades investigan una red del submundo"
+    ]
+  },
+  "128": {
+    "description": "Los alimentos y bebidas del mundo incluyen productos cotidianos y creaciones fantásticas. Sus descripciones suelen destacar el aspecto, la textura, el sabor y las sensaciones que evocan.",
+    "climate": "normal",
+    "hazards": [
+      "alimentos de origen desconocido",
+      "ingredientes propios de cada región",
+      "reacciones ante productos exóticos"
+    ],
+    "newsSeeds": [
+      "un mercado presenta una receta local",
+      "un cocinero sirve un plato desconocido",
+      "los viajeros comparan sabores de distintos mares"
+    ]
+  },
+  "129": {
+    "description": "La tecnología aplica conocimientos científicos en máquinas, equipos y métodos. El lorebook señala que el Gran Reino poseía avances muy superiores a los de la era actual.",
+    "climate": "normal",
+    "hazards": [
+      "artefactos difíciles de comprender",
+      "desigualdad entre tecnologías",
+      "rastros del Gran Reino"
+    ],
+    "newsSeeds": [
+      "un inventor revela un nuevo mecanismo",
+      "los estudiosos examinan una reliquia tecnológica",
+      "un hallazgo reabre el debate sobre el Gran Reino"
+    ]
+  },
+  "130": {
+    "description": "Los Den Den Mushi son caracoles telepáticos utilizados para comunicarse a distancia. Según la variante, transmiten voz, sonidos o imágenes.",
+    "climate": "normal",
+    "hazards": [
+      "dependencia de un enlace telepático",
+      "vigilancia mediante ciertas variantes",
+      "capacidades distintas según el caracol"
+    ],
+    "newsSeeds": [
+      "un Den Den Mushi transmite un mensaje",
+      "una llamada llega desde otro puerto",
+      "los operadores revisan sus comunicaciones"
+    ]
+  },
+  "131": {
+    "description": "El Log Pose es una brújula especializada para navegar la Grand Line. Registra el campo magnético de una isla y señala el siguiente destino.",
+    "climate": "grand-line",
+    "hazards": [
+      "magnetismo irregular",
+      "necesidad de registrar una isla",
+      "brújulas ordinarias inservibles en la ruta"
+    ],
+    "newsSeeds": [
+      "el Log Pose registra el campo magnético",
+      "la aguja señala la siguiente isla",
+      "los navegantes esperan una lectura"
+    ]
+  },
+  "132": {
+    "description": "La Vivre Card es un papel vinculado a la vida de una persona y fabricado en el Nuevo Mundo. Sirve para seguir su ubicación y condición.",
+    "climate": "normal",
+    "hazards": [
+      "dependencia del estado de su portador",
+      "seguimiento de una ubicación",
+      "necesidad de conservar la tarjeta"
+    ],
+    "newsSeeds": [
+      "una tarjeta indica el rumbo de su dueño",
+      "una tripulación consulta una Vivre Card",
+      "los viajeros hablan de un papel resistente"
+    ]
+  },
+  "133": {
+    "description": "Los humanos modificados han recibido alteraciones en su Factor de Linaje para mejorar capacidades físicas. Los resultados pueden incluir fuerza, velocidad, resistencia o cambios en la expresión emocional.",
+    "climate": "normal",
+    "hazards": [
+      "alteración del Factor de Linaje",
+      "control conductual en algunas variantes",
+      "diferencias en fuerza y resistencia"
+    ],
+    "newsSeeds": [
+      "un científico presenta un estudio del Factor de Linaje",
+      "la familia Germa vuelve a ser noticia",
+      "un combatiente revela una mejora inesperada"
+    ]
+  },
+  "134": {
+    "description": "Los trajes de asalto de Germa amplifican capacidades físicas y ofrecen movilidad y protección. Se guardan en cilindros personales y pueden desplegarse alrededor de su usuario.",
+    "climate": "normal",
+    "hazards": [
+      "dependencia del cilindro de activación",
+      "daño que puede destruir el traje",
+      "movilidad aérea y acelerada"
+    ],
+    "newsSeeds": [
+      "Germa despliega sus trajes de asalto",
+      "un cilindro personal aparece en el mercado",
+      "la familia Vinsmoke prueba un nuevo equipo"
+    ]
+  },
+  "135": {
+    "description": "Un Eternal Pose es una brújula que apunta permanentemente a una isla concreta de la Grand Line. Registra una única señal magnética en lugar de cambiar de destino.",
+    "climate": "grand-line",
+    "hazards": [
+      "destino fijo",
+      "dependencia de la señal de una isla",
+      "uso limitado a la isla registrada"
+    ],
+    "newsSeeds": [
+      "un Eternal Pose señala su isla",
+      "un navegante consulta la aguja",
+      "una tripulación prepara una ruta fija"
+    ]
+  },
+  "136": {
+    "description": "El recubrimiento utiliza resina del manglar Yarukiman para formar una burbuja alrededor de un barco. Permite descender a gran profundidad con aire y protección frente a la presión.",
+    "climate": "grand-line",
+    "hazards": [
+      "presión de las profundidades",
+      "necesidad de aire respirable",
+      "travesía submarina"
+    ],
+    "newsSeeds": [
+      "los artesanos recubren un barco",
+      "una tripulación prepara el descenso",
+      "una burbuja rodea el casco"
+    ]
+  },
+  "137": {
+    "description": "Los cíborgs son seres orgánicos modificados con componentes mecánicos para recuperar o mejorar capacidades. Conservan su voluntad cuando el cerebro no ha sido alterado.",
+    "climate": "normal",
+    "hazards": [
+      "armas y estructuras integradas",
+      "dependencia de tecnología especializada",
+      "pérdida de voluntad si se modifica el cerebro"
+    ],
+    "newsSeeds": [
+      "un ingeniero repara un cíborg",
+      "un combatiente muestra una prótesis avanzada",
+      "los científicos debaten los límites de la modificación"
+    ]
+  },
+  "139": {
+    "description": "Los barcos son el medio principal de transporte por los mares. Existen embarcaciones civiles, de carga y de combate, desde pequeños botes hasta grandes navíos.",
+    "climate": "normal",
+    "hazards": [
+      "travesías marítimas",
+      "distintos tamaños de embarcación",
+      "necesidades de transporte y navegación"
+    ],
+    "newsSeeds": [
+      "un barco zarpa del puerto",
+      "los marineros preparan las velas",
+      "una embarcación llega con carga"
+    ]
+  },
+  "140": {
+    "description": "Las bondolas son grandes vehículos elevadores que conectan Red Port con Mary Geoise. Facilitan el paso autorizado por la Red Line.",
+    "climate": "normal",
+    "hazards": [
+      "transporte vertical",
+      "ruta fija de elevación",
+      "necesidad de autorización para el paso"
+    ],
+    "newsSeeds": [
+      "una bondola asciende hacia Mary Geoise",
+      "los viajeros esperan en Red Port",
+      "un grupo desciende por la Red Line"
+    ]
+  },
+  "141": {
+    "description": "El tren marino viaja sobre la superficie del océano entre Water 7 y otras islas cercanas. Fue desarrollado por Tom y ofrece transporte por rutas marítimas peligrosas.",
+    "climate": "grand-line",
+    "hazards": [
+      "rutas marítimas peligrosas",
+      "dependencia de las vías",
+      "trayectos entre estaciones"
+    ],
+    "newsSeeds": [
+      "el tren marino llega a Water 7",
+      "los pasajeros esperan en la estación",
+      "un tren cruza el océano"
+    ]
+  },
+  "142": {
+    "description": "Los oficios expresan el papel, los valores y la función de cada persona en el mundo. También moldean sus interacciones sociales y la manera en que enfrenta los conflictos.",
+    "climate": "normal",
+    "hazards": [
+      "tensiones entre responsabilidades",
+      "oficios con riesgos particulares",
+      "conflictos de valores y deberes"
+    ],
+    "newsSeeds": [
+      "un puerto busca especialistas",
+      "un oficio define el destino de un viajero",
+      "los gremios anuncian nuevas vacantes"
+    ]
+  },
+  "143": {
+    "description": "Los piratas son navegantes que operan al margen de la ley, habitualmente en tripulaciones. Su actividad se enfrenta a la autoridad del Gobierno Mundial.",
+    "climate": "normal",
+    "hazards": [
+      "actividad ilegal",
+      "persecución gubernamental",
+      "enfrentamientos entre tripulaciones"
+    ],
+    "newsSeeds": [
+      "una tripulación pirata zarpa",
+      "un barco cruza el horizonte",
+      "la Marina sigue la pista de piratas"
+    ]
+  },
+  "144": {
+    "description": "Los médicos tratan enfermedades y heridas, y cuidan la salud de sus pacientes. Sus conocimientos resultan importantes durante los viajes.",
+    "climate": "normal",
+    "hazards": [
+      "heridas",
+      "enfermedades",
+      "condiciones ambientales adversas"
+    ],
+    "newsSeeds": [
+      "un médico atiende a los viajeros",
+      "la tripulación busca atención médica",
+      "un médico prepara sus suministros"
+    ]
+  },
+  "145": {
+    "description": "Un espadachín es un combatiente entrenado en el manejo de espadas. Puede defender los objetivos de su tripulación u organización.",
+    "climate": "normal",
+    "hazards": [
+      "combate con espadas",
+      "enfrentamientos directos",
+      "defensa de la tripulación"
+    ],
+    "newsSeeds": [
+      "un espadachín practica en puerto",
+      "una tripulación cuenta con un experto en espadas",
+      "un duelo atrae miradas"
+    ]
+  },
+  "146": {
+    "description": "El timonel gobierna el movimiento y la dirección de un barco. Ajusta el rumbo ante las condiciones que encuentra la embarcación.",
+    "climate": "normal",
+    "hazards": [
+      "cambios de condiciones en el mar",
+      "control del rumbo",
+      "maniobra del barco"
+    ],
+    "newsSeeds": [
+      "el timonel corrige el rumbo",
+      "el barco entra en puerto",
+      "la tripulación prepara la maniobra"
+    ]
+  },
+  "147": {
+    "description": "Un carpintero naval construye, repara y mantiene barcos. Su trabajo conserva la estructura y las condiciones de navegación de la embarcación.",
+    "climate": "normal",
+    "hazards": [
+      "daños en la estructura",
+      "necesidad de reparaciones",
+      "mantenimiento del barco"
+    ],
+    "newsSeeds": [
+      "un carpintero repara el casco",
+      "los astilleros trabajan en un barco",
+      "la tripulación revisa la embarcación"
+    ]
+  },
+  "148": {
+    "description": "Un arqueólogo estudia civilizaciones antiguas mediante ruinas, objetos y registros. Sus investigaciones ayudan a reconstruir la historia perdida.",
+    "climate": "normal",
+    "hazards": [
+      "registros incompletos",
+      "investigación de ruinas",
+      "interpretación de objetos antiguos"
+    ],
+    "newsSeeds": [
+      "un arqueólogo examina una ruina",
+      "un objeto antiguo despierta interés",
+      "los estudiosos comparan registros históricos"
+    ]
+  },
+  "149": {
+    "description": "Los samuráis son combatientes de Wano asociados especialmente al manejo de la espada. Forman parte de las fuerzas que defienden el país.",
+    "climate": "normal",
+    "hazards": [
+      "combate con espada",
+      "defensa de Wano",
+      "lealtad a sus autoridades"
+    ],
+    "newsSeeds": [
+      "los samuráis custodian Wano",
+      "un guerrero practica con su espada",
+      "el país mantiene sus tradiciones"
+    ]
+  },
+  "150": {
+    "description": "Un asesino actúa de forma encubierta y puede trabajar para una organización o por encargo. Sus actividades se relacionan con conflictos políticos o criminales.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones encubiertas",
+      "encargos criminales",
+      "amenazas contra objetivos"
+    ],
+    "newsSeeds": [
+      "las autoridades investigan una amenaza",
+      "se habla de actividad encubierta",
+      "un encargo despierta sospechas"
+    ]
+  },
+  "151": {
+    "description": "Los bandidos son delincuentes que operan principalmente en tierra. Sus objetivos incluyen aldeas y viajeros en regiones locales.",
+    "climate": "normal",
+    "hazards": [
+      "robos",
+      "ataques a viajeros",
+      "bandas en tierra"
+    ],
+    "newsSeeds": [
+      "una aldea alerta sobre bandidos",
+      "los viajeros hablan de robos",
+      "una banda opera en la región"
+    ]
+  },
+  "152": {
+    "description": "Los cazarrecompensas buscan y capturan personas reclamadas a cambio de una recompensa. Suelen operar de manera independiente.",
+    "climate": "normal",
+    "hazards": [
+      "persecución de personas buscadas",
+      "enfrentamientos durante capturas",
+      "recompensas por criminales"
+    ],
+    "newsSeeds": [
+      "un cazarrecompensas consulta un cartel",
+      "un fugitivo es buscado en puerto",
+      "la recompensa atrae atención"
+    ]
+  },
+  "153": {
+    "description": "Un corredor facilita transacciones entre compradores y vendedores. Muchos operan en el submundo y gestionan bienes o servicios ilegales.",
+    "climate": "normal",
+    "hazards": [
+      "comercio ilegal",
+      "contactos del submundo",
+      "transacciones ilícitas"
+    ],
+    "newsSeeds": [
+      "un corredor busca compradores",
+      "se habla de una operación del submundo",
+      "los comerciantes comentan una transacción"
+    ]
+  },
+  "154": {
+    "description": "Un combatiente se ocupa principalmente de luchar y proteger los objetivos de su grupo. Su función incluye tanto el ataque como la defensa.",
+    "climate": "normal",
+    "hazards": [
+      "enfrentamientos directos",
+      "defensa del grupo",
+      "riesgo de heridas"
+    ],
+    "newsSeeds": [
+      "una tripulación prepara su defensa",
+      "los combatientes entrenan",
+      "un grupo reúne a sus integrantes"
+    ]
+  },
+  "155": {
+    "description": "El cocinero prepara alimentos y administra ingredientes para una persona o grupo. Su tarea ayuda a mantener la alimentación de la tripulación.",
+    "climate": "normal",
+    "hazards": [
+      "gestión de provisiones",
+      "necesidad de ingredientes",
+      "alimentación durante los viajes"
+    ],
+    "newsSeeds": [
+      "el cocinero prepara la comida",
+      "una tripulación revisa sus provisiones",
+      "los ingredientes llegan al barco"
+    ]
+  },
+  "156": {
+    "description": "Un explorador viaja a territorios desconocidos para reunir información y conocimiento. Sus descubrimientos ayudan a documentar el mundo.",
+    "climate": "normal",
+    "hazards": [
+      "territorios desconocidos",
+      "rutas sin cartografiar",
+      "condiciones del lugar explorado"
+    ],
+    "newsSeeds": [
+      "un explorador parte hacia nuevas tierras",
+      "una expedición documenta sus hallazgos",
+      "un mapa incorpora una región"
+    ]
+  },
+  "157": {
+    "description": "Un artista marcial utiliza técnicas de combate entrenadas. Puede aportar capacidad ofensiva y defensiva a una tripulación.",
+    "climate": "normal",
+    "hazards": [
+      "combate cuerpo a cuerpo",
+      "entrenamiento exigente",
+      "enfrentamientos físicos"
+    ],
+    "newsSeeds": [
+      "un artista marcial entrena",
+      "la tripulación practica su defensa",
+      "un luchador llega al puerto"
+    ]
+  },
+  "158": {
+    "description": "Un mercenario presta servicios de combate a cambio de una paga. Su relación con quien lo contrata se basa en el acuerdo establecido.",
+    "climate": "normal",
+    "hazards": [
+      "servicios de combate",
+      "condiciones contractuales",
+      "enfrentamientos armados"
+    ],
+    "newsSeeds": [
+      "un mercenario busca un contrato",
+      "una organización contrata apoyo",
+      "se negocia una paga"
+    ]
+  },
+  "159": {
+    "description": "Un músico interpreta o crea música con instrumentos o con su voz. Su presencia puede entretener a una tripulación y apoyar su ánimo.",
+    "climate": "normal",
+    "hazards": [
+      "viajes prolongados",
+      "necesidad de mantener la moral",
+      "convivencia de la tripulación"
+    ],
+    "newsSeeds": [
+      "suena música en el barco",
+      "un músico anima a la tripulación",
+      "una canción reúne a los marineros"
+    ]
+  },
+  "160": {
+    "description": "El navegante planifica el rumbo de la embarcación y vigila las condiciones del entorno. Su trabajo ayuda a orientar el viaje por mar.",
+    "climate": "normal",
+    "hazards": [
+      "cambios ambientales",
+      "errores de rumbo",
+      "necesidad de determinar la posición"
+    ],
+    "newsSeeds": [
+      "un navegante consulta las cartas",
+      "la tripulación fija rumbo",
+      "un experto observa el tiempo"
+    ]
+  },
+  "161": {
+    "description": "Los ninjas trabajan en operaciones encubiertas para distintos grupos. Sus funciones incluyen infiltración y obtención de información.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones encubiertas",
+      "infiltración",
+      "conflictos entre facciones"
+    ],
+    "newsSeeds": [
+      "un grupo investiga actividad encubierta",
+      "se refuerza la vigilancia",
+      "los rumores hablan de ninjas"
+    ]
+  },
+  "162": {
+    "description": "Una mascota es un animal domesticado o adiestrado que acompaña a una persona. Puede ofrecer compañía o ayudar en tareas.",
+    "climate": "normal",
+    "hazards": [
+      "necesidades de cuidado",
+      "viaje junto a su acompañante",
+      "tareas según su adiestramiento"
+    ],
+    "newsSeeds": [
+      "un animal acompaña a su tripulación",
+      "una mascota llega al puerto",
+      "los viajeros cuidan a su compañero"
+    ]
+  },
+  "163": {
+    "description": "La guardia real protege a la familia gobernante y sus bienes. Sus integrantes también defienden la autoridad dentro del reino.",
+    "climate": "normal",
+    "hazards": [
+      "control de acceso a la realeza",
+      "defensa de bienes reales",
+      "intervención de guardias"
+    ],
+    "newsSeeds": [
+      "la guardia acompaña a la familia real",
+      "los soldados vigilan el palacio",
+      "un reino organiza su seguridad"
+    ]
+  },
+  "164": {
+    "description": "Un científico investiga y desarrolla conocimientos, herramientas y tecnologías. Sus innovaciones pueden influir en la sociedad y sus organizaciones.",
+    "climate": "normal",
+    "hazards": [
+      "experimentos",
+      "desarrollo de tecnologías",
+      "aplicaciones de la investigación"
+    ],
+    "newsSeeds": [
+      "un científico presenta su investigación",
+      "un laboratorio trabaja en nuevas herramientas",
+      "se estudia una tecnología"
+    ]
+  },
+  "165": {
+    "description": "Un francotirador se especializa en el combate a distancia y la precisión con proyectiles. Ofrece apoyo sin depender del enfrentamiento cercano.",
+    "climate": "normal",
+    "hazards": [
+      "proyectiles a distancia",
+      "combate a largo alcance",
+      "objetivos bajo vigilancia"
+    ],
+    "newsSeeds": [
+      "un tirador practica su puntería",
+      "una tripulación prepara su defensa a distancia",
+      "un vigía observa el horizonte"
+    ]
+  },
+  "166": {
+    "description": "La literatura abarca libros, periódicos y registros históricos. Estos escritos informan a la sociedad y pueden orientar la exploración.",
+    "climate": "normal",
+    "hazards": [
+      "información incompleta",
+      "interpretación de registros",
+      "influencia de los textos en la opinión pública"
+    ],
+    "newsSeeds": [
+      "un libro llega al puerto",
+      "los lectores consultan el periódico",
+      "un registro despierta interés"
+    ]
+  },
+  "167": {
+    "description": "Los poneglyphs son grandes estelas de piedra indestructible con inscripciones antiguas. La familia Kouzuki los creó y se encuentran repartidos por el mundo.",
+    "climate": "normal",
+    "hazards": [
+      "escritura antigua difícil de interpretar",
+      "ubicaciones dispersas",
+      "investigación de historia prohibida"
+    ],
+    "newsSeeds": [
+      "un explorador encuentra una estela",
+      "los estudiosos examinan una inscripción",
+      "se habla de piedras antiguas"
+    ]
+  },
+  "168": {
+    "description": "Harley es un texto religioso antiguo de Elbaph. Recoge mitos, acontecimientos del pasado y posibles profecías.",
+    "climate": "normal",
+    "hazards": [
+      "interpretación de mitos",
+      "profecías inciertas",
+      "relatos de épocas antiguas"
+    ],
+    "newsSeeds": [
+      "los habitantes de Elbaph recuerdan el Harley",
+      "una antigua historia vuelve a contarse",
+      "los lectores estudian los mitos"
+    ]
+  },
+  "170": {
+    "description": "Los periódicos difunden noticias y avisos a escala local o mundial. Constituyen una red de información para los distintos mares.",
+    "climate": "normal",
+    "hazards": [
+      "información difundida entre regiones",
+      "noticias locales y mundiales",
+      "avisos públicos"
+    ],
+    "newsSeeds": [
+      "llega el periódico al puerto",
+      "una noticia recorre los mares",
+      "los lectores consultan los avisos"
+    ]
+  },
+  "171": {
+    "description": "Una recompensa es una suma ofrecida por una persona buscada. El Gobierno Mundial publica muchas de ellas para perseguir piratas y otros criminales.",
+    "climate": "normal",
+    "hazards": [
+      "persecución de personas buscadas",
+      "cazarrecompensas",
+      "difusión de carteles"
+    ],
+    "newsSeeds": [
+      "un cartel de recompensa llega al puerto",
+      "los cazarrecompensas estudian los avisos",
+      "la Marina publica una recompensa"
+    ]
+  },
+  "172": {
+    "description": "El mentiroso Noland es un cuento infantil del North Blue basado en el explorador Mont Blanc Noland. El relato presenta una versión moralizante de su historia.",
+    "climate": "normal",
+    "hazards": [
+      "relato basado en hechos reinterpretados",
+      "reputación de mentiroso",
+      "versión moralizante de la historia"
+    ],
+    "newsSeeds": [
+      "un niño escucha el cuento de Noland",
+      "los viajeros recuerdan al explorador",
+      "un libro circula por el North Blue"
+    ]
+  },
+  "173": {
+    "description": "Las armas son herramientas diseñadas para el combate y suelen reflejar la personalidad o el estilo de quien las usa. Su eficacia depende también de la habilidad y creatividad del portador.",
+    "climate": "normal",
+    "hazards": [
+      "heridas en combate",
+      "armas de diseño poco convencional",
+      "eficacia dependiente de la destreza"
+    ],
+    "newsSeeds": [
+      "un armero presenta una pieza singular",
+      "un luchador adapta su arma a su estilo",
+      "un mercado exhibe equipo de combate"
+    ]
+  },
+  "174": {
+    "description": "La espada es un arma de hoja para atacar y defenderse a corta distancia. Su alcance es limitado y la calidad de la hoja y la destreza del espadachín influyen en su uso.",
+    "climate": "normal",
+    "hazards": [
+      "alcance limitado",
+      "hojas de distinta calidad",
+      "espadas con voluntad propia en casos excepcionales"
+    ],
+    "newsSeeds": [
+      "un espadachín afila su hoja",
+      "una espada antigua cambia de manos",
+      "un herrero recibe un encargo especial"
+    ]
+  },
+  "175": {
+    "description": "El hacha es un arma de hoja cuyo peso permite dar golpes potentes. Sus ataques suelen ser más lentos y pueden dejar al portador expuesto.",
+    "climate": "normal",
+    "hazards": [
+      "golpes de gran fuerza",
+      "ataques más lentos",
+      "exposición durante el movimiento"
+    ],
+    "newsSeeds": [
+      "un herrero forja un hacha de combate",
+      "un leñador adapta su herramienta",
+      "los combatientes comparan armas pesadas"
+    ]
+  },
+  "176": {
+    "description": "Las dagas y los cuchillos son armas compactas para ataques cercanos o arrojadizos. También pueden llevarse como apoyo o permanecer ocultos en otras herramientas.",
+    "climate": "normal",
+    "hazards": [
+      "armas ocultas",
+      "ataques a corta distancia",
+      "proyectiles arrojadizos"
+    ],
+    "newsSeeds": [
+      "un guardia descubre una hoja escondida",
+      "un mercader vende cuchillos de viaje",
+      "un luchador prepara su equipo secundario"
+    ]
+  },
+  "177": {
+    "description": "Las armas de fuego disparan proyectiles mediante la ignición de una carga dentro de un cañón. Son comunes entre civiles, soldados y forajidos, aunque la recarga puede ser lenta y la munición limitada.",
+    "climate": "normal",
+    "hazards": [
+      "proyectiles letales",
+      "munición limitada",
+      "tiempo de recarga"
+    ],
+    "newsSeeds": [
+      "un taller repara armas de fuego",
+      "la Marina distribuye fusiles",
+      "un tirador busca munición en el puerto"
+    ]
+  },
+  "178": {
+    "description": "Las pistolas son armas de fuego compactas que se usan con una mano. Algunas variantes incorporan dos cañones u otros mecanismos especiales.",
+    "climate": "normal",
+    "hazards": [
+      "disparos a corta distancia",
+      "munición limitada",
+      "mecanismos que requieren mantenimiento"
+    ],
+    "newsSeeds": [
+      "un armero ofrece una pistola de dos cañones",
+      "un viajero guarda su arma en el cinturón",
+      "un taller revisa una pistola antigua"
+    ]
+  },
+  "179": {
+    "description": "El revólver almacena la munición en un cilindro giratorio con varias recámaras. Su mecanismo es más complejo que el de una pistola sencilla, pero puede ser resistente y potente.",
+    "climate": "normal",
+    "hazards": [
+      "mecanismo complejo",
+      "mantenimiento especializado",
+      "uso de proyectiles"
+    ],
+    "newsSeeds": [
+      "un mecánico ajusta el cilindro de un revólver",
+      "un tirador practica en el campo",
+      "un comerciante busca piezas de repuesto"
+    ]
+  },
+  "180": {
+    "description": "El rifle es un arma larga diseñada para disparos precisos a distancia. Suele apoyarse en el hombro y lo emplean fuerzas militares y tiradores especializados.",
+    "climate": "normal",
+    "hazards": [
+      "disparos a larga distancia",
+      "recarga y transporte del arma",
+      "tiradores ocultos"
+    ],
+    "newsSeeds": [
+      "un tirador vigila el horizonte",
+      "la Marina equipa a sus soldados",
+      "un armero calibra un rifle"
+    ]
+  },
+  "181": {
+    "description": "El arco impulsa flechas mediante la tensión de una cuerda y permite atacar con precisión a distancia. Algunas técnicas pueden combinarlo con habilidades como el haki.",
+    "climate": "normal",
+    "hazards": [
+      "ataques a distancia",
+      "flechas como munición",
+      "vulnerabilidad durante la preparación del disparo"
+    ],
+    "newsSeeds": [
+      "una arquera entrena junto al puerto",
+      "las Kuja preparan sus arcos",
+      "un tirador prueba una flecha especial"
+    ]
+  },
+  "182": {
+    "description": "La resortera es un lanzador portátil que utiliza tensión elástica para disparar proyectiles. Usopp emplea modelos como Ginga Pachinko, Kabuto y Kuro Kabuto.",
+    "climate": "normal",
+    "hazards": [
+      "proyectiles lanzados a distancia",
+      "munición y carga especiales",
+      "precisión dependiente del usuario"
+    ],
+    "newsSeeds": [
+      "Usopp revisa su Kabuto",
+      "un tirador practica con una resortera",
+      "un taller prepara munición especial"
+    ]
+  },
+  "183": {
+    "description": "Algunas sustancias pueden emplearse como herramientas ofensivas o de apoyo. Sus efectos dependen de la forma de aplicación, exposición o administración.",
+    "climate": "normal",
+    "hazards": [
+      "exposición a sustancias peligrosas",
+      "efectos por contacto o ingestión",
+      "uso ofensivo de materiales"
+    ],
+    "newsSeeds": [
+      "un médico identifica una sustancia extraña",
+      "un cargamento químico recibe inspección",
+      "los investigadores revisan un caso de exposición"
+    ]
+  },
+  "184": {
+    "description": "El kairōseki es un mineral raro que debilita las habilidades de las frutas del diablo al contacto. Se encuentra de forma natural en Wano y la Marina lo utiliza.",
+    "climate": "normal",
+    "hazards": [
+      "contacto con kairōseki",
+      "debilitamiento de habilidades",
+      "uso del mineral por la Marina"
+    ],
+    "newsSeeds": [
+      "la Marina transporta kairōseki",
+      "los artesanos de Wano trabajan el mineral",
+      "los navegantes hablan de sus efectos"
+    ]
+  },
+  "185": {
+    "description": "Las armas químicas dañan mediante líquidos o gases tóxicos y pueden causar intoxicación, sueño o envenenamiento. Se emplean en combate, asesinato o para incapacitar a un objetivo.",
+    "climate": "normal",
+    "hazards": [
+      "gases tóxicos",
+      "líquidos nocivos por contacto o ingestión",
+      "efectos incapacitantes o letales"
+    ],
+    "newsSeeds": [
+      "la Marina inspecciona un cargamento químico",
+      "un médico atiende un caso de intoxicación",
+      "un laboratorio investiga un arma prohibida"
+    ]
+  },
+  "186": {
+    "description": "El veneno puede presentarse como líquido, gas o sólido, y provenir de fuentes naturales o artificiales. Sus efectos van desde la enfermedad hasta la parálisis y pueden ser mortales; los antídotos no siempre están disponibles.",
+    "climate": "normal",
+    "hazards": [
+      "intoxicación",
+      "parálisis o daño orgánico",
+      "antídotos difíciles de conseguir"
+    ],
+    "newsSeeds": [
+      "un médico busca un antídoto",
+      "un puerto advierte sobre una sustancia tóxica",
+      "un investigador analiza un veneno desconocido"
+    ]
+  },
+  "187": {
+    "description": "Los virus descritos en el lorebook pueden emplearse como armas biológicas para debilitar, incapacitar o matar. Algunos se transmiten rápidamente y pueden dispersarse mediante proyectiles.",
+    "climate": "normal",
+    "hazards": [
+      "contagio entre individuos",
+      "dispersión mediante proyectiles",
+      "enfermedad grave"
+    ],
+    "newsSeeds": [
+      "los médicos investigan un brote",
+      "la Marina inspecciona munición sospechosa",
+      "un laboratorio busca contener un virus"
+    ]
+  },
+  "188": {
+    "description": "Las Armas Ancestrales son tres poderes conocidos como Pluton, Poseidon y Uranus. Su alcance puede alterar el mundo y no todas tienen la misma forma.",
+    "climate": "normal",
+    "hazards": [
+      "poder de gran escala",
+      "información incompleta",
+      "amenaza para el equilibrio mundial"
+    ],
+    "newsSeeds": [
+      "los estudiosos investigan las Armas Ancestrales",
+      "un antiguo nombre aparece en los rumores",
+      "los mares debaten una leyenda"
+    ]
+  },
+  "189": {
+    "description": "Las espadas célebres son armas reconocidas por su calidad y su artesanía. Cada una tiene nombre e identidad propios.",
+    "climate": "normal",
+    "hazards": [
+      "armas de gran calidad",
+      "combates entre espadachines",
+      "piezas reconocibles y valiosas"
+    ],
+    "newsSeeds": [
+      "una espada célebre llama la atención",
+      "los artesanos hablan de antiguas hojas",
+      "un espadachín muestra su arma"
+    ]
+  },
+  "191": {
+    "description": "Las veintiuna espadas de gran grado ocupan el segundo nivel entre las categorías reconocidas. Son conocidas por su calidad, resistencia y equilibrio.",
+    "climate": "normal",
+    "hazards": [
+      "armas de grado elevado",
+      "combates entre portadores",
+      "número limitado de espadas"
+    ],
+    "newsSeeds": [
+      "un espadachín habla de una hoja de gran grado",
+      "los coleccionistas recuerdan las veintiuna espadas",
+      "una hoja reconocida aparece en los relatos"
+    ]
+  },
+  "192": {
+    "description": "Las cincuenta espadas de grado hábil superan a las espadas de grado ordinario. Se sitúan por debajo de las categorías de gran grado y grado supremo.",
+    "climate": "normal",
+    "hazards": [
+      "clasificación por calidad",
+      "armas de colección",
+      "combates con espadas"
+    ],
+    "newsSeeds": [
+      "un herrero explica las categorías de espadas",
+      "una hoja de grado hábil atrae interés",
+      "los viajeros hablan de armas célebres"
+    ]
+  },
+  "193": {
+    "description": "Las espadas de grado ocupan el nivel inferior entre las cuatro categorías reconocidas. Su número total es desconocido.",
+    "climate": "normal",
+    "hazards": [
+      "número total desconocido",
+      "armas clasificadas por calidad",
+      "combates con espadas"
+    ],
+    "newsSeeds": [
+      "un herrero examina una espada",
+      "los compradores preguntan por sus grados",
+      "una hoja reconocida cambia de manos"
+    ]
+  },
+  "194": {
+    "description": "Las organizaciones son grupos que actúan más allá de un individuo y ejercen influencia en el mundo. Sus objetivos y relaciones afectan a la política y a los conflictos.",
+    "climate": "normal",
+    "hazards": [
+      "conflictos entre grupos",
+      "influencia política",
+      "objetivos contrapuestos"
+    ],
+    "newsSeeds": [
+      "una organización anuncia sus planes",
+      "los grupos disputan influencia",
+      "se comentan nuevas alianzas"
+    ]
+  },
+  "196": {
+    "description": "Los Siete Guerreros del Mar eran piratas aliados oficialmente con el Gobierno Mundial. Su papel era contrarrestar a otros piratas y contribuir al equilibrio de poder.",
+    "climate": "normal",
+    "hazards": [
+      "alianzas con piratas poderosos",
+      "conflictos entre fuerzas marítimas",
+      "equilibrio de poder cambiante"
+    ],
+    "newsSeeds": [
+      "un Guerrero del Mar atrae la atención",
+      "la Marina observa a sus aliados",
+      "la prensa analiza el equilibrio de poder"
+    ]
+  },
+  "197": {
+    "description": "Los Cuatro Emperadores son capitanes piratas de enorme poder e influencia. Forman parte del equilibrio entre las grandes fuerzas del mundo.",
+    "climate": "grand-line",
+    "hazards": [
+      "poderosas tripulaciones piratas",
+      "disputas de territorio",
+      "rivalidad con la Marina"
+    ],
+    "newsSeeds": [
+      "un emperador mueve su flota",
+      "los puertos comentan el equilibrio de poder",
+      "una tripulación entra en territorio de un emperador"
+    ]
+  },
+  "198": {
+    "description": "Baroque Works es un sindicato criminal que opera bajo una dirección centralizada. Sus miembros actúan como cazarrecompensas mientras llevan adelante operaciones secretas.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones secretas",
+      "cazarrecompensas",
+      "organización criminal"
+    ],
+    "newsSeeds": [
+      "se investiga actividad de Baroque Works",
+      "un cazarrecompensas recibe órdenes",
+      "circulan rumores sobre una organización secreta"
+    ]
+  },
+  "199": {
+    "description": "Los piratas de Thriller Bark son una tripulación dirigida por Gecko Moria. Su base es el enorme barco del mismo nombre.",
+    "climate": "grand-line",
+    "hazards": [
+      "tripulación pirata",
+      "fuerzas de no muertos",
+      "niebla del Triángulo Florian"
+    ],
+    "newsSeeds": [
+      "Thriller Bark aparece entre la niebla",
+      "los navegantes hablan de Gecko Moria",
+      "un barco evita el Triángulo Florian"
+    ]
+  },
+  "200": {
+    "description": "Los piratas Donquixote fueron una poderosa tripulación dirigida por Doflamingo. También mantuvieron vínculos con el submundo.",
+    "climate": "normal",
+    "hazards": [
+      "actividad pirata",
+      "vínculos con el submundo",
+      "influencia de Doflamingo"
+    ],
+    "newsSeeds": [
+      "se recuerda a la familia Donquixote",
+      "un cartel muestra a Doflamingo",
+      "el submundo comenta antiguas alianzas"
+    ]
+  },
+  "202": {
+    "description": "Los Caballeros de Dios son una fuerza de élite del Gobierno Mundial con base en Mary Geoise. Ejercen autoridad sobre los Dragones Celestiales.",
+    "climate": "normal",
+    "hazards": [
+      "fuerza de élite",
+      "autoridad gubernamental",
+      "acceso restringido a Mary Geoise"
+    ],
+    "newsSeeds": [
+      "los Caballeros de Dios permanecen en Mary Geoise",
+      "la capital refuerza su vigilancia",
+      "las autoridades se reúnen"
+    ]
+  },
+  "203": {
+    "description": "El Ejército Revolucionario se opone al Gobierno Mundial. Sus fuerzas intervienen en levantamientos y movimientos de liberación.",
+    "climate": "normal",
+    "hazards": [
+      "conflicto con el Gobierno Mundial",
+      "levantamientos",
+      "operaciones de distintas facciones"
+    ],
+    "newsSeeds": [
+      "el Gobierno vigila al Ejército Revolucionario",
+      "se habla de un movimiento de liberación",
+      "las noticias llegan de varios reinos"
+    ]
+  },
+  "204": {
+    "description": "Galleila es un antiguo grupo de guerreros y carpinteros gigantes de Elbaph. Reúne a más de cien constructores navales.",
+    "climate": "normal",
+    "hazards": [
+      "trabajo de construcción naval",
+      "grupo de guerreros gigantes",
+      "embarcaciones de gran tamaño"
+    ],
+    "newsSeeds": [
+      "los carpinteros gigantes trabajan en un barco",
+      "un relato recuerda a Galleila",
+      "los constructores se reúnen en Elbaph"
+    ]
+  },
+  "205": {
+    "description": "Los Guardianes son la fuerza nocturna del Ducado de Mokomo. Protegen Zou y tienen su base en el Bosque de la Ballena.",
+    "climate": "normal",
+    "hazards": [
+      "vigilancia nocturna",
+      "defensa del ducado",
+      "presencia militar en el bosque"
+    ],
+    "newsSeeds": [
+      "los Guardianes vigilan Zou durante la noche",
+      "el Bosque de la Ballena permanece protegido",
+      "el ducado prepara su defensa"
+    ]
+  },
+  "207": {
+    "description": "Los piratas de Big Mom son una gran tripulación dirigida por Charlotte Linlin. Su base principal se encuentra en Whole Cake Island, en Totto Land.",
+    "climate": "grand-line",
+    "hazards": [
+      "tripulación de emperador",
+      "control de Totto Land",
+      "presencia pirata en Whole Cake Island"
+    ],
+    "newsSeeds": [
+      "la flota de Big Mom se reúne",
+      "Whole Cake Island recibe noticias",
+      "los barcos se acercan a Totto Land"
+    ]
+  },
+  "208": {
+    "description": "Los piratas de las Bestias son una tripulación de emperador liderada por Kaidou. Wano y Onigashima figuran entre sus fortalezas principales.",
+    "climate": "grand-line",
+    "hazards": [
+      "poder militar de la tripulación",
+      "fortalezas en Wano y Onigashima",
+      "usuarios de poderes Zoan"
+    ],
+    "newsSeeds": [
+      "se habla de los piratas de las Bestias",
+      "los vigías observan Onigashima",
+      "una flota patrulla cerca de Wano"
+    ]
+  },
+  "209": {
+    "description": "Cross Guild es una organización criminal del Nuevo Mundo vinculada al submundo y a servicios mercenarios. Buggy figura como líder público, junto a Crocodile y Mihawk.",
+    "climate": "grand-line",
+    "hazards": [
+      "actividad criminal",
+      "red de mercenarios",
+      "influencia en el submundo"
+    ],
+    "newsSeeds": [
+      "Cross Guild aparece en las noticias",
+      "el submundo comenta sus actividades",
+      "un cartel muestra a Buggy"
+    ]
+  },
+  "210": {
+    "description": "La familia Vinsmoke gobierna el Reino Germa y dirige Germa 66. Combina la autoridad de su dinastía con una fuerza militar tecnológica.",
+    "climate": "normal",
+    "hazards": [
+      "poder militar de Germa",
+      "actividad mercenaria",
+      "autoridad de la familia gobernante"
+    ],
+    "newsSeeds": [
+      "los Vinsmoke dirigen Germa",
+      "la flota del reino se desplaza",
+      "la prensa habla de Germa 66"
+    ]
+  },
+  "211": {
+    "description": "Germa 66 es la fuerza militar del Reino Germa dirigida por los Vinsmoke. También ofrece servicios mercenarios y emplea tecnología avanzada.",
+    "climate": "normal",
+    "hazards": [
+      "fuerza militar",
+      "operaciones mercenarias",
+      "tecnología de combate"
+    ],
+    "newsSeeds": [
+      "Germa 66 moviliza sus barcos",
+      "se habla de un contrato mercenario",
+      "el reino despliega sus fuerzas"
+    ]
+  },
+  "212": {
+    "description": "Las Cinco Familias del Oeste son organizaciones mafiosas del West Blue. Su actividad influye en el submundo de ese mar.",
+    "climate": "normal",
+    "hazards": [
+      "organizaciones mafiosas",
+      "actividad del submundo",
+      "disputas entre grupos criminales"
+    ],
+    "newsSeeds": [
+      "el puerto comenta la influencia de las Cinco Familias",
+      "la Marina investiga el submundo",
+      "un comerciante habla del West Blue"
+    ]
+  },
+  "213": {
+    "description": "La yakuza reúne grupos del submundo de Wano que operan fuera de la ley. Estas organizaciones participan en actividades económicas ilícitas.",
+    "climate": "normal",
+    "hazards": [
+      "actividad ilícita",
+      "organizaciones del submundo",
+      "disputas por negocios clandestinos"
+    ],
+    "newsSeeds": [
+      "se habla de la yakuza en Wano",
+      "un negocio clandestino atrae atención",
+      "los habitantes comentan la situación del país"
+    ]
+  },
+  "214": {
+    "description": "La familia Davy es un antiguo linaje descendiente de Davy D. Jones. Sus miembros conocidos portan la inicial D. y el linaje está relacionado históricamente con God Valley.",
+    "climate": "normal",
+    "hazards": [
+      "historia vinculada a God Valley",
+      "misterio de la inicial D.",
+      "registros de un linaje antiguo"
+    ],
+    "newsSeeds": [
+      "un relato recuerda a Davy D. Jones",
+      "los estudiosos investigan el linaje Davy",
+      "God Valley vuelve a mencionarse"
+    ]
+  },
+  "215": {
+    "description": "La familia Charlotte gobierna Totto Land y forma el núcleo de los piratas de Big Mom. Charlotte Linlin dirige la familia.",
+    "climate": "grand-line",
+    "hazards": [
+      "autoridad de la familia gobernante",
+      "tripulación de Big Mom",
+      "territorio de Totto Land"
+    ],
+    "newsSeeds": [
+      "la familia Charlotte se reúne",
+      "Totto Land recibe visitantes",
+      "los navegantes hablan de Big Mom"
+    ]
+  },
+  "216": {
+    "description": "Las organizaciones del Gobierno Mundial son grupos oficiales bajo su autoridad. Cumplen distintas funciones dentro de su estructura.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad gubernamental",
+      "funciones de seguridad",
+      "presencia de distintas organizaciones"
+    ],
+    "newsSeeds": [
+      "las organizaciones del Gobierno reciben órdenes",
+      "una delegación llega a la capital",
+      "la prensa sigue la actividad oficial"
+    ]
+  },
+  "217": {
+    "description": "Los Primeros Veinte fueron los monarcas que formaron la alianza fundadora del Gobierno Mundial. Su victoria sobre el Gran Reino dio origen al sistema de gobierno actual.",
+    "climate": "normal",
+    "hazards": [
+      "historia vinculada al Gran Reino",
+      "consecuencias del conflicto antiguo",
+      "origen del poder gubernamental"
+    ],
+    "newsSeeds": [
+      "los estudiosos recuerdan a los Primeros Veinte",
+      "un archivo menciona el Gran Reino",
+      "se debate el origen del Gobierno Mundial"
+    ]
+  },
+  "218": {
+    "description": "Los Cinco Ancianos son las máximas autoridades públicas del Gobierno Mundial. También pertenecen a los Dragones Celestiales y responden en secreto a Imu.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad gubernamental",
+      "decisiones de los Cinco Ancianos",
+      "poder oculto de Imu"
+    ],
+    "newsSeeds": [
+      "los Cinco Ancianos se reúnen",
+      "la capital espera una decisión",
+      "el Gobierno Mundial emite un comunicado"
+    ]
+  },
+  "219": {
+    "description": "La Levely es una asamblea mundial convocada cada cuatro años por el Gobierno Mundial. Los gobernantes invitados se reúnen para tratar asuntos globales.",
+    "climate": "normal",
+    "hazards": [
+      "decisiones políticas mundiales",
+      "participación de gobernantes seleccionados",
+      "tensiones entre reinos"
+    ],
+    "newsSeeds": [
+      "las delegaciones preparan la Levely",
+      "los gobernantes llegan a Mary Geoise",
+      "los reinos debaten asuntos mundiales"
+    ]
+  },
+  "220": {
+    "description": "Cipher Pol es una red de agencias de inteligencia secretas del Gobierno Mundial. Sus unidades realizan investigaciones y operaciones encubiertas.",
+    "climate": "normal",
+    "hazards": [
+      "espionaje",
+      "operaciones encubiertas",
+      "investigaciones gubernamentales"
+    ],
+    "newsSeeds": [
+      "Cipher Pol investiga un caso",
+      "una agencia recibe nuevas órdenes",
+      "circulan rumores sobre operaciones secretas"
+    ]
+  },
+  "221": {
+    "description": "Los Nobles Mundiales, también llamados Dragones Celestiales, descienden de diecinueve de los monarcas fundadores. Forman la clase aristocrática más alta del Gobierno Mundial.",
+    "climate": "normal",
+    "hazards": [
+      "privilegios de la nobleza mundial",
+      "desigualdad social",
+      "autoridad de los Dragones Celestiales"
+    ],
+    "newsSeeds": [
+      "los nobles mundiales permanecen en Mary Geoise",
+      "una delegación llega a la capital",
+      "los viajeros hablan de los Dragones Celestiales"
+    ]
+  },
+  "222": {
+    "description": "CP5 es una unidad oficial de Cipher Pol que actúa públicamente bajo el Gobierno Mundial. Se ocupa de investigaciones y misiones que requieren discreción.",
+    "climate": "normal",
+    "hazards": [
+      "investigaciones gubernamentales",
+      "misiones discretas",
+      "autoridad de Cipher Pol"
+    ],
+    "newsSeeds": [
+      "CP5 recibe una investigación",
+      "agentes cumplen una misión",
+      "el Gobierno consulta a Cipher Pol"
+    ]
+  },
+  "223": {
+    "description": "CP6 es una unidad oficial de inteligencia del Gobierno Mundial. Participa en investigaciones y operaciones de apoyo.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones de inteligencia",
+      "investigaciones",
+      "actividades de apoyo gubernamental"
+    ],
+    "newsSeeds": [
+      "CP6 recibe órdenes",
+      "una investigación sigue su curso",
+      "los agentes prestan apoyo"
+    ]
+  },
+  "224": {
+    "description": "CP7 es una unidad de inteligencia de la red Cipher Pol. Apoya las operaciones de otras unidades del Gobierno Mundial.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones de inteligencia",
+      "apoyo a otras unidades",
+      "autoridad gubernamental"
+    ],
+    "newsSeeds": [
+      "CP7 prepara una operación",
+      "Cipher Pol coordina sus unidades",
+      "el Gobierno moviliza agentes"
+    ]
+  },
+  "225": {
+    "description": "CP9 es una unidad encubierta de inteligencia del Gobierno Mundial. Opera en secreto en misiones delicadas y de alto riesgo.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones secretas",
+      "misiones de alto riesgo",
+      "agentes encubiertos"
+    ],
+    "newsSeeds": [
+      "circulan rumores sobre CP9",
+      "una investigación gubernamental continúa",
+      "Cipher Pol mantiene operaciones discretas"
+    ]
+  },
+  "226": {
+    "description": "CP0 es la unidad más poderosa de la red Cipher Pol. Actúa directamente bajo los Nobles Mundiales en asuntos de gran importancia.",
+    "climate": "normal",
+    "hazards": [
+      "agentes de élite",
+      "operaciones encubiertas",
+      "autoridad de los Nobles Mundiales"
+    ],
+    "newsSeeds": [
+      "CP0 recibe una misión",
+      "la capital moviliza a sus agentes",
+      "Cipher Pol sigue un asunto importante"
+    ]
+  },
+  "228": {
+    "description": "Los rangos de la Marina organizan su cadena de mando. Los oficiales del Cuartel General suelen ser más fuertes que sus equivalentes de otras bases.",
+    "climate": "normal",
+    "hazards": [
+      "jerarquía militar",
+      "diferencias entre bases",
+      "autoridad de los oficiales"
+    ],
+    "newsSeeds": [
+      "la Marina anuncia ascensos",
+      "un oficial recibe destino en una base",
+      "los reclutas conocen la jerarquía naval"
+    ]
+  },
+  "229": {
+    "description": "El almirante de flota ocupa el rango más alto de la Marina y dirige toda la organización. Puede autorizar una Buster Call.",
+    "climate": "normal",
+    "hazards": [
+      "mando de todas las fuerzas navales",
+      "autorización de una Buster Call",
+      "decisiones sobre los Guerreros del Mar"
+    ],
+    "newsSeeds": [
+      "el almirante de flota convoca a sus oficiales",
+      "el mando naval anuncia una operación",
+      "la Marina recibe nuevas órdenes"
+    ]
+  },
+  "230": {
+    "description": "Almirante es el segundo rango más alto de la Marina, por debajo del almirante de flota. Existen tres puestos activos y sus titulares dirigen grandes fuerzas.",
+    "climate": "normal",
+    "hazards": [
+      "mando de grandes fuerzas",
+      "autoridad para iniciar una Buster Call",
+      "oficiales de gran poder"
+    ],
+    "newsSeeds": [
+      "un almirante recibe órdenes",
+      "la Marina despliega sus fuerzas",
+      "el mando naval anuncia una misión"
+    ]
+  },
+  "231": {
+    "description": "Los vicealmirantes ocupan el tercer rango más alto de la Marina. Dirigen personal y operaciones navales de gran escala.",
+    "climate": "normal",
+    "hazards": [
+      "mando sobre flotas",
+      "participación en una Buster Call",
+      "oficiales con habilidades de combate"
+    ],
+    "newsSeeds": [
+      "un vicealmirante dirige una flota",
+      "la Marina prepara una operación",
+      "varios oficiales reciben órdenes"
+    ]
+  },
+  "232": {
+    "description": "El contraalmirante ocupa el cuarto rango más alto de la Marina. Tiene autoridad sobre los rangos inferiores dentro de sus operaciones.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad sobre subordinados",
+      "operaciones navales",
+      "oficiales experimentados"
+    ],
+    "newsSeeds": [
+      "un contraalmirante asume el mando",
+      "los oficiales se reúnen",
+      "la Marina asigna una operación"
+    ]
+  },
+  "233": {
+    "description": "El comodoro ocupa el quinto rango más alto de la Marina. Supervisa asuntos prioritarios y dirige a oficiales de menor rango.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad naval",
+      "operaciones prioritarias",
+      "responsabilidades de mando"
+    ],
+    "newsSeeds": [
+      "un comodoro recibe un informe",
+      "la Marina asigna nuevas responsabilidades",
+      "un oficial dirige su unidad"
+    ]
+  },
+  "234": {
+    "description": "Los capitanes de la Marina dirigen personal y operaciones, y pueden estar al frente de bases o barcos. También persiguen piratas y mantienen el orden en el mar.",
+    "climate": "normal",
+    "hazards": [
+      "patrullas navales",
+      "persecución de piratas",
+      "mando de bases y barcos"
+    ],
+    "newsSeeds": [
+      "un capitán sale de patrulla",
+      "una base recibe nuevo comandante",
+      "la Marina informa de una captura"
+    ]
+  },
+  "239": {
+    "description": "El alférez es el rango más bajo entre los oficiales comisionados de la Marina. Puede llevar el símbolo de la justicia en su uniforme.",
+    "climate": "normal",
+    "hazards": [
+      "responsabilidades de oficial",
+      "jerarquía naval",
+      "servicio en la Marina"
+    ],
+    "newsSeeds": [
+      "un alférez recibe su nombramiento",
+      "la Marina celebra un ascenso",
+      "un oficial viste el símbolo de la justicia"
+    ]
+  },
+  "242": {
+    "description": "El suboficial mayor es un rango de tropa de la Marina. Ocupa el puesto decimotercero en la jerarquía.",
+    "climate": "normal",
+    "hazards": [
+      "servicio naval",
+      "jerarquía militar",
+      "responsabilidades de suboficial"
+    ],
+    "newsSeeds": [
+      "un marino recibe un ascenso",
+      "un suboficial llega a su destino",
+      "la base anuncia nuevos nombramientos"
+    ]
+  },
+  "243": {
+    "description": "El suboficial jefe ocupa un rango intermedio de la Marina. Es el decimocuarto puesto en su jerarquía.",
+    "climate": "normal",
+    "hazards": [
+      "servicio naval",
+      "jerarquía militar",
+      "responsabilidades de suboficial"
+    ],
+    "newsSeeds": [
+      "la base anuncia un ascenso",
+      "un suboficial se incorpora a la tripulación",
+      "la Marina organiza sus filas"
+    ]
+  },
+  "244": {
+    "description": "El suboficial ocupa el decimoquinto rango de la Marina. Puede vestir uniforme o ropa civil, aunque muchos conservan el atuendo marinero.",
+    "climate": "normal",
+    "hazards": [
+      "servicio naval",
+      "jerarquía militar",
+      "uniformidad flexible"
+    ],
+    "newsSeeds": [
+      "un suboficial recibe destino",
+      "la base organiza sus filas",
+      "la Marina anuncia un nombramiento"
+    ]
+  },
+  "248": {
+    "description": "El personal de tareas ocupa el rango más bajo de la Marina. Se encarga de trabajos básicos y de apoyo.",
+    "climate": "normal",
+    "hazards": [
+      "tareas básicas",
+      "servicio de apoyo",
+      "rango inicial de la Marina"
+    ],
+    "newsSeeds": [
+      "un nuevo recluta llega a la base",
+      "el personal prepara las instalaciones",
+      "la Marina incorpora ayudantes"
+    ]
+  },
+  "250": {
+    "description": "El comandante de base dirige las operaciones de una base de la Marina. Una sola persona ocupa ese puesto en cada base.",
+    "climate": "normal",
+    "hazards": [
+      "autoridad dentro de la base",
+      "operaciones navales locales",
+      "designación de un único comandante"
+    ],
+    "newsSeeds": [
+      "una base recibe comandante",
+      "el mando revisa las operaciones",
+      "un oficial asume la dirección"
+    ]
+  },
+  "251": {
+    "description": "El inspector general es un rango especial de la Marina dedicado a las investigaciones internas. Examina la corrupción, las faltas y las deserciones.",
+    "climate": "normal",
+    "hazards": [
+      "investigaciones internas",
+      "corrupción",
+      "faltas de conducta"
+    ],
+    "newsSeeds": [
+      "el inspector general abre una investigación",
+      "la Marina revisa sus registros",
+      "una base coopera con los inspectores"
+    ]
+  },
+  "252": {
+    "description": "Los instructores de la Marina preparan a los reclutas para progresar. Entre ellos puede haber veteranos y antiguos marinos.",
+    "climate": "normal",
+    "hazards": [
+      "entrenamiento de reclutas",
+      "disciplina naval",
+      "exigencias para ascender"
+    ],
+    "newsSeeds": [
+      "un instructor recibe nuevos reclutas",
+      "comienza el entrenamiento en la base",
+      "un veterano enseña a los marinos"
+    ]
+  },
+  "253": {
+    "description": "La Marina es la fuerza naval del Gobierno Mundial. Persigue a los criminales y mantiene bases en todos los mares, con su mando principal en la Gran Ruta.",
+    "climate": "normal",
+    "hazards": [
+      "patrullas navales",
+      "persecución de piratas",
+      "operaciones militares"
+    ],
+    "newsSeeds": [
+      "la Marina envía una patrulla",
+      "una base recibe refuerzos",
+      "el Cuartel General emite órdenes"
+    ]
+  },
+  "254": {
+    "description": "El alistamiento en la Marina se realiza en una base con la aprobación de un oficial. A cada integrante se le asignan rango, unidad e identificación.",
+    "climate": "normal",
+    "hazards": [
+      "aprobación del mando",
+      "asignación a una unidad",
+      "identificación naval"
+    ],
+    "newsSeeds": [
+      "nuevos aspirantes llegan a una base",
+      "la Marina registra reclutas",
+      "un oficial aprueba un alistamiento"
+    ]
+  },
+  "255": {
+    "description": "El reclutamiento militar mundial es una orden del Gobierno Mundial para incorporar combatientes poderosos a la Marina. La salida de estos soldados puede debilitar las defensas de sus países.",
+    "climate": "normal",
+    "hazards": [
+      "reclutamiento de soldados",
+      "defensas nacionales debilitadas",
+      "tensiones en los países participantes"
+    ],
+    "newsSeeds": [
+      "el Gobierno anuncia un reclutamiento",
+      "la Marina recibe nuevos soldados",
+      "los reinos evalúan sus defensas"
+    ]
+  },
+  "256": {
+    "description": "SWORD es una fuerza especial secreta de la Marina cuyos miembros renunciaron formalmente a la cadena de mando. Actúan con independencia, pero el Gobierno no reconoce ni protege sus acciones.",
+    "climate": "normal",
+    "hazards": [
+      "misiones de alto riesgo",
+      "acciones sin protección oficial",
+      "operaciones fuera de la cadena de mando"
+    ],
+    "newsSeeds": [
+      "circulan rumores sobre SWORD",
+      "una unidad naval actúa con independencia",
+      "la Marina observa una operación discreta"
+    ]
+  },
+  "257": {
+    "description": "El Grupo Especial de Ciencia es una división científica vinculada a la Marina y dirigida por Vegapunk. Investiga tecnologías avanzadas en Egghead para el Gobierno Mundial.",
+    "climate": "normal",
+    "hazards": [
+      "investigación militar",
+      "tecnología avanzada",
+      "desarrollo de armas"
+    ],
+    "newsSeeds": [
+      "el grupo científico trabaja en Egghead",
+      "la Marina espera nuevos avances",
+      "Vegapunk dirige una investigación"
+    ]
+  },
+  "258": {
+    "description": "Los Seraphim son armas vivientes creadas por el Grupo Especial de Ciencia. Fueron diseñados para sustituir a los Siete Guerreros del Mar.",
+    "climate": "normal",
+    "hazards": [
+      "armas vivientes",
+      "tecnología avanzada",
+      "poder militar del Gobierno"
+    ],
+    "newsSeeds": [
+      "Egghead presenta una creación científica",
+      "la Marina habla de los Seraphim",
+      "se debate el reemplazo de los Guerreros del Mar"
+    ]
+  },
+  "259": {
+    "description": "El Escuadrón Gigante es una unidad de la Marina formada por soldados gigantes. Participa en operaciones importantes y de alta seguridad.",
+    "climate": "normal",
+    "hazards": [
+      "soldados gigantes",
+      "operaciones de alta seguridad",
+      "despliegues militares"
+    ],
+    "newsSeeds": [
+      "el Escuadrón Gigante recibe órdenes",
+      "la Marina moviliza una unidad",
+      "gigantes llegan a una base"
+    ]
+  },
+  "260": {
+    "description": "El tribunal del Cuartel General de la Marina resuelve causas penales. Está formado por tres jueces y puede retirar la condición de criminal de una persona.",
+    "climate": "normal",
+    "hazards": [
+      "juicios penales",
+      "decisiones de tres jueces",
+      "autoridad judicial de la Marina"
+    ],
+    "newsSeeds": [
+      "el tribunal naval estudia un caso",
+      "tres jueces emiten un fallo",
+      "la Marina comunica una resolución"
+    ]
+  },
+  "261": {
+    "description": "El Cuartel General de la Marina coordina sus operaciones en la Gran Ruta. Es una gran instalación fortificada y una de las principales fuerzas del mundo.",
+    "climate": "grand-line",
+    "hazards": [
+      "mando militar centralizado",
+      "instalación fortificada",
+      "presencia de oficiales de élite"
+    ],
+    "newsSeeds": [
+      "el Cuartel General emite órdenes",
+      "una flota parte de la base",
+      "los oficiales se reúnen"
+    ]
+  },
+  "262": {
+    "description": "Una Buster Call es una operación militar de gran escala de la Marina. Busca destruir un objetivo designado sin consideración por los daños colaterales.",
+    "climate": "normal",
+    "hazards": [
+      "destrucción del objetivo",
+      "daños colaterales",
+      "flota militar de gran escala"
+    ],
+    "newsSeeds": [
+      "la Marina moviliza una gran flota",
+      "los puertos temen una Buster Call",
+      "las autoridades ordenan una operación"
+    ]
+  },
+  "264": {
+    "description": "Los grupos sanguíneos más comunes se designan F, S, X y XF. Humanos y gyojin comparten tipos compatibles, aunque una antigua ley de la Isla Gyojin prohibía compartir sangre entre ellos.",
+    "climate": "normal",
+    "hazards": [
+      "compatibilidad necesaria en transfusiones",
+      "grupo S negativo raro",
+      "discriminación en la Isla Gyojin"
+    ],
+    "newsSeeds": [
+      "un médico busca sangre compatible",
+      "Jinbe desafió una vieja prohibición",
+      "Neptune denunció una ley injusta"
+    ]
+  },
+  "265": {
+    "description": "Las especies animales incluyen criaturas comunes y fantásticas. Se clasifican por tamaño y comportamiento en cuatro tipos.",
+    "climate": "normal",
+    "hazards": [
+      "animales de gran tamaño",
+      "especies agresivas",
+      "comportamiento variable"
+    ],
+    "newsSeeds": [
+      "un naturalista registra una especie",
+      "los viajeros observan animales desconocidos",
+      "una tripulación estudia la fauna"
+    ]
+  },
+  "266": {
+    "description": "Las bestias marinas son grandes mamíferos acuáticos presentes en la Gran Ruta y otros mares. Algunas pueden ser domesticadas y empleadas como transporte.",
+    "climate": "grand-line",
+    "hazards": [
+      "criaturas de gran tamaño",
+      "posible agresividad hacia seres pequeños",
+      "encuentros bajo el mar"
+    ],
+    "newsSeeds": [
+      "una bestia marina aparece cerca de la Isla Gyojin",
+      "los navegantes observan fauna acuática",
+      "una criatura transporta pasajeros"
+    ]
+  },
+  "267": {
+    "description": "Las vacas marinas son bestias acuáticas con aspecto de ganado y piel endurecida. Pueden moverse tanto en el agua como en tierra.",
+    "climate": "normal",
+    "hazards": [
+      "barcos volcados por vacas marinas",
+      "piel resistente",
+      "criaturas de gran tamaño"
+    ],
+    "newsSeeds": [
+      "una vaca marina aparece cerca de un barco",
+      "los marineros observan una criatura en tierra",
+      "una tripulación avista fauna acuática"
+    ]
+  },
+  "268": {
+    "description": "Los gatos marinos son grandes bestias de aspecto felino. Son venerados y protegidos en Arabasta, aunque pueden atacar barcos.",
+    "climate": "normal",
+    "hazards": [
+      "posibles ataques a barcos",
+      "animales de gran tamaño",
+      "protección legal y religiosa en Arabasta"
+    ],
+    "newsSeeds": [
+      "un gato marino emerge del agua",
+      "Arabasta recuerda su protección",
+      "los viajeros contemplan una estatua felina"
+    ]
+  },
+  "269": {
+    "description": "Los jabalíes marinos son enormes bestias acuáticas semejantes a cerdos salvajes. Aunque no son inherentemente hostiles, pueden tragarse presas enteras.",
+    "climate": "normal",
+    "hazards": [
+      "tamaño considerable",
+      "presas tragadas accidentalmente",
+      "alimentación oportunista"
+    ],
+    "newsSeeds": [
+      "un jabalí marino es avistado",
+      "los navegantes observan una gran bestia",
+      "una criatura se aleja asustada"
+    ]
+  },
+  "270": {
+    "description": "Los leones marinos son bestias enormes con rostro y melena de león. Viven en el océano, a menudo cerca de ruinas submarinas.",
+    "climate": "normal",
+    "hazards": [
+      "depredadores de gran tamaño",
+      "agresividad si son provocados",
+      "uso por tripulaciones piratas"
+    ],
+    "newsSeeds": [
+      "un león marino ronda unas ruinas",
+      "un barco avista una gran bestia",
+      "los viajeros hablan de monturas marinas"
+    ]
+  },
+  "271": {
+    "description": "Los osos marinos son grandes bestias de aspecto similar al de los osos terrestres. Pueden mostrarse agresivos y algunos estuvieron bajo control de los Nuevos Piratas Gyojin.",
+    "climate": "normal",
+    "hazards": [
+      "animales de gran tamaño",
+      "posible agresividad",
+      "vínculos con piratas gyojin"
+    ],
+    "newsSeeds": [
+      "un oso marino aparece en las aguas",
+      "los navegantes avistan una gran bestia",
+      "se recuerda a los Nuevos Piratas Gyojin"
+    ]
+  },
+  "272": {
+    "description": "Los perros marinos son bestias acuáticas de aspecto canino. Algunos interactúan con comunidades submarinas y desempeñan tareas similares a las humanas.",
+    "climate": "normal",
+    "hazards": [
+      "formas físicas variadas",
+      "encuentros en poblaciones submarinas",
+      "comportamiento inteligente"
+    ],
+    "newsSeeds": [
+      "un perro marino es visto en una ciudad submarina",
+      "los viajeros conocen a una bestia acuática",
+      "una comunidad comenta su presencia"
+    ]
+  },
+  "273": {
+    "description": "Los Reyes Marinos son enormes depredadores que habitan todos los mares, especialmente las Franjas de Calma. Pueden comunicarse entre sí y reconocen la autoridad de Poseidon.",
+    "climate": "calm-belt",
+    "hazards": [
+      "depredadores gigantes",
+      "peligro para los barcos",
+      "alta concentración en las Franjas de Calma"
+    ],
+    "newsSeeds": [
+      "un Rey Marino es avistado",
+      "los barcos evitan la Franja de Calma",
+      "los navegantes hablan de Poseidon"
+    ]
+  },
+  "274": {
+    "description": "Mottled es un Rey Marino de aspecto parecido al de una morena. Responde a Poseidon y puede comunicarse con otros Reyes Marinos.",
+    "climate": "calm-belt",
+    "hazards": [
+      "tamaño enorme",
+      "gran fuerza física",
+      "aguas de la Franja de Calma"
+    ],
+    "newsSeeds": [
+      "Mottled responde a Poseidon",
+      "una gran silueta aparece en el mar",
+      "los Reyes Marinos se comunican"
+    ]
+  },
+  "275": {
+    "description": "Birdy es un Rey Marino de aspecto semejante al de un ave. Responde a Poseidon y ayuda a proteger el Noah.",
+    "climate": "calm-belt",
+    "hazards": [
+      "tamaño enorme",
+      "gran fuerza física",
+      "aguas de la Franja de Calma"
+    ],
+    "newsSeeds": [
+      "Birdy responde a Poseidon",
+      "un Rey Marino protege el Noah",
+      "los navegantes avistan una silueta alada"
+    ]
+  },
+  "276": {
+    "description": "Googly-Eyed es un Rey Marino parecido a una rana gigante. Ataca barcos y responde a las llamadas de Poseidon.",
+    "climate": "calm-belt",
+    "hazards": [
+      "ataques a barcos",
+      "saltos desde el agua",
+      "fuerza y tamaño enormes"
+    ],
+    "newsSeeds": [
+      "un Rey Marino emerge del agua",
+      "Googly-Eyed responde a Poseidon",
+      "los barcos avistan una criatura de ojos saltones"
+    ]
+  },
+  "277": {
+    "description": "Underbite es un Rey Marino de cuerpo alargado y grandes colmillos. Obedece a Poseidon y participa en la protección del Noah.",
+    "climate": "calm-belt",
+    "hazards": [
+      "fuerza suficiente para aplastar barcos",
+      "tamaño enorme",
+      "aguas de la Franja de Calma"
+    ],
+    "newsSeeds": [
+      "Underbite responde a Poseidon",
+      "los Reyes Marinos ayudan al Noah",
+      "una gran silueta aparece bajo el agua"
+    ]
+  },
+  "279": {
+    "description": "El árbol del tesoro Adam es una especie rara cuya madera destaca por su resistencia. Existen pocos ejemplares y su madera alcanza precios elevados.",
+    "climate": "normal",
+    "hazards": [
+      "material difícil de conseguir",
+      "precio elevado",
+      "madera combustible ante calor extremo"
+    ],
+    "newsSeeds": [
+      "un carpintero busca madera de Adam",
+      "los comerciantes hablan de un árbol raro",
+      "un astillero valora sus materiales"
+    ]
+  },
+  "280": {
+    "description": "El Árbol del Conocimiento era una enorme biblioteca y centro de investigación de Ohara. Albergaba archivos históricos y estudios arqueológicos.",
+    "climate": "normal",
+    "hazards": [
+      "investigación de la historia antigua",
+      "conocimiento de los poneglyphs",
+      "pérdida de archivos"
+    ],
+    "newsSeeds": [
+      "se recuerda la biblioteca de Ohara",
+      "los estudiosos hablan del Árbol del Conocimiento",
+      "un registro histórico llega a manos de investigadores"
+    ]
+  },
+  "281": {
+    "description": "Las Pop Green son semillas del bosque Greenstone del archipiélago Boin que crecen rápidamente. Cada variedad produce una planta con efectos distintos.",
+    "climate": "normal",
+    "hazards": [
+      "crecimiento repentino",
+      "efectos distintos según la semilla",
+      "plantas usadas en combate"
+    ],
+    "newsSeeds": [
+      "un navegante encuentra semillas en Boin",
+      "una planta crece ante los viajeros",
+      "los exploradores estudian Pop Green"
+    ]
+  },
+  "282": {
+    "description": "El amiudake es un hongo venenoso originario del Reino Sakura. Su consumo puede resultar mortal.",
+    "climate": "normal",
+    "hazards": [
+      "hongo muy tóxico",
+      "peligro al consumirlo",
+      "efecto potencialmente mortal"
+    ],
+    "newsSeeds": [
+      "un médico advierte sobre el amiudake",
+      "los habitantes hablan de hongos venenosos",
+      "un viajero consulta a un especialista"
+    ]
+  },
+  "283": {
+    "description": "El cactus mescal crece en el desierto de Sandora. Su consumo provoca alteraciones de la percepción y alucinaciones.",
+    "climate": "normal",
+    "hazards": [
+      "planta tóxica",
+      "alucinaciones al consumirla",
+      "entorno desértico"
+    ],
+    "newsSeeds": [
+      "un viajero describe el cactus mescal",
+      "los habitantes advierten sobre una planta del desierto",
+      "una expedición cruza Sandora"
+    ]
+  },
+  "284": {
+    "description": "Giant Jack es un tallo gigantesco en Upper Yard que atraviesa capas de nubes. Su altura lo convierte en un punto de referencia de Skypiea.",
+    "climate": "normal",
+    "hazards": [
+      "gran altura",
+      "varios niveles de nubes",
+      "ruinas de Shandora"
+    ],
+    "newsSeeds": [
+      "los viajeros avistan Giant Jack",
+      "una expedición recorre Upper Yard",
+      "se habla de las ruinas de Shandora"
+    ]
+  },
+  "285": {
+    "description": "Los manglares Yarukiman forman el archipiélago Sabaody. Su resina produce burbujas usadas para transporte y recubrimiento de barcos.",
+    "climate": "normal",
+    "hazards": [
+      "burbujas inestables fuera de su entorno",
+      "viaje submarino",
+      "raíces que forman el archipiélago"
+    ],
+    "newsSeeds": [
+      "un barco recibe revestimiento de burbujas",
+      "los manglares producen resina",
+      "los viajeros se desplazan por Sabaody"
+    ]
+  },
+  "286": {
+    "description": "Los Stomach Baron son plantas marinas carnívoras tan grandes que forman las islas del archipiélago Boin. Su vegetación atrae criaturas hacia una boca central.",
+    "climate": "normal",
+    "hazards": [
+      "planta carnívora",
+      "boca central de la isla",
+      "vegetación que atrae presas"
+    ],
+    "newsSeeds": [
+      "una expedición llega al archipiélago Boin",
+      "los viajeros estudian una isla viviente",
+      "una criatura se acerca al centro de la isla"
+    ]
+  },
+  "287": {
+    "description": "Las bolas climáticas de Weatheria contienen fenómenos atmosféricos en miniatura. Sus contenidos pueden combinarse o liberarse.",
+    "climate": "normal",
+    "hazards": [
+      "fenómenos atmosféricos almacenados",
+      "alteraciones del clima por uso indebido",
+      "posibles descargas"
+    ],
+    "newsSeeds": [
+      "Weatheria estudia una bola climática",
+      "un científico combina fenómenos",
+      "los navegantes hablan del clima"
+    ]
+  },
+  "289": {
+    "description": "Las escamas de zafiro son una enfermedad rara y no contagiosa que produce formaciones cristalinas en la piel. La exposición a la luz acelera su avance.",
+    "climate": "normal",
+    "hazards": [
+      "enfermedad grave y rara",
+      "avance de las formaciones",
+      "exposición a la luz"
+    ],
+    "newsSeeds": [
+      "un especialista estudia una enfermedad rara",
+      "una familia busca atención médica",
+      "los médicos comparten sus conocimientos"
+    ]
+  },
+  "290": {
+    "description": "La enfermedad de los cinco días es una dolencia rara transmitida por la picadura de una garrapata Kestia. Requiere atención médica especializada y no se conoce transmisión entre humanos.",
+    "climate": "normal",
+    "hazards": [
+      "picaduras de garrapata Kestia",
+      "fiebre intensa",
+      "enfermedad grave"
+    ],
+    "newsSeeds": [
+      "un médico identifica una enfermedad rara",
+      "los viajeros consultan por una picadura",
+      "una expedición informa sobre fauna tropical"
+    ]
+  },
+  "291": {
+    "description": "El plomo ámbar es un mineral blanco de Flevance de gran valor comercial. Su extracción y manipulación provocan una acumulación tóxica en el cuerpo.",
+    "climate": "normal",
+    "hazards": [
+      "exposición al mineral extraído",
+      "toxicidad acumulativa",
+      "síndrome no contagioso"
+    ],
+    "newsSeeds": [
+      "se recuerda la industria de Flevance",
+      "los médicos estudian el plomo ámbar",
+      "un informe menciona la toxicidad del mineral"
+    ]
+  },
+  "292": {
+    "description": "El mal de amor es una enfermedad psicosomática que afecta a las emperatrices Kuja. El conflicto entre el deber y los sentimientos puede debilitar a quien la padece.",
+    "climate": "normal",
+    "hazards": [
+      "debilitamiento físico",
+      "angustia emocional",
+      "conflicto entre deber y afecto"
+    ],
+    "newsSeeds": [
+      "las Kuja recuerdan una enfermedad de sus emperatrices",
+      "un médico escucha las preocupaciones de la corte",
+      "se habla de antiguas soberanas"
+    ]
+  },
+  "293": {
+    "description": "El Oni de Hielo es un virus artificial que transforma rápidamente a las personas infectadas. Puede propagarse por contacto y provoca pérdida de razón y agotamiento extremo.",
+    "climate": "normal",
+    "hazards": [
+      "infección por contacto",
+      "pérdida de control",
+      "deterioro físico rápido"
+    ],
+    "newsSeeds": [
+      "los médicos investigan el Oni de Hielo",
+      "una infección alerta a los combatientes",
+      "se busca una respuesta médica"
+    ]
+  },
+  "294": {
+    "description": "El virus Momia es un agente artificial que se propaga por contacto. La infección provoca fiebre y un deterioro físico intenso.",
+    "climate": "normal",
+    "hazards": [
+      "infección por contacto",
+      "fiebre intensa",
+      "deterioro físico"
+    ],
+    "newsSeeds": [
+      "los médicos investigan el virus Momia",
+      "una infección alerta a una tripulación",
+      "se solicita atención médica"
+    ]
+  },
+  "296": {
+    "description": "Los humanos son numerosos y viven en la mayoría de los mares. Presentan una gran variedad de apariencias y se adaptan a distintos entornos.",
+    "climate": "normal",
+    "hazards": [
+      "entornos diversos",
+      "variación física entre personas",
+      "presencia en numerosos mares"
+    ],
+    "newsSeeds": [
+      "una comunidad recibe viajeros",
+      "los barcos unen distintas islas",
+      "nuevas historias llegan al puerto"
+    ]
+  },
+  "297": {
+    "description": "La tribu Kumate es un pequeño grupo humano de la isla Kumate, en el East Blue. El lorebook recoge sus prácticas caníbales.",
+    "climate": "normal",
+    "hazards": [
+      "prácticas caníbales",
+      "isla natal en el East Blue",
+      "pequeña comunidad"
+    ],
+    "newsSeeds": [
+      "un viajero habla de la isla Kumate",
+      "un barco navega por el East Blue",
+      "una expedición llega a una isla"
+    ]
+  },
+  "298": {
+    "description": "La tribu de brazos largos se distingue por sus brazos alargados con dos codos. Su tierra de origen es la isla Kenzan.",
+    "climate": "normal",
+    "hazards": [
+      "brazos de gran alcance",
+      "fisonomía característica",
+      "origen en Kenzan"
+    ],
+    "newsSeeds": [
+      "viajeros de Kenzan llegan al puerto",
+      "un habitante de brazos largos visita una isla",
+      "se habla de la tribu de Kenzan"
+    ]
+  },
+  "299": {
+    "description": "La tribu de piernas largas se caracteriza por sus piernas alargadas y su gran estatura. Sus integrantes pueden tener descendencia con otros pueblos.",
+    "climate": "normal",
+    "hazards": [
+      "gran estatura",
+      "fisonomía característica",
+      "linajes compartidos con otros pueblos"
+    ],
+    "newsSeeds": [
+      "un viajero de piernas largas llega al puerto",
+      "los habitantes conocen a nuevos visitantes",
+      "una familia habla de sus orígenes"
+    ]
+  },
+  "300": {
+    "description": "Las personas de extremidades largas descienden de las tribus de brazos largos y de piernas largas. Combinan rasgos físicos de ambos linajes.",
+    "climate": "normal",
+    "hazards": [
+      "brazos alargados",
+      "piernas alargadas",
+      "herencia de dos linajes"
+    ],
+    "newsSeeds": [
+      "una familia cuenta sus orígenes",
+      "un viajero de extremidades largas llega al puerto",
+      "las tripulaciones conocen a nuevos habitantes"
+    ]
+  },
+  "301": {
+    "description": "La tribu de cuello de serpiente se distingue por sus cuellos alargados. Su forma y longitud varían entre individuos.",
+    "climate": "normal",
+    "hazards": [
+      "cuello alargado",
+      "estatura variable",
+      "diferencias físicas entre individuos"
+    ],
+    "newsSeeds": [
+      "un viajero llega al puerto",
+      "una familia habla de sus orígenes",
+      "los habitantes reciben visitantes"
+    ]
+  },
+  "302": {
+    "description": "La tribu de tres ojos es un pueblo poco numeroso con un tercer ojo en la frente. Su despertar está relacionado con capacidades de percepción extraordinarias.",
+    "climate": "normal",
+    "hazards": [
+      "población muy reducida",
+      "tercer ojo",
+      "capacidad latente de percepción"
+    ],
+    "newsSeeds": [
+      "se habla de la tribu de tres ojos",
+      "un viajero cuenta una historia familiar",
+      "los estudiosos investigan un antiguo linaje"
+    ]
+  },
+  "303": {
+    "description": "Los Tontatta son un pueblo diminuto originario de Green Bit. Son fuertes para su tamaño y destacan como jardineros.",
+    "climate": "normal",
+    "hazards": [
+      "tamaño diminuto",
+      "gran fuerza para su tamaño",
+      "confianza ante desconocidos"
+    ],
+    "newsSeeds": [
+      "los Tontatta trabajan en sus jardines",
+      "un visitante llega a Green Bit",
+      "el reino Tontatta recibe noticias"
+    ]
+  },
+  "304": {
+    "description": "Las Kuja son una tribu de mujeres de Amazon Lily gobernada por una emperatriz. Su isla ha vivido aislada del exterior.",
+    "climate": "calm-belt",
+    "hazards": [
+      "aislamiento de la isla",
+      "autoridad de la emperatriz",
+      "aguas de la Franja de Calma"
+    ],
+    "newsSeeds": [
+      "las Kuja reciben noticias del exterior",
+      "Amazon Lily se prepara para una visita",
+      "la emperatriz atiende asuntos de la isla"
+    ]
+  },
+  "305": {
+    "description": "Los Nobles Mundiales son una clase gobernante de origen humano que se considera superior a los demás. Viven aislados en Mary Geoise y mantienen un sistema de esclavitud.",
+    "climate": "normal",
+    "hazards": [
+      "esclavitud",
+      "discriminación",
+      "poder político de los nobles"
+    ],
+    "newsSeeds": [
+      "Mary Geoise recibe a los nobles",
+      "los viajeros hablan de la desigualdad",
+      "la capital mantiene su aislamiento"
+    ]
+  },
+  "306": {
+    "description": "La tribu Torino es un grupo humano del Reino Torino, en el South Blue. Sus integrantes conservan conocimientos médicos avanzados y una biblioteca especializada.",
+    "climate": "normal",
+    "hazards": [
+      "entorno de la isla",
+      "conocimiento médico especializado",
+      "vida de cazadores y recolectores"
+    ],
+    "newsSeeds": [
+      "los médicos de Torino consultan su biblioteca",
+      "un viajero llega al Reino Torino",
+      "el South Blue recibe noticias"
+    ]
+  },
+  "307": {
+    "description": "Los gyojin son un pueblo anfibio con rasgos de peces y cuerpos humanoides. Pueden respirar tanto bajo el agua como en tierra.",
+    "climate": "normal",
+    "hazards": [
+      "entornos submarinos",
+      "rasgos variables según la especie",
+      "branquias necesarias bajo el agua"
+    ],
+    "newsSeeds": [
+      "un gyojin visita el puerto",
+      "la Isla Gyojin recibe viajeros",
+      "una tripulación se encuentra con habitantes del mar"
+    ]
+  },
+  "308": {
+    "description": "Las relaciones entre humanos, gyojin y sirenas están marcadas por una larga historia de discriminación y esclavitud. Las actitudes individuales varían y no todos comparten los mismos prejuicios.",
+    "climate": "normal",
+    "hazards": [
+      "discriminación",
+      "esclavitud",
+      "tensiones históricas entre pueblos"
+    ],
+    "newsSeeds": [
+      "distintas comunidades debaten sus relaciones",
+      "un viajero denuncia la discriminación",
+      "la Isla Gyojin recuerda su historia"
+    ]
+  },
+  "309": {
+    "description": "Los gyojin son mamíferos anfibios que respiran con branquias bajo el agua y pulmones en tierra. Sus rasgos físicos pueden proceder de antepasados distantes.",
+    "climate": "normal",
+    "hazards": [
+      "branquias obstruidas bajo el agua",
+      "entornos submarinos",
+      "rasgos hereditarios diversos"
+    ],
+    "newsSeeds": [
+      "un médico estudia la biología gyojin",
+      "una familia habla de sus antepasados",
+      "los viajeros visitan una comunidad submarina"
+    ]
+  },
+  "310": {
+    "description": "Las sirenas y los tritones son pueblos marinos con el torso humano y la parte inferior acuática. Comparten tipos sanguíneos compatibles con humanos y gyojin.",
+    "climate": "normal",
+    "hazards": [
+      "vida submarina",
+      "rasgos acuáticos diversos",
+      "herencia variable entre familias"
+    ],
+    "newsSeeds": [
+      "una sirena visita la Isla Gyojin",
+      "un tritón llega a una población submarina",
+      "un médico estudia la compatibilidad sanguínea"
+    ]
+  },
+  "311": {
+    "description": "Los wotan descienden de gigantes y gyojin. Combinan gran tamaño y fuerza con rasgos propios de los habitantes del mar.",
+    "climate": "normal",
+    "hazards": [
+      "gran tamaño",
+      "fuerza considerable",
+      "rasgos acuáticos heredados"
+    ],
+    "newsSeeds": [
+      "un wotan llega al puerto",
+      "los viajeros hablan de familias de distintos pueblos",
+      "una tripulación recibe un visitante"
+    ]
+  },
+  "312": {
+    "description": "Los habitantes de las islas del cielo descienden de antiguos pueblos de la Luna. Sus tribus tienen alas en la espalda y presentan distintas tradiciones.",
+    "climate": "normal",
+    "hazards": [
+      "islas situadas en el cielo",
+      "diferencias entre tribus",
+      "orígenes antiguos"
+    ],
+    "newsSeeds": [
+      "una isla del cielo recibe visitantes",
+      "los estudiosos hablan de los pueblos de la Luna",
+      "una tripulación observa habitantes alados"
+    ]
+  },
+  "313": {
+    "description": "Los skypieanos habitan la Isla Ángel y otras regiones del cielo. Usan diales para el transporte y las tareas cotidianas.",
+    "climate": "normal",
+    "hazards": [
+      "vida en islas del cielo",
+      "tecnología de diales",
+      "costumbres propias"
+    ],
+    "newsSeeds": [
+      "los skypieanos saludan a los visitantes",
+      "un artesano prepara un dial",
+      "la Isla Ángel recibe noticias"
+    ]
+  },
+  "314": {
+    "description": "Los shandia son un pueblo de tradición guerrera que vivió originalmente en Jaya. Mantienen una fuerte identidad ligada a sus antepasados.",
+    "climate": "normal",
+    "hazards": [
+      "historia de conflictos",
+      "territorios del cielo",
+      "tradiciones guerreras"
+    ],
+    "newsSeeds": [
+      "los shandia recuerdan a sus antepasados",
+      "un viajero escucha historias de Jaya",
+      "una comunidad celebra su herencia"
+    ]
+  },
+  "315": {
+    "description": "Los birkan son un pueblo de las islas del cielo originario de Birka. Se distinguen por sus alas grandes orientadas hacia abajo.",
+    "climate": "normal",
+    "hazards": [
+      "origen en Birka",
+      "tradiciones ceremoniales",
+      "vida en las islas del cielo"
+    ],
+    "newsSeeds": [
+      "un relato recuerda Birka",
+      "los habitantes hablan de sus tradiciones",
+      "una expedición busca una isla del cielo"
+    ]
+  },
+  "316": {
+    "description": "Los mink son un pueblo de humanoides con rasgos de mamíferos. Muchos viven en el Ducado de Mokomo, en Zou.",
+    "climate": "normal",
+    "hazards": [
+      "aislamiento de Zou",
+      "rasgos animales diversos",
+      "tradición guerrera"
+    ],
+    "newsSeeds": [
+      "los mink reciben visitantes en Zou",
+      "el Ducado de Mokomo comparte noticias",
+      "los viajeros conocen a una comunidad mink"
+    ]
+  },
+  "317": {
+    "description": "Sulong es una transformación temporal de los mink que se activa al mirar la luna llena. Aumenta sus capacidades físicas y fortalece su Electro.",
+    "climate": "normal",
+    "hazards": [
+      "transformación bajo luna llena",
+      "gran aumento de fuerza",
+      "descargas de Electro"
+    ],
+    "newsSeeds": [
+      "los mink observan la luna llena",
+      "un viajero escucha hablar del Sulong",
+      "Zou prepara la noche"
+    ]
+  },
+  "318": {
+    "description": "Electro es una capacidad natural de los mink para generar electricidad. Su intensidad aumenta durante la transformación Sulong.",
+    "climate": "normal",
+    "hazards": [
+      "descargas eléctricas",
+      "posible parálisis",
+      "mayor intensidad en Sulong"
+    ],
+    "newsSeeds": [
+      "un mink demuestra su Electro",
+      "los viajeros hablan de una habilidad de Zou",
+      "una comunidad entrena sus capacidades"
+    ]
+  },
+  "319": {
+    "description": "Los lunarian son un pueblo casi extinto que habitó la Muralla Roja. Se distinguen por sus alas negras y su capacidad de generar fuego.",
+    "climate": "normal",
+    "hazards": [
+      "linaje casi extinto",
+      "capacidad de generar fuego",
+      "origen en la Muralla Roja"
+    ],
+    "newsSeeds": [
+      "un relato recuerda a los lunarian",
+      "los estudiosos investigan la Muralla Roja",
+      "una llama despierta rumores"
+    ]
+  },
+  "320": {
+    "description": "Los gigantes son un pueblo humanoide de enorme tamaño. Habitan diversas islas y están especialmente ligados a Elbaph.",
+    "climate": "normal",
+    "hazards": [
+      "gran tamaño",
+      "fuerza considerable",
+      "presencia en distintas islas"
+    ],
+    "newsSeeds": [
+      "un barco gigante visita el puerto",
+      "llegan noticias de Elbaph",
+      "los viajeros conocen a un gigante"
+    ]
+  },
+  "321": {
+    "description": "Los bucaneros son un pueblo de cuerpos grandes y gran fuerza, asociado a un linaje que incluye sangre de gigante. Su apariencia puede parecer humana.",
+    "climate": "normal",
+    "hazards": [
+      "linaje poco común",
+      "gran fuerza",
+      "dificultad para reconocerlos por su apariencia"
+    ],
+    "newsSeeds": [
+      "un viajero cuenta la historia de los bucaneros",
+      "una familia recuerda su linaje",
+      "un relato menciona sangre de gigante"
+    ]
+  },
+  "323": {
+    "description": "Los autómatas son seres mecánicos conscientes creados por una antigua civilización. Se encuentran en la Luna y en la isla Karakuri.",
+    "climate": "normal",
+    "hazards": [
+      "origen en una civilización antigua",
+      "cuerpos mecánicos",
+      "ubicaciones remotas"
+    ],
+    "newsSeeds": [
+      "un autómata aparece en Karakuri",
+      "los estudiosos investigan una civilización lunar",
+      "un viajero descubre una máquina consciente"
+    ]
+  },
+  "324": {
+    "description": "Los demonios descritos en el lorebook son seres transformados mediante poderes sobrenaturales o de frutas del diablo. La transformación puede ocurrir sin consentimiento.",
+    "climate": "normal",
+    "hazards": [
+      "transformación forzada",
+      "poderes sobrenaturales",
+      "fisiología alterada"
+    ],
+    "newsSeeds": [
+      "los viajeros hablan de una transformación",
+      "un testigo describe una criatura extraordinaria",
+      "circulan rumores sobre poderes sobrenaturales"
+    ]
+  },
+  "325": {
+    "description": "Los Pacifista son cíborgs creados en serie por Vegapunk para el Gobierno Mundial. Están basados en el cuerpo de Bartholomew Kuma.",
+    "climate": "normal",
+    "hazards": [
+      "armas cíborg",
+      "producción en serie",
+      "uso por la Marina y el Gobierno"
+    ],
+    "newsSeeds": [
+      "la Marina despliega un Pacifista",
+      "los científicos estudian una unidad",
+      "el Gobierno presenta tecnología militar"
+    ]
+  },
+  "326": {
+    "description": "Los homies son seres conscientes creados al infundir fragmentos de alma en objetos, animales o elementos naturales. Su creación está vinculada a la Soru Soru no Mi.",
+    "climate": "normal",
+    "hazards": [
+      "poder de una fruta del diablo",
+      "fragmentos de alma",
+      "objetos y elementos con conciencia"
+    ],
+    "newsSeeds": [
+      "un objeto parlante sorprende a los visitantes",
+      "los habitantes hablan de los homies",
+      "una nube llama la atención de los viajeros"
+    ]
+  },
+  "327": {
+    "description": "Los zombis son cuerpos animados mediante sombras por el poder de la Kage Kage no Mi. La sombra aporta personalidad y habilidades al cuerpo.",
+    "climate": "normal",
+    "hazards": [
+      "sombras separadas de sus dueños",
+      "cuerpos animados",
+      "poder de una fruta del diablo"
+    ],
+    "newsSeeds": [
+      "los marineros hablan de zombis",
+      "una sombra desaparecida causa inquietud",
+      "se recuerda el poder de la Kage Kage no Mi"
+    ]
+  },
+  "328": {
+    "description": "Estos juguetes vivientes son personas o animales transformados por la Hobi Hobi no Mi. Los demás olvidan la identidad original de quien fue transformado.",
+    "climate": "normal",
+    "hazards": [
+      "transformación involuntaria",
+      "identidad olvidada",
+      "poder de una fruta del diablo"
+    ],
+    "newsSeeds": [
+      "un juguete viviente aparece en la ciudad",
+      "los habitantes hablan de extraños olvidos",
+      "un viajero busca a alguien desaparecido"
+    ]
+  },
+  "329": {
+    "description": "Los centauros descritos en el lorebook son seres creados mediante el poder de una fruta del diablo. Combinan una parte superior humana con una parte inferior animal.",
+    "climate": "normal",
+    "hazards": [
+      "cuerpos transformados",
+      "formas animales diversas",
+      "poder de una fruta del diablo"
+    ],
+    "newsSeeds": [
+      "un viajero describe a un centauro",
+      "una tripulación encuentra seres transformados",
+      "se habla de una fruta del diablo"
+    ]
+  },
+  "330": {
+    "description": "El racismo en el mundo comprende prejuicios y discriminación entre pueblos. La esclavitud y las tensiones históricas han afectado especialmente las relaciones entre humanos, gyojin y sirenas.",
+    "climate": "normal",
+    "hazards": [
+      "prejuicios",
+      "esclavitud",
+      "conflictos entre comunidades"
+    ],
+    "newsSeeds": [
+      "una comunidad denuncia discriminación",
+      "los habitantes debaten su historia",
+      "viajeros de distintos pueblos buscan entendimiento"
+    ]
+  },
+  "332": {
+    "description": "El Abismo es un sistema de círculos mágicos que permite viajar o convocar a distancia. Su uso está ligado a un pacto concedido por Imu.",
+    "climate": "normal",
+    "hazards": [
+      "traslados instantáneos",
+      "uso limitado a personas marcadas",
+      "poder vinculado a Imu"
+    ],
+    "newsSeeds": [
+      "circulan rumores sobre círculos extraños",
+      "los estudiosos hablan del Abismo",
+      "una aparición sorprende a los testigos"
+    ]
+  },
+  "333": {
+    "description": "El Pacto es un contrato sobrenatural establecido por Imu con sus subordinados. Concede poder a cambio de un vínculo de control.",
+    "climate": "normal",
+    "hazards": [
+      "control de Imu",
+      "vínculo imposible de romper",
+      "marcas del pacto"
+    ],
+    "newsSeeds": [
+      "se habla de un pacto secreto",
+      "los estudiosos investigan marcas extrañas",
+      "los rumores llegan a la capital"
+    ]
+  },
+  "334": {
+    "description": "La inmortalidad descrita en el lorebook es una capacidad de regeneración vinculada al poder de Imu. Puede concederse mediante un pacto o una transformación.",
+    "climate": "normal",
+    "hazards": [
+      "regeneración extraordinaria",
+      "poder ligado a Imu",
+      "transformaciones sobrenaturales"
+    ],
+    "newsSeeds": [
+      "circulan rumores sobre una regeneración extraordinaria",
+      "un testigo cuenta un encuentro inexplicable",
+      "se investiga un antiguo poder"
+    ]
+  },
+  "335": {
+    "description": "Poseidon es un Arma Ancestral que se manifiesta como una princesa sirena del linaje real de Ryugu. Puede comunicarse con los Reyes Marinos y dirigirlos.",
+    "climate": "normal",
+    "hazards": [
+      "poder de escala mundial",
+      "presencia de Reyes Marinos",
+      "secreto de un linaje real"
+    ],
+    "newsSeeds": [
+      "los Reyes Marinos hablan de Poseidon",
+      "un relato recuerda el reino de Ryugu",
+      "los navegantes escuchan una antigua leyenda"
+    ]
+  },
+  "336": {
+    "description": "Los estilos de combate son formas personales de luchar influidas por las capacidades y el entorno de cada usuario. Algunos reciben nombres y técnicas propias.",
+    "climate": "normal",
+    "hazards": [
+      "estilos variados",
+      "habilidades particulares",
+      "entornos que afectan el combate"
+    ],
+    "newsSeeds": [
+      "un luchador muestra su estilo",
+      "dos viajeros comparan sus técnicas",
+      "un maestro recibe aprendices"
+    ]
+  },
+  "337": {
+    "description": "El haki es un poder espiritual vinculado a la voluntad. Puede potenciar la percepción, la defensa y otras capacidades.",
+    "climate": "normal",
+    "hazards": [
+      "voluntad poderosa",
+      "habilidades de percepción",
+      "combates entre usuarios de haki"
+    ],
+    "newsSeeds": [
+      "un maestro habla del haki",
+      "un combatiente entrena su voluntad",
+      "los viajeros comentan una habilidad extraordinaria"
+    ]
+  },
+  "338": {
+    "description": "El haki de observación permite percibir presencias, emociones e intenciones. Sus usuarios pueden anticipar acciones mediante esa percepción.",
+    "climate": "normal",
+    "hazards": [
+      "presencias detectadas",
+      "intenciones percibidas",
+      "acciones anticipadas"
+    ],
+    "newsSeeds": [
+      "un maestro enseña observación",
+      "un viajero percibe una presencia",
+      "los combatientes entrenan sus sentidos"
+    ]
+  },
+  "339": {
+    "description": "El haki de armadura refuerza el cuerpo o los objetos mediante poder espiritual. Puede permitir el contacto con usuarios de frutas como las Logia.",
+    "climate": "normal",
+    "hazards": [
+      "ataques reforzados",
+      "defensa fortalecida",
+      "combates con usuarios de frutas"
+    ],
+    "newsSeeds": [
+      "un combatiente entrena su armadura",
+      "un maestro habla del haki",
+      "una hoja se cubre de poder espiritual"
+    ]
+  },
+  "340": {
+    "description": "El haki del rey es una manifestación muy rara de la voluntad con la que se nace. Puede intimidar o incapacitar a quienes tienen una voluntad más débil.",
+    "climate": "normal",
+    "hazards": [
+      "voluntad abrumadora",
+      "intimidación",
+      "poder poco frecuente"
+    ],
+    "newsSeeds": [
+      "un capitán manifiesta una voluntad extraordinaria",
+      "los viajeros hablan del haki del rey",
+      "una multitud presencia un poder poco común"
+    ]
+  },
+  "341": {
+    "description": "El Rokushiki reúne seis técnicas marciales avanzadas que llevan las capacidades físicas más allá de lo ordinario. Las fuerzas del Gobierno, especialmente Cipher Pol, lo emplean.",
+    "climate": "normal",
+    "hazards": [
+      "técnicas físicas avanzadas",
+      "agentes del Gobierno",
+      "entrenamiento exigente"
+    ],
+    "newsSeeds": [
+      "un agente muestra una técnica del Rokushiki",
+      "Cipher Pol entrena a sus miembros",
+      "los viajeros hablan de las seis técnicas"
+    ]
+  },
+  "342": {
+    "description": "El estilo de tres espadas utiliza tres hojas a la vez. Combina movimientos de ataque y defensa con un alcance variado.",
+    "climate": "normal",
+    "hazards": [
+      "combate con tres espadas",
+      "ataques desde distintos ángulos",
+      "habilidad de los espadachines"
+    ],
+    "newsSeeds": [
+      "un espadachín muestra tres hojas",
+      "los viajeros comentan un estilo singular",
+      "un luchador entrena con sus espadas"
+    ]
+  },
+  "343": {
+    "description": "El estilo de la Pierna Negra es un arte marcial basado en patadas y movilidad. Sanji lo desarrolló siguiendo la filosofía de combate de Zeff.",
+    "climate": "normal",
+    "hazards": [
+      "combate con las piernas",
+      "movimientos acrobáticos",
+      "ataques a corta distancia"
+    ],
+    "newsSeeds": [
+      "un cocinero muestra su estilo",
+      "los viajeros recuerdan a Zeff",
+      "un luchador entrena su movilidad"
+    ]
+  },
+  "344": {
+    "description": "Las tácticas de Usopp recurren al engaño, los artilugios y las armas a distancia. Su estrategia privilegia la creatividad frente a la fuerza directa.",
+    "climate": "normal",
+    "hazards": [
+      "engaños en combate",
+      "proyectiles a distancia",
+      "herramientas variadas"
+    ],
+    "newsSeeds": [
+      "Usopp prepara sus herramientas",
+      "un tirador sorprende a sus rivales",
+      "los viajeros escuchan una historia ingeniosa"
+    ]
+  },
+  "345": {
+    "description": "El Arte del Clima es el estilo de Nami, que combina conocimientos meteorológicos con el Clima-Tact. Sus herramientas permiten producir fenómenos atmosféricos.",
+    "climate": "normal",
+    "hazards": [
+      "fenómenos climáticos",
+      "descargas eléctricas",
+      "cambios de temperatura"
+    ],
+    "newsSeeds": [
+      "Nami estudia el clima",
+      "un instrumento despierta curiosidad",
+      "las nubes cambian sobre el mar"
+    ]
+  },
+  "346": {
+    "description": "El karate gyojin utiliza golpes y el agua del entorno para transmitir fuerza. Es especialmente eficaz bajo el agua y también puede aprenderse por humanos.",
+    "climate": "normal",
+    "hazards": [
+      "combate submarino",
+      "agua en movimiento",
+      "fuerza de los golpes"
+    ],
+    "newsSeeds": [
+      "un maestro enseña karate gyojin",
+      "los habitantes del mar entrenan",
+      "un viajero aprende una técnica acuática"
+    ]
+  },
+  "347": {
+    "description": "El combate de los tritones es un estilo acuático usado por los pueblos sirena. Sus practicantes pueden manipular agua incluso a distancia.",
+    "climate": "normal",
+    "hazards": [
+      "combate submarino",
+      "movimientos de agua",
+      "ataques a distancia"
+    ],
+    "newsSeeds": [
+      "un tritón muestra su estilo",
+      "los habitantes entrenan bajo el agua",
+      "los viajeros conocen una técnica marina"
+    ]
+  },
+  "348": {
+    "description": "El jujutsu gyojin es un arte marcial que combina agarres con manipulación del agua. Resulta especialmente eficaz en el combate submarino.",
+    "climate": "normal",
+    "hazards": [
+      "agarres y proyecciones",
+      "agua en movimiento",
+      "combate submarino"
+    ],
+    "newsSeeds": [
+      "un gyojin enseña jujutsu",
+      "los viajeros observan una técnica acuática",
+      "una comunidad entrena bajo el agua"
+    ]
+  },
+  "349": {
+    "description": "El ninjutsu es un conjunto de prácticas empleadas por ninjas para misiones discretas. Incluye sigilo, engaño e infiltración.",
+    "climate": "normal",
+    "hazards": [
+      "operaciones discretas",
+      "infiltración",
+      "engaños"
+    ],
+    "newsSeeds": [
+      "se habla de ninjas en el puerto",
+      "un viajero escucha historias de ninjutsu",
+      "una misión requiere discreción"
+    ]
+  },
+  "351": {
+    "description": "Las frutas del diablo conceden habilidades únicas a quienes las consumen. A cambio, sus usuarios pierden la capacidad de nadar.",
+    "climate": "normal",
+    "hazards": [
+      "incapacidad para nadar",
+      "poderes desconocidos antes del consumo",
+      "frutas raras y valiosas"
+    ],
+    "newsSeeds": [
+      "una fruta del diablo aparece en el mercado",
+      "los marineros hablan de poderes extraños",
+      "una tripulación investiga una fruta rara"
+    ]
+  },
+  "352": {
+    "description": "La primera porción consumida de una fruta del diablo concede su poder de forma permanente. El resto de la fruta pierde la habilidad, aunque conserva su mal sabor.",
+    "climate": "normal",
+    "hazards": [
+      "habilidad permanente",
+      "sabor desagradable",
+      "poder desconocido"
+    ],
+    "newsSeeds": [
+      "una fruta rara despierta curiosidad",
+      "un viajero descubre una habilidad",
+      "los comerciantes hablan de frutas del diablo"
+    ]
+  },
+  "353": {
+    "description": "Cuando muere un usuario, el poder de su fruta natural puede reaparecer en otra fruta. Las frutas artificiales siguen un proceso de cultivo diferente y no reencarnan.",
+    "climate": "normal",
+    "hazards": [
+      "reaparición de poderes",
+      "diferencias entre frutas naturales y artificiales",
+      "frutas de origen desconocido"
+    ],
+    "newsSeeds": [
+      "un estudioso investiga la reaparición de frutas",
+      "circulan noticias de una fruta artificial",
+      "los comerciantes examinan una fruta rara"
+    ]
+  },
+  "354": {
+    "description": "Las frutas del diablo conceden capacidades sobrenaturales permanentes. Sus aplicaciones pueden servir para el combate, el apoyo o tareas cotidianas.",
+    "climate": "normal",
+    "hazards": [
+      "habilidades muy variadas",
+      "efectos permanentes",
+      "limitaciones propias de los usuarios"
+    ],
+    "newsSeeds": [
+      "un usuario descubre una nueva aplicación",
+      "los viajeros hablan de una habilidad singular",
+      "un ayudante emplea un poder en su trabajo"
+    ]
+  },
+  "355": {
+    "description": "Consumir una fruta del diablo concede un poder, pero también implica riesgos permanentes. El usuario puede desconocer la habilidad y necesita aprender a controlarla.",
+    "climate": "normal",
+    "hazards": [
+      "poder desconocido",
+      "dificultad de control",
+      "posible rechazo social"
+    ],
+    "newsSeeds": [
+      "un usuario aprende a controlar su poder",
+      "una fruta desconocida genera debate",
+      "los viajeros hablan de las consecuencias del consumo"
+    ]
+  },
+  "356": {
+    "description": "La inmersión en agua debilita a los usuarios de frutas del diablo. Cuanto mayor es la inmersión, más difícil les resulta moverse.",
+    "climate": "normal",
+    "hazards": [
+      "pérdida de fuerza al sumergirse",
+      "movilidad reducida",
+      "peligro en aguas profundas"
+    ],
+    "newsSeeds": [
+      "una tripulación advierte sobre el agua",
+      "un usuario necesita ayuda en el mar",
+      "los navegantes recuerdan una debilidad conocida"
+    ]
+  },
+  "357": {
+    "description": "Algunas habilidades de frutas del diablo tienen ventajas naturales frente a otras. Sus interacciones también pueden producir resultados imprevisibles.",
+    "climate": "normal",
+    "hazards": [
+      "ventajas entre poderes",
+      "interacciones imprevisibles",
+      "habilidades que se contrarrestan"
+    ],
+    "newsSeeds": [
+      "dos usuarios comparan sus habilidades",
+      "un combate sorprende a los testigos",
+      "los estudiosos investigan interacciones entre frutas"
+    ]
+  },
+  "358": {
+    "description": "El dominio de una fruta del diablo depende del entrenamiento y de la comprensión de sus capacidades. Recibir un poder no significa dominarlo de inmediato.",
+    "climate": "normal",
+    "hazards": [
+      "control imperfecto",
+      "necesidad de entrenamiento",
+      "límites propios de cada poder"
+    ],
+    "newsSeeds": [
+      "un usuario entrena su habilidad",
+      "un maestro estudia los límites de una fruta",
+      "los viajeros descubren nuevas aplicaciones"
+    ]
+  },
+  "359": {
+    "description": "El despertar es un estado avanzado y poco común de una fruta del diablo. Sus efectos varían según el tipo de fruta y pueden extender su influencia.",
+    "climate": "normal",
+    "hazards": [
+      "poder incrementado",
+      "efectos que varían según la fruta",
+      "estado avanzado poco común"
+    ],
+    "newsSeeds": [
+      "los usuarios hablan del despertar",
+      "un poder alcanza una nueva etapa",
+      "los estudiosos investigan una habilidad rara"
+    ]
+  },
+  "360": {
+    "description": "El despertar de una Paramecia permite extender propiedades de su poder a objetivos externos o al entorno. Sus efectos dependen de la fruta.",
+    "climate": "normal",
+    "hazards": [
+      "alteración del entorno",
+      "efectos sobre objetos o personas",
+      "alcance aumentado"
+    ],
+    "newsSeeds": [
+      "un usuario muestra un poder despertado",
+      "el entorno cambia de forma inesperada",
+      "los viajeros hablan de una Paramecia"
+    ]
+  },
+  "361": {
+    "description": "El despertar de una Zoan potencia las capacidades físicas y la recuperación del usuario. También puede cambiar sus transformaciones.",
+    "climate": "normal",
+    "hazards": [
+      "fuerza y resistencia aumentadas",
+      "transformaciones avanzadas",
+      "recuperación acelerada"
+    ],
+    "newsSeeds": [
+      "un usuario Zoan alcanza una nueva forma",
+      "los combatientes hablan del despertar",
+      "un estudioso investiga las transformaciones"
+    ]
+  },
+  "362": {
+    "description": "Las frutas del diablo se dividen en tres tipos principales: Paramecia, Zoan y Logia. Sus poderes abarcan habilidades diversas, transformaciones animales y elementos naturales.",
+    "climate": "normal",
+    "hazards": [
+      "poderes variados",
+      "debilidades compartidas",
+      "frutas difíciles de identificar"
+    ],
+    "newsSeeds": [
+      "un estudioso clasifica una fruta",
+      "los comerciantes comparan sus hallazgos",
+      "los marineros hablan de los tres tipos"
+    ]
+  },
+  "363": {
+    "description": "Las Logia permiten crear, controlar y convertirse en un elemento natural. Son frutas raras entre las tres categorías principales.",
+    "climate": "normal",
+    "hazards": [
+      "elementos naturales controlados",
+      "transformación del cuerpo",
+      "habilidades poco comunes"
+    ],
+    "newsSeeds": [
+      "un usuario Logia manifiesta su poder",
+      "los marineros hablan de una fruta rara",
+      "un estudioso examina habilidades elementales"
+    ]
+  },
+  "364": {
+    "description": "Las Paramecia son la categoría más amplia y común de frutas del diablo. Sus capacidades pueden alterar el cuerpo, generar sustancias o afectar el entorno.",
+    "climate": "normal",
+    "hazards": [
+      "habilidades muy diversas",
+      "cambios corporales",
+      "alteraciones del entorno"
+    ],
+    "newsSeeds": [
+      "una Paramecia sorprende a los viajeros",
+      "un usuario descubre una aplicación",
+      "los estudiosos comparan poderes"
+    ]
+  },
+  "365": {
+    "description": "Las Zoan permiten transformarse en un animal y normalmente adoptar también una forma híbrida. Sus habilidades se centran en la transformación y las capacidades físicas.",
+    "climate": "normal",
+    "hazards": [
+      "transformaciones animales",
+      "capacidades físicas aumentadas",
+      "distintas formas del usuario"
+    ],
+    "newsSeeds": [
+      "un usuario Zoan muestra su forma animal",
+      "los viajeros hablan de una transformación",
+      "una fruta rara llega al puerto"
+    ]
+  },
+  "366": {
+    "description": "Las Zoan antiguas permiten transformarse en animales extintos o prehistóricos. Son conocidas por su gran resistencia y fuerza.",
+    "climate": "normal",
+    "hazards": [
+      "transformaciones prehistóricas",
+      "gran resistencia",
+      "fuerza elevada"
+    ],
+    "newsSeeds": [
+      "se avista una forma prehistórica",
+      "los viajeros hablan de una Zoan antigua",
+      "un estudioso consulta registros de animales extintos"
+    ]
+  },
+  "367": {
+    "description": "Las Zoan míticas permiten transformarse en criaturas legendarias. Además de la transformación, pueden conceder capacidades sobrenaturales.",
+    "climate": "normal",
+    "hazards": [
+      "frutas muy raras",
+      "transformaciones míticas",
+      "capacidades sobrenaturales adicionales"
+    ],
+    "newsSeeds": [
+      "una criatura legendaria aparece en los rumores",
+      "los estudiosos hablan de una Zoan mítica",
+      "una tripulación cuenta un encuentro extraordinario"
+    ]
+  }
+}

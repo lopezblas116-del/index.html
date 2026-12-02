@@ -1,0 +1,17 @@
+{
+  "key": "fleet-admiral",
+  "title": "Fleet Admiral",
+  "description": "El almirante de flota ocupa el rango más alto de la Marina y dirige toda la organización. Puede autorizar una Buster Call.",
+  "climate": "normal",
+  "hazards": [
+    "mando de todas las fuerzas navales",
+    "autorización de una Buster Call",
+    "decisiones sobre los Guerreros del Mar"
+  ],
+  "newsSeeds": [
+    "el almirante de flota convoca a sus oficiales",
+    "el mando naval anuncia una operación",
+    "la Marina recibe nuevas órdenes"
+  ],
+  "loreEn": "Definition\nFleet Admiral (元帥 Gensui) is the highest rank in the Marines and the commander of the entire organization.\n\nAuthority\n- Commands all Marine forces\n- Ranked above Admirals\n- Subordinate only to the World Government Commander-in-Chief and the Five Elders\n\nPowers\n- Can initiate a Buster Call\n- Can authorize others (agents or Marines) to initiate one\n- Can revoke Warlord of the Sea status\n\nPosition\n- One Fleet Admiral exists at a time\n\nAppearance\n- Typically wears a white suit\n- Features gold epaulettes and stylized variations depending on the individual"
+}

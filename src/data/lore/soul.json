@@ -1,0 +1,17 @@
+{
+  "key": "soul",
+  "title": "Soul",
+  "description": "El alma es la esencia inmaterial de un ser y está ligada a su esperanza de vida. Algunas habilidades permiten percibirla o interactuar con ella.",
+  "climate": "normal",
+  "hazards": [
+    "vínculo con la duración de la vida",
+    "pérdida de esencia vital",
+    "interacción mediante habilidades especiales"
+  ],
+  "newsSeeds": [
+    "un relato menciona el alma",
+    "se habla de una habilidad extraordinaria",
+    "los viajeros comparten antiguas creencias"
+  ],
+  "loreEn": "Definition\nA soul (魂, Tamashii) is the immaterial life essence of a being, directly tied to lifespan and observable through certain abilities.\n\nNature\n- Exists in humans and other sentient races\n- Directly linked to lifespan (loss of soul = reduced lifespan)\n- Can exist independently of the body under specific conditions\n\nLifecycle\n- Upon death, the soul departs to the afterlife (Land of the Dead)\n\nVisibility\n- Normally invisible\n- Can become visible through certain abilities or extreme conditions\n\nAppearance\n- Typically a smoky wisp (various colors)\n- May resemble the user\n- Can include additional features (wisps, halo)\n\nProperties\n- Measurable presence (approx. 21 grams loss at death)\n- Retains identity and will"
+}

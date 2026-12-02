@@ -1,0 +1,17 @@
+{
+  "key": "punk-hazard",
+  "title": "Punk Hazard",
+  "description": "Punk Hazard es una isla restringida del Nuevo Mundo utilizada para investigación y pruebas. El lugar contiene varias zonas e instalaciones científicas.",
+  "climate": "grand-line",
+  "hazards": [
+    "acceso restringido",
+    "experimentos",
+    "instalaciones de pruebas"
+  ],
+  "newsSeeds": [
+    "los navegantes rodean Punk Hazard",
+    "las instalaciones de investigación permanecen aisladas",
+    "un barco divisa la isla restringida"
+  ],
+  "loreEn": "Definition\nPunk Hazard is a World Government-controlled island in the New World used as a large-scale research and testing facility.\n\nRole\nIt functions as a restricted scientific site for experimentation, development, and controlled testing.\n\nLocation\n- New World\n- Positioned within World Government jurisdiction\n- Not a standard Log Pose destination\n\nStructure\n- Divided into multiple research zones and facilities\n- Built to support large-scale experimentation and containment\n\nGeography\n- Island composed of varied terrain and controlled environments\n- Central landmass supported by surrounding waterways\n- Includes artificial and modified regions for testing purposes\n\nKey Locations\n\nCentral Zone\n- Core area connecting different sections of the island\n- Contains major access routes and environmental divisions\n\nResearch Facilities\n- Multiple institutes dedicated to scientific experimentation\n- Includes large-scale laboratories and underground structures\n\nMilitary Installations\n- Government-operated base structures\n- Used for security, control, and enforcement\n\nPorts and Access Points\n- Docking areas for government vessels\n- Designed for controlled entry and transport of materials\n\nInhabitants\n- Government scientists and researchers\n- Security personnel and Marines\n- Test subjects used for experimentation\n\nFunction Systems\n\nResearch Operations\n- Conducts advanced scientific and experimental studies\n- Focus on biological, chemical, and technological development\n\nContainment\n- Facili"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "demon",
+  "title": "Demon",
+  "description": "Los demonios descritos en el lorebook son seres transformados mediante poderes sobrenaturales o de frutas del diablo. La transformación puede ocurrir sin consentimiento.",
+  "climate": "normal",
+  "hazards": [
+    "transformación forzada",
+    "poderes sobrenaturales",
+    "fisiología alterada"
+  ],
+  "newsSeeds": [
+    "los viajeros hablan de una transformación",
+    "un testigo describe una criatura extraordinaria",
+    "circulan rumores sobre poderes sobrenaturales"
+  ],
+  "loreEn": "Classification\nArtificial Race\n\nDefinition\nDemons are beings transformed into powerful, monstrous entities through supernatural or Devil Fruit-based alteration rather than natural birth.\n\nOrigin\n- Created through external transformation processes\n- May involve contracts, forced conversion, or direct influence\n- Transformation is not limited to willing subjects\n\nCharacteristics\n- Enlarged, monstrous physiology\n- Common traits include:\n  - horns\n  - bat-like wings\n  - fangs\n  - enhanced or altered weapons (often trident-like)\n- Eyes and body may display unnatural energy or aura\n\nBehavior\n- Often exhibit heightened aggression and violent impulses\n- Original identity may remain but is suppressed or unstable\n- Obedience or loss of autonomy may occur depending on control of the transformation\n\nAbilities\n- Significant increase in physical power\n- Enhanced durability and regeneration\n- Access to additional supernatural abilities tied to their transformed state\n\nWeaknesses\n- Transformation can be reversed or disrupted under certain conditions\n- Regeneration or immortality may have limits depending on the method of creation\n- Mental instability or loss of control is a common drawback\n\nNotes\n- Strength and stability vary based on the transformation method\n- Not all transformed individuals retain full consciousness or control"
+}

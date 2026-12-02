@@ -1,0 +1,17 @@
+{
+  "key": "commodore",
+  "title": "Commodore",
+  "description": "El comodoro ocupa el quinto rango más alto de la Marina. Supervisa asuntos prioritarios y dirige a oficiales de menor rango.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad naval",
+    "operaciones prioritarias",
+    "responsabilidades de mando"
+  ],
+  "newsSeeds": [
+    "un comodoro recibe un informe",
+    "la Marina asigna nuevas responsabilidades",
+    "un oficial dirige su unidad"
+  ],
+  "loreEn": "Definition\nCommodore (准将 Junshō) is the fifth highest rank in the Marines.\n\nAuthority\n- Commands all lower-ranking Marines\n- Handles operations beyond Captain-level responsibility\n\nRole\nCommodores oversee high-priority matters and enforce Marine authority at an elevated level.\n\nSpecial Status\n- Headquarters Commodores may hold responsibilities equal to higher ranks\n- Example: bounty assignment and direct reporting to the Fleet Admiral"
+}

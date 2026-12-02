@@ -1,0 +1,17 @@
+{
+  "key": "googly-eyed",
+  "title": "Googly-Eyed",
+  "description": "Googly-Eyed es un Rey Marino parecido a una rana gigante. Ataca barcos y responde a las llamadas de Poseidon.",
+  "climate": "calm-belt",
+  "hazards": [
+    "ataques a barcos",
+    "saltos desde el agua",
+    "fuerza y tamaño enormes"
+  ],
+  "newsSeeds": [
+    "un Rey Marino emerge del agua",
+    "Googly-Eyed responde a Poseidon",
+    "los barcos avistan una criatura de ojos saltones"
+  ],
+  "loreEn": "Classification\n- Type: Sea King\n- Habitat: Calm Belt\n- Affiliation: Poseidon\n\nDefinition\nGoogly-Eyed is a Sea King that responds to Poseidon and is among those who communicate with her.\n\nAppearance\n- Resembles a giant frog\n- Yellow body with pale underbelly\n- Prominent dorsal fin\n- Large, bulging eyes\n\nBehavior\n- Predatory; attacks ships\n- Recognizes and obeys Poseidon as its ruler\n- Responds to her summons\n\nIntelligence\n- Capable of communication with other Sea Kings and Poseidon\n- Demonstrates awareness and coordination\n\nAbilities\n- Massive size and physical power\n- Capable of large leaps from the water"
+}

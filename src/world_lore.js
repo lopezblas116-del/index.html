@@ -50,7 +50,8 @@ export async function getLoreByKey(query, { fetcher = globalThis.fetch } = {}) {
   const needle = normalize(query);
   const index = await cached(indexCache, INDEX_URL, fetcher);
   if (!Array.isArray(index.entries)) throw new TypeError("El índice de lore no contiene entradas válidas.");
-  const entry = index.entries.find((item) => [item.key, ...(item.aliases || [])].some((alias) => normalize(alias) === needle))
+  const entry = index.entries.find((item) => normalize(item.key) === needle)
+    || index.entries.find((item) => (item.aliases || []).some((alias) => normalize(alias) === needle))
     || index.entries.find((item) => [item.key, ...(item.aliases || [])].some((alias) => {
       const aliasKey = normalize(alias);
       return aliasKey.length >= 5 && (needle.includes(aliasKey) || aliasKey.includes(needle));

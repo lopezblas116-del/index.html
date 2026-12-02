@@ -1,0 +1,17 @@
+{
+  "key": "ninjutsu",
+  "title": "Ninjutsu",
+  "description": "El ninjutsu es un conjunto de prácticas empleadas por ninjas para misiones discretas. Incluye sigilo, engaño e infiltración.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones discretas",
+    "infiltración",
+    "engaños"
+  ],
+  "newsSeeds": [
+    "se habla de ninjas en el puerto",
+    "un viajero escucha historias de ninjutsu",
+    "una misión requiere discreción"
+  ],
+  "loreEn": "Definition\nNinjutsu (Ninpo) is a combat system used by ninja focused on stealth, utility, and efficient mission execution.\n\nPurpose\n- intelligence gathering\n- infiltration and escape\n- rapid enemy incapacitation\n\nCore Traits\n- Emphasis on stealth and deception\n- Prioritizes efficiency over direct combat\n- Adaptable to various tools and methods\n\nTechniques\n- Highly variable and user-defined\n- Unified primarily by usage, not strict structure\n- Can include both legitimate techniques and exaggerated or mislabeled actions\n\nTools\nCommonly used equipment includes:\n- shuriken\n- swords\n- ropes\n- miscellaneous weapons\n\nSystem Nature\n- Broad classification rather than a fixed style\n- Often overlaps with other abilities (e.g. Devil Fruits labeled as \"jutsu\")\n- Can include comedic or non-combat applications"
+}

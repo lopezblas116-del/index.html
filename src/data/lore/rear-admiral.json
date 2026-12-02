@@ -1,0 +1,17 @@
+{
+  "key": "rear-admiral",
+  "title": "Rear Admiral",
+  "description": "El contraalmirante ocupa el cuarto rango más alto de la Marina. Tiene autoridad sobre los rangos inferiores dentro de sus operaciones.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad sobre subordinados",
+    "operaciones navales",
+    "oficiales experimentados"
+  ],
+  "newsSeeds": [
+    "un contraalmirante asume el mando",
+    "los oficiales se reúnen",
+    "la Marina asigna una operación"
+  ],
+  "loreEn": "Definition\nRear Admiral (少将 Shōshō) is the fourth highest rank in the Marines.\n\nAuthority\n- Commands all lower-ranking Marines\n- Holds full operational control within assigned scope\n\nRole\nRear Admirals are high-level officers known for strong combat ability and leadership.\n\nSpecial Status\n- Some are granted additional authority based on rank, reputation, or assignment (e.g., Headquarters officers)\n\nRequirement\n- Minimum rank required to be permitted audience with the Five Elders"
+}

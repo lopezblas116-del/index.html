@@ -1,0 +1,17 @@
+{
+  "key": "yakuza",
+  "title": "Yakuza",
+  "description": "La yakuza reúne grupos del submundo de Wano que operan fuera de la ley. Estas organizaciones participan en actividades económicas ilícitas.",
+  "climate": "normal",
+  "hazards": [
+    "actividad ilícita",
+    "organizaciones del submundo",
+    "disputas por negocios clandestinos"
+  ],
+  "newsSeeds": [
+    "se habla de la yakuza en Wano",
+    "un negocio clandestino atrae atención",
+    "los habitantes comentan la situación del país"
+  ],
+  "loreEn": "Definition\nThe Yakuza are organized underworld groups in Wano Country that operate outside the law and control illicit economic activity.\n\nRole\nThey function as a major economic and social force, regulating underground businesses and maintaining local order through authority and influence.\n\nOperations\n- Casino management and gambling control\n- Red-light district involvement (courtesans, pleasure halls)\n- Protection, enforcement, and financial control over businesses\n\nReputation\n- Maintained a generally positive public image under structured leadership\n- Known for discipline, honor codes, and controlled conduct\n- Respected by both citizens and subordinate groups\n\nStructure\n- Organized into multiple families led by bosses\n- Regional bosses govern specific areas\n- Central leadership holds authority over subordinate families\n\nHierarchy\n- Family Boss (Oyabun)\n- Subordinate Officers\n- General Members\n\nTerritorial Control\nEach major region is overseen by a designated boss, forming a distributed but unified system of control.\n\nInternal Relations\n- Strong internal loyalty reinforced through formal bonds (e.g., sake exchange)\n- Protection extends to all members regardless of rank\n- Rivalries between families exist but are regulated by hierarchy\n\nAffiliations\n- Connected to national power structures\n- Operate within the broader underworld network"
+}

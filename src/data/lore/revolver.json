@@ -1,0 +1,17 @@
+{
+  "key": "revolver",
+  "title": "Revolver",
+  "description": "El revólver almacena la munición en un cilindro giratorio con varias recámaras. Su mecanismo es más complejo que el de una pistola sencilla, pero puede ser resistente y potente.",
+  "climate": "normal",
+  "hazards": [
+    "mecanismo complejo",
+    "mantenimiento especializado",
+    "uso de proyectiles"
+  ],
+  "newsSeeds": [
+    "un mecánico ajusta el cilindro de un revólver",
+    "un tirador practica en el campo",
+    "un comerciante busca piezas de repuesto"
+  ],
+  "loreEn": "Definition\nA revolver is a firearm that uses a rotating cylinder with multiple chambers to store and fire ammunition.\n\nMechanics\n- Each chamber must align with the barrel to fire\n- Cylinder rotates after each shot (manual or trigger-based)\n\nStructure\n- Similar in size and shape to a pistol\n- Features an external multi-chamber cylinder\n\nCharacteristics\n- Higher mechanical complexity than pistols\n- More difficult to maintain and repair\n\nPerformance\n- More durable construction\n- Capable of stronger shots"
+}

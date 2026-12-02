@@ -1,0 +1,17 @@
+{
+  "key": "organization",
+  "title": "Organization",
+  "description": "Las organizaciones son grupos que actúan más allá de un individuo y ejercen influencia en el mundo. Sus objetivos y relaciones afectan a la política y a los conflictos.",
+  "climate": "normal",
+  "hazards": [
+    "conflictos entre grupos",
+    "influencia política",
+    "objetivos contrapuestos"
+  ],
+  "newsSeeds": [
+    "una organización anuncia sus planes",
+    "los grupos disputan influencia",
+    "se comentan nuevas alianzas"
+  ],
+  "loreEn": "Definition\nOrganizations are independent entities that operate beyond individual characters and drive the world’s political and thematic conflicts.\n\nRole\nThey shape power structures, influence events, and act as major forces within the world.\n\nTypes\n- Governments\n- Pirate Crews / Empires\n- Underworld Syndicates\n- Military Forces"
+}

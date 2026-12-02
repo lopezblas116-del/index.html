@@ -1,0 +1,17 @@
+{
+  "key": "bounty-hunter",
+  "title": "Bounty Hunter",
+  "description": "Los cazarrecompensas buscan y capturan personas reclamadas a cambio de una recompensa. Suelen operar de manera independiente.",
+  "climate": "normal",
+  "hazards": [
+    "persecución de personas buscadas",
+    "enfrentamientos durante capturas",
+    "recompensas por criminales"
+  ],
+  "newsSeeds": [
+    "un cazarrecompensas consulta un cartel",
+    "un fugitivo es buscado en puerto",
+    "la recompensa atrae atención"
+  ],
+  "loreEn": "Definition\nA bounty hunter is an individual who captures criminals in exchange for their assigned bounty.\n\nRole\nThey operate independently to track, capture, and deliver wanted targets for reward.\n\nFunction\n- locate and pursue wanted individuals\n- capture targets (typically alive for full reward)\n- deliver targets to authorities for payment\n\nNature\n- operate outside formal government structure\n- not officially sanctioned like Marines or agents\n- may be viewed negatively by law enforcement\n\nIncentives\n- monetary reward (primary)\n- reputation and notoriety (secondary)\n\nRules\n- killing targets may reduce payout\n- being labeled a criminal can prevent bounty collection\n\nVariations\n- Independent Hunters: operate alone or in groups\n- Brokers: claim bounties on behalf of others for a percentage\n\nSkill Variation\nEffectiveness varies widely based on skill, experience, and reliability."
+}

@@ -1,0 +1,17 @@
+{
+  "key": "occupations",
+  "title": "Occupations",
+  "description": "Los oficios expresan el papel, los valores y la función de cada persona en el mundo. También moldean sus interacciones sociales y la manera en que enfrenta los conflictos.",
+  "climate": "normal",
+  "hazards": [
+    "tensiones entre responsabilidades",
+    "oficios con riesgos particulares",
+    "conflictos de valores y deberes"
+  ],
+  "newsSeeds": [
+    "un puerto busca especialistas",
+    "un oficio define el destino de un viajero",
+    "los gremios anuncian nuevas vacantes"
+  ],
+  "loreEn": "Definition\nOccupations in One Piece define a character’s role, values, and function within the world.\n\nRole\nThey act as a narrative lens showing how characters live, what they believe, and how they interact with the world.\n\nFunction\n- Reflect character philosophy and identity\n- Shape interactions with society and conflict\n- Reinforce core themes (freedom, corruption, legacy)\n\nNature\nOccupations emphasize narrative purpose and world-building over purely technical or combat roles."
+}

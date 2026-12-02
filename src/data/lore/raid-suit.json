@@ -1,0 +1,17 @@
+{
+  "key": "raid-suit",
+  "title": "Raid Suit",
+  "description": "Los trajes de asalto de Germa amplifican capacidades físicas y ofrecen movilidad y protección. Se guardan en cilindros personales y pueden desplegarse alrededor de su usuario.",
+  "climate": "normal",
+  "hazards": [
+    "dependencia del cilindro de activación",
+    "daño que puede destruir el traje",
+    "movilidad aérea y acelerada"
+  ],
+  "newsSeeds": [
+    "Germa despliega sus trajes de asalto",
+    "un cilindro personal aparece en el mercado",
+    "la familia Vinsmoke prueba un nuevo equipo"
+  ],
+  "loreEn": "Definition\nRaid Suits are advanced combat outfits developed by the Germa Kingdom, used by the Vinsmoke Family to enhance physical and combat capabilities.\n\nUsers\n- Vinsmoke Family\n- Germa military commanders\n\nCore Function\n- Amplifies the user’s natural abilities\n- Provides defense, mobility, and specialized combat enhancements\n\nActivation System\n- Stored in a personal canister\n- Activated by holding the canister at the waist\n- Suit material deploys and forms around the user\n- Biometrically locked to its designated user\n\nDeactivation\n- User gestures at the waist\n- Suit retracts back into the canister\n\nCanisters\n- Cylindrical storage units with user-specific markings\n- Vulnerable to damage; destruction destroys the suit\n\nBase Abilities\n\nDurability\n- Resistant to fire and physical attacks\n- Can withstand high-level impacts (limited)\n\nPhysical Enhancement\n- Increases strength, speed, and combat efficiency\n\nBoots\n- Jet propulsion and flotation systems\n- Enables hovering, high-speed movement, and enhanced kicks\n\nCape\n- Bullet-resistant (standard firearms)\n- Can block or reduce incoming attacks\n- Some variants generate defensive shields\n\nMobility\n- Grants aerial movement and rapid traversal\n\nIndividual Abilities\nEach suit provides unique abilities based on the user:\n\nExamples\n- Energy blasts / explosions\n- Electrical attacks\n- Poison interaction\n- Invisibility (Sanji)\n- Mechanical extensions (winch-based attacks)\n\nSide Effects (Sanji Case)\n- Repeated use can trigger latent genetic "
+}

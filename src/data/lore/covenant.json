@@ -1,0 +1,17 @@
+{
+  "key": "covenant",
+  "title": "Covenant",
+  "description": "El Pacto es un contrato sobrenatural establecido por Imu con sus subordinados. Concede poder a cambio de un vínculo de control.",
+  "climate": "normal",
+  "hazards": [
+    "control de Imu",
+    "vínculo imposible de romper",
+    "marcas del pacto"
+  ],
+  "newsSeeds": [
+    "se habla de un pacto secreto",
+    "los estudiosos investigan marcas extrañas",
+    "los rumores llegan a la capital"
+  ],
+  "loreEn": "Definition\nCovenant is a supernatural contract formed by Imu that grants power to subordinates in exchange for absolute control over them.\n\nGrantor\n- Imu\n\nGrantees\n- Five Elders\n- Knights of God\n- Devoted Blades of God\n- Selected individuals (Demon Covenant)\n\nCore Mechanism\n- Contracts are marked on the body\n- Power increases with higher Covenant tiers\n- All Covenants establish an unbreakable link to Imu\n\nTypes\n\nShallows Covenant\n- Lowest tier\n- Minimal power, establishes bond\n- Prevents disobedience near Imu\n\nDepths Covenant\n- Mid-tier\n- Grants abilities and immortality\n- Enables global telepathic link to Imu\n\nAbyssal Covenant\n- Highest subordinate tier\n- Details largely unknown\n- Limited to select individuals\n\nDemon Covenant\n- Combat-based transformation\n- Converts targets into demons via Imu’s power\n\nEffects\n- Immortality (regeneration, survival from fatal damage)\n- Enhanced physical strength\n- Telepathy with Imu (global range)\n- Abyss creation (instant transportation via magic circles)\n\nAbyss\n- Teleportation system linked to Covenant marks\n- Allows travel and summoning across vast distances\n\nDemon Covenant Effects\n- Grants immense strength and immortality\n- Removes rationality (violent, obedient state)\n- Can spread between targets\n- Transformation may be resisted or delayed by strong will\n- Reversible upon death or external interference\n\nDrawbacks\n\nControl\n- Imu can override free will or fully possess users\n- Cannot rebel against Imu\n\nDependency\n- Users are permanently bo"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "cyborg",
+  "title": "Cyborg",
+  "description": "Los cíborgs son seres orgánicos modificados con componentes mecánicos para recuperar o mejorar capacidades. Conservan su voluntad cuando el cerebro no ha sido alterado.",
+  "climate": "normal",
+  "hazards": [
+    "armas y estructuras integradas",
+    "dependencia de tecnología especializada",
+    "pérdida de voluntad si se modifica el cerebro"
+  ],
+  "newsSeeds": [
+    "un ingeniero repara un cíborg",
+    "un combatiente muestra una prótesis avanzada",
+    "los científicos debaten los límites de la modificación"
+  ],
+  "loreEn": "Definition\nCyborgs are organic life forms modified with cybernetic components to restore or enhance physical capabilities.\n\nCore Concept\nThey are partially biological and partially mechanical, unlike fully mechanical constructs (robots/automata).\n\nAppearance\n- May replace limbs, organs, or entire body sections\n- Modifications can mimic natural anatomy or function as weapons\n- Visibility varies (external or concealed)\n- Can resemble normal humans or animals unless damaged\n\nBiology\n- Typically created by advanced scientists or engineers\n- Require significant technology and resources\n- Retain free will if the brain is unaltered\n\nBrain Modification\n- Altered brains result in loss of free will\n- Operate under programmed directives (tool-like behavior)\n- May follow command hierarchies (e.g., authority systems)\n\nCapabilities\n\n1. Physical Enhancement\n- Increased strength, durability, and combat ability\n- Often equipped with built-in weapons or reinforced structures\n\n2. Variability\n- Power depends on design and technological level\n- Advanced models outperform simpler ones\n\n3. Integration\n- Can combine with external systems (e.g., Devil Fruit abilities)\n- Some models replicate or mimic external powers via technology\n\n4. Recovery and Modification\n- Can be repaired, upgraded, and reconstructed\n- Survive damage that would be fatal to normal organisms\n\nWeaknesses\n\n1. Mechanical Dependence\n- Reliant on cybernetic systems to function\n- Severe damage may cause malfunction or shutdown\n\n2. Desi"
+}

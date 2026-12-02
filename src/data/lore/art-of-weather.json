@@ -1,0 +1,17 @@
+{
+  "key": "art-of-weather",
+  "title": "Art of Weather",
+  "description": "El Arte del Clima es el estilo de Nami, que combina conocimientos meteorológicos con el Clima-Tact. Sus herramientas permiten producir fenómenos atmosféricos.",
+  "climate": "normal",
+  "hazards": [
+    "fenómenos climáticos",
+    "descargas eléctricas",
+    "cambios de temperatura"
+  ],
+  "newsSeeds": [
+    "Nami estudia el clima",
+    "un instrumento despierta curiosidad",
+    "las nubes cambian sobre el mar"
+  ],
+  "loreEn": "Definition\nArt of Weather is a weapon-based fighting style that manipulates environmental weather using specialized tools and scientific knowledge.\n\nUser\n- Nami\n\nCore System\n- Combines meteorology, chemistry, and weapon engineering\n- Uses a staff-type weapon (Clima-Tact) to generate and control weather phenomena\n\nFocus\n- Weather manipulation (clouds, lightning, temperature, pressure)\n- Indirect combat through environmental control rather than physical force\n\nMechanics\n\n1. Weapon Dependency\nThe style requires a Clima-Tact-type tool to function.\n\n2. Knowledge-Based Combat\nEffectiveness scales with understanding of weather systems and scientific application.\n\n3. Environmental Manipulation\nAttacks are created by altering atmospheric conditions rather than direct strikes.\n\nEvolution\n\n1. Prediction Phase\n- Initially based on reading and exploiting natural weather\n\n2. Tool Integration\n- Introduction of Clima-Tact enabled artificial weather creation\n\n3. Technological Advancement\n- Upgrades enhance scale, control, and versatility\n- Integration of advanced weather tech (e.g. Weather Ball systems)\n\n4. Augmentation\n- Weapon modifications allow shape control and expanded output\n- External power sources (e.g. sentient lightning entities) increase capability\n\nCharacteristics\n- Indirect, tactical combat style\n- Relies on strategy over raw strength\n- Often perceived as \"magic\" despite scientific basis"
+}

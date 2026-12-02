@@ -1,0 +1,17 @@
+{
+  "key": "grand-line-2",
+  "title": "Grand Line",
+  "description": "La Grand Line es una ruta oceánica rodeada por las Franjas de Calma y dividida en dos por la Red Line. Sus islas y campos magnéticos producen condiciones climáticas inestables.",
+  "climate": "grand-line",
+  "hazards": [
+    "tormentas repentinas",
+    "cambios bruscos de clima",
+    "campos magnéticos cambiantes"
+  ],
+  "newsSeeds": [
+    "una tormenta cruza la Grand Line",
+    "el Log Pose marca una nueva ruta",
+    "los capitanes estudian las corrientes"
+  ],
+  "loreEn": "The Grand Line is a global ocean route enclosed by the Calm Belts and divided by the Red Line.\n\nRole\n- Primary route for circumnavigating the world\n- Central region of major power activity and events\n\nStructure\n- Surrounded north and south by the Calm Belt\n- Split into two halves by the Red Line\n\nHalves\n\nParadise\n- First half of the Grand Line\n- Extends from Reverse Mountain to the Red Line midpoint\n- Considered less dangerous compared to the New World\n\nNew World\n- Second half of the Grand Line\n- Begins beyond the Red Line midpoint\n- Dominated by the strongest forces (e.g., major pirate powers, Marines)\n\nReputation\n- Known as the \"Pirate's Graveyard\"\n- Home to the world’s strongest individuals and factions\n\nEnvironment\n\nClimate\n- Extremely unstable and unpredictable\n- Rapid shifts (storms, heat, blizzards, fog)\n- Caused by conflicting island climates and magnetic fields\n\nIslands\n- Each island has a fixed climate type\n- Creates 16 seasonal variations overall\n- Cultures and technology vary drastically between islands\n\nNavigation\n\nLog Pose\n- Required due to unique magnetic fields per island\n- Locks onto one island at a time and resets after arrival\n\nNew World Log Pose\n- Uses three needles for multiple route options\n- Accounts for unstable magnetism\n\nEternal Pose\n- Permanently locked to a specific island\n- Used for direct travel\n\nRoutes\n- Multiple starting paths from Reverse Mountain\n- Routes eventually converge, then split again in the New World\n- Final known destination via sta"
+}

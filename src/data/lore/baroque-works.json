@@ -1,0 +1,17 @@
+{
+  "key": "baroque-works",
+  "title": "Baroque Works",
+  "description": "Baroque Works es un sindicato criminal que opera bajo una dirección centralizada. Sus miembros actúan como cazarrecompensas mientras llevan adelante operaciones secretas.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones secretas",
+    "cazarrecompensas",
+    "organización criminal"
+  ],
+  "newsSeeds": [
+    "se investiga actividad de Baroque Works",
+    "un cazarrecompensas recibe órdenes",
+    "circulan rumores sobre una organización secreta"
+  ],
+  "loreEn": "Definition\nBaroque Works is a large-scale undercover criminal syndicate operating as bounty hunters while secretly executing covert operations under centralized leadership.\n\nLeadership\n- President: Mr. 0\n- Vice: Miss All Sunday\n\nPurpose\n- Destabilization and covert manipulation of nations\n- Long-term acquisition of high-value objectives\n\nScale\n- 2,000+ members\n- Active across the Grand Line (primarily Paradise)\n\nStructure\n\nCommand System\n- Leader identity hidden from most members\n- Strict secrecy; unauthorized knowledge punished\n\nAgent System\nElite operatives assigned codenames and direct orders.\n\nNaming Scheme\n- Male Agents: Numbered (lower number = higher rank)\n- Female Agents: Holiday/weekday-based (higher rank = “greater” holiday)\n\nTeams\n- Organized in male–female pairs\n- Built around complementary abilities\n\nAgent Classes\n\n1. Officer Agents\n- Highest-ranking operatives (Mr. 1–Mr. 5 teams)\n- Primary combat force\n- Frequently possess Devil Fruit abilities\n- Direct involvement in major operations\n\n2. Frontier Agents\n- Mid-tier operatives (Mr. 6–Mr. 12 teams)\n- Oversee field operations and funding activities\n\nSubordinates\n\n1. Billions\n- Assigned under Officer Agents\n- Primary candidates for promotion\n\n2. Millions\n- Assigned under Frontier Agents\n- Lower-tier workforce\n\nSystem Traits\n- Promotion through achievement or vacancy\n- Internal competition encouraged\n\nOperations\n\nCore Activities\n- Bounty hunting (funding)\n- Espionage and intelligence gathering\n- Sabotage and destabil"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "love-sickness",
+  "title": "Love Sickness",
+  "description": "El mal de amor es una enfermedad psicosomática que afecta a las emperatrices Kuja. El conflicto entre el deber y los sentimientos puede debilitar a quien la padece.",
+  "climate": "normal",
+  "hazards": [
+    "debilitamiento físico",
+    "angustia emocional",
+    "conflicto entre deber y afecto"
+  ],
+  "newsSeeds": [
+    "las Kuja recuerdan una enfermedad de sus emperatrices",
+    "un médico escucha las preocupaciones de la corte",
+    "se habla de antiguas soberanas"
+  ],
+  "loreEn": "Definition\nLove Sickness is a psychosomatic disease affecting Kuja empresses, triggered by intense romantic attachment.\n\nOrigin\n- Occurs within the Kuja leadership lineage\n- Associated specifically with empress-level individuals\n\nCause\n- Emotional suppression of romantic feelings\n- Internal conflict between duty and personal attachment\n\nNature\n- Emotion-driven condition linked to the heart and psyche\n- Functions as an extreme amplification of love-related stress\n\nSymptoms\n- Severe chest pain and emotional distress\n- Physical weakening over time\n- Obsessive focus on the loved individual\n- Distorted perception and impaired judgment\n\nBehavioral Effects\n- Heightened emotional instability\n- Reduced awareness of surroundings\n- Actions become centered entirely around the loved individual\n\nCondition State\n- Symptoms intensify when emotions are denied\n- Stability improves when emotions are acknowledged\n\nSurvival Condition\n- Requires acceptance of feelings\n- Pursuit or alignment with the loved individual stabilizes the condition"
+}

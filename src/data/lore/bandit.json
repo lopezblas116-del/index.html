@@ -1,0 +1,17 @@
+{
+  "key": "bandit",
+  "title": "Bandit",
+  "description": "Los bandidos son delincuentes que operan principalmente en tierra. Sus objetivos incluyen aldeas y viajeros en regiones locales.",
+  "climate": "normal",
+  "hazards": [
+    "robos",
+    "ataques a viajeros",
+    "bandas en tierra"
+  ],
+  "newsSeeds": [
+    "una aldea alerta sobre bandidos",
+    "los viajeros hablan de robos",
+    "una banda opera en la región"
+  ],
+  "loreEn": "Definition\nBandits are land-based criminals who raid, steal, and operate within localized regions.\n\nRole\nThey target villages, towns, and travelers rather than pursuing large-scale or sea-based activity.\n\nNature\n- Operate primarily on land\n- Remain within a fixed region\n- Focus on local crime over global ambitions\n\nComparison\nBandits contrast with pirates:\n- Bandits: local targets, regional activity\n- Pirates: large-scale targets, sea-based operations\n\nVariations\n- Mountain Bandits: Land-based groups operating in remote or elevated regions\n\nThreat Level\n- Generally low impact on global powers (e.g., World Government)\n- Can still hold regional influence and notoriety\n\nSkill Variation\nAbility, strength, and influence vary widely between groups and individuals."
+}

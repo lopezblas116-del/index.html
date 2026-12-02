@@ -1,0 +1,17 @@
+{
+  "key": "newspaper",
+  "title": "Newspaper",
+  "description": "Los periódicos difunden noticias y avisos a escala local o mundial. Constituyen una red de información para los distintos mares.",
+  "climate": "normal",
+  "hazards": [
+    "información difundida entre regiones",
+    "noticias locales y mundiales",
+    "avisos públicos"
+  ],
+  "newsSeeds": [
+    "llega el periódico al puerto",
+    "una noticia recorre los mares",
+    "los lectores consultan los avisos"
+  ],
+  "loreEn": "Definition\nNewspapers are printed media used to distribute news locally or globally.\n\nRole\nThey function as the primary information network, spreading events, updates, and public notices across regions.\n\nDistribution\n- Local papers circulate within specific islands or regions\n- Global papers are delivered worldwide via News Coo\n\nContent\n- current events and world news\n- public information and reports\n- wanted posters (often included or attached)\n- serialized publications or features\n\nTypes\n- Global Newspaper: Covers worldwide events and major figures\n- Regional Newspaper: Focuses on local or territory-specific news\n\nFunction\n- informs populations\n- shapes public awareness\n- connects distant regions through shared information"
+}

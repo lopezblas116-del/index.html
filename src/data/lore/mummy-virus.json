@@ -1,0 +1,17 @@
+{
+  "key": "mummy-virus",
+  "title": "Mummy Virus",
+  "description": "El virus Momia es un agente artificial que se propaga por contacto. La infección provoca fiebre y un deterioro físico intenso.",
+  "climate": "normal",
+  "hazards": [
+    "infección por contacto",
+    "fiebre intensa",
+    "deterioro físico"
+  ],
+  "newsSeeds": [
+    "los médicos investigan el virus Momia",
+    "una infección alerta a una tripulación",
+    "se solicita atención médica"
+  ],
+  "loreEn": "Definition\nMummy is an artificial virus weapon that infects targets through contact and induces extreme physical deterioration while keeping the host alive.\n\nType\n- Biological Weapon\n- Viral Infection\n\nTransmission\n- Spreads through direct contact with infected individuals\n- Can be applied via weaponized delivery systems (projectiles)\n\nInfection Process\n- Virus enters through the skin\n- Causes intense fever and internal bleeding\n- Toxic substance spreads across the body\n- Final stage dries and shrivels the body (mummification)\n\nEffects\n\nPhysical Effects\n- High fever\n- Bleeding\n- Body covered in toxic substance\n- Skin becomes dry and shriveled\n\nCondition State\n- Victim remains alive\n- Enters a zombie-like state\n- Experiences continuous pain\n\nContagion\n- Highly infectious\n- Immediate transmission upon contact\n\nDelivery Methods\n- Projectile-based application (small-scale doses)\n- High-volume discharge (large-scale infection)\n\nCountermeasures\n- Can be cured with proper medical treatment\n- Not highly resistant to antidote development"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "five-families-of-the-west",
+  "title": "Five Families of the West",
+  "description": "Las Cinco Familias del Oeste son organizaciones mafiosas del West Blue. Su actividad influye en el submundo de ese mar.",
+  "climate": "normal",
+  "hazards": [
+    "organizaciones mafiosas",
+    "actividad del submundo",
+    "disputas entre grupos criminales"
+  ],
+  "newsSeeds": [
+    "el puerto comenta la influencia de las Cinco Familias",
+    "la Marina investiga el submundo",
+    "un comerciante habla del West Blue"
+  ],
+  "loreEn": "Definition\nThe Five Families of the West are five major mafia organizations that control Underworld operations in West Blue.\n\nAffiliation\n- Underworld\n\nType\n- Mafia Organizations\n\nLocation\n- West Blue\n\nPower\n- Combined bounty: at least 300,000,000 Beli\n\nStructure\n- Composed of five independent crime families\n- Control regional illegal activities and influence\n\nInstability\n- Power structure was frequently disrupted by internal conflict\n\nNotable Factor\nCapone Bege\n- Eliminated rival bosses to destabilize the hierarchy\n\nStatus\n- Unknown if all five families remain active after Bege left West Blue"
+}

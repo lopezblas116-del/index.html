@@ -1,0 +1,17 @@
+{
+  "key": "paradise",
+  "title": "Paradise",
+  "description": "El Paraíso es la primera mitad de la Grand Line, entre Reverse Mountain y Mary Geoise. Desde la entrada parten siete rutas que convergen en Sabaody.",
+  "climate": "grand-line",
+  "hazards": [
+    "clima inestable",
+    "interferencia magnética",
+    "condiciones de supervivencia diferentes en cada isla"
+  ],
+  "newsSeeds": [
+    "una tripulación elige una de las siete rutas",
+    "el Log Pose apunta a la siguiente isla",
+    "los viajeros se dirigen hacia Sabaody"
+  ],
+  "loreEn": "Definition\nParadise is the first half of the Grand Line, named by those who survived the New World due to its comparatively lower difficulty.\n\nLocation\n- Lies between the East Blue and South Blue\n- Extends from Reverse Mountain (Twin Cape) to Mary Geoise\n\nRole\nIt serves as the initial stage of Grand Line navigation and progression for pirates and crews.\n\nNavigation\n- Uses Log Pose for island tracking\n- Entry begins at Reverse Mountain\n- Travelers choose between seven distinct routes\n\nRoutes\n- Seven starting paths, each leading through different island chains\n- All routes converge at Sabaody Archipelago\n- Routes vary in environment but are equal in overall difficulty\n\nEnvironment\n- Highly unstable weather and sea conditions\n- Magnetic interference between islands causes erratic climate shifts\n- Conditions are most chaotic near the entry point\n\nProgression\n- Difficulty increases with distance traveled\n- Each island presents unique environmental and survival challenges\n\nOutcome\n- Only a small number of crews successfully reach Sabaody Archipelago\n- Often described as a survival filter for entering the New World"
+}

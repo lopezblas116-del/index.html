@@ -1,0 +1,17 @@
+{
+  "key": "animal",
+  "title": "Animal",
+  "description": "Las especies animales incluyen criaturas comunes y fantásticas. Se clasifican por tamaño y comportamiento en cuatro tipos.",
+  "climate": "normal",
+  "hazards": [
+    "animales de gran tamaño",
+    "especies agresivas",
+    "comportamiento variable"
+  ],
+  "newsSeeds": [
+    "un naturalista registra una especie",
+    "los viajeros observan animales desconocidos",
+    "una tripulación estudia la fauna"
+  ],
+  "loreEn": "Definition\nAnimal Species are non-humanoid, non-technological creatures found in the world.\n\nExclusions\n- Humanoids (humans, giants, dwarves, fish-men, mermen, wotans)\n- Artificial beings (cyborgs, robots)\n\nClassification\nSpecies are categorized by size and behavior:\n\n- Type A: Large, friendly\n- Type B: Small, friendly\n- Type C: Large, aggressive\n- Type D: Small, aggressive\n\nNotes\n- Includes both unique fantasy creatures and real-world animals"
+}

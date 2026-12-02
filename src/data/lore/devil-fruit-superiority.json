@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-superiority",
+  "title": "Devil Fruit Superiority",
+  "description": "Algunas habilidades de frutas del diablo tienen ventajas naturales frente a otras. Sus interacciones también pueden producir resultados imprevisibles.",
+  "climate": "normal",
+  "hazards": [
+    "ventajas entre poderes",
+    "interacciones imprevisibles",
+    "habilidades que se contrarrestan"
+  ],
+  "newsSeeds": [
+    "dos usuarios comparan sus habilidades",
+    "un combate sorprende a los testigos",
+    "los estudiosos investigan interacciones entre frutas"
+  ],
+  "loreEn": "Definition\nDevil Fruit abilities can interact with each other through natural superiority or unpredictable reactions.\n\nSuperiority Rule\n- Certain abilities are inherently superior to others\n- The superior power gains a natural advantage in direct conflict\n- This advantage exists regardless of user skill\n\nUnpredictability\n- Not all interactions follow fixed rules\n- Some abilities counter, cancel, or alter each other in unique ways\n- Outcomes can vary depending on the nature of both powers\n\nUser Factor\n- Despite interaction rules, overall effectiveness still depends on the user’s strength and skill"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "alubarna",
+  "title": "Alubarna",
+  "description": "Alubarna es la capital de Arabasta, construida sobre una meseta cerca de un oasis. Su palacio, plazas y distritos conviven con pasajes ocultos y una tumba real que guarda un poneglyph.",
+  "climate": "normal",
+  "hazards": [
+    "calor del desierto",
+    "accesos por escalinatas",
+    "secretos bajo la Tumba de los Reyes"
+  ],
+  "newsSeeds": [
+    "la capital recibe visitantes",
+    "un viajero busca la Tumba de los Reyes",
+    "la plaza central reúne a sus habitantes"
+  ],
+  "loreEn": "Definition\nAlubarna is the capital city of Arabasta. \n\nLocation\n- Northeast Arabasta\n- Built on a plateau near an oasis\n- Positioned north of Nanohana and west of Tamarisk\n\nArchitecture\n- Predominantly Islamic-style structures\n- Features domes, towers, and large stone constructions\n\nAccess\n- Five main stairway entrances:\n  - West\n  - Southwest\n  - South (main gate)\n  - Southeast\n  - East\n\nStructure\nThe city is divided into functional districts and central landmarks.\n\nKey Locations\n\nAlubarna Palace\n- Central royal residence\n- Houses the royal family and staff\n- Contains gardens, bath facilities, and hidden passages\n\nMedi Assembly Hall\n- Located in the North Block\n- Government or meeting structure\n\nPolka Street\n- Located in the South Block\n- Standard city district\n\nCentral City Square\n- Large central gathering area\n- Located near the palace\n\nAlubarna Clocktower\n- Tall tower structure overlooking the city\n- Contains hidden upper access areas\n\nTomb of the Kings\n- Royal burial site west of the palace\n- Contains a hidden chamber with a poneglyph (Ancient Weapon information)"
+}

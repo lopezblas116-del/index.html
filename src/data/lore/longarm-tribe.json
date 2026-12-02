@@ -1,0 +1,17 @@
+{
+  "key": "longarm-tribe",
+  "title": "Longarm Tribe",
+  "description": "La tribu de brazos largos se distingue por sus brazos alargados con dos codos. Su tierra de origen es la isla Kenzan.",
+  "climate": "normal",
+  "hazards": [
+    "brazos de gran alcance",
+    "fisonomía característica",
+    "origen en Kenzan"
+  ],
+  "newsSeeds": [
+    "viajeros de Kenzan llegan al puerto",
+    "un habitante de brazos largos visita una isla",
+    "se habla de la tribu de Kenzan"
+  ],
+  "loreEn": "Definition\nThe Longarm Tribe is a human-like race distinguished by elongated arms with two elbow joints.\n\nFeatures\n- Double-jointed arms (two elbows per arm)\n- Extended reach and flexibility\n- Otherwise similar in appearance to humans\n\nHomeland\n- Kenzan Island\n\nBiology\n- Extra joint structure defines the race\n- Upper and lower elbows are distinct (commonly differentiated)\n- Physiology otherwise matches humans\n\nHybrids\n- Can reproduce with humans and other tribes\n- Known cross with Longleg Tribe → Longlimb Humans\n\nTraits\n- Hybrid offspring retain extended arm structure\n- Non-human traits remain consistent across generations\n\nInter-Species Relations\n- Subject to discrimination based on physical traits\n- High value in slave trade markets\n\nNotable Relations\n- Long-standing tension with Longleg Tribe\n- Capable of coexistence with other races in mixed societies\n\nCombat Style\n- Arm structure enables extended range and unpredictable attacks\n- Extra joint allows compression and release for increased striking force"
+}

@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-consequences",
+  "title": "Devil Fruit Consequences",
+  "description": "Consumir una fruta del diablo concede un poder, pero también implica riesgos permanentes. El usuario puede desconocer la habilidad y necesita aprender a controlarla.",
+  "climate": "normal",
+  "hazards": [
+    "poder desconocido",
+    "dificultad de control",
+    "posible rechazo social"
+  ],
+  "newsSeeds": [
+    "un usuario aprende a controlar su poder",
+    "una fruta desconocida genera debate",
+    "los viajeros hablan de las consecuencias del consumo"
+  ],
+  "loreEn": "Definition\nDevil Fruit consumption grants power but introduces permanent risks and limitations.\n\nKnowledge Risk\n- Many fruits are unknown before consumption\n- Users often discover abilities only after eating\n- Outcomes are unpredictable\n\nControl Limitation\n- Powers are not mastered instantly\n- Requires training to activate and control\n- Poor control can cause harm or inefficiency\n\nSocial Impact\n- Users may be feared, rejected, or labeled as abnormal\n- Can lead to discrimination or isolation\n\nIrreversibility\n- Powers cannot be removed once gained (except by death)\n\nHaki Counter\n- Strong Haki can resist or nullify Devil Fruit abilities\n- Requires high-level proficiency"
+}

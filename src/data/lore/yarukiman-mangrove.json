@@ -1,0 +1,17 @@
+{
+  "key": "yarukiman-mangrove",
+  "title": "Yarukiman Mangrove",
+  "description": "Los manglares Yarukiman forman el archipiélago Sabaody. Su resina produce burbujas usadas para transporte y recubrimiento de barcos.",
+  "climate": "normal",
+  "hazards": [
+    "burbujas inestables fuera de su entorno",
+    "viaje submarino",
+    "raíces que forman el archipiélago"
+  ],
+  "newsSeeds": [
+    "un barco recibe revestimiento de burbujas",
+    "los manglares producen resina",
+    "los viajeros se desplazan por Sabaody"
+  ],
+  "loreEn": "Definition\nYarukiman Mangrove are massive striped trees that form the Sabaody Archipelago and produce bubble-generating resin.\n\nStructure\n- Composed of 79 trees forming the entire archipelago\n- Roots extend ~10,000 meters to the seafloor\n- Root tops remain above water at all times\n\nUnique Trait\nEach tree produces a special resin that forms air-filled bubbles through natural biological processes.\n\nBubble Properties\n- Solid exterior (can be stood on)\n- Permeable interior (objects and people can pass through)\n- Can store or transport items and individuals\n\nEnvironmental Limitation\n- Bubbles only remain stable within the Sabaody environment or underwater\n- Outside this range, they collapse immediately\n\nApplications\n\nTransportation\n- Bubble coating allows ships to submerge and travel underwater\n- Required for routes such as Fish-Man Island\n\nUtility\n- Used for storage, movement, and structural platforms\n\nEquipment\n- Can function as wearable air coverings due to permeability\n\nLocation\n- Exclusive to Sabaody Archipelago\n- No known growth elsewhere"
+}

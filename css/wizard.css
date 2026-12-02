@@ -113,6 +113,16 @@ body.wizard-active #wizard-container::after {
   border: 1px solid var(--wz-linea); background: var(--wz-vidrio);
   color: #c6d2e6; font-size: .88rem;
 }
+#wizard-container .wz-quick-launch {
+  display: grid; justify-items: center; gap: 5px; margin: 14px auto 0;
+}
+#wizard-container .wz-quick-launch .button {
+  min-width: min(240px, 100%); min-height: 48px; padding: 10px 24px;
+  font-size: 1rem; letter-spacing: .03em;
+}
+#wizard-container .wz-quick-launch span {
+  color: #aebbd0; font-size: .76rem; text-align: center;
+}
 
 /* ── EL RAIL DE FASES: hitos numerados unidos por un cable de luz ── */
 #wizard-container .wizard-progress {

@@ -1,0 +1,17 @@
+{
+  "key": "giant-squad",
+  "title": "Giant Squad",
+  "description": "El Escuadrón Gigante es una unidad de la Marina formada por soldados gigantes. Participa en operaciones importantes y de alta seguridad.",
+  "climate": "normal",
+  "hazards": [
+    "soldados gigantes",
+    "operaciones de alta seguridad",
+    "despliegues militares"
+  ],
+  "newsSeeds": [
+    "el Escuadrón Gigante recibe órdenes",
+    "la Marina moviliza una unidad",
+    "gigantes llegan a una base"
+  ],
+  "loreEn": "Definition\nGiant Squad is a Marine unit composed of giant soldiers.\n\nAffiliation\n- Marines\n\nRole\n- Heavy combat unit\n- Assigned to high-security and critical operations\n\nComposition\n- Consists of multiple giants (at least eight confirmed)"
+}

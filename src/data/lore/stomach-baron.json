@@ -1,0 +1,17 @@
+{
+  "key": "stomach-baron",
+  "title": "Stomach Baron",
+  "description": "Los Stomach Baron son plantas marinas carnívoras tan grandes que forman las islas del archipiélago Boin. Su vegetación atrae criaturas hacia una boca central.",
+  "climate": "normal",
+  "hazards": [
+    "planta carnívora",
+    "boca central de la isla",
+    "vegetación que atrae presas"
+  ],
+  "newsSeeds": [
+    "una expedición llega al archipiélago Boin",
+    "los viajeros estudian una isla viviente",
+    "una criatura se acerca al centro de la isla"
+  ],
+  "loreEn": "Definition\nStomach Barons are massive carnivorous seaborne plants that form the island chains of the Boin Archipelago.\n\nNature\n- Living organisms that resemble islands due to their immense size\n- Support forests and ecosystems on their surface\n\nStructure\n- Central “mouth” located at the core of the island\n- Outer landmass functions as the body\n\nFeeding Mechanism\n- Produce highly nutritious, food-like vegetation\n- Lure prey to the center of the island\n- Consume anything that enters the “mouth”\n\nPrey\n- Marine life (including large sea creatures)\n- Land-based organisms attracted by the food source"
+}

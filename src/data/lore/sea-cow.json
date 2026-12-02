@@ -1,0 +1,17 @@
+{
+  "key": "sea-cow",
+  "title": "Sea Cow",
+  "description": "Las vacas marinas son bestias acuáticas con aspecto de ganado y piel endurecida. Pueden moverse tanto en el agua como en tierra.",
+  "climate": "normal",
+  "hazards": [
+    "barcos volcados por vacas marinas",
+    "piel resistente",
+    "criaturas de gran tamaño"
+  ],
+  "newsSeeds": [
+    "una vaca marina aparece cerca de un barco",
+    "los marineros observan una criatura en tierra",
+    "una tripulación avista fauna acuática"
+  ],
+  "loreEn": "Definition\nSea Cows are a type of Sea Beast resembling land-based cattle but possessing aquatic adaptations and carnivorous traits.\n\nAppearance\n- Cow-like body structure with horns and patchy coloration\n- Fleshy nose and sharp teeth\n- Covered in hardened, scale-like skin functioning as armor\n\nBiology\n- Possess four stomachs capable of digesting nearly any substance\n- Internal bacteria and parasites allow consumption of toxic or venomous material\n- Highly resistant to poisoning\n\nAbilities\n- Swim speeds up to ~70 km/h\n- Fins contain retractable, claw-like bones\n- Hardened skin provides strong physical defense\n\nMobility\n- Capable of functioning both in water and on land (unique among Sea Beasts)\n\nBehavior\n- Classified as “Type A: Big Friendly”\n- Known to attack and overturn ships\n- Do not typically consume humans"
+}

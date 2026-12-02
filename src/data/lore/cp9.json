@@ -1,0 +1,17 @@
+{
+  "key": "cp9",
+  "title": "CP9",
+  "description": "CP9 es una unidad encubierta de inteligencia del Gobierno Mundial. Opera en secreto en misiones delicadas y de alto riesgo.",
+  "climate": "normal",
+  "hazards": [
+    "operaciones secretas",
+    "misiones de alto riesgo",
+    "agentes encubiertos"
+  ],
+  "newsSeeds": [
+    "circulan rumores sobre CP9",
+    "una investigación gubernamental continúa",
+    "Cipher Pol mantiene operaciones discretas"
+  ],
+  "loreEn": "Definition\nCP9 (Cipher Pol Number 9) is a covert World Government intelligence unit specializing in assassination and high-risk operations.\n\nStatus\nOfficially nonexistent; operates in secrecy outside public recognition.\n\nRole\nExecutes sensitive missions requiring elimination, infiltration, and covert enforcement.\n\nSpecialty\n- Assassination\n- Espionage\n- Covert operations\n\nFunctions\n- Target elimination\n- Intelligence gathering\n- Infiltration of hostile or restricted areas\n- Enforcement of classified World Government directives\n\nStructure\n- Composed of elite, highly trained agents\n- Operates under strict secrecy protocols\n- Functions independently from standard military branches\n\nPosition in Cipher Pol\n- One of the highest-level operational units within the Cipher Pol network\n- Specialized beyond standard intelligence divisions"
+}

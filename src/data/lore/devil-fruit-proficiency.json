@@ -1,0 +1,17 @@
+{
+  "key": "devil-fruit-proficiency",
+  "title": "Devil Fruit Proficiency",
+  "description": "El dominio de una fruta del diablo depende del entrenamiento y de la comprensión de sus capacidades. Recibir un poder no significa dominarlo de inmediato.",
+  "climate": "normal",
+  "hazards": [
+    "control imperfecto",
+    "necesidad de entrenamiento",
+    "límites propios de cada poder"
+  ],
+  "newsSeeds": [
+    "un usuario entrena su habilidad",
+    "un maestro estudia los límites de una fruta",
+    "los viajeros descubren nuevas aplicaciones"
+  ],
+  "loreEn": "Definition\nProficiency is a user’s trained understanding, control, and effective application of their Devil Fruit.\n\nCore Rule\nA Devil Fruit grants power, not mastery. Proper use requires training, experimentation, and physical conditioning.\n\nEffects of Training\n- improves control and activation\n- increases versatility and efficiency\n- reveals deeper mechanics and limitations\n- can turn seemingly weak powers into major assets\n\nLimits of Training\n- poor understanding of a fruit can restrict growth\n- misidentifying a fruit may lead to incomplete development\n- neglect wastes even highly powerful abilities\n\nCombat Principle\nDevil Fruit users are not automatically superior to non-users. Strength, skill, Haki, and combat ability can surpass Devil Fruit power alone.\n\nMastery Rate\nUsers develop proficiency at different speeds depending on talent, understanding, and effort.\n\nStamina Link\nProficiency is tied to stamina and physical endurance. Exhaustion reduces control, limits output, and can prevent proper use of the fruit.\n\nAdvanced Growth\nHigh proficiency may lead to Awakening if the user fully develops their body and power."
+}

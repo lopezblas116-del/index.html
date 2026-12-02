@@ -1,0 +1,17 @@
+{
+  "key": "poneglyph",
+  "title": "Poneglyph",
+  "description": "Los poneglyphs son grandes estelas de piedra indestructible con inscripciones antiguas. La familia Kouzuki los creó y se encuentran repartidos por el mundo.",
+  "climate": "normal",
+  "hazards": [
+    "escritura antigua difícil de interpretar",
+    "ubicaciones dispersas",
+    "investigación de historia prohibida"
+  ],
+  "newsSeeds": [
+    "un explorador encuentra una estela",
+    "los estudiosos examinan una inscripción",
+    "se habla de piedras antiguas"
+  ],
+  "loreEn": "Definition\nPoneglyphs are indestructible stone steles that contain ancient historical records written in a lost script.\n\nOrigin\n- Created by the Kouzuki Family\n- Distributed across the world\n\nStructure\n- Massive stone blocks with engraved text\n- Material is unknown and impervious to damage\n\nLanguage\n- Written in an ancient script\n- Knowledge of the language is nearly extinct and heavily suppressed\n\nFunction\n- Preserve forbidden history and knowledge\n- Record events, locations, and instructions tied to the world’s past\n\nTypes\n\nHistorical Poneglyphs\n- Contain records of lost history (including the Void Century and Ancient Weapons)\n\nInstructional Poneglyphs\n- Provide clues or directions to other Poneglyphs\n\nRoad Poneglyphs\n- Mark coordinates that, when combined, reveal the location of the final island\n\nCombined System\n\nRio Poneglyph\n- Formed by interpreting all Historical Poneglyphs together\n- Reveals the true history of the world\n\nImportance\n- Central to uncovering hidden history and reaching the final island\n- Considered highly dangerous by the World Government\n\nRestrictions\n- Research and interpretation are outlawed\n- Knowledge is limited to very few individuals or lineages\n\nInteraction\n- Text can be copied through physical methods (e.g., rubbings)\n- Cannot be destroyed or altered\n\nVariation\nEffectiveness depends on the user’s ability to locate, interpret, and connect the information."
+}

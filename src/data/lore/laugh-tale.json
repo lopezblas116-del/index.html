@@ -1,0 +1,17 @@
+{
+  "key": "laugh-tale",
+  "title": "Laugh Tale",
+  "description": "Laugh Tale es la isla final del Nuevo Mundo y el destino de quienes buscan el One Piece. No se alcanza con un Log Pose ordinario; su ubicación está ligada a los Road Poneglyphs.",
+  "climate": "grand-line",
+  "hazards": [
+    "ubicación oculta",
+    "ruta inaccesible mediante Log Pose",
+    "necesidad de encontrar los Road Poneglyphs"
+  ],
+  "newsSeeds": [
+    "los navegantes buscan los Road Poneglyphs",
+    "se recuerda el viaje de Gol D. Roger",
+    "la última isla sigue envuelta en misterio"
+  ],
+  "loreEn": "Definition\nLaugh Tale is the final island of the New World and the location of the One Piece.\n\nRole\nIt represents the endpoint of the Grand Line and the ultimate destination for those seeking the One Piece.\n\nDiscovery\n- Reached and named by Gol D. Roger\n- Named after discovering Joy Boy’s treasure\n\nAccess\n- Cannot be reached using a Log Pose\n- Standard navigation paths end at Lodestar Island\n\nTrue Navigation\n\nRoad Poneglyphs\n- Four special red Poneglyphs each reveal a location\n- The intersection of all four points determines Laugh Tale’s position\n\nRequirement\n- All four Road Poneglyphs must be read and combined\n\nAdditional Outcome\n- The Rio Poneglyph is revealed upon reaching the island with collected Poneglyph knowledge\n\nGeography\n- Surrounded by steep cliffs\n- Covered in dense wilderness\n- Contains possible structures or ruins\n\nRestrictions\n- Knowledge of Poneglyphs is suppressed by the World Government\n- Prevents discovery of Laugh Tale and its contents"
+}

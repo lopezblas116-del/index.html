@@ -1,0 +1,17 @@
+{
+  "key": "blood-type",
+  "title": "Blood Type",
+  "description": "Los grupos sanguíneos más comunes se designan F, S, X y XF. Humanos y gyojin comparten tipos compatibles, aunque una antigua ley de la Isla Gyojin prohibía compartir sangre entre ellos.",
+  "climate": "normal",
+  "hazards": [
+    "compatibilidad necesaria en transfusiones",
+    "grupo S negativo raro",
+    "discriminación en la Isla Gyojin"
+  ],
+  "newsSeeds": [
+    "un médico busca sangre compatible",
+    "Jinbe desafió una vieja prohibición",
+    "Neptune denunció una ley injusta"
+  ],
+  "loreEn": "Definition\nBlood Type is a biological classification based on substances present in blood.\n\nSystem\nThe most common classification system uses:\n- F\n- S\n- X\n- XF\n\nAlternate System\nSome regions use:\n- A\n- B\n- C\n\nRH Classification\n- Blood may include RH- designation\n- S (RH-) is notably rare\n\nCompatibility\n- Blood transfusions require matching blood types\n\nSpecies Compatibility\n- Humans and Fish-Men share identical blood types\n- Cross-species transfusion is biologically possible\n\nRestrictions\n- Fish-Man Island law forbids human–fish-man blood sharing\n- Originated from human discrimination\n- Violations may result in punishment by extremist groups\n\nNotable Event\n- Jinbe donated blood to Luffy, defying the law\n- King Neptune later denounced the law as unjust\n\nNotes\n- FSX system parallels real-world ABO system\n- RH classification parallels real-world Rh factor"
+}

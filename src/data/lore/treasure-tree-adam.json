@@ -1,0 +1,17 @@
+{
+  "key": "treasure-tree-adam",
+  "title": "Treasure Tree Adam",
+  "description": "El árbol del tesoro Adam es una especie rara cuya madera destaca por su resistencia. Existen pocos ejemplares y su madera alcanza precios elevados.",
+  "climate": "normal",
+  "hazards": [
+    "material difícil de conseguir",
+    "precio elevado",
+    "madera combustible ante calor extremo"
+  ],
+  "newsSeeds": [
+    "un carpintero busca madera de Adam",
+    "los comerciantes hablan de un árbol raro",
+    "un astillero valora sus materiales"
+  ],
+  "loreEn": "Definition\nTreasure Tree Adam is a rare, legendary tree species known for producing the strongest and highest-quality wood in the world.\n\nProperties\n- Wood is extremely durable and resistant to physical damage\n- Capable of withstanding heavy impacts with minimal wear\n- Highly stable over long periods\n\nValue\n- Considered one of the most valuable natural materials\n- Rare availability makes it difficult to obtain\n- Often traded at extremely high prices\n\nDistribution\n- Only a few Adam trees exist worldwide\n- Typically found in isolated or protected regions\n\nStructure\n- Enormous in scale, reaching beyond cloud level\n- Width comparable to large landmasses or mountain ranges\n- Branch systems can support settlements and large structures\n\nEcology\n- Remains intact even in extreme environments\n- Serves as a stable foundation for surrounding civilizations\n- Long lifespan spanning thousands of years\n\nLimitations\n- Despite durability, still combustible under extreme heat\n- Structural damage possible under sustained environmental stress"
+}

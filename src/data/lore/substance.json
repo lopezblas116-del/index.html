@@ -1,0 +1,17 @@
+{
+  "key": "substance",
+  "title": "Substance",
+  "description": "Algunas sustancias pueden emplearse como herramientas ofensivas o de apoyo. Sus efectos dependen de la forma de aplicación, exposición o administración.",
+  "climate": "normal",
+  "hazards": [
+    "exposición a sustancias peligrosas",
+    "efectos por contacto o ingestión",
+    "uso ofensivo de materiales"
+  ],
+  "newsSeeds": [
+    "un médico identifica una sustancia extraña",
+    "un cargamento químico recibe inspección",
+    "los investigadores revisan un caso de exposición"
+  ],
+  "loreEn": "Definition\nSubstances are materials that can be weaponized to inflict direct or indirect harm.\n\nRole\nThey are used as offensive or support tools in combat, often through application, exposure, or delivery systems."
+}

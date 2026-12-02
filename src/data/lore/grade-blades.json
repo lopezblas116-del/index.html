@@ -1,0 +1,17 @@
+{
+  "key": "grade-blades",
+  "title": "Grade Blades",
+  "description": "Las espadas de grado ocupan el nivel inferior entre las cuatro categorías reconocidas. Su número total es desconocido.",
+  "climate": "normal",
+  "hazards": [
+    "número total desconocido",
+    "armas clasificadas por calidad",
+    "combates con espadas"
+  ],
+  "newsSeeds": [
+    "un herrero examina una espada",
+    "los compradores preguntan por sus grados",
+    "una hoja reconocida cambia de manos"
+  ],
+  "loreEn": "Definition\nGrade Blades (業物 Wazamono) are the lowest tier within the four recognized blade grades.\n\nHierarchy\nThey rank below:\n- Skillful Grade\n- Great Grade\n- Supreme Grade\n\nQuantity\n- Total number unknown\n\nQuality\nDespite being the lowest grade, they are still superior to standard weapons.\n\nAttributes\n- High durability\n- Strong cutting capability\n- Reliable performance in combat\n\nPerformance\n- Can clash with higher-grade blades when wielded by skilled users\n- Capable of cutting large or durable targets\n- Effectiveness increases significantly with Armament Haki"
+}

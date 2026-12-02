@@ -1,0 +1,17 @@
+{
+  "key": "navigator",
+  "title": "Navigator",
+  "description": "El navegante planifica el rumbo de la embarcación y vigila las condiciones del entorno. Su trabajo ayuda a orientar el viaje por mar.",
+  "climate": "normal",
+  "hazards": [
+    "cambios ambientales",
+    "errores de rumbo",
+    "necesidad de determinar la posición"
+  ],
+  "newsSeeds": [
+    "un navegante consulta las cartas",
+    "la tripulación fija rumbo",
+    "un experto observa el tiempo"
+  ],
+  "loreEn": "Definition\nA navigator is responsible for directing a vessel’s course and ensuring safe travel across the sea.\n\nRole\nNavigators manage route planning, positioning, and environmental awareness during travel.\n\nFunctions\n- determine course and direction\n- read and interpret maps, charts, and instruments\n- monitor weather and sea conditions\n- identify and avoid hazards\n\nTools\n- maps and sea charts\n- compasses and navigation instruments\n- Log Pose (required for Grand Line navigation)\n\nSpecialization\nNavigators may also possess cartography skills, allowing them to create and update maps.\n\nEnvironment\nGrand Line navigation requires:\n- understanding irregular climate patterns\n- adapting to shifting magnetic fields\n- precise use of specialized tools (e.g., Log Pose)\n\nImportance\nWithout a navigator, travel becomes unstable, increasing the risk of getting lost or encountering hazards.\n\nVariation\nSkill, knowledge, and effectiveness vary widely between navigators."
+}

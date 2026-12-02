@@ -283,14 +283,16 @@
 
   MAPA.centra = function (x, y) { cam.x = x; cam.y = y; };
   // Encuadre completo de una isla: calcula el zoom para que la isla DENTRO del
-  // mapa entre entera en pantalla (con su playa, aldea y muelle) y vuela hasta allí.
+  // mapa entre entera en pantalla (con su playa, aldea y muelle).
   MAPA.enfocarIsla = function (i) {
     if (!i || !ancho) return;
     MAPA._enfocada = i; // la isla encuadrada: el banner del modo inmersión la nombra
-    // ENTRAR de verdad: la isla ocupa buena parte de la pantalla (tope 7, casi 1:1 con el sprite)
     const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 2.6)), 1.35, 7);
-    vuelo = creaVuelo(i.x, i.y + 22, z, 750);
-    zT = vuelo.tz;
+    vuelo = null;
+    estela = null;
+    cam.x = envuelveX(i.x);
+    cam.y = clamp(i.y + 22, 0, D.H);
+    cam.z = zT = z;
   };
   // ── Vuelo cinematográfico ──
   // Ruta más corta con envoltura horizontal (el mapa es un anillo: la Muralla se cruza por el
@@ -312,7 +314,11 @@
     return v;
   }
   MAPA.volar = function (x, y, z, dur = 650) {
-    vuelo = creaVuelo(x, y, z, dur);
+    vuelo = null;
+    estela = null;
+    cam.x = envuelveX(x);
+    cam.y = clamp(y, 0, D.H);
+    cam.z = zT = clamp(z, Z_MIN, Z_MAX);
   };
   MAPA.volando = function () { return Boolean(vuelo); };
   MAPA.avanzaVuelo = function (t) { avanzaVuelo(t); };
@@ -395,14 +401,13 @@
       cam.x = envuelveX(wx - (mx - ancho / 2) / zT);
       cam.y = clamp(wy - (my - alto / 2) / zT, 0, D.H);
     }
+    cam.z = zT;
   };
   // mezcla globo evaluada sobre el objetivo (para decidir el anclaje antes de mover la cámara)
   function globoFT(z) { return clamp((UMBRAL_GLOBO - z) / (UMBRAL_GLOBO - Z_MIN), 0, 1); }
-  // La cámara persigue el objetivo: sensación de lupa (easing independiente del framerate).
+  // El zoom responde en el mismo gesto: sin interpolación que retrase el movimiento.
   function pasaZoom(t) {
-    const dt = Math.min(100, Math.max(1, t - ultT));
-    const k = 1 - Math.pow(0.72, dt / 50); // ~28% por frame a 20fps, más rápido a 60
-    if (Math.abs(zT - cam.z) > 0.001) cam.z = clamp(cam.z + (zT - cam.z) * k, Z_MIN, Z_MAX);
+    cam.z = zT;
     ultT = t;
   }
 
@@ -1596,9 +1601,11 @@
     ctx.restore();
   }
 
-  // en la vista general solo se rotulan islas del juego, bases y sedes: el resto, al acercar
+  // En la vista general el arte respira: los nombres aparecen al seleccionar,
+  // pasar el cursor o al acercar a sedes importantes.
   function rotulable(i) {
-    return cam.z >= 0.95 || i.juego || i.base || i.tribunal || i.cuartel || i.natal;
+    return i === selIsl || i === MAPA._enfocada || i === MAPA._hoverIsla ||
+      (cam.z >= 0.95 && (i.base || i.tribunal || i.cuartel || i.natal));
   }
 
   // ── Modo inmersión: al acercar el zoom el HUD se retira (clase mil-cine en <body>)
@@ -1779,27 +1786,21 @@
     c.scale(esc, esc);
     // océano VIVO: gradiente de profundidad norte→sur + fondos irregulares +
     // grano dither — el mar deja de ser un rectángulo plano y gana relieve cartográfico
-    const marGrad = c.createLinearGradient(0, 0, 0, D.H);
-    marGrad.addColorStop(0, '#0d3a6e');
-    marGrad.addColorStop(0.28, '#144a80');
-    marGrad.addColorStop(0.5, '#154584');
-    marGrad.addColorStop(0.78, '#1a5a96');
-    marGrad.addColorStop(1, '#0d3a6e');
-    c.fillStyle = marGrad; c.fillRect(0, 0, D.W, D.H);
-    // fondos irregulares: plataformas y fosas suaves (el mar tiene geografía)
+    c.fillStyle = '#2161a7';
+    c.fillRect(0, 0, D.W, D.H);
+    // manchas amplias, deterministas y sutiles: el océano mantiene su azul claro.
     for (let q = 0; q < 26; q++) {
       const bx = ruido(q * 13.7 + 3) * D.W, by = ruido(q * 7.9 + 11) * D.H;
       const br = 120 + ruido(q * 5.3) * 260;
-      const profundo = ruido(q * 3.1) > 0.5;
       const g = c.createRadialGradient(bx, by, 0, bx, by, br);
-      g.addColorStop(0, profundo ? 'rgba(10,42,86,0.30)' : 'rgba(46,110,170,0.22)');
+      g.addColorStop(0, 'rgba(35,101,173,0.16)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.beginPath(); c.ellipse(bx, by, br, br * 0.72, 0, 0, 7); c.fill();
     }
-    // grano dither: dos tonos de espuma mineral dispersa (textura de mapa antiguo)
+    // grano casi imperceptible: evita que la superficie compita con las islas.
     for (let q = 0; q < 5200; q++) {
       const px = ruido(q * 1.37) * D.W, py = ruido(q * 2.77 + 41) * D.H;
-      c.fillStyle = ruido(q * 3.7) > 0.5 ? 'rgba(255,255,255,0.045)' : 'rgba(8,30,66,0.10)';
+      c.fillStyle = 'rgba(255,255,255,0.018)';
       c.fillRect(px, py, 1.4, 1.4);
     }
     c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 1.5;
@@ -1818,11 +1819,7 @@
     }
     // ── Franjas de Calma: banda gris-verde pálida con borde punteado ──
     for (const [a, b] of [[D.CB_T, D.GL_Y0], [D.GL_Y1, D.CB_B]]) {
-      const calma = c.createLinearGradient(0, a, 0, b);
-      calma.addColorStop(0, 'rgba(96,152,148,0.42)');
-      calma.addColorStop(0.5, 'rgba(120,168,158,0.28)');
-      calma.addColorStop(1, 'rgba(96,152,148,0.42)');
-      c.fillStyle = calma;
+      c.fillStyle = 'rgba(87,147,153,0.45)';
       c.fillRect(0, a, D.W, b - a);
       c.strokeStyle = 'rgba(226,244,238,0.22)'; c.lineWidth = 1.2;
       for (let yy = a + 6; yy < b - 4; yy += 9) { // veta de agua quieta: trazos horizontales cortos
@@ -1865,11 +1862,11 @@
     c.fillStyle = parG; c.fillRect(D.RL_X + 60, D.GL_Y0, D.W - D.RL_X - 60, D.GL_Y1 - D.GL_Y0);
     // ── rótulos: sellos de los océanos — LOS MISMOS del globo (canon One Piece) ──
     c.textAlign = 'center';
-    c.font = '600 34px system-ui, sans-serif'; c.fillStyle = 'rgba(220,240,255,0.34)';
-    c.fillText('N O R T H  B L U E', 650, 250);
-    c.fillText('E A S T  B L U E', 1950, 250);
-    c.fillText('W E S T  B L U E', 650, 1190);
-    c.fillText('S O U T H  B L U E', 1950, 1190);
+    c.font = '600 26px Georgia, serif'; c.fillStyle = 'rgba(255,255,255,0.30)';
+    c.fillText('M A R   D E L   N O R T E', 650, 250);
+    c.fillText('M A R   D E L   E S T E', 1950, 250);
+    c.fillText('M A R   D E L   O E S T E', 650, 1190);
+    c.fillText('M A R   D E L   S U R', 1950, 1190);
     c.font = '700 26px Georgia, serif'; c.fillStyle = 'rgba(255,244,214,0.34)';
     c.fillText('N U E V O   M U N D O', 650, D.GL_Y0 + 105);
     c.fillText('P A R A Í S O', 1950, D.GL_Y0 + 105);
@@ -1881,7 +1878,7 @@
     // ── Muralla Roja: cordillera rugosa de polo a polo — EL MISMO relieve que el globo ──
     const x0 = D.RL_X, paso = 12;
     const muroGrad = c.createLinearGradient(0, 0, 0, D.H);
-    muroGrad.addColorStop(0, '#7f2d22'); muroGrad.addColorStop(0.5, '#a33b2b'); muroGrad.addColorStop(1, '#7f2d22');
+    muroGrad.addColorStop(0, '#a94e3d'); muroGrad.addColorStop(0.5, '#b15f47'); muroGrad.addColorStop(1, '#a94e3d');
     const bordeMuro = (dir) => {
       const pts = [];
       for (let y = -paso; y <= D.H + paso; y += paso) {
@@ -1934,8 +1931,8 @@
       c.beginPath();
       for (let y = 0; y <= D.H; y += paso) c.lineTo(xs - hw2 + (ruido(y / paso + 900) - 0.5) * 8, y);
       for (let y = D.H; y >= 0; y -= paso) c.lineTo(xs + hw2 + (ruido(y / paso + 1300) - 0.5) * 8, y);
-      c.closePath(); c.fillStyle = '#9c4c38'; c.fill();
-      c.fillStyle = 'rgba(212,150,118,0.4)'; c.fillRect(xs - 9, 0, 4, D.H);
+      c.closePath(); c.fillStyle = '#b15f47'; c.fill();
+      c.fillStyle = '#c97a5a'; c.fillRect(xs - 9, 0, 4, D.H);
     }
     // corrientes del Reverse Mountain: las rutas del mundo convergen en el cruce (la X del mapa)
     c.save();
@@ -2303,7 +2300,7 @@
     // azul profundo tipo UMP: sin cuadrícula, el brillo lo ponen las olas y la espuma
     // el fondo azul acompaña la disolución del mar: en órbita deja ver la esfera CSS
     ctx.globalAlpha = 1 - g;
-    ctx.fillStyle = '#1a4f8b'; ctx.fillRect(0, 0, ancho, alto);
+    ctx.fillStyle = '#2161a7'; ctx.fillRect(0, 0, ancho, alto);
     ctx.globalAlpha = 1;
     if (!base) base = crearBase();
     actualizaEventos(sim, t);

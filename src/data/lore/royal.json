@@ -1,0 +1,17 @@
+{
+  "key": "royal",
+  "title": "Royal",
+  "description": "La realeza reúne a los miembros de una familia que gobierna un reino. Sus representantes pueden participar en asambleas como la Levely.",
+  "climate": "normal",
+  "hazards": [
+    "autoridad de una dinastía",
+    "gobierno monárquico",
+    "representación política del reino"
+  ],
+  "newsSeeds": [
+    "una delegación real prepara su viaje",
+    "el reino envía representantes a la Levely",
+    "la familia gobernante recibe noticias"
+  ],
+  "loreEn": "Definition\nRoyal refers to members of a ruling monarchic family governing a kingdom.\n\nRole\nRoyals form the governing authority of monarchies and represent their nations, including participation in global councils such as the Levely.\n\nStructure\n\nMonarchy\n- Power is held by a single bloodline (royal family / dynasty)\n- The monarch is the highest authority and head of the family\n- Authority is often near-absolute, depending on customs\n\nSuccession\n- Typically hereditary through an established line of succession\n- Usually favors the monarch’s sanctioned heir (often eldest child)\n- Variations exist (e.g. male-preference, gender-neutral systems)\n\nLoss of Status\n- Titles may be lost through disownment, illegitimacy, or abdication\n- Entire dynasties may be replaced through coups or revolution\n\nSubstitution\n- A regent or acting ruler may govern if the monarch is absent or unable to rule\n\nTitles\n\nPrimary\n- King: male monarch and primary ruler\n- Queen: female monarch or consort (varies by system)\n\nHeirs\n- Prince / Princess: descendants of the monarch and potential successors\n\nAlternative Titles\nSome nations use equivalent systems with different titles\n\nCharacteristics\n- Authority tied to lineage and legitimacy\n- Influence varies based on a nation’s power and resources\n- Monarchs can shape laws, culture, and national direction\n\nWorld Government Context\n- Many nations are ruled by royal families\n- Selected royals participate in the Levely\n- Political influence between kingdoms is unequal d"
+}

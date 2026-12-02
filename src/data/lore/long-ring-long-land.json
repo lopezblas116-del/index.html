@@ -1,0 +1,17 @@
+{
+  "key": "long-ring-long-land",
+  "title": "Long Ring Long Land",
+  "description": "Long Ring Long Land es un conjunto de diez islas dispuestas en círculo en el Paraíso. Un camino entre ellas queda sumergido la mayor parte del tiempo y aparece con los cambios de marea.",
+  "climate": "grand-line",
+  "hazards": [
+    "camino cubierto por la marea",
+    "paso terrestre disponible solo periódicamente",
+    "señal magnética compartida entre las islas"
+  ],
+  "newsSeeds": [
+    "la marea descubre un camino entre islas",
+    "los viajeros esperan el paso terrestre",
+    "un barco rodea el archipiélago"
+  ],
+  "loreEn": "Definition\nLong Ring Long Land is an archipelago in Paradise composed of multiple connected islands forming a single landmass.\n\nStructure\n- Consists of ten islands arranged in a ring formation\n- Functions as one unified island rather than separate landmasses\n\nGeography\n- A land path connects the islands but is submerged most of the time\n- The path surfaces periodically due to tidal changes\n- Cannot use an Eternal Pose to travel between islands due to shared landmass\n\nPosition\n- Located in the first half of the Grand Line (Paradise)\n- Between Skypiea and Water 7\n\nEnvironment\n- Wide open plains with minimal natural restriction\n- Known for elongated wildlife due to unrestricted living conditions\n\nInhabitants\n- Nomadic population with lifestyle adapted to open terrain\n- Culture resembles steppe-based societies (yurt-style dwellings)"
+}

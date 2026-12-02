@@ -1,0 +1,17 @@
+{
+  "key": "food-beverage",
+  "title": "Food/Beverage",
+  "description": "Los alimentos y bebidas del mundo incluyen productos cotidianos y creaciones fantásticas. Sus descripciones suelen destacar el aspecto, la textura, el sabor y las sensaciones que evocan.",
+  "climate": "normal",
+  "hazards": [
+    "alimentos de origen desconocido",
+    "ingredientes propios de cada región",
+    "reacciones ante productos exóticos"
+  ],
+  "newsSeeds": [
+    "un mercado presenta una receta local",
+    "un cocinero sirve un plato desconocido",
+    "los viajeros comparan sabores de distintos mares"
+  ],
+  "loreEn": "Definition\nFoods are edible items found throughout the world, ranging from real-world equivalents to entirely fictional creations.\n\nScope\nIncludes all types of consumable food and beverages within the setting.\n\nDescription Style\nFood is described through sensory detail rather than technical breakdown.\n\nFocus\n- appearance and presentation\n- texture and taste\n- emotional and atmospheric impact"
+}

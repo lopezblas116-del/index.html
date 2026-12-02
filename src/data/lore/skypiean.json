@@ -1,0 +1,17 @@
+{
+  "key": "skypiean",
+  "title": "Skypiean",
+  "description": "Los skypieanos habitan la Isla Ángel y otras regiones del cielo. Usan diales para el transporte y las tareas cotidianas.",
+  "climate": "normal",
+  "hazards": [
+    "vida en islas del cielo",
+    "tecnología de diales",
+    "costumbres propias"
+  ],
+  "newsSeeds": [
+    "los skypieanos saludan a los visitantes",
+    "un artesano prepara un dial",
+    "la Isla Ángel recibe noticias"
+  ],
+  "loreEn": "Definition\nSkypieans are a Sky Island tribe residing on Angel Island and surrounding regions.\n\nAlternate Term\n- Sky People\n\nTraits\n- Small wings angled upward\n- Antenna-like hairstyles (natural ad / “nat ad”)\n\nCulture\n- Generally peaceful and community-oriented\n- Maintain a comfort-focused lifestyle\n- Use “Heso” as a common greeting gesture\n\nTechnology\n- Skilled in creating and using Dial-based devices\n- Apply Dials for transport, utilities, and daily life\n\nBeliefs\n- Revere “Vearth” (soil) as a sacred resource\n- Use “God” as a governmental title rather than a literal deity"
+}

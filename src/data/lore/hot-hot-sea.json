@@ -1,0 +1,17 @@
+{
+  "key": "hot-hot-sea",
+  "title": "Hot-Hot Sea",
+  "description": "Hot-Hot Sea es una región del Nuevo Mundo donde el calor hace hervir el océano. Sus aguas albergan especies adaptadas a ese entorno.",
+  "climate": "grand-line",
+  "hazards": [
+    "agua hirviendo",
+    "temperaturas extremas",
+    "navegación en aguas muy calientes"
+  ],
+  "newsSeeds": [
+    "el mar hierve en el Nuevo Mundo",
+    "una tripulación evita las aguas calientes",
+    "se avista fauna adaptada al calor"
+  ],
+  "loreEn": "Definition\nHot-Hot Sea is a region of ocean in the New World where extreme heat causes the sea to boil.\n\nCharacteristics\n- Ocean temperature is high enough to produce constant boiling\n- Creates a hazardous marine environment\n\nLocation\n- New World\n\nNative Animals\n- Armored Stonefish\n- Flamingo Salmon (non-canon)"
+}
