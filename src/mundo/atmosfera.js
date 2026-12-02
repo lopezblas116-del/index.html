@@ -688,7 +688,7 @@
     mini.id = 'mil-minimapa';
     mini.width = MINI_W * MINI_ESC; mini.height = MINI_H * MINI_ESC;
     mini.setAttribute('aria-label', 'Minimapa del mundo: haz clic para volar a ese punto');
-    mini.title = 'Minimapa del MUNDO ENTERO · ✦ evento · ⚔ frente · tu capitán latiendo — tocá una marca para adentrarte en ella';
+    mini.title = 'Minimapa del MUNDO ENTERO · marcas de evento y frente · tu capitán latiendo — tocá una marca para adentrarte en ella';
     // rótulo permanente: el cuadrado se explica solo (nadie adivina qué es)
     const etiqueta = document.createElement('span');
     etiqueta.className = 'mil-minimapa-etiqueta';

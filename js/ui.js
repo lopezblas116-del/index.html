@@ -14,7 +14,9 @@ const set = (selector, value) => {
 export function renderGameStateUI(estado = gameState) {
   set("[data-hud-day]", estado.reloj);
   set("[data-hud-berries]", `฿ ${fmt(estado.monedas)}`);
-  // la identidad vive en la Tarjeta del Alma; el marco superior solo refleja oro
+  set("[data-hud-nivel]", String(estado.nivel));
+  set("[data-hud-dia]", String(estado.dia));
+  // la identidad vive en la Tarjeta del Alma; el marco superior solo refleja recursos
 
   // barra de salud / experiencia del HUD
   const vitals = { health: [estado.salud, estado.saludMax], experience: [estado.experiencia, Math.max(100, estado.nivel * 100)] };
