@@ -1059,8 +1059,8 @@
     if (!lejos) { // espuma y crestas solo de cerca: de lejos la costa horneada basta
     // espuma que respira alrededor de la costa
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(216,239,237,0.24)';
+    ctx.lineWidth = 1;
     const pulso = 1.05 + Math.sin(t / 1100 + i.x * 0.3) * 0.02;
     const pts = suaviza(formaIsla(i), 2);
     ctx.beginPath();
@@ -1440,13 +1440,13 @@
       hc.width = hc.height = H * 2;
       const hg = hc.getContext('2d');
       const grad = hg.createRadialGradient(H, H, H * 0.42, H, H, H);
-      grad.addColorStop(0, 'rgba(130,225,255,0.62)');
-      grad.addColorStop(0.55, 'rgba(110,205,255,0.26)');
+      grad.addColorStop(0, 'rgba(130,225,255,0.18)');
+      grad.addColorStop(0.55, 'rgba(110,205,255,0.07)');
       grad.addColorStop(1, 'rgba(110,205,255,0)');
       hg.fillStyle = grad; hg.fillRect(0, 0, H * 2, H * 2);
       MAPA._haloSprite = hc;
     }
-    const HR = r * 1.8;
+    const HR = r * 1.32;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(MAPA._haloSprite, cx - HR, cy - HR, HR * 2, HR * 2);
     ctx.imageSmoothingEnabled = false;
@@ -1478,22 +1478,24 @@
   const AURA_TEMA = { verde: '90,160,90', bosque: '70,120,70', tropical: '240,180,80', ciudad: '160,170,190', desierto: '224,190,110', nieve: '190,225,255', jungla: '60,140,80', industrial: '120,120,130', futurista: '120,200,230', mar: '110,180,220', fortaleza: '140,130,150', oscuro: '120,80,150', rocosa: '150,130,110', puerto: '230,200,140', blanco: '230,235,245', japon: '200,90,80', dulce: '240,160,190', prision: '120,110,110', gobierno: '210,180,100', burbujas: '160,220,230', nubes: '220,230,250' };
   function pintaVidaMar(i, cx, cy, r, t) {
     const h0 = hIsla(i, 900) * 6.2832; // fase propia: las islas no respiran al unísono
-    // espuma que respira: dos anillos que crecen y se desvanecen hacia la playa
+    // espuma costera fragmentada: una señal de bajío, no un halo alrededor de cada isla
     for (let f = 0; f < 2; f++) {
       const fase = (t / 2400 + f * 0.5 + h0 / 6.2832) % 1;
       const rf = r * (1.06 + fase * 0.3);
       ctx.beginPath();
       ctx.ellipse(cx, cy, rf, rf * 0.78, 0, 0, 7);
-      ctx.strokeStyle = 'rgba(230,245,255,' + (0.5 * (1 - fase)).toFixed(3) + ')';
-      ctx.lineWidth = 1.6 + fase * 1.2;
+      ctx.setLineDash([Math.max(3, r * 0.18), Math.max(8, r * 0.5)]);
+      ctx.strokeStyle = 'rgba(205,235,239,' + (0.18 * (1 - fase)).toFixed(3) + ')';
+      ctx.lineWidth = 1 + fase * 0.4;
       ctx.stroke();
     }
+    ctx.setLineDash([]);
     // el color del tema tiñe el agua: la isla anuncia su clima antes de pisarse
     const tono = AURA_TEMA[i.tema] || '110,180,220';
     ctx.beginPath();
     ctx.ellipse(cx, cy, r * 1.32, r * 1.02, 0, 0, 7);
-    ctx.strokeStyle = 'rgba(' + tono + ',0.34)';
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = 'rgba(' + tono + ',0.12)';
+    ctx.lineWidth = 1.2;
     ctx.stroke();
   }
   function pintaVidaIsla(i, cx, cy, r, t) {
@@ -1786,7 +1788,13 @@
     c.scale(esc, esc);
     // océano VIVO: gradiente de profundidad norte→sur + fondos irregulares +
     // grano dither — el mar deja de ser un rectángulo plano y gana relieve cartográfico
-    c.fillStyle = '#2161a7';
+    const marBase = c.createLinearGradient(0, 0, 0, D.H);
+    marBase.addColorStop(0, '#183f70');
+    marBase.addColorStop(0.28, '#23699d');
+    marBase.addColorStop(0.52, '#28799b');
+    marBase.addColorStop(0.76, '#20547f');
+    marBase.addColorStop(1, '#153b68');
+    c.fillStyle = marBase;
     c.fillRect(0, 0, D.W, D.H);
     // manchas amplias, deterministas y sutiles: el océano mantiene su azul claro.
     for (let q = 0; q < 26; q++) {
@@ -1798,7 +1806,7 @@
       c.fillStyle = g; c.beginPath(); c.ellipse(bx, by, br, br * 0.72, 0, 0, 7); c.fill();
     }
     // grano casi imperceptible: evita que la superficie compita con las islas.
-    for (let q = 0; q < 5200; q++) {
+    for (let q = 0; q < 3000; q++) {
       const px = ruido(q * 1.37) * D.W, py = ruido(q * 2.77 + 41) * D.H;
       c.fillStyle = 'rgba(255,255,255,0.018)';
       c.fillRect(px, py, 1.4, 1.4);
@@ -1815,9 +1823,15 @@
       c.quadraticCurveTo(x + len * 0.48, y + bend, x + len, y + bend * 0.2);
       c.stroke();
     }
-    // ── Franjas de Calma: banda gris-verde pálida con borde punteado ──
+    // ── Franjas de Calma: agua estancada verde-azulada, sin olas ──
     for (const [a, b] of [[D.CB_T, D.GL_Y0], [D.GL_Y1, D.CB_B]]) {
-      c.fillStyle = 'rgba(87,147,153,0.45)';
+      const aguaQuietud = c.createLinearGradient(0, a, 0, b);
+      aguaQuietud.addColorStop(0, 'rgba(5,31,43,0.86)');
+      aguaQuietud.addColorStop(0.18, 'rgba(7,48,57,0.75)');
+      aguaQuietud.addColorStop(0.5, 'rgba(9,58,65,0.72)');
+      aguaQuietud.addColorStop(0.82, 'rgba(7,45,55,0.76)');
+      aguaQuietud.addColorStop(1, 'rgba(4,30,42,0.88)');
+      c.fillStyle = aguaQuietud;
       c.fillRect(0, a, D.W, b - a);
       for (let q = 0; q < 20; q++) {
         const x = ruido(q * 17.1 + a) * D.W;
@@ -1829,7 +1843,7 @@
         c.fillStyle = glint;
         c.beginPath(); c.ellipse(x, y, r, 7 + r * 0.08, ruido(q * 12.1), 0, 7); c.fill();
       }
-      c.strokeStyle = 'rgba(230,240,236,0.4)'; c.lineWidth = 1.5; c.setLineDash([10, 12]);
+      c.strokeStyle = 'rgba(190,224,220,0.22)'; c.lineWidth = 1.2; c.setLineDash([18, 24]);
       c.beginPath(); c.moveTo(0, a + 1); c.lineTo(D.W, a + 1); c.moveTo(0, b - 1); c.lineTo(D.W, b - 1); c.stroke();
       c.setLineDash([]);
     }
@@ -1846,13 +1860,16 @@
       // bajío exterior → medio → interior: tres pasos de aguas someras
       c.fillStyle = 'rgba(150,205,232,0.07)';
       c.beginPath(); pts.forEach(([dx, dy], k) => { const X = isl.x + dx * 1.72, Y = isl.y + dy * 1.72 * 0.82 / 0.82; if (k) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.closePath(); c.fill();
-      aro(1.62, 'rgba(160,212,238,0.15)', 5);
-      aro(1.42, 'rgba(178,222,244,0.19)', 3.5);
-      aro(1.2, 'rgba(198,234,250,0.22)', 2.5);
-      aro(1.08, 'rgba(255,255,255,0.30)', 1.2); // línea de espuma pegada a la arena
+      aro(1.42, 'rgba(160,212,238,0.07)', 2.8);
+      aro(1.2, 'rgba(198,234,250,0.11)', 1.5);
+      aro(1.08, 'rgba(255,255,255,0.12)', 0.8);
     }
     // ── Gran Ruta: corredor más claro, sin cuadrícula ni retícula ──
-    c.fillStyle = 'rgba(255,255,255,0.05)';
+    const corrienteCentral = c.createLinearGradient(0, D.GL_Y0, 0, D.GL_Y1);
+    corrienteCentral.addColorStop(0, 'rgba(135,207,219,0.025)');
+    corrienteCentral.addColorStop(0.5, 'rgba(135,207,219,0.11)');
+    corrienteCentral.addColorStop(1, 'rgba(135,207,219,0.025)');
+    c.fillStyle = corrienteCentral;
     c.fillRect(0, D.GL_Y0, D.W, D.GL_Y1 - D.GL_Y0);
     // dos caracteres, una ruta: el Nuevo Mundo corre más bravo y oscuro; el Paraíso
     // trae luz cálida de aguas navegables (sin retícula: el mar no es una planilla)
