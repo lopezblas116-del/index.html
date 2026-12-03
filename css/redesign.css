@@ -90,12 +90,26 @@ body.game-active .one-hud-nav button[aria-current="page"] span:first-child { col
 
 /* ── 3 · MODALES: escritorio centrado; móvil BOTTOM SHEET deslizable ── */
 body.game-active .one-hud-backdrop { background: rgba(2, 5, 11, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity .22s ease, visibility .22s ease; }
+/* LA HOJA QUE NO VIERTE: el dialog es columna flex y el contenido scrollea
+   DENTRO. Antes el dialog tenía max-height pero overflow visible y el content
+   crecía libre: los paneles se "vertían" mil píxeles bajo el borde de la
+   pantalla y el jugador veía solo la mitad — la API del alma cortada al fondo,
+   sin pista de que había más. Ahora la cabeza queda fija y el cuerpo respira. */
 body.game-active .one-hud-dialog {
   background: var(--r-panel-solido);
   border: 1px solid var(--r-borde);
   border-radius: var(--r-radio);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
   animation: rDialogEntra .24s cubic-bezier(.2, .8, .2, 1) both;
+  display: flex; flex-direction: column; overflow: hidden;
+  max-height: min(86dvh, 760px);
+}
+body.game-active .one-hud-heading { flex-shrink: 0; }
+body.game-active .one-hud-content {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  /* el dock vive encima de la hoja: el final del contenido nunca muere tras él */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 @keyframes rDialogEntra { from { opacity: 0; transform: translate(-50%, -50%) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 /* las esquinas SAO mueren: chrome limpio, sin adornos */
