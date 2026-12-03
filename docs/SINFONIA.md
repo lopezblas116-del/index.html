@@ -117,10 +117,12 @@ El capitán jugó de verdad y las tres quejas eran crímenes reales. Lecciones:
    El audit correcto es hit-test real (`elementFromPoint` en el centro, o
    `agent-browser click`). *Todos los audits de UI futuros: hit-test, nunca
    click sintético como prueba de tapabilidad.*
-2. **La caché ?v= es parte del deploy.** Los CSS de este repo van por link
-   estático con `?v=N` (sin hash de vite): si editas un CSS y no subes su
-   versión, los usuarios (¡y tú!) ven el viejo. Hoy la trampa mordió dos veces.
-   *Regla: cada edición de css/ → subir su `?v=` en index.html antes del push.*
+2. **Dos mundos de caché: dev y producción.** En dev los CSS van por link con
+   `?v=N`: editar sin subir la versión te hace probar VIEJO (mordió dos veces
+   hoy). En PRODUCCIÓN vite empaqueta y hash-ea todo (`assets/index-*.css`):
+   los `?v=` ni existen — no persigas ese fantasma allá. *Regla dev: cada
+   edición de css/ → subir su `?v=`; regla deploy: verificar con grep el
+   bundle hash-eado que sirve Pages.*
 3. **Las keyframes con pointer-events enmascaran taps.** El retiro del hint
    (`hintSeRetira`) ponía `pointer-events:none` en su frame final y la
    interpolación discreta lo aplicaba desde el 50% del ciclo. Retiros de
