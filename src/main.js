@@ -30,6 +30,7 @@ import { adjustLocalBounty, applyGMEvent, isLocalGMAvailable, scheduleGMEvent, t
 import { getMapIslands } from "./map.js";
 import { claimLocalSovereignty, startNavalBlockade } from "./geopolitics.js";
 import { beginStarterIslandAdventure, resolveIslandCrisis } from "./narrative_engine.js";
+import { CHALUPA_COST } from "./config.js";
 import { anunciarLlegada, initUIBinding } from "../js/ui.js";
 import { canReadAncient, examinePoneglyph, sellPoneglyphRubbing, translateRubbing } from "./archaeology_system.js";
 import { syncCodex } from "./codex_engine.js";
@@ -286,7 +287,7 @@ function startQuickAdventure() {
   ensureBlockOneData(character);
   persistRender(true);
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", {
-    detail: { message: "La isla está en conflicto: busca una pista. Resolverlo te dará los 3 tablones y ฿20 para construir una chalupa." }
+    detail: { message: `La isla está en conflicto: investiga el muelle y decide. Al resolverlo recibirás 3 tablones y los Berries necesarios para la chalupa (฿${CHALUPA_COST}).` }
   }));
 }
 listen(document, "onepiece:quick-start", startQuickAdventure);

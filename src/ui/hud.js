@@ -307,12 +307,13 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     const shipyard=document.createElement("section");shipyard.className="one-hud-crew";const shipHeading=document.createElement("h3");shipHeading.textContent="Primer barco y zarpe";shipyard.append(shipHeading);
     const shipStatus=document.createElement("p");shipStatus.className="one-hud-muted";shipStatus.textContent=c.ship?.acquired?`${c.ship.model||"Carabela"} · ${hasNauticalCrew(c)?"Tripulación lista":"Podés zarpar solo; el mar cobra caro"}`:`Sin barco · ${c.inventory?.timber||0}/3 tablones · ฿${fmt(c.berries)}`;shipyard.append(shipStatus);if(c.ship?.acquired)meter(shipyard,"Integridad del casco",c.ship.health??100,"baja");
     // el muelle SIEMPRE paga: sin barco financia el casco, con barco es jornada de marinero
+    const puedeUsarAstillero=c.status!=="dead"&&!c.location?.atSea&&!c.captured;
     const workLabel=c.ship?.acquired?"Jornada portuaria · +฿45":"Trabajar en el muelle · +฿90";
     const workButton=document.createElement("button");workButton.type="button";workButton.className="one-hud-action";workButton.textContent=workLabel;
-    workButton.disabled=c.status==="dead"||Boolean(c.location?.atSea)||Boolean(c.captured);
+    workButton.disabled=!puedeUsarAstillero;
     workButton.addEventListener("click",()=>emit("shipyard-action",{action:"work"}));shipyard.append(workButton);
-    if(!c.ship?.acquired){for(const [action,label,enabled]of [["gather","Recuperar madera",true],["purchase",`Comprar carabela · ฿${CARAVEL_COST}`,Number(c.berries)>=CARAVEL_COST],["craft",`Construir chalupa · 3 tablones + ฿${CHALUPA_COST}`,Number(c.inventory?.timber)>=3&&Number(c.berries)>=CHALUPA_COST],["steal","Intentar robar un barco · Riesgo alto",true]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=!enabled;button.addEventListener("click",()=>emit("shipyard-action",{action}));shipyard.append(button)}}
-    if(!hasNauticalCrew(c)){const crewNotice=document.createElement("p");crewNotice.className="one-hud-warning";crewNotice.textContent="Sin navegante el mar cobra caro — y para cruzar a la Grand Line uno es obligatorio.";}
+    if(!c.ship?.acquired){for(const [action,label,requirementsMet]of [["gather","Recuperar madera",true],["purchase",`Comprar carabela · ฿${CARAVEL_COST}`,Number(c.berries)>=CARAVEL_COST],["craft",`Construir chalupa · 3 tablones + ฿${CHALUPA_COST}`,Number(c.inventory?.timber)>=3&&Number(c.berries)>=CHALUPA_COST],["steal","Intentar robar un barco · Riesgo alto",true]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=!puedeUsarAstillero||!requirementsMet;button.addEventListener("click",()=>emit("shipyard-action",{action}));shipyard.append(button)}}
+    if(!hasNauticalCrew(c)){const crewNotice=document.createElement("p");crewNotice.className="one-hud-warning";crewNotice.textContent="Sin navegante o carpintero: el mar puede desviarte y la Grand Line exige uno a bordo.";shipyard.append(crewNotice);}
     content.append(shipyard);
     // ── la tripulación: cada rostro con su lealtad; en la Grand Line nadie baja gratis ──
     const crewSection=document.createElement("section");crewSection.className="one-hud-crew";const crewH=document.createElement("h3");crewH.textContent="Tripulación del barco";crewSection.append(crewH);
@@ -390,6 +391,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     // UN SOLO FEED: la Gaceta (tabs Mi mar / Importante / Lo mío + cartel SE
     // BUSCA) es la bitácora entera — el feed crudo y la hemeroteca ya no se
     // apilan encima repitiendo los mismos eventos tres veces.
+    window.UI?.marcarLeidas?.();
     renderNewspaper(content,c,(location)=>{closePanel();emit("investigate-news",{location})},(location)=>{closePanel();emit("redirect",{location})});
   }else if(panel==="profile"){
     // LA CARTA, NO EL RECIBO: la identidad vive en UNA pieza — bandera ondeando,

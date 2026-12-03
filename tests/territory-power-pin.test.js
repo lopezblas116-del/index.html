@@ -86,6 +86,15 @@ test("la Grand Line exige navegante y barco preparado, no solo niveles", () => {
     captain.ship.health = 100;
     performAction(captain, "navigate");
     assert.equal(captain.location.routeIndex, 7);
+    const carpenter = createCharacter({ name: "Carpintero", originSea: "East Blue" });
+    carpenter.ship = { model: "Carabela de pruebas", acquired: true, health: 100 };
+    carpenter.inventory = { provisions: 4, water: 4 };
+    carpenter.location.routeIndex = 6;
+    carpenter.location.island = "Reverse Mountain";
+    carpenter.mission.status = "complete";
+    carpenter.crew = [{ name: "Tomo", role: "Carpintero", loyalty: 80 }];
+    performAction(carpenter, "navigate");
+    assert.equal(carpenter.location.routeIndex, 7);
   } finally {
     Math.random = originalRandom;
   }

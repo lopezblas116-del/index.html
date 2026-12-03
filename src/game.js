@@ -448,9 +448,8 @@ function redLineGate(character) {
   const reverseMountain = route.indexOf("Reverse Mountain");
   if (reverseMountain < 0 || next < reverseMountain) return null; // los Blues: el mar perdona
   // ir HACIA la Reverse Mountain ya es la travesía: los requisitos aplican antes
-  const navegante = (character.crew || []).some((member) => member.role === "Navegante");
-  if (!navegante) {
-    return "Para cruzar la Reverse Mountain hace falta un navegante: es la preparación mínima de la Grand Line. Recluta al menos uno antes de zarpar.";
+  if (!hasNauticalCrew(character)) {
+    return "Para cruzar la Reverse Mountain hace falta un navegante o carpintero: es la preparación mínima de la Grand Line. Recluta a uno antes de zarpar.";
   }
   const casco = Number(character.ship?.health) || 0;
   if (character.race === "giant" && !character.ship?.reinforced) {
@@ -840,7 +839,7 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
   }
   // ── voluntad propia de la tripulación NPC ──
   // zarpar sin navegante: permitido, pero el mar cobra caro y los NPC tienen criterio
-  const conNavegante = character.crew?.some((m) => /navegante|carpintero/i.test(m.profession || ""));
+  const conNavegante = hasNauticalCrew(character);
   if (character.status !== "dead" && !character.autonomy.paused) {
     if (character.location?.atSea && !conNavegante) {
       character.nauticalStress ??= { value: 15 };

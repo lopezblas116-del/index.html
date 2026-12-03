@@ -10,7 +10,18 @@ import { svgIcon } from '../ui/icons.js';
   const D = G.D;
   const UI = (G.UI = G.UI || {});
   let sim = null; // lo inyecta main
-  UI.setSim = function (s) { sim = s; };
+  let feedInitialized = false;
+  UI.setSim = function (s) {
+    sim = s;
+    if (!feedInitialized) {
+      leidasHasta = (sim?.feed || []).reduce(
+        (latest, event) => Math.max(latest, Number(event.i) || -1),
+        -1
+      );
+      feedInitialized = true;
+    }
+    pintaBadges();
+  };
   const $ = (id) => document.getElementById(id);
 
   // ── Utilidades DOM ──
@@ -40,7 +51,10 @@ import { svgIcon } from '../ui/icons.js';
   let leidasHasta = -1; // último id de evento leído: lo que llegó después enciende el aviso rojo
   function sinLeer() {
     if (!sim) return 0;
-    return sim.feed.filter((e) => e.i > leidasHasta).length;
+    return sim.feed.filter((event) =>
+      Number(event.i) > leidasHasta &&
+      (Number(event.imp) >= 4 || (sim.user?.id && event.ids?.includes(sim.user.id)))
+    ).length;
   }
   function pintaBadges() {
     const n = sinLeer();
@@ -57,6 +71,9 @@ import { svgIcon } from '../ui/icons.js';
       if (n > 0) {
         el.setAttribute('aria-label', `El Mundo Vivo: ${n} avisos sin leer`);
         el.title = `${n} avisos del mundo sin leer (la Bitácora vive dentro)`;
+      } else {
+        el.removeAttribute('aria-label');
+        el.title = 'El Mundo Vivo';
       }
     });
     // el teleportador también grita: el ítem del menú y el propio orbe
