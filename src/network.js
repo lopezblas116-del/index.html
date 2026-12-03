@@ -195,7 +195,9 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
     mutateLocalWorld(callback) {
       if (configured || configError || typeof callback !== "function") return null;
       const previous = world;
-      const candidate = JSON.parse(JSON.stringify(world));
+      // clon moderno: structuredClone es más rápido y fiel que el truco JSON
+      // (conserva tipos); el fallback JSON queda por si un navegador viejo
+      const candidate = typeof structuredClone === "function" ? structuredClone(world) : JSON.parse(JSON.stringify(world));
       const result = callback(candidate);
       world = candidate;
       if (!saveLocalWorld()) {

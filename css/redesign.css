@@ -193,6 +193,18 @@ body.game-active .one-hud-branch h3, body.game-active .one-hud-branch b { color:
 /* el marco del pie del wizard es cromo; los botones CTA conservan su oro heroico */
 .wizard-actions { border-color: rgba(255, 255, 255, .14); }
 
+/* ── RESPETO AL USUARIO: prefers-reduced-motion apaga la coreografía CSS ── */
+/* El mundo sigue vivo (el canvas es JS), pero transiciones y animaciones CSS
+   se reducen a lo esencial para quien lo pide desde su sistema operativo. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ── 6b · (FAB eliminado en el reorden v3: los sistemas viven SOLO en el dock
    y el hub del Mundo) la esquina superior izquierda vuelve a ser del chip ── */
 body.game-active #mil-chip { top: calc(max(10px, env(safe-area-inset-top)) + 10px) !important; }

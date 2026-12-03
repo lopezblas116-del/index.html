@@ -46,6 +46,12 @@
     try {
       const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: G.SERIAL.encodeAlmas(J.sim.agents), crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null };
       localStorage.setItem(CLAVE, JSON.stringify(datos));
+      // PERSISTENCIA CONCEDIDA: un mundo de semanas no merece que el navegador
+      // lo desaloje por presión de cuota; se pide una vez por sesión, sin ruido.
+      if (!J._persistioPedida && navigator.storage?.persist) {
+        J._persistioPedida = true;
+        navigator.storage.persist().catch(() => {});
+      }
       if (!silencioso) UI.toast('Partida guardada.');
     } catch (e) { UI.toast('No se pudo guardar (almacenamiento lleno)'); }
   };

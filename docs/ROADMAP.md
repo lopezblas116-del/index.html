@@ -128,3 +128,24 @@
   del wizard — neutralizados (los CTA heroicos del wizard conservan su oro).
 - Live check: 0 IDs duplicados, 0 overflow horizontal a 375px, 0 errores de consola.
 - Calidad: **221 tests en verde** (+7 del serializador), build OK.
+
+## Estado al 2026-12-03 — modernización (evolución de lo existente, nada nuevo)
+
+1. **Cola de toasts**: los avisos rápidos ya no se pisan — un combate suelta botín +
+   cartel + nivel y los tres se leen en fila (dedupe del mensaje idéntico consecutivo).
+   Verificado en vivo: el segundo mensaje aparece tras el ciclo del primero.
+2. **Modal moderno**: `inert` en mapa, carta de isla, dock y cabecera mientras el panel
+   está abierto (nada del fondo es clicable ni enfocable) + focus trap de Tab dentro del
+   diálogo + foco al abrir (al final del render — enfocar antes de `.open` era un no-op
+   silencioso) y devolución del foco al cerrar.
+3. **Háptica sutil**: una delegación global — cada botón confirma el toque con 8 ms
+   (guardado por `navigator.vibrate`).
+4. **Persistencia protegida**: `navigator.storage.persist()` al guardar (una vez por
+   sesión) — el navegador no desaloja un mundo de semanas por presión de cuota.
+5. **APIs modernas**: `structuredClone` en el clon profundo del mundo local (con
+   fallback JSON por si un navegador viejo).
+6. **CSS moderno**: `dvh` en los flotantes de la carta de isla y del alma (Safari móvil
+   ya no esconde el borde inferior bajo el dock), `contain: layout paint` en el
+   contenedor del canvas, y `prefers-reduced-motion` respeta a quien pide menos
+   movimiento. Fuentes y `theme-color` ya estaban modernos.
+7. Calidad: 221 tests en verde, build OK, verificación en vivo de inert/foco/cola.
