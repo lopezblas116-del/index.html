@@ -1041,7 +1041,7 @@ function configureWizardLayout(form) {
     selectedTraits = eleccion;
     updateTraitButtons();
     updateWizardSummary();
-    showWizardStep(2); // directo a la fase del destino: el gacha te espera
+    showWizardStep(2); // directo al Anillo: los rasgos que el mar te dio, a la vista
   });
   sorprendeFila.append(sorprende);
   const caraDer = document.createElement("div"); caraDer.className = "cara-swatches";
@@ -1190,7 +1190,7 @@ function configureWizardLayout(form) {
   const secCeremonia = document.createElement("section"); secCeremonia.className = "wizard-choice-section bandera-ceremonia";
   const hCeremonia = document.createElement("h4"); hCeremonia.textContent = "La tela ya sabe quién sos";
   const notaCeremonia = document.createElement("p"); notaCeremonia.className = "muted ceremonia-nota";
-  notaCeremonia.textContent = "Tu constelación, tu bando y la firma de tu ropa la bordaron solos. Seguí eligiendo y mirala cambiar.";
+  notaCeremonia.textContent = "Tu constelación, tu bando y la firma de tu ropa la bordaron solos. Si volvés atrás y cambiás algo, la tela se re-borda sola.";
   const ceremoniaLinea = document.createElement("p"); ceremoniaLinea.className = "ceremonia-linea";
   const lienzoBandera = document.createElement("canvas");
   lienzoBandera.id = "bandera-lienzo"; lienzoBandera.width = 336; lienzoBandera.height = 210;
@@ -1345,8 +1345,9 @@ function configureWizardLayout(form) {
   destino.hidden = false; rasgosStep.hidden = false; bandera.hidden = false;
 
   // orden físico de las fases en el DOM: cara → carácter → destino → bandera
-  const acciones = form.querySelector(".wizard-actions");
-  if (acciones) { form.insertBefore(rasgosStep, acciones); form.insertBefore(destino, acciones); form.insertBefore(bandera, acciones); }
+  // (append MUEVE nodos existentes: no depende de dónde viva .wizard-actions —
+  //  cuando se volvió pie del card, el null del querySelector colgaba el reorden)
+  form.append(rasgosStep, destino, bandera);
 
   // navegación de fases: barra fina, sin círculos ni numeración que tickea
   const nav = form.closest("#wizard-container")?.querySelector(".wizard-progress");

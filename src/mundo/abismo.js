@@ -44,6 +44,30 @@
   if (sim._primerEvento === undefined) sim._primerEvento = true;
   }
   AB.ensure = ensure;
+
+  // ── persistencia del Abismo (issue #9): los frentes de guerra, los mercados,
+  // los convoys, el evento vivo y sus citas sobreviven al recargar. Antes
+  // J.guardar no los llevaba y AB.ensure los recreaba vacíos: cada reload
+  // reiniciaba la guerra del mundo y limpiaba las huellas que el capitán ve.
+  AB.serializar = function (sim) {
+    return {
+      guerra: sim.guerra || null,
+      mercados: sim.mercados || null,
+      cargas: sim.cargas || null,
+      evento: sim.evento === undefined ? null : sim.evento,
+      evProx: sim._evProx,
+      primerEvento: sim._primerEvento,
+    };
+  };
+  AB.restaurar = function (sim, d) {
+    if (!d) return;
+    if (d.guerra) sim.guerra = d.guerra;
+    if (d.mercados) sim.mercados = d.mercados;
+    if (d.cargas) sim.cargas = d.cargas;
+    if (d.evento !== undefined) sim.evento = d.evento;
+    if (d.evProx !== undefined) sim._evProx = d.evProx;
+    if (d.primerEvento !== undefined) sim._primerEvento = d.primerEvento;
+  };
   // LOS PRIMEROS 90 SEGUNDOS: se dispara con el DESPERTAR del capitán (no con
   // el init del mundo, que corre antes de que existas). El primer evento sale
   // ya y en tu isla — el juego busca al jugador, no al revés.

@@ -218,6 +218,9 @@
       if (e.touches.length === 0) drag = null;
       toca();
     });
+    // MOUSE de escritorio: el toque de isla era solo-touch y la carta quedaba
+    // inalcanzable con mouse (hint dice «abre la carta» y no había camino)
+    cv.addEventListener('click', e => MAPA.click(e));
   };
 
   // Clic / toque: convierte pantalla → punto del mundo (o del globo) y busca la isla.

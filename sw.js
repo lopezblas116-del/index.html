@@ -4,7 +4,7 @@
 // Política: RED PRIMERO (revalidando, nunca el HTTP-cache de un año) con caché
 // de emergencia para jugar sin conexión. skipWaiting + claim: la nueva build
 // gobierna desde el primer reload, sin esperar a que "se liberen" los viejos.
-const CACHE = 'onelatam-v1';
+const CACHE = 'onelatam-v2';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
