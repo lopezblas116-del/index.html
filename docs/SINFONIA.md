@@ -179,3 +179,25 @@ dentro del try de cargar habría vuelto a borrar mundos.
 - #5 lugares con cuerpo (taberna/astillero/mercado marcados) — mapa + datos.
 - #6 trabajar en el muelle sin escena — acción→recompensa visible.
 - #7 más huellas visibles (hambruna, bloqueos) — extender huellas.js.
+
+## Entrada del 2026-12-03 · La hoja que no vierte
+
+**El síntoma del capitán** («todavía se ve solo la mitad de los paneles al
+presionar los botones») tenía causa raíz quirúrgica: el dialog móvil llevaba
+`max-height:80dvh` pero **overflow-y nunca existió** — ni el dialog recortaba
+ni el content scrolleaba. La Tarjeta del Alma medía 1643px dentro de una hoja
+de 533px: los últimos mil píxeles vivían bajo el borde de la pantalla, tras el
+dock, sin pista de que existían. No era un panel cortado: era un VERTEDERO.
+
+**Cura** (redesign.css): dialog en columna flex con overflow hidden + content
+con `flex:1; min-height:0; overflow-y:auto` y padding-bottom 84px para que el
+final nunca muera tras el dock. Verificadas las 4 hojas + pop-isla + desktop
+con el método de las rects y capturas del fondo scrolleado. Lección de bundle:
+en producción vite funde el CSS en `assets/index-<hash>.css` (los ?v= son
+solo dev; el hash nuevo ya garantiza frescura).
+
+**El ACUERDO** (docs/ACUERDO.md): contrato entre las dos arquitectas — rebase
+siempre, la regla del pipeline (#10: el push de Copilot queda action_required
+y el siguiente push humano lo despliega), reglas de caché, contrato de calidad
+(tests + capturas + método de las rects), división de frentes y backlog
+ampliado (N1-N5). El pacto por fin tiene casa.
