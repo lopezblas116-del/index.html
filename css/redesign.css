@@ -226,7 +226,7 @@ body.game-active #one-hud .titulo-glifo { color: var(--r-texto-2); }
 /* la pista del mundo: arriba centrada, nunca sobre el minimapa ni Caminar */
 body.game-active #hud-hint {
   top: calc(max(10px, env(safe-area-inset-top)) + 66px);
-  bottom: auto; left: 50%; transform: translateX(-50%);
+  bottom: auto !important; left: 50%; transform: translateX(-50%);
   max-width: min(92vw, 440px);
 }
 @media (max-width: 600px) {
