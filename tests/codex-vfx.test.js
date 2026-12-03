@@ -4,7 +4,7 @@ import { createCharacter } from "../src/game.js";
 import { codexProgress, syncCodex } from "../src/codex_engine.js";
 import { PLANETARY_GEOGRAPHY } from "../src/map.js";
 import { avatarEmotion, celebrateAvatar, drawPixelAvatar } from "../src/island_renderer.js";
-import { rarityFor } from "../src/vfx_engine.js";
+import { rarityFor, showDockyardWork } from "../src/vfx_engine.js";
 
 test("the planetary geography keeps the two barriers and four Blues in one canonical model", () => {
   assert.deepEqual(PLANETARY_GEOGRAPHY.redLineMeridians, [0, Math.PI]);
@@ -54,4 +54,33 @@ test("loot reveal rarity is inferred from the actual item name", () => {
   assert.equal(rarityFor({ name: "Log Pose antiguo" }).className, "rare");
   assert.equal(rarityFor({ name: "Plano épico" }).className, "epic");
   assert.equal(rarityFor({ name: "Calco Poneglyph: Siglo Vacío" }).className, "legendary");
+});
+
+test("dockyard feedback shows the actual result and replaces the previous scene", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const previousDocument = globalThis.document;
+  const makeElement = () => ({
+    children: [], attributes: {}, isConnected: true,
+    append(...nodes) { for (const node of nodes) { node.parent = this; this.children.push(node); } },
+    remove() { this.parent.children = this.parent.children.filter(node => node !== this); this.isConnected = false; },
+    querySelector(selector) { return this.children.find(node => `.${node.className}` === selector) || null; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    getContext() { return null; }
+  });
+  const body = makeElement();
+  globalThis.document = { body, getElementById: () => null, createElement: makeElement };
+  t.after(() => { globalThis.document = previousDocument; });
+  const captain = { appearance: {} };
+  showDockyardWork(captain, "Trabajo completado: +฿90.");
+  const layer = body.children[0];
+  assert.equal(layer.children[0].children[1].children[1].textContent, "Trabajo completado: +฿90.");
+  assert.equal(layer.children[0].attributes["aria-hidden"], "true");
+  t.mock.timers.tick(1000);
+  showDockyardWork(captain, "Jornada portuaria: +฿45.");
+  assert.equal(layer.children.length, 1);
+  assert.equal(layer.children[0].children[1].children[1].textContent, "Jornada portuaria: +฿45.");
+  t.mock.timers.tick(2500);
+  assert.equal(layer.children.length, 1);
+  t.mock.timers.tick(1000);
+  assert.equal(layer.children.length, 0);
 });

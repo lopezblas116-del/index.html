@@ -309,6 +309,12 @@ body.wizard-active .masthead {display:none }
 .one-hud-codex-lock {font-size:13px;text-align:center }
 #vfx-layer {position:fixed;inset:0;z-index:3000;pointer-events:none }
 .vfx-popup {position:absolute;top:40%;left:50%;padding:8px 14px;color:#fff;font:800 clamp(18px,4vw,27px)/1 monospace;text-shadow:0 2px 6px #000;white-space:nowrap;animation:vfx-rise 1.8s ease-out both }
+.vfx-dock-work {position:absolute;top:max(76px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(300px,calc(100vw - 32px));padding:8px 12px;border:1px solid #d5ad5d;border-radius:12px;background:#102239f5;box-shadow:0 8px 28px #0009;color:#fff;font:600 13px/1.35 system-ui,sans-serif}
+.vfx-dock-work strong,.vfx-dock-work div>span:not(.vfx-dock-crate) {display:block}
+.vfx-dock-work strong {color:#f6d88c}
+.vfx-dock-scene {position:relative;flex:0 0 74px;height:68px;overflow:hidden;border-radius:6px;background:linear-gradient(to bottom,#4b8197 0 65%,#745039 65% 100%)}
+.vfx-dock-scene canvas {position:absolute;left:1px;bottom:2px;width:64px;height:64px;image-rendering:pixelated}
+.vfx-dock-crate {position:absolute;right:4px;bottom:7px;width:19px;height:18px;border:2px solid #523720;background:linear-gradient(45deg,transparent 42%,#6b472b 44% 56%,transparent 58%),#b78248}
 
 @keyframes vfx-rise{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(1.08)}}
 .vfx-loot-backdrop {position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(3,8,20,.82);pointer-events:auto;animation:loot-fade .2s ease-out }

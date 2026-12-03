@@ -1,3 +1,5 @@
+import { drawPixelAvatar } from "./island_renderer.js";
+
 const RARITY = Object.freeze({
   common: { label: "Común", className: "common" },
   rare: { label: "Raro", className: "rare" },
@@ -157,6 +159,35 @@ function instalarEco() {
 export function initVfx() {
   ensureLayer();
   instalarEco();
+}
+
+export function showDockyardWork(character, message) {
+  if (typeof document === "undefined") return;
+  const layer = ensureLayer();
+  layer.querySelector(".vfx-dock-work")?.remove();
+  const card = document.createElement("div");
+  card.className = "vfx-dock-work";
+  card.setAttribute("aria-hidden", "true");
+  const scene = document.createElement("div");
+  scene.className = "vfx-dock-scene";
+  const portrait = document.createElement("canvas");
+  portrait.width = portrait.height = 64;
+  const ctx = portrait.getContext("2d");
+  if (ctx) drawPixelAvatar(ctx, character.appearance || {}, {
+    size: 64, fullBody: true, equipment: character.equipped, race: character.race
+  });
+  const crate = document.createElement("span");
+  crate.className = "vfx-dock-crate";
+  scene.append(portrait, crate);
+  const text = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = "Jornada en el muelle";
+  const result = document.createElement("span");
+  result.textContent = message;
+  text.append(title, result);
+  card.append(scene, text);
+  layer.append(card);
+  removeLater(card, 3500);
 }
 
 export function emitVfx(type, detail = {}) {

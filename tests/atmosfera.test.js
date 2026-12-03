@@ -50,6 +50,23 @@ test("dxEnvuelto: la ruta más corta cruza la Muralla por el costurero", () => {
   assert.equal(ATM.dxEnvuelto(-100, 2600), -100);
 });
 
+test("las charlas quedan dentro del mapa móvil sin inventar voces fuera de pantalla", () => {
+  const cam = { x: 0, y: 0, z: 2 };
+  const medir = texto => Array.from(texto).length * 5 / cam.z;
+  for (const x of [-92, 0, 92]) {
+    const b = ATM.ajustaBurbuja("Una conversación de un nombre muy largo con muchos detalles", medir, { x, y: -195, r: 30 }, cam, 375, 812, 24);
+    assert.ok(b);
+    assert.ok((b.x - cam.x) * cam.z + 375 / 2 >= 8);
+    assert.ok((b.x + b.w - cam.x) * cam.z + 375 / 2 <= 367);
+    assert.ok((b.y - cam.y) * cam.z + 812 / 2 >= 8);
+    assert.ok(b.punta >= b.x && b.punta <= b.x + b.w);
+  }
+  assert.equal(ATM.ajustaBurbuja("Fuera", medir, { x: 100, y: 0, r: 30 }, cam, 375, 812, 0), null);
+  const b = ATM.ajustaBurbuja("Una frase que no entra en una pantalla estrecha", medir, { x: 0, y: 0, r: 5 }, cam, 100, 200, 0);
+  assert.ok(b.texto.endsWith("…"));
+  assert.ok(b.w * cam.z <= 84);
+});
+
 // ── UBICAR A TU CAPITÁN: la brújula sabe dónde estás (tierra y mar) ──
 test("posicionCapitan: en tierra cae DENTRO de la isla con la matemática exacta del dibujo", () => {
   globalThis.D = { ISLA: { foosha: { id: 'foosha', n: 'Villa Foosha', x: 400, y: 300, r: 26 } } };

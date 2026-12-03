@@ -49,6 +49,24 @@
     if (dx < -W / 2) return dx + W;
     return dx;
   };
+  ATM.ajustaBurbuja = function (texto, medir, isla, cam, ancho, alto, sube) {
+    const z = cam.z, margen = 8 / z, relleno = 14 / z, altoBurbuja = 16 / z;
+    const vx0 = cam.x - ancho / (2 * z), vx1 = cam.x + ancho / (2 * z);
+    const vy0 = cam.y - alto / (2 * z), vy1 = cam.y + alto / (2 * z);
+    if (isla.x < vx0 || isla.x > vx1 || isla.y < vy0 || isla.y > vy1) return null;
+    const disponible = Math.max(0, (ancho - 16) / z - relleno);
+    let txt = texto;
+    if (medir(txt) > disponible) {
+      const caracteres = Array.from(texto);
+      while (caracteres.length && medir(caracteres.join('') + '…') > disponible) caracteres.pop();
+      txt = caracteres.length ? caracteres.join('') + '…' : '';
+    }
+    if (!txt) return null;
+    const w = medir(txt) + relleno;
+    const x = clamp(isla.x - w / 2, vx0 + margen, vx1 - margen - w);
+    const y = clamp(isla.y - isla.r - (26 + sube) / z, vy0 + margen, vy1 - margen - altoBurbuja - 5 / z);
+    return { texto: txt, x, y, w, h: altoBurbuja, punta: clamp(isla.x, x + 3 / z, x + w - 3 / z) };
+  };
   // ── fin pure ───────────────────────────────────────────────────────────────
 
   const cvDe = () => document.getElementById('mapa');
@@ -172,19 +190,20 @@
         const quien = lin[0] === 'A' ? A : B;
         const texto = String(lin[1]);
         const txt = quien.name + ': ' + texto.slice(0, 40) + (texto.length > 40 ? '…' : '');
-        const tw = ctx.measureText(txt).width + 14 / cam.z, fh = 16 / cam.z;
-        const bx = isl.x - tw / 2, by = isl.y - isl.r - (26 + sube) / cam.z;
+        const burbuja = ATM.ajustaBurbuja(txt, texto => ctx.measureText(texto).width, isl, cam, ancho, alto, sube);
+        if (!burbuja) continue;
+        const { x: bx, y: by, w: tw, h: fh, punta } = burbuja;
         ctx.globalAlpha = 0.94;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(bx, by, tw, fh, 4 / cam.z); else ctx.rect(bx, by, tw, fh);
         ctx.fillStyle = 'rgba(14,24,46,0.92)'; ctx.fill();
         ctx.strokeStyle = 'rgba(130,200,255,0.55)'; ctx.lineWidth = 0.8 / cam.z; ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(isl.x - 3 / cam.z, by + fh); ctx.lineTo(isl.x, by + fh + 5 / cam.z); ctx.lineTo(isl.x + 3 / cam.z, by + fh);
+        ctx.moveTo(punta - 3 / cam.z, by + fh); ctx.lineTo(punta, by + fh + 5 / cam.z); ctx.lineTo(punta + 3 / cam.z, by + fh);
         ctx.closePath();
         ctx.fillStyle = 'rgba(14,24,46,0.92)'; ctx.fill();
         ctx.fillStyle = '#eaf2fc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(txt, isl.x, by + fh / 2);
+        ctx.fillText(burbuja.texto, bx + tw / 2, by + fh / 2);
         vistas++;
       }
       ctx.restore();
