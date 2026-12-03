@@ -760,7 +760,20 @@ import { countUnreadWorldEvents } from './notificaciones.js';
         const r = sim.rumboDelDia ? sim.rumboDelDia() : null;
         if (r && r.txt) txt = '' + r.txt;
       }
-      if (txt) { el.textContent = txt; el.hidden = false; }
+      if (txt) {
+        // RESURRECCIÓN DEL GUÍA: cada texto NUEVO accionable lo despierta (clase
+        // retirado fuera + fade-in) y agenda su retiro a los 9.5s. Antes una
+        // animación keyframes lo mataba para siempre desde la carga de la
+        // página: la aventura, los frentes y las oportunidades hablaban solos.
+        clearTimeout(UI.pintaHint._t);
+        if (UI.pintaHint._ultimo !== txt) {
+          UI.pintaHint._ultimo = txt;
+          el.classList.remove("retirado");
+          void el.offsetWidth; // reinicia la transición de entrada
+        }
+        el.textContent = txt; el.hidden = false;
+        UI.pintaHint._t = setTimeout(() => el.classList.add("retirado"), 9500);
+      }
       else el.hidden = true;
     } catch (e) { el.hidden = true; /* la brújula no tumba nada */ }
   };

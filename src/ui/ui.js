@@ -431,6 +431,22 @@ function renderTerminalLog(list, entries, characterName, location = "") {
   });
 }
 
+// EL MOMENTO UNO PIECE: el discurso de Roger en el primer zarpe. Un fan que
+// llega del video necesita saber POR QUÉ zarpa; sin esto el mundo es solo un mapa.
+function lanzaEraSplash() {
+  const splash = document.getElementById("era-splash");
+  if (!splash) return;
+  splash.hidden = false;
+  requestAnimationFrame(() => splash.classList.add("ver"));
+  const cerrar = () => {
+    splash.classList.remove("ver");
+    clearTimeout(splash._t);
+    setTimeout(() => { splash.hidden = true; }, 600);
+  };
+  splash.addEventListener("click", cerrar, { once: true });
+  splash._t = setTimeout(cerrar, 5200); // quien lee despacio alcanza; quien quiere jugar, toca
+}
+
 export function renderGame(character) {
   if (!character) return;
   const recienZarpado = document.body.classList.contains("wizard-active"); // solo el PRIMER zarpe, no reanudar
@@ -452,6 +468,7 @@ export function renderGame(character) {
     };
     setTimeout(llegada, 500);
   }
+  if (recienZarpado) lanzaEraSplash(); // EL DISCURSO QUE ENCIENDE EL SUEÑO: solo el primer zarpe
   const world = character.world ?? { day: 0, year: 1, era: "Era de los Grandes Descubrimientos", news: [], pantheon: [] };
   const lineage = character.lineage ?? { family: character.name, generation: 1, legacyChest: [] };
   const soulCard = character.soulCard ?? { dream: "Libertad", traits: { pros: [], cons: [] } };
@@ -1027,7 +1044,6 @@ function configureWizardLayout(form) {
     showWizardStep(2); // directo a la fase del destino: el gacha te espera
   });
   sorprendeFila.append(sorprende);
-  visual.append(sorprendeFila);
   const caraDer = document.createElement("div"); caraDer.className = "cara-swatches";
   // apariencia en dos capas: lo esencial a la vista, el resto guardado —
   // todo es la misma mecánica de elegir, así que no se aparta en ocho cajas
@@ -1060,8 +1076,11 @@ function configureWizardLayout(form) {
   }
   if (campoProfesion) { campoProfesion.hidden = true; visual.append(campoProfesion); }
   if (raceDesc) { raceDesc.hidden = true; visual.append(raceDesc); }
-  identity.forEach((campo) => visual.append(campo));
-  visual.append(cara);
+  // EL NOMBRE PRIMERO: bautizarte ante el mar es el ritual; el gancho va justo
+  // después (un toque y directo al destino). El pliegue móvil muestra ambos.
+  const identidad = document.createElement("div"); identidad.className = "fase-identidad";
+  identity.forEach((campo) => identidad.append(campo));
+  visual.append(identidad, sorprendeFila, cara);
 
   // ── FASE 2 · El Anillo del Carácter ──
   rasgosStep.replaceChildren(stepHeader(2, "El Anillo del Carácter"));
@@ -1532,6 +1551,12 @@ function showWizardStep(index) {
   if (byId("prev-step")) byId("prev-step").hidden = currentStep === 0;
   if (byId("next-step")) byId("next-step").hidden = currentStep === steps.length - 1;
   if (byId("submit-step")) byId("submit-step").hidden = currentStep !== steps.length - 1;
+  // cada fase abre desde su cabecera: cambiar de paso dejando el scroll a media
+  // página hacía ver pasos «rotos» (el capi lo vio: pantalla distorsionada)
+  const cuerpo = document.querySelector(".wizard-cuerpo");
+  if (cuerpo) cuerpo.scrollTop = 0;
+  const wc = byId("wizard-container");
+  if (wc) wc.scrollTop = 0;
   updateWizardSummary();
 }
 export function initWizard() {
@@ -1543,7 +1568,7 @@ export function initWizard() {
   if (intro && !byId("quick-start")) {
     const launch = document.createElement("div");
     launch.className = "wz-quick-launch";
-    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Zarpar ahora</button><span>El mar crea tu alma y te deja frente a la primera aventura.</span>';
+    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Zarpar ahora</button><span class="wz-quick-nota">El mar crea tu alma y te deja frente a la primera aventura.</span>';
     intro.append(launch);
     launch.querySelector("button").addEventListener("click", () => {
       document.dispatchEvent(new CustomEvent("onepiece:quick-start"));

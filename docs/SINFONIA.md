@@ -107,3 +107,33 @@ Cada error detectado se documenta así (en este archivo o en un issue de GitHub)
   success + el bundle publicado contiene la marca del cambio (grep del texto
   nuevo en `assets/index-*.js`).
 - Producción: `https://lopezblas116-del.github.io/index.html/`.
+
+## Entrada del 2026-12-03 · La mañana de ojos de jugador
+
+El capitán jugó de verdad y las tres quejas eran crímenes reales. Lecciones:
+
+1. **Clicks sintéticos mienten.** `el.click()` no respeta `pointer-events` ni
+   overlays: durante sesiones creímos botones vivos que un dedo no podía tocar.
+   El audit correcto es hit-test real (`elementFromPoint` en el centro, o
+   `agent-browser click`). *Todos los audits de UI futuros: hit-test, nunca
+   click sintético como prueba de tapabilidad.*
+2. **La caché ?v= es parte del deploy.** Los CSS de este repo van por link
+   estático con `?v=N` (sin hash de vite): si editas un CSS y no subes su
+   versión, los usuarios (¡y tú!) ven el viejo. Hoy la trampa mordió dos veces.
+   *Regla: cada edición de css/ → subir su `?v=` en index.html antes del push.*
+3. **Las keyframes con pointer-events enmascaran taps.** El retiro del hint
+   (`hintSeRetira`) ponía `pointer-events:none` en su frame final y la
+   interpolación discreta lo aplicaba desde el 50% del ciclo. Retiros de
+   elementos interactivos: por clase + JS (`.retirado`), nunca dentro de la
+   animación.
+4. **Una bandera sin lector muere dos veces** — ya estaba en el ledger, y de
+   nuevo: el hint nacía muerto porque la animación corría desde la carga de la
+   página (mientras el jugador estaba en el wizard). Preguntar siempre: ¿este
+   mecanismo vive en el momento en que el jugador lo necesita?
+
+Arreglos de hoy: wizard reconstruido (barra de acciones FUERA del scroll —
+cero blackout de taps; Sorpréndeme visible y tocable en reposo; dieta móvil
+del pliegue; scroll-to-top por fase), hint resucitado por texto accionable
+(con retiro por clase a los 9.5s), chip del mar centrado en móvil, splash de
+la Gran Era de los Piratas en el primer zarpe, 16 reglas del HUD
+desenterradas de un comentario abierto (`/*` sin cerrar comía `.one-hud-*`).

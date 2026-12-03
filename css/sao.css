@@ -161,12 +161,12 @@
 
 @keyframes wzError{ from{ opacity:0; transform:translateY(-4px);} to{ opacity:1; transform:none;} }
 .wz-campo-error {border-color: rgba(224,110,100,.7) !important; box-shadow: 0 0 0 1px rgba(224,110,100,.4); }
-/* ── la barra de acciones: pie opaco de verdad, tapa scroll, no contenido ── */
-.wizard-actions {position: sticky; bottom: 0; z-index: 4; margin: 10px -4px -4px;
+/* ── la barra de acciones: pie del card, fuera del scroll (nunca tapa) ── */
+.wizard-actions {position: static; margin: 10px -4px -4px;
   padding: 10px 4px 6px; border-top: 1px solid rgba(244,180,26,.28);
   background: linear-gradient(180deg, rgba(22,34,56,.82), #1a2742 34%, #162238);
   box-shadow: 0 -12px 26px rgba(0,0,0,.45); }
-.wizard-step.active {padding-bottom: 96px; }
+.wizard-step.active {padding-bottom: 10px; }
 /* ── el orbe del anillo respira: texto que envuelve, nada cortado ── */
 .rasgo-orbita {overflow-wrap: anywhere; }
 .rasgo-orbita small {overflow-wrap: anywhere; hyphens: auto; }

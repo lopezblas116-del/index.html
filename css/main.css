@@ -95,6 +95,7 @@ p {line-height: 1.35; }
 .summary-grid span {color: #aab8ca; }
 .summary-grid strong {color: #f0f4fa; overflow-wrap: anywhere; }
 .wizard-actions {display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.fase-identidad {display:grid;grid-template-columns:1.4fr 1fr;gap:10px }
 .button {display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 13px; color: var(--text); border: 1px solid var(--gold-soft); border-radius: 7px; background: #111d33; }
 .button:hover {border-color: var(--gold); background: var(--card-raised); }
 .button-primary {color: #171a20; border-color: var(--gold); background: var(--gold); font-weight: bold; }
@@ -171,7 +172,7 @@ progress::-moz-progress-bar {background: linear-gradient(90deg, var(--crimson), 
 .appearance-grid {grid-template-columns: 1fr; }
 .option-list.compact {grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .character-details div {gap: 14px; }
-.wizard-actions {position: sticky; bottom: 70px; z-index: 5; padding: 7px; border: 1px solid var(--gold-soft); border-radius: 8px; background: rgba(11,19,41,.96); } }
+}
 @media (max-width: 420px) {:root {font-size: 18px; }
 .app-shell {width: calc(100% - 14px); }
 .eyebrow {font-size: .7rem; }
@@ -193,7 +194,6 @@ html, body {width:100%;height:100%;margin:0;overflow:hidden }
 #canvas-container {position:absolute;inset:0;z-index:1;overflow:hidden;contain:layout paint }
 #game-container #planet-map {z-index:0;pointer-events:none }
 body:has(#game-container:not([hidden])) {position:fixed;inset:0;overflow:hidden }
-/* Block 1: autonomous chest {margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(244,180,26,.35) }
 .one-hud-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 }
 .one-hud-slot {min-height:78px;padding:9px 5px;text-align:center;border:1px solid #f4b41a;border-radius:8px;background:#0b1329;color:#fff }
 .one-hud-slot strong {display:block;color:#f4b41a }
@@ -256,7 +256,9 @@ body.wizard-active .masthead {display:none }
 .trait-card.selected span {color:#e9eef7 }
 .wizard-form {padding-bottom:76px }
 /* espacio para la barra fija: el último campo (Bando) nunca queda debajo */
-.wizard-actions {position:sticky;bottom:-1px;z-index:2;margin:14px -4px -4px;padding:8px 4px 4px;background:linear-gradient(180deg,rgba(22,34,56,0),#162238 20%) }
+/* barra EN FLUJO: la sticky tapaba el punto de click de los controles bajo ella
+   (hit-test real: .sorprende-btn cubierto por #next-step). El degradado vive. */
+.wizard-actions {position:static;bottom:auto;z-index:2;margin:14px -4px -4px;padding:8px 4px 4px;background:linear-gradient(180deg,rgba(22,34,56,0),#162238 20%) }
 .wizard-actions .button {min-height:48px;padding:10px 18px }
 .wizard-actions .button-primary {color:#0b1329;border-color:#f4b41a;background:#f4b41a;font-weight:800;box-shadow:0 4px 12px rgba(244,180,26,.22);transition:transform .15s,background .15s,box-shadow .15s }
 .wizard-actions .button-primary:hover {transform:translateY(-2px);background:#ffd35a;box-shadow:0 7px 18px rgba(244,180,26,.34) }
@@ -878,13 +880,16 @@ body.reduced-motion #mil-almas-ui .mil-island-pop:not(.oculto){ animation: none;
 /* hint y toast por ENCIMA del nav, y el hint se retira solo */
 #hud-hint{ bottom: calc(92px + env(safe-area-inset-bottom)) !important; max-width: min(560px, 86vw); }
 @media (max-width:600px){ body.game-active #hud-hint{ font-size: 12px; padding: 7px 12px; } }
-#hud-hint{ animation: hintSeRetira 9.5s ease forwards; }
-@keyframes hintSeRetira{ 0%, 70%{ opacity: .95; } 100%{ opacity: 0; pointer-events: none; } }
+/* retiro por CLASE (JS): la animación keyframes ponía pointer-events:none en su
+   frame final y por interpolación discreta mataba el tap DESDE el 50% del ciclo */
+#hud-hint { transition: opacity .6s ease; }
+#hud-hint.retirado { opacity: 0; pointer-events: none; }
 body.reduced-motion #hud-hint{ animation: none; }
 #mil-almas-ui .mil-toast{ bottom: calc(92px + env(safe-area-inset-bottom)); }
-/* el chip del mar en móvil no compite con la marca */
+/* el chip del mar en móvil: centrado bajo el hint — a la izquierda se cortaba
+   («Isla Flevance · Mar del…») y parecía pantalla rota */
 @media (max-width:600px){
-  body.game-active #map-panel.mil-vivo #canvas-container .mil-chip{ max-width: 50vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.game-active #map-panel.mil-vivo #canvas-container .mil-chip{ left:50%; transform:translateX(-50%); max-width:min(92vw,420px); text-align:center; }
 }
 
 /* ── CORRECCIÓN DE ESPECIFICIDAD: sao.css pone el chrome con prefijo #one-hud
@@ -995,3 +1000,12 @@ body.mil-isla-viva #pop-isla{ width: min(360px, calc(100% - 24px)); }
   font-size: 1.02rem; line-height: 1.5; text-align: center; margin: 14px auto 4px; padding: 10px 14px;
   border-top: 1px solid rgba(246,196,69,.35); border-bottom: 1px solid rgba(246,196,69,.35);
   max-width: 34rem; }
+
+/* ── EL MOMENTO UNO PIECE: splash de la Era en el primer zarpe ── */
+#era-splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(20,34,66,.94),rgba(6,10,22,.97));opacity:0;transition:opacity .6s ease;cursor:pointer}
+#era-splash.ver{opacity:1}
+#era-splash[hidden]{display:none}
+#era-splash .era-pre{color:#9fb3d9;font-size:.95rem;margin:0 0 14px}
+#era-splash .era-line{color:#f4d97a;font-size:clamp(1.15rem,4.6vw,1.5rem);font-weight:700;line-height:1.5;margin:0 0 18px;text-shadow:0 2px 18px rgba(244,180,26,.28)}
+#era-splash .era-post{color:#fff;font-weight:800;font-size:clamp(1rem,3.8vw,1.3rem);letter-spacing:.08em;margin:0 0 26px}
+#era-splash .era-hint{color:#6f83ab;font-size:.8rem;margin:0}

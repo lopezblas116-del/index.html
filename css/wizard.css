@@ -311,13 +311,15 @@ body.wizard-active #wizard-container::after {
   50% { box-shadow: 0 8px 28px rgba(244,180,26,.45), 0 0 0 7px rgba(244,180,26,0); }
 }
 
-/* ── LA BARRA DE ACCIÓN: siempre a mano, vidrio flotante ── */
-/* el contenido necesita piso propio: sin este colchón los últimos botones
-   quedan bajo la barra sticky y en móvil "se ven por la mitad" */
-#character-form { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+/* ── LA BARRA DE ACCIÓN: pie del card, FUERA del scroll — jamás tapa un control ── */
+/* antes era sticky: su zona de ~70px era territorio muerto para el dedo
+   (hit-test real: .sorprende-btn cubierto por #next-step a cualquier scroll) */
+#wizard-container>.wizard-card { display:flex; flex-direction:column; overflow:hidden; }
+.wizard-cuerpo { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+#character-form { padding-bottom: 10px; }
 #wizard-container .wizard-actions {
-  position: sticky; bottom: 0; z-index: 5;
-  margin: 16px calc(-1 * clamp(18px, 3.4vw, 34px)) calc(-1 * clamp(18px, 3.4vw, 34px));
+  position: static;
+  margin: 0 calc(-1 * clamp(18px, 3.4vw, 34px)) calc(-1 * clamp(18px, 3.4vw, 34px));
   padding: 12px clamp(18px, 3.4vw, 34px) max(12px, env(safe-area-inset-bottom, 12px));
   background: linear-gradient(180deg, rgba(9,16,34,0) 0%, rgba(9,16,34,.88) 34%, rgba(9,16,34,.94) 100%);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -415,3 +417,22 @@ body.wizard-active #wizard-container::after {
 /* el compás y su caja deben medir lo mismo: el svg de 220px desbordaba un disco de 110px */
 #wizard-container .anillo-brujula{ width:min(220px,58vw); height:min(220px,58vw); }
 #wizard-container .anillo-brujula .anillo-svg{ width:100%; height:100%; }
+
+/* ── DIETA DEL PLIEGUE MÓVIL (≤600px): el gancho Sorpréndeme tocable en reposo ── */
+/* specificity con #wizard-container: sin esto, las reglas de arriba aplastan la dieta */
+@media (max-width: 600px) {
+  #wizard-container .wizard-intro { margin-bottom: 10px; }
+  #wizard-container .wizard-intro h2 { font-size: 1.3rem; }
+  #wizard-container .wizard-intro .cine-lead { font-size: .92rem; margin: 4px 0; }
+  #wizard-container .wizard-intro .eyebrow { font-size: .62rem; }
+  #wizard-container .wz-quick-launch { margin: 8px 0; }
+  #wizard-container .wz-quick-launch .wz-quick-nota { display: none; }
+  #wizard-container .wz-quick-launch .button { min-height: 44px; }
+  #wizard-container .wizard-progress { margin: 6px 0; }
+  #wizard-container .step-header { margin-bottom: 8px; }
+  #wizard-container .step-header h3 { font-size: 1.15rem; }
+  #wizard-container .fase-identidad { gap: 8px; }
+  #wizard-container .fase-identidad label { font-size: .85rem; }
+  #wizard-container .fase-identidad input { min-height: 40px; }
+  #wizard-container #character-form { padding-bottom: 6px; }
+}
