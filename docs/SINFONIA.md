@@ -139,3 +139,43 @@ del pliegue; scroll-to-top por fase), hint resucitado por texto accionable
 (con retiro por clase a los 9.5s), chip del mar centrado en móvil, splash de
 la Gran Era de los Piratas en el primer zarpe, 16 reglas del HUD
 desenterradas de un comentario abierto (`/*` sin cerrar comía `.one-hud-*`).
+
+## Entrada del 2026-12-03 · Las minucias y el pipeline atrapado
+
+**#10 resuelto en la práctica:** los pushes de Copilot quedaban `action_required`
+(GitHub pide aprobación manual a su actor) y el mundo publicado se quedaba viejo
+dos commits. Mi token no puede aprobar (403). *Regla de la sinfonía: cada vez
+que Copilot pushea, el siguiente push humano lleva su trabajo al aire — rebase
+primero, siempre.* Los deploys ahora viajan con el trabajo del otro arquitecto
+(huellas + jornadas ya viven en producción).
+
+**#9 cerrado:** el Abismo (guerra, mercados, convoys, evento y sus citas) ahora
+sobrevive al reload vía `AB.serializar`/`AB.restaurar` — fuente única, sin DOM,
+con 2 tests de roundtrip. Antes cada recarga reiniciaba la guerra y limpiaba las
+huellas que el capitán ve. Sanidad: `if (window.AB)` siempre — un ReferenceError
+dentro del try de cargar habría vuelto a borrar mundos.
+
+**Minucias cazadas en la sesión:**
+1. Las fases del wizard corrían 1→4→2→3 con nav desincronizado. Causa raíz: MI
+   restructura del wizard (barra de acciones al pie del card) colgó el reorden
+   runtime — `form.querySelector(".wizard-actions")` devolvía null y los
+   `insertBefore` nunca corrían. El reorden ahora usa `form.append(...)`, que
+   mueve nodos existentes sin depender de dónde viva la barra. *Lección: cuando
+   mudas un ancla del DOM, audita los `insertBefore`/`querySelector` que la
+   usaban como punto de amarre.*
+2. El tap de isla era solo-touch: en escritorio la carta de isla era
+   inalcanzable (y el hint la pedía). Puente de mouse agregado a `MAPA.click`.
+3. Un service worker VIEJO (cache-first, de sesiones anteriores) servía HTML
+   antiguo incluso con cache-buster (`ignoreSearch: true` — matchea cualquier
+   query). El sw.js actual es network-first; CACHE → v2 para matar residuos.
+   *En dev: si el DOM no refleja tus edits, sospechá del SW antes que de la
+   caché HTTP.*
+4. Nota de la ceremonia al clímax real (la tela se re-borda si volvés atrás).
+
+**Triage abierto para el próximo zarpe** (nadie lo ha hecho aún):
+- #8 móvil: la carta de isla tapa el escenario y las burbujas — CSS del pop.
+- #4 pulso de reclamo de islas libres intermitente — lógica de sim.
+- #3 KO de Haoshoku ignora contexto narrativo — lógica de combate.
+- #5 lugares con cuerpo (taberna/astillero/mercado marcados) — mapa + datos.
+- #6 trabajar en el muelle sin escena — acción→recompensa visible.
+- #7 más huellas visibles (hambruna, bloqueos) — extender huellas.js.
