@@ -11,9 +11,10 @@ const categories = [
   ["races", "Razas"],
   ["poneglyphs", "Poneglyphs"],
   ["ships", "Modelos de barcos"],
-  ["gobierno", "El Gobierno Mundial"]
+  ["gobierno", "El Gobierno Mundial"],
+  ["poder", "Haki y Voluntades"]
 ];
-const silhouettes = Object.freeze({ islands: "◼", fruits: "●", races: "♟", poneglyphs: "▮", ships: "◆", gobierno: "⌂" });
+const silhouettes = Object.freeze({ islands: "◼", fruits: "●", races: "♟", poneglyphs: "▮", ships: "◆", gobierno: "⌂", poder: "✧" });
 
 // los rostros del poder: lo que el Gobierno no pone en ningún libro
 const GOBIERNO_CATALOGO = [
@@ -22,6 +23,14 @@ const GOBIERNO_CATALOGO = [
   { id: "cp9", name: "Cipher Pol 9", texto: "La agencia que no existe: espionaje y ejecución silenciosa. Sus agentes dominan el Rokushiki; si tu recompensa crece, uno de ellos ya lee tus cartas." },
   { id: "filosofos", name: "Los Filósofos del Vacío", texto: "Leen lo que el Gobierno quemó. Conversan en linterna baja y cobran poco por lo mucho que saben: cada teoría es un recuerdo del siglo que no existe." },
   { id: "arquitecto", name: "El Arquitecto", texto: "Seis planos que reescriben el mundo: la ciudad-puente, el camino de las estrellas, el sello del silencio. Reúnelos todos y la conspiración se dibuja sola: el Gobierno no teme piratas — teme mapas nuevos." }
+];
+
+// la voluntad hecha carne: lo que ningún maestro vende y todo mar sabe
+const PODER_CATALOGO = [
+  { id: "haki-obs", name: "Haki de Observación (Kenbunshoku)", texto: "Sentir antes de ver: el golpe que viene, la mentira que camina, la muerte que dobla la esquina. Nadie lo enseña — despierta en quien sobrevive a muchas peleas, sobre todo a las que estuvo a un latido de perder. Los almas del mundo lo despiertan alrededor de sus 25 batallas." },
+  { id: "haki-arm", name: "Haki de Armadura (Busoshoku)", texto: "Templar la voluntad hasta la piel: el puño golpea como acero y el acero se raja como madera. Llega más tarde, al alma con oficio — unas 40 batallas y nivel 10 o más. En el mundo vivo da fuerza real en cada pelea." },
+  { id: "haki-rey", name: "Haki de Reyes (Haoshoku)", texto: "La voluntad de mando que no se entrena ni se hereda: se nace con ella o no. Solo despierta en almas valientes consagradas (nivel 25+) y cuando despierta, los débiles caen sin ser tocados. Un puñado por era." },
+  { id: "reclamo", name: "La Costumbre del Reclamo", texto: "Una isla sin amo es una promesa: el mar aborrece el vacío y tarde o temprano alguien alza bandera en ella — un tirano, una célula, o tu propia alma si manda en la tierra libre con nivel 8+. Derrota al que manda y la isla respira libre; defiéndela y será tuya." }
 ];
 
 export const CODEX_CATALOG = Object.freeze({
@@ -33,7 +42,8 @@ export const CODEX_CATALOG = Object.freeze({
   races: Object.entries(RACES).map(([id, race]) => ({ id, name: race.name })),
   poneglyphs: loreData.poneglyphTopics.map((topic) => ({ id: topic.id, name: topic.title, type: topic.type })),
   ships: catalogData.ships,
-  gobierno: GOBIERNO_CATALOGO
+  gobierno: GOBIERNO_CATALOGO,
+  poder: PODER_CATALOGO
 });
 
 export function codexProgress(character) {
@@ -67,6 +77,14 @@ export function syncCodex(character) {
   }
   unlock("races", character.race);
   if (character.fruit?.id) unlock("fruits", character.fruit.id);
+  // el poder se desbloquea al vivirlo: haki despertado y tronos reclamados
+  if (character.haki?.kenbunshoku) unlock("poder", "haki-obs");
+  if (character.haki?.busoshoku) unlock("poder", "haki-arm");
+  if (character.haki?.haoshoku) unlock("poder", "haki-rey");
+  if (Array.isArray(character.world?.shared?.world?.islands_control) &&
+    character.world.shared.world.islands_control.some((control) => control.owner_id === character.id)) {
+    unlock("poder", "reclamo");
+  }
   if (character.ship?.model) {
     const model = String(character.ship.model).toLocaleLowerCase("es");
     const ship = CODEX_CATALOG.ships.find((entry) => entry.id === model || entry.name.toLocaleLowerCase("es") === model);

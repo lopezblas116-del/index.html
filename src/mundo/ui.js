@@ -262,9 +262,17 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       }
       let pj = document.getElementById('pi-jefe');
       if (!pj) { pj = document.createElement('p'); pj.id = 'pi-jefe'; pj.className = 'one-hud-muted'; pj.style.margin = '4px 0'; $('pi-region').insertAdjacentElement('afterend', pj); }
-      pj.textContent = !jefe ? 'Tierra libre: sin amo conocido.'
-        : vive ? 'Manda aquí: ' + jefe.nombre + ' · nivel ' + jefe.nivel + (jefe.recompensa ? ' · cabeza por ฿' + (jefe.recompensa >= 1e9 ? (jefe.recompensa / 1e9) + 'B' : (jefe.recompensa / 1e6) + 'M') : ' · ' + (jefe.fac === 'mar' ? 'rango de la Marina' : 'corona sin precio')) + ' — ' + jefe.d
-        : jefe.nombre + ' ya no manda: la isla respira libre.';
+      // el amo REAL es un alma viva con bandera (el pulso político del director
+      // crea regentes); el canon estático manda solo cuando nadie vive ahí
+      const jefeVivo = (sim.agents || []).find((a) => a.jefe && a.isl === i.id && a.state !== 'retirado');
+      if (jefeVivo) {
+        pj.textContent = 'Manda aquí: ' + sim.nm(jefeVivo) + ' · nivel ' + jefeVivo.level + (jefeVivo.bounty ? ' · cabeza por ฿' + (jefeVivo.bounty >= 1e9 ? (jefeVivo.bounty / 1e9) + 'B' : (jefeVivo.bounty / 1e6) + 'M') : '') + (jefeVivo.user ? ' — TU alma manda aquí: reclamas islas libres y defiendes el trono.' : ' · cae como caen los tiranos: derótalo y la isla respira libre.');
+      } else if (jefe) {
+        pj.textContent = vive ? 'Manda aquí: ' + jefe.nombre + ' · nivel ' + jefe.nivel + (jefe.recompensa ? ' · cabeza por ฿' + (jefe.recompensa >= 1e9 ? (jefe.recompensa / 1e9) + 'B' : (jefe.recompensa / 1e6) + 'M') : ' · ' + (jefe.fac === 'mar' ? 'rango de la Marina' : 'corona sin precio')) + ' — ' + jefe.d
+          : jefe.nombre + ' ya no manda: la isla respira libre, y pronto alguien querrá el trono vacío.';
+      } else {
+        pj.textContent = 'Tierra libre: sin amo conocido. El mar aborrece el vacío: tarde o temprano alguien la reclama — si tu alma manda aquí con nivel 8+, puede ser tú.';
+      }
       $('pi-region').textContent = (D.REGIONS[i.reg] ? D.REGIONS[i.reg].name : i.reg === 'RL' ? 'Línea Roja' : i.reg === 'CB' ? 'Franja de Calma' : 'Bajo el Mar') +
         (i.noNav ? ' · aguas sin viento (no navegable)' : '') + (i.oculta ? ' · Isla oculta' : '');
       // encuentros jugables: crisis narrativa, tributo, sabotaje, comitiva noble
@@ -972,6 +980,10 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     }
     caja.insertAdjacentHTML('beforeend', '<p class="soul-motto">«' + esc(S ? S.cita : '') + '»</p>');
     fila(caja, fmtBelis(a.berries) + ' Belis' + (a.bounty > 0 ? ' · Cartel: ' + fmtBelis(a.bounty) : ' · Sin cartel. Todavía.'), 'HP ' + a.hp + ' · ' + (a.state === 'libre' ? (a.act || 'Libre') : a.state));
+    // el Haki del alma: existe, se ve y se explica — se despierta sobreviviendo
+    const hk = a.haki || { obs: false, arm: false, rey: false };
+    const marca = (x) => x ? '✓' : '—';
+    fila(caja, 'Haki: Observación ' + marca(hk.obs) + ' · Armadura ' + marca(hk.arm) + ' · Reyes ' + marca(hk.rey), (a.batallas || 0) + ' batallas sobrevividas · despierta peleando: Obs. ~25, Arm. ~40 y nivel 10+, Reyes solo nivel 25+ valiente');
     if (a.fruta) { const F = D.FRUTAS.find(f => f.k === a.fruta); fila(caja, 'Fruta: ' + (F ? F.n : '?'), 'maestría ' + a.maestria); }
     const cofre = (a.cofre || []).slice(-5).reverse();
     if (cofre.length) {

@@ -224,3 +224,50 @@ El repo tiene dos arquitectos; la regla es **complementarse, no mezclarse**:
 - **Todo cambio de gameplay se verifica con el soak** (scripts/soak_mundo.mjs)
   y con tests antes de empujar; el deploy se comprueba contra el bundle
   servido, no contra la esperanza.
+
+## Estado al 2026-12-03 (III) — móvil habitable, voluntades visibles, el vacío explicado
+
+### Lo que dolía en el móvil (diagnóstico con navegador real, no adivinanza)
+
+1. **El aviso «Sugerencia del mundo» era inclicable y tapaba media pantalla.**
+   `#one-hud` tiene `pointer-events:none` (correcto para un HUD) pero el hint
+   nunca la re-activaba: todo tap lo atravesaba al canvas — «presiono y no
+   pasa nada». Y con texto largo se hinchaba a 188×451px: media pantalla de
+   cápsula que tapaba los botones de detrás («aparecen solo la mitad»).
+   Fix: `pointer-events:auto` + `max-height:min(42vh,340px)` con scroll
+   interno; en móvil radio 14px. Verificado con elementFromPoint: el tap
+   ahora atrapa el hint y abre El Mundo Vivo.
+2. **El wizard cubría sus propios botones**: la barra sticky `.wizard-actions`
+   flotaba sobre el final del formulario y el tap de «Sorpréndeme» caía en la
+   barra (falló REAL en Playwright antes del fix). Fix: `#character-form`
+   con `padding-bottom: calc(120px + safe-area)` — nada vuelve a quedar bajo
+   la barra.
+
+### Los vacíos que el jugador sentía y nadie explicaba (ahora con ciclo y texto)
+
+3. **Reclamo de islas: el ciclo político estaba muerto.** `tiranoNuevo` solo
+   corría UNA vez al nacer el mundo: las islas liberadas quedaban «Tierra
+   libre: sin amo conocido» PARA SIEMPRE, y el RPG-layer mostraba «Isla sin
+   soberanía» sin camino. Ahora el director late cada 5-8 días: una isla
+   libre obtiene amo. Si TU alma está parada ahí (nivel 8+, libre), la corona
+   la toma primero: regente vivo con bandera, insignia «gobernante», hito
+   `islaClaim` (imp 6 → badge). La carta de isla ahora lee al regente VIVO
+   (fuente de verdad) y explica la regla del vacío en las tres situaciones:
+   libre, con amo, trono vacío.
+4. **Haki del autómata: no existía.** El despertar ahora es sobrevivir:
+   batallas contadas por alma; Observación ~25 batallas (al filo de la muerte
+   acelera), Armadura ~40 y nivel 10+, Reyes solo nivel 25+ valiente (raro:
+   «un puñado por era»; 0 en 14 días es correcto). Da fuerza real en peleas
+   (+6% obs, +8% arm). Eventos `hakiObs/hakiArm/hakiRey` (imp 5-6). Soak 14
+   días: 106 obs, 34 arm, 0 rey, media 43 batallas/alma.
+5. **Serialización**: `haki` y `batallas` entraron al esquema columnar agv2
+   (SUB.haki = obs/arm/rey) — el despertar sobrevive al cierre del navegador
+   y no infla extras.
+6. **`UI.pintaFichaEn` era un export muerto** (definido, nunca llamado):
+   nueva pestaña «Mi Alma» en El Mundo Vivo — la vida del autómata (HP, act,
+   batallas, Haki con sus condiciones) por fin tiene superficie.
+7. **Enciclopedia del Mar**: nueva categoría «Haki y Voluntades» (4 entradas
+   con lore: Kenbunshoku, Busoshoku, Haoshoku, La Costumbre del Reclamo), que
+   se desbloquean VIVIÉNDOLO (haki del capitán RPG; reclamo de soberanía).
+   61 → 65 descubrimientos. Regla del arquitecto: todo sistema nuevo entra a
+   la Enciclopedia.

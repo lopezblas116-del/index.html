@@ -312,6 +312,9 @@ body.wizard-active #wizard-container::after {
 }
 
 /* ── LA BARRA DE ACCIÓN: siempre a mano, vidrio flotante ── */
+/* el contenido necesita piso propio: sin este colchón los últimos botones
+   quedan bajo la barra sticky y en móvil "se ven por la mitad" */
+#character-form { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
 #wizard-container .wizard-actions {
   position: sticky; bottom: 0; z-index: 5;
   margin: 16px calc(-1 * clamp(18px, 3.4vw, 34px)) calc(-1 * clamp(18px, 3.4vw, 34px));

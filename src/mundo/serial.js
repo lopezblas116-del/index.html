@@ -12,7 +12,7 @@
     'nextThink', 'fruta', 'maestria', 'opinion', 'insignias', 'user', 'habil',
     'arrestos', 'cobros', 'raza', 'anim', 'necesita', 'frutasCount',
     '_apariencia', '_bandera', 'nacidoT', '_oneLatamId', 'cofre', 'momentos',
-    'crimeT', 'secretosHallados'
+    'crimeT', 'secretosHallados', 'batallas', 'haki'
   ];
   const CONJUNTO = new Set(SCHEMA);
   // sub-esquemas de objetos de claves fijas: se guardan como arrays de valores
@@ -21,7 +21,8 @@
     ocultos: ['valor', 'ambicion', 'lealtad', 'intel', 'codicia', 'curios', 'social', 'obed'],
     necesita: ['comer', 'dormir'],
     pos: ['x', 'y'],
-    _apariencia: ['skin', 'hair', 'accessory', 'eyes', 'outfit', 'outfitColor', 'detail', 'coat', 'race']
+    _apariencia: ['skin', 'hair', 'accessory', 'eyes', 'outfit', 'outfitColor', 'detail', 'coat', 'race'],
+    haki: ['obs', 'arm', 'rey']
   };
   // objetos de claves variables (rasgos ganan justicia en marines; opinion crece
   // con cada relación; insignias se gana a lo largo de la vida): pares planos k,v

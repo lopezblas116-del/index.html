@@ -275,7 +275,7 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.pelea = function (a, b, contexto) {
     if (!b || b.state !== 'libre') return null;
     const Ra = this.rng.rango(0.65, 1.35), Rb = this.rng.rango(0.65, 1.35);
-    let fa = this.fuerza(a) * Ra, fb = this.fuerza(b) * Rb;
+    let fa = this.fuerza(a) * Ra * (1 + (a.haki?.obs ? 0.06 : 0) + (a.haki?.arm ? 0.08 : 0)), fb = this.fuerza(b) * Rb * (1 + (b.haki?.obs ? 0.06 : 0) + (b.haki?.arm ? 0.08 : 0));
     // ayudantes: tripulación presente en la isla
     if (a.crew >= 0) { for (const m of this.popOf(a.isl)) if (m.crew === a.crew && m.id !== a.id) fa *= 1.1; }
     if (b.crew >= 0) { for (const m of this.popOf(b.isl)) if (m.crew === b.crew && m.id !== b.id) fb *= 1.1; }
@@ -318,6 +318,25 @@ import { rollLineageRace } from '../races.js';
     }
     win.victorias = (win.victorias || 0) + 1;
     if (win.victorias >= 10 && !win.insignias['veterano']) win.insignias['veterano'] = 'veterano';
+    // VOLUNTADES QUE DESPIERTAN: el Haki no se compra ni se hereda — se sobrevive.
+    // Observación ~25 batallas (sobrevivir al filo la acelera), Armadura ~40 con
+    // oficio (nivel 10+), Reyes: solo voluntades valientes consagradas (25+).
+    for (const s of [win, lose]) {
+      s.batallas = (s.batallas || 0) + 1;
+      if (s.state !== 'libre') continue;
+      const hk = s.haki || (s.haki = { obs: false, arm: false, rey: false });
+      const alFilo = s.hp <= 15;
+      if (!hk.obs && s.batallas >= 25 && this.rng.chance(alFilo ? 0.06 : 0.03)) {
+        hk.obs = true;
+        this.ev('hakiObs', { a: this.nm(s), esJugador: !!s.user }, { ids: [s.id], impAdd: s.user ? 2 : 0 });
+      } else if (!hk.arm && s.batallas >= 40 && s.level >= 10 && this.rng.chance(0.03)) {
+        hk.arm = true;
+        this.ev('hakiArm', { a: this.nm(s), esJugador: !!s.user }, { ids: [s.id], impAdd: s.user ? 2 : 0 });
+      } else if (!hk.rey && s.level >= 25 && s.rasgos.valor === 0 && this.rng.chance(0.008)) {
+        hk.rey = true;
+        this.ev('hakiRey', { a: this.nm(s), esJugador: !!s.user }, { ids: [s.id], impAdd: s.user ? 2 : 0 });
+      }
+    }
     return { win, lose, por, esArresto };
   };
 
@@ -1188,6 +1207,31 @@ import { rollLineageRace } from '../races.js';
       const isl = R.pick(D.ISLAS.filter(i => !i.noNav && !i.oculta && i.reg !== 'RL' && i.reg !== 'BM'));
       this.frutasLibres.push({ k: f.k, isl: isl.id });
       this.ev('frutaSurge', { fruta: f.n, isla: isl.n }, { ids: [] });
+    }
+    // EL MAR ABORRECE EL VACÍO: cada 5-8 días una isla libre tiene amo otra vez.
+    // Si tu alma está parada ahí con nivel y estado libre, la corona la toma primero —
+    // el autómata decide reclamar por su cuenta, y el mundo lo cuenta como hito.
+    if (this._proxTirano == null) this._proxTirano = 4320;
+    if (this.t >= this._proxTirano) {
+      this._proxTirano = this.t + R.int(7200, 11520);
+      const libres = D.ISLAS.filter(i => !i.noNav && !i.oculta && !i.base && !i.natal && i.reg !== 'RL' && this.control[i.id] !== 'tirano');
+      if (libres.length) {
+        const u = this.user;
+        const islaDelAlma = u && u.state === 'libre' && u.level >= 8 ? libres.find(i => i.id === u.isl) : null;
+        const isl = islaDelAlma || R.pick(libres);
+        const jefeLocal = islaDelAlma ? u : this.agents.filter(a => a.isl === isl.id && a.state === 'libre' && a.level >= 10).sort((x, y) => y.level - x.level)[0];
+        this.control[isl.id] = 'tirano';
+        if (jefeLocal) {
+          jefeLocal.jefe = true;
+          jefeLocal.insignias = jefeLocal.insignias || {};
+          if (jefeLocal.user) { jefeLocal.insignias['gobernante'] = 'gobernante'; this.addInf(jefeLocal, 3e7); }
+          this.ev('islaClaim', { a: this.nm(jefeLocal), isla: isl.n, esJugador: !!jefeLocal.user }, { ids: [jefeLocal.id], impAdd: jefeLocal.user ? 2 : 0 });
+        } else if (D.GOBERNANTES[isl.id]) {
+          this.ev('tiranoCanon', { isla: isl.n, gobernante: D.GOBERNANTES[isl.id] }, {});
+        } else {
+          this.ev('tirano', { isla: isl.n }, {});
+        }
+      }
     }
     // festival
     if (R.chance(0.15)) {
