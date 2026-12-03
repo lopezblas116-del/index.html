@@ -8,6 +8,7 @@ import './serial.js'; // serialización columnar de almas: el guardado pesa la m
 import './simulacion.js';
 import './abismo.js';
 import './mar_grande.js'; // el motor visual del mundo: agua viva, cruce canónico y esfera CSS
+import './huellas.js'; // las huellas del mundo sobre cada isla
 import './mapa.js';
 import './ui.js';
 import './main.js';
