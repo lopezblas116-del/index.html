@@ -297,6 +297,19 @@ import { rollLineageRace } from '../races.js';
     if (esArresto) { this.arrestar(win, lose, por); }
     else if (lose.fac === 'pir' && win.fac !== 'ciu') { this.addInf(lose, lose.bounty ? lose.bounty * 0.06 : 2e6 * (MULT_MAR[this.islReg(lose)] || 1)); }
     this.ev('derrota', { a: this.nm(win), b: this.nm(lose), isla: this.isl(win).n, por }, { ids: [win.id, lose.id], impAdd: (win.user || lose.user) ? 1 : 0 });
+    // RIVALIDADES QUE SE VUELVEN GUERRA (soak: crew.wars se leía para el ×1.6
+    // de sinergia pero nada lo escribía jamás — la geopolítica era rama muerta).
+    if (win.crew >= 0 && lose.crew >= 0 && win.crew !== lose.crew && this.crews[win.crew] && this.crews[lose.crew]) {
+      const ca = this.crews[win.crew], cb = this.crews[lose.crew];
+      ca.grudges = ca.grudges || {};
+      ca.grudges[cb.id] = (ca.grudges[cb.id] || 0) + 1;
+      const yaEnGuerra = (ca.wars || []).includes(cb.id);
+      if (!yaEnGuerra && ca.grudges[cb.id] >= 4 && this.rng.chance(0.35)) {
+        ca.wars = ca.wars || []; cb.wars = cb.wars || [];
+        ca.wars.push(cb.id); cb.wars.push(ca.id);
+        this.ev('guerraCrew', { a: ca.name, b: cb.name, isla: this.isl(win).n, esJugador: ca.user || cb.user }, { ids: [], impAdd: (ca.user || cb.user) ? 2 : 0 });
+      }
+    }
     if (lose.jefe && (lose.hp <= 1 || esArresto) && this.t - (lose._jefeCaeT || -9e9) > 720) {
       // máximo una vez cada 12 h de sim por jefe: la caída es un HITO, no ruido
       lose._jefeCaeT = this.t;
@@ -1152,6 +1165,29 @@ import { rollLineageRace } from '../races.js';
       const s = this.storms[i];
       if (this.t > s.until) { this.storms.splice(i, 1); continue; }
       s.x += R.rango(-6, 6); s.y += R.rango(-4, 4);
+    }
+    // paz por desgaste: ninguna guerra arde para siempre (el rencor se paga o se olvida)
+    for (const c of this.crews) {
+      if (!c.wars || !c.wars.length) continue;
+      for (let i = c.wars.length - 1; i >= 0; i--) {
+        const otro = this.crews[c.wars[i]];
+        if (!otro) { c.wars.splice(i, 1); continue; }
+        if (R.chance(0.004)) {
+          c.wars.splice(i, 1);
+          const j = otro.wars ? otro.wars.indexOf(c.id) : -1;
+          if (j >= 0) otro.wars.splice(j, 1);
+          if (c.grudges) delete c.grudges[otro.id];
+          if (otro.grudges) delete otro.grudges[c.id];
+          this.ev('pazCrew', { a: c.name, b: otro.name }, { ids: [] });
+        }
+      }
+    }
+    // el mar devuelve frutas del diablo: la caza nunca se extingue del todo
+    if (this.frutasLibres.length < 4 && R.chance(0.015)) {
+      const f = R.pick(D.FRUTAS);
+      const isl = R.pick(D.ISLAS.filter(i => !i.noNav && !i.oculta && i.reg !== 'RL' && i.reg !== 'BM'));
+      this.frutasLibres.push({ k: f.k, isl: isl.id });
+      this.ev('frutaSurge', { fruta: f.n, isla: isl.n }, { ids: [] });
     }
     // festival
     if (R.chance(0.15)) {

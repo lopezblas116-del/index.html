@@ -446,6 +446,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         p.append(fila("chat","chat","Chat Global","La plaza de los capitanes: todos hablan."));
         p.append(fila("whispers","radio","Nexo de Conciencia","Susurros a tu avatar y su reflejo interior."))}},
       {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
+      {key:"reinos",label:"Reinos",render:p=>{if(window.UI?.pintaReinosEn)window.UI.pintaReinosEn(p);else p.append("Reinos no disponible")}},
       {key:"world",label:"Soberanía",render:p=>{renderVistaMundial(p,c)}},
       {key:"saber",label:"Saber del Mar",render:p=>{p.append(intro("El conocimiento que la mar ha dado: cómo se juega y qué hay."));
         p.append(fila("codex","codex","Enciclopedia del Mar","Mares, razas, frutos, secretos y leyendas."));

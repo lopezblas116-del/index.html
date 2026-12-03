@@ -180,3 +180,47 @@ sandbox, y su cura:
 Métricas finales del soak: 0 errores de step, 0 NaN, 0 referencias
 fantasma, mundo que cicla (19 leyendas retiradas, prisiones 18, calabozo 4),
 221 tests en verde, build OK.
+
+## Estado al 2026-12-03 (II) — lo invisible se hace visible · protocolo entre arquitectos
+
+### Lo que el sim producía y el jugador nunca veía (auditoría de visibilidad)
+
+Comparando el estado real del mundo (soak) contra cada superficie de UI, había
+joyas sin ventana:
+
+1. **Guerras entre tripulaciones: sistema muerto confirmado.** `crew.wars` se
+   leía para el multiplicador ×1.6 de sinergia en peleas, pero NADA lo
+   escribía jamás — la geopolítica del mundo no existía aunque tenía datos.
+   Ahora: 4+ derrotas contra la misma crew encienden rencor y, con
+   probabilidad, declara guerra (imp 6 → enciende el badge de notificaciones).
+   El director firma la paz por desgaste (~0.4%/hora). Soak 14 días: 18
+   guerras nacidas, 12 paces, 6 abiertas al cerrar.
+2. **Pestaña «Reinos»** en el panel Mundo (junto a Atlas del Alma):
+   guerras abiertas, el pozo del Oro Rosa con barra de avance (240 m),
+   frutas del diablo en libertad y dónde, secretos descubiertos (quién, cuándo)
+   y las leyendas retiradas con su taberna — antes offstage.
+3. **Frutas que se extinguían para siempre**: solo nacían 4 al arrancar y al
+   comerse la última la caza moría eterna. Ahora el mar devuelve frutas
+   (imp 4) — la caza nunca muere.
+4. Regresión blindada en tests/reinos-visibles.test.js (guerra mutua, paz
+   que limpia ambos lados, fruta en isla navegable con rumor en el feed,
+   datos coherentes para la pestaña).
+
+### Protocolo de convivencia entre arquitectos (Copilot + z.ai)
+
+El repo tiene dos arquitectos; la regla es **complementarse, no mezclarse**:
+
+- **Pull --rebase antes de escribir** y push granular con mensaje que diga
+  QUÉ se arregló y POR QUÉ (soak, auditoría, bug reproducible).
+- **Zonas**: Copilot mantuvo notificaciones/avisos (notificaciones.js,
+  cabecera de mundo/ui.js L5-60, hud.js ~L307/390, game.js/main.js).
+  z.ai mantiene la simulación profunda (simulacion.js, serial, datos_textos,
+  cargar) y superficies nuevas lejos de esos hunks (pintaReinosEn L1070+,
+  pestaña hud.js L449). Si una zona ajena se debe tocar, se toca mínima y
+  documentada en el commit.
+- **Sinergia**: las piezas nuevas de z.ai usan imp >= 6 para que el badge de
+  Copilot (countUnreadWorldEvents) las anuncie — el trabajo de uno ilumina
+  el del otro, jamás lo duplica.
+- **Todo cambio de gameplay se verifica con el soak** (scripts/soak_mundo.mjs)
+  y con tests antes de empujar; el deploy se comprueba contra el bundle
+  servido, no contra la esperanza.

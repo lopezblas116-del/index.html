@@ -1063,6 +1063,64 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     }
   };
 
+  // ── REINOS DEL MUNDO: la geopolítica que el sim produce y nadie veía ──
+  // Guerras entre tripulaciones (antes: wars se leía para la sinergia pero
+  // nada lo escribía), el pozo del Oro Rosa con su avance, las frutas del
+  // diablo en caza abierta, los secretos ya descubiertos y las leyendas
+  // retiradas. Solo lectura: mostrar el mundo, no mandarlo.
+  UI.pintaReinosEn = function (caja) {
+    seccion(caja, 'Reinos del Mundo', 'sword');
+    if (!sim) { fila(caja, 'El mundo aún no despierta.'); return; }
+    // guerras abiertas (cada pareja se lista una sola vez: wars es mutuo)
+    const vistas = {};
+    let nGuerras = 0;
+    const baseDe = cr => (D.ISLA[cr.base] ? D.ISLA[cr.base].n : '');
+    const nomDe = (cr, duplicado) => cr.name + (duplicado && baseDe(cr) ? ' de ' + baseDe(cr) : '');
+    (sim.crews || []).forEach(c => (c.wars || []).forEach(idO => {
+      const key = [c.id, idO].sort((x, y) => x - y).join('-');
+      if (vistas[key]) return;
+      const o = sim.crews[idO]; if (!o) return;
+      vistas[key] = true; nGuerras++;
+      const dup = c.name === o.name; // dos banderas, mismo animal: se distinguen por su base
+      fila(caja, '⚔ ' + nomDe(c, dup) + ' contra ' + nomDe(o, dup), 'guerra abierta: sus peleas duelen más');
+    }));
+    if (!nGuerras) fila(caja, 'El mar está en paz… por ahora.', 'las derrotas de hoy siembran las guerras de mañana');
+    // el pozo del Oro Rosa: la meta comunitaria, antes invisible
+    const pozo = sim.pozo || {};
+    const prof = Number(pozo.prof) || 0;
+    const pct = Math.min(100, Math.round(prof * 100 / 240));
+    caja.insertAdjacentHTML('beforeend', '<h4 style="margin:10px 0 4px">Pozo del Oro Rosa · Arabasta</h4>' +
+      '<p><b>' + prof + '</b> de 240 m excavados (' + pct + '%)</p>' +
+      '<progress max="100" value="' + pct + '" style="width:100%"></progress>' +
+      '<p class="one-hud-muted"><small>' + (pozo.fin ? 'El Oro Rosa floreció: la cuadrilla repartió su tesoro.' : Object.keys(pozo.cavadores || {}).length + ' almas han cavado. Quien quiera, cava en Arabasta.') + '</small></p>');
+    // frutas del diablo en libertad: dónde está la caza
+    const frutas = sim.frutasLibres || [];
+    caja.insertAdjacentHTML('beforeend', '<h4 style="margin:10px 0 4px">Frutas del diablo en libertad</h4>');
+    if (frutas.length) {
+      frutas.forEach(f => {
+        const met = D.FRUTAS.find(x => x.k === f.k), isl = D.ISLA[f.isl];
+        fila(caja, met ? met.n : f.k, isl ? isl.n : 'mar abierto');
+      });
+    } else {
+      fila(caja, 'Ninguna fruta suelta: todas tienen dueño.', 'el mar devuelve las que caen');
+    }
+    // secretos que la mar ha soltado
+    const secs = Object.entries(sim.secretos || {}).filter(([, s]) => s && s.descubierto);
+    if (secs.length) {
+      caja.insertAdjacentHTML('beforeend', '<h4 style="margin:10px 0 4px">Secretos descubiertos</h4>');
+      secs.slice(0, 10).forEach(([id, s]) => {
+        const isl = D.ISLA[id];
+        fila(caja, isl ? isl.n : id, s.obj + ' · visto por ' + (s.por || 'alguien') + ' · día ' + Math.ceil((s.t || 0) / 1440));
+      });
+    }
+    // las leyendas que colgaron el sombrero (antes offstage: nadie las veía)
+    const ret = (sim.agents || []).filter(a => a.state === 'retirado');
+    if (ret.length) {
+      caja.insertAdjacentHTML('beforeend', '<h4 style="margin:10px 0 4px">Leyendas retiradas</h4>');
+      ret.slice(0, 8).forEach(a => fila(caja, sim.nm(a), a.act || 'Regenta una taberna'));
+    }
+  };
+
   // ── Sistema del mundo: ritmo, sonido, guardado — dentro del panel Mundo ──
   UI.pintaAjustesEn = function (caja) {
     seccion(caja, 'Sistema del mundo', 'gear');
