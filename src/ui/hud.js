@@ -713,6 +713,6 @@ export function openIslandPanel(panel){
 // PUENTE PARA EL ORBE (fusion.js): el menú que vive sobre el mapa abre las
 // puertas del HUD desde fuera del módulo — una API mínima, cero duplicación.
 window.ONE_HUD = {
-  abrirMundo(tab) { selectedMundoTab = tab || "atlas"; openPanel("world"); },
+  abrirMundo(tab) { selectedMundoTab = tab || "atlas"; openPanel("mundo"); },
   abrirPanel(tab) { openPanel(tab); }
 };

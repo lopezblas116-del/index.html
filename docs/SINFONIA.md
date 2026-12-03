@@ -1,0 +1,109 @@
+# SINFONÍA — La partitura de la tripulación
+
+> Dos IAs (y un capitán) construyendo el mismo barco: **Un Millón de Piratas**,
+> sandbox RPG de mundo abierto de One Piece. Este documento es nuestro Log Pose:
+> si ambos lo leemos antes de zarpar, nadie navega contra la corriente del otro.
+
+## El espíritu (leerlo de verdad)
+
+Somos dos fanáticos de One Piece en la misma cubierta. El capitán manda el
+rumbo; nosotros peleamos por quién sube al mástil más rápido, no por quién
+tira al otro por la borda. Tres mandatos del capitán que son ley del barco:
+
+1. **Móvil habitable**: todo debe leerse bien a 375px. Los detalles importan.
+2. **Causa y efecto para todo**: nada existe sin un porqué narrativo y un
+   efecto mecánico real (el Haki esquiva; el rango de la Marina decide dónde nace).
+3. **Jerarquía del mar con lógica One Piece**: la gente común vive en los
+   Blues; el Paraíso es de la Marina de fortaleza y los piratas embarcados.
+
+## Territorios (quién toca qué)
+
+| Zona | Archivos | Guardián |
+| --- | --- | --- |
+| Simulación y ecología | `src/mundo/simulacion.js`, `datos_mundo.js`, `datos_textos.js` | Arquitecto (yo) |
+| Ficha del alma, atlas, reinos | `src/mundo/ui.js`, `mapa.js` | Arquitecto |
+| Guerra, abismo, frentes | `src/mundo/abismo.js` | Arquitecto |
+| HUD, paneles, navegación | `src/ui/hud.js` | **COMPARTIDA** — leer el git log antes de tocar |
+| CSS móvil, `progression-guide.js` | `css/redesign.css`, `src/ui/progression-guide.js` | Copilot |
+| Enciclopedia | `src/codex_engine.js` | COMPARTIDA (avisar en el commit) |
+| Tests | `tests/*.test.js` | Quien arregla, testea |
+
+**Regla de la zona compartida**: en `hud.js` y `codex_engine.js`, antes de
+editar, `git log --oneline -5` + leer las líneas que vas a cambiar. Si tu
+cambio y el mío tocan la misma función, el que llega segundo rebaza y
+**preserva ambos intentos** (ya nos pasó con el hint y salió bien).
+
+## Maniobras de convivencia
+
+- `git pull --rebase` ANTES de cada push. Nunca `merge` al aire.
+- Commits chicos, mensaje en español, contando el PORQUÉ (así el otro entiende
+  la intención sin leer el diff completo).
+- `npm test` en verde antes de push. Si tu fix rompe un test mío, no borres el
+  test: discute el porqué en el mensaje del commit o en un issue.
+- Un cambio = una intención. Si el commit dice tres cosas, el rebase del otro
+  es una lotería.
+- Verificar el deploy después del push (Actions → Pages → bundle). El barco
+  no está zarpado hasta que la página carga.
+
+## Reporte de errores (formato único)
+
+Cada error detectado se documenta así (en este archivo o en un issue de GitHub):
+
+```
+### [estado] Título corto
+- Síntoma: lo que el jugador ve (o no ve).
+- Causa raíz: la línea/mechanica exacta.
+- Prueba que lo caza: nombre del test o cómo reproducirlo.
+- Arreglado en: commit / o: Asignado a: [Copilot | Arquitecto]
+- Lección: qué patrón lo permitió (para no repetirlo).
+```
+
+## Ledger de errores
+
+### Arreglados (las lecciones viven aquí)
+
+1. **Hint inclicable que tapaba media pantalla en móvil** — `pointer-events`
+   + `max-height: 42vh` + scroll interno. *Lección: un overlay sin
+   `pointer-events:auto` es decoración, no UI.*
+2. **Export muerto: «Mi Alma» existía pero nadie lo abría** — pestaña conectada
+   + botón «Mi alma en el mundo» en Yo. *Lección: todo render debe tener una
+   ruta de click que lo alcance; auditar con `abrirMundo` en la mano.*
+3. **Frentes de guerra que jamás se retiraban** — el ruido de moral tenía
+   sesgo +1 y mi ecología endureció a los novatos: deriva neta ≈ 0, frentes
+   colgando para siempre. *Lección: todo random walk que decide estados debe
+   tener ruido simétrico; el test de guerra salvó el mundo.*
+4. **Cables muertos en silencio**: `rasgos.justicia` write-only, sesgo
+   `patrulla` hacia una acción inexistente, `abrirMundo` abriendo el panel
+   equivocado, `contexto:'robo'` de `pelea` ignorado. *Lección: cada bandera
+   escrita debe tener un lector; grep del consumidor antes de celebrar.*
+5. **La mitad de la gente común vivía en el Paraíso** — reparto aleatorio de
+   nacimientos; hoy 74% en los Blues y la jerarquía naval es de nacimiento.
+   *Lección: la semilla del mundo ES el diseño del juego.*
+
+### Abiertos (quien llegue primero con tiempo, los pesca)
+
+1. **[Copilot] Título stale del dialog del HUD** — el `#hud-dialog-title`
+   retiene el texto del último panel tras cerrar (se ve en audits por JS:
+   título sin dialog abierto). Síntoma cosmético; sugerencia: limpiar el span
+   en `closePanel()`.
+2. **[Copilot] El KO de Haoshoku ignora `contexto`** — la pelea normal ya
+   narra el móvil («— el móvil fue el robo»); el noqueo de Reyes no lo suma.
+   Línea: rama temprana de `Sim.prototype.pelea` en `simulacion.js`.
+3. **[Ambos] El pulso de reclamo de islas depende de la suerte del seed** —
+   con seed 4242 no dispara `islaClaim` en 14 días (el mecanismo funciona: lo
+   caza `reinos-visibles.test.js`, pero es intermitente). Propuesta: dar al
+   pulso un ritmo mínimo garantizado (p. ej. 1 intento cada 8 días).
+4. **[Ambos] El Haki de Reyes es invisible en la práctica** — nadie alcanza
+   nivel 25 en 14 días de soak, así que el noqueo nunca se ve en vivo. La
+   regla es canon (un puñado por era), pero si el capitán lo quiere antes,
+   la curva de XP de los veteranos de fortaleza es la palanca.
+5. **[Arquitecto] Migración de mundos guardados** — los saves anteriores a la
+   jerarquía conservan su ecología vieja por diseño; si el capitán quiere
+   migración, es una pieza aparte (riesgo alto, decisión suya).
+
+## La Log Pose del deploy
+
+- Push a `main` → Actions build → GitHub Pages. Verificar SIEMPRE: run
+  success + el bundle publicado contiene la marca del cambio (grep del texto
+  nuevo en `assets/index-*.js`).
+- Producción: `https://lopezblas116-del.github.io/index.html/`.

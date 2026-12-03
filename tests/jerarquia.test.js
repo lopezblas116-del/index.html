@@ -72,6 +72,19 @@ test("efecto: Armadura y Observación se apilan con techo (máx 60% de reducció
   assert.equal(sim.danioConVoluntad(100, a), 65, "el techo protege la balanza del combate");
 });
 
+test("jerarquía: la bandera justicia de los marines empuja la caza (peso exacto)", () => {
+  const sim = new Sim(4242);
+  const marine = sim.agents.find((a) => a.fac === "mar" && a.rasgos.justicia);
+  assert.ok(marine, "la semilla marca marines con justicia");
+  const clonSin = { ...marine, ocultos: marine.ocultos, rasgos: { ...marine.rasgos } };
+  delete clonSin.rasgos.justicia;
+  const sinFlag = sim.pesoArrestar(clonSin, {}, {});
+  assert.equal(sim.pesoArrestar(marine, {}, {}), Math.round(sinFlag * 1.5 * 1000) / 1000, "justicia = 1.5× el peso de perseguir");
+  // y el sesgo «patrulla» de la meta «Hacer justicia» alimenta el mismo flujo
+  const conMeta = sim.pesoArrestar(clonSin, { patrulla: 1.7 }, {});
+  assert.equal(conMeta, Math.round(sinFlag * 1.7 * 1000) / 1000, "la meta justicia ya no apunta a una acción inexistente");
+});
+
 test("efecto: el Haki de Reyes noquea al débil sin tocarlo, y no al fuerte", () => {
   const sim = new Sim(5150);
   const rey = sim.mkAgent({ fac: "pir", level: 30, isl: "foosha" });

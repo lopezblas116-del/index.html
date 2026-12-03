@@ -298,6 +298,12 @@ import { rollLineageRace } from '../races.js';
   // · Reyes (Haoshoku): la voluntad de mando noquea a los débiles sin tocarlos.
   // La CAUSA siempre es la misma: batallas sobrevividas (los años de servicio
   // comprimen esa causa en despertarHakiSemilla para veteranos de fortaleza).
+  // El peso de perseguir cabezas: la bandera justicia (semilla de marines) y el
+  // sesgo «patrulla» de la meta «Hacer justicia» empujan el mismo flujo de caza.
+  // Función pura para que la jerarquía se pueda probar sin dados.
+  Sim.prototype.pesoArrestar = function (a, sesgo, fx) {
+    return (0.14 + 0.2 * a.ocultos.obed) * (fx.arrestar || 1) * (sesgo.arrestar || 1) * (sesgo.patrulla || 1) * (a.rasgos?.justicia ? 1.5 : 1);
+  };
   Sim.prototype.danioConVoluntad = function (base, alma) {
     const red = (alma.haki?.obs ? 0.25 : 0) + (alma.haki?.arm ? 0.1 : 0);
     return Math.max(1, Math.round(base * (1 - Math.min(0.6, red))));
@@ -336,7 +342,9 @@ import { rollLineageRace } from '../races.js';
     if (a.rasgos.mente === 0 && this.rng.chance(0.5)) fa *= 1.08; // Listo golpea primero
     const ganaA = fa >= fb;
     const win = ganaA ? a : b, lose = ganaA ? b : a;
-    const por = this.porQue(win, lose);
+    // el móvil importa: «robo» y otros contextos se cuentan en la historia
+    const movil = { robo: ' — el móvil fue el robo' }[contexto] || (contexto ? ' — ' + contexto : '');
+    const por = this.porQue(win, lose) + movil;
     // daño — y la voluntad que ve venir el golpe esquiv parte de él
     lose.hp = Math.max(1, lose.hp - this.danioConVoluntad(this.rng.int(25, 55), lose));
     win.hp = Math.max(5, win.hp - this.danioConVoluntad(this.rng.int(5, 20), win));
@@ -1165,7 +1173,9 @@ import { rollLineageRace } from '../races.js';
       ['descansar', 0.06 * (fx.descansar || 1)],
       ['tesoro', (0.05 + 0.4 * (a.ocultos.codicia || 0)) * (fx.tesoro || 1)] // el susurro «Busca tesoros» ya tiene acción real
     ];
-    if (a.fac === 'mar' || a.fac === 'caz') opts.push(['arrestar', (0.14 + 0.2 * a.ocultos.obed) * (fx.arrestar || 1) * (sesgo.arrestar || 1)]);
+    // la bandera de justicia de la semilla por fin trabaja: esos marines cazan
+    // 1.5× más; el sesgo «patrulla» de la meta Hacer justicia alimenta lo mismo
+    if (a.fac === 'mar' || a.fac === 'caz') opts.push(['arrestar', this.pesoArrestar(a, sesgo, fx)]);
     else if (a.fac === 'pir' || a.fac === 'rev') opts.push(['pelea', 0.16 * (fx.pelea || 1) * (sesgo.pelea || 1)]);
     const miCrew = this.crewOf(a);
     // zarpar: con tripulación pesa más; sin ella, bote propio para CUALQUIER facción
