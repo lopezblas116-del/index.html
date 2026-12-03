@@ -87,7 +87,10 @@
       if (!sim.crews.some(c => c.fac === 'rev')) sim.semillasPoliticas();
       sim.evId = d.evId || 0;
       sim.t = d.t;
-      sim.byId = function (id) { return this.agents.find(a => a.id === id); };
+      // EL ÍNDICE O(1) SOBREVIVE A LA CARGA: antes cargar pisaba byId con una
+      // búsqueda lineal — cada partida cargada corría O(n) para siempre (soak).
+      // El índice perezoso del prototipo se reconstruye sobre las almas nuevas.
+      sim._idxAlmas = null;
       sim.user = d.user ? sim.byId(d.user) : null;
       sim.onMuerte = onMuerteHandler; // sin esto, morir en una partida cargada pasaba en silencio
       if (window.AB) AB.ensure(sim); // el abismo migra con el mundo: mercados, guerra, eventos

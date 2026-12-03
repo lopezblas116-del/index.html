@@ -463,7 +463,9 @@ import { rollLineageRace } from '../races.js';
         if ((A.user || B.user) && c.guion.cat !== 'pique') { this.ev('amistad', { a: this.nm(A), b: this.nm(B), isla: this.isl(A).n, esJugador: true }, { ids: [A.id, B.id] }); }
       }
       activas.splice(i, 1);
-      if (A) A.act = ''; if (B) B.act = '';
+      // solo las almas LIBRES reciben act vacío: un retiro a mitad de charla
+      // mantenía su leyenda («Regenta una taberna») borrada por finCharlas
+      if (A && A.state === 'libre') A.act = ''; if (B && B.state === 'libre') B.act = '';
     }
   };
   Sim.prototype.charlaDe = function (agentId) {
@@ -498,21 +500,32 @@ import { rollLineageRace } from '../races.js';
     if (!this.rutas.some(r => (r.a === a.isl && r.b === destId) || (r.b === a.isl && r.a === destId))) return false;
     let ship = null;
     if (crew) ship = this.ships[crew.ship];
-    if ((!ship || ship.state !== 'puerto' || ship.isl !== a.isl) && (roba || this.rng.chance(0.6))) {
-      ship = null; // intenta robar/botar un bote
-      // robar barco en el puerto (o botar un bote prestado)
-      if (crew && this.rng.chance(0.55 + a.stats.ing * 0.02)) {
-        ship = { id: this.ships.length, crew: crew ? crew.id : -1, isl: a.isl, dest: null, state: 'puerto', t0: 0, dur: 0, hull: 100, x: 0, y: 0, plan: null };
-        this.ships.push(ship);
-        if (crew) crew.ship = ship.id;
-        this.ev('robarco', { a: this.nm(a), isla: orig.n, esJugador: !!a.user }, { ids: [a.id] });
-        this.addInf(a, 8e6 * (MULT_MAR[this.islReg(a)] || 1));
-      } else {
-        ship = { id: this.ships.length, crew: crew ? crew.id : -1, isl: a.isl, dest: null, state: 'puerto', t0: 0, dur: 0, hull: 100, x: 0, y: 0, plan: null };
-        this.ships.push(ship);
-        if (crew) crew.ship = ship.id;
+      if ((!ship || ship.state !== 'puerto' || ship.isl !== a.isl) && (roba || this.rng.chance(0.6))) {
+        ship = null; // intenta robar/botar un bote
+        // BARCOS FANTASMA (soak 14 días): al robar/botar bote, crew.ship cambia
+        // pero el barco VIEJO seguía reclamando la tripulación — varios barcos
+        // decían pertenecer a la misma crew (44 referencias corruptas). El viejo
+        // queda sin dueño: el astillero lo repara y otra alma lo reclama.
+        const sueltaViejo = () => {
+          if (!crew) return;
+          const viejo = this.ships[crew.ship];
+          if (viejo && viejo.crew === crew.id) viejo.crew = -1;
+        };
+        // robar barco en el puerto (o botar un bote prestado)
+        if (crew && this.rng.chance(0.55 + a.stats.ing * 0.02)) {
+          sueltaViejo();
+          ship = { id: this.ships.length, crew: crew.id, isl: a.isl, dest: null, state: 'puerto', t0: 0, dur: 0, hull: 100, x: 0, y: 0, plan: null };
+          this.ships.push(ship);
+          crew.ship = ship.id;
+          this.ev('robarco', { a: this.nm(a), isla: orig.n, esJugador: !!a.user }, { ids: [a.id] });
+          this.addInf(a, 8e6 * (MULT_MAR[this.islReg(a)] || 1));
+        } else {
+          sueltaViejo();
+          ship = { id: this.ships.length, crew: crew ? crew.id : -1, isl: a.isl, dest: null, state: 'puerto', t0: 0, dur: 0, hull: 100, x: 0, y: 0, plan: null };
+          this.ships.push(ship);
+          if (crew) crew.ship = ship.id;
+        }
       }
-    }
     if (!ship || ship.state !== 'puerto' || ship.isl !== a.isl) return false;
     const ruta = this.rutaConPasos(orig, dest);
     const durMin = ruta.durMin;
@@ -834,9 +847,12 @@ import { rollLineageRace } from '../races.js';
     const R = this.rng;
     if (this.intentarSecreto(a) || this.intentarCubo(a, false) || this.intentarCuboAzul(a) || this.intentarCuboDorado(a)) return;
     const suerte = (a.habil.includes('ojo') ? 1.3 : 1) * (conTesoro ? 1.6 : 1);
-    if (R.chance(0.30 * suerte)) {
+    // EQUILIBRIO ECONÓMICO (soak 14 días): 0.30 × hasta 900×8 acuñaba ~40M de
+    // berries contra sumideros de ~1.5M — la inflación 27:1 mataba el valor del
+    // oro, los mercados y las recompensas. Hallazgo sigue vivo pero modisto.
+    if (R.chance(0.12 * suerte)) {
       const reg = this.islReg(a);
-      const n = R.int(50, 900) * (reg === 'PAR' ? 3 : reg === 'NW' ? 8 : 1);
+      const n = R.int(30, 320) * (reg === 'PAR' ? 2 : reg === 'NW' ? 3 : 1);
       a.berries += n;
       this.ev('monedas', { a: this.nm(a), n, isla: this.isl(a).n, esJugador: !!a.user }, { ids: [a.id] });
       return;
@@ -898,10 +914,10 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.abandonar = function (a) {
     const crew = this.crewOf(a); if (!crew) return;
     crew.mem = crew.mem.filter(id => id !== a.id);
-    if (crew.cap === a.id) {
-      const cand = crew.mem.map(id => this.byId(id)).filter(m => m && m.state === 'libre').sort((p, q) => q.level - p.level)[0];
-      if (cand) { crew.cap = cand.id; cand.rank = 3; this.ev('nuevoCap', { a: this.nm(cand), crew: crew.name, esJugador: cand.user }, { ids: [cand.id] }); }
-    }
+        if (crew.cap === a.id) {
+          const cand = crew.mem.map(id => this.byId(id)).filter(m => m && (m.state === 'libre' || m.state === 'navegando')).sort((p, q) => q.level - p.level)[0];
+          if (cand) { crew.cap = cand.id; cand.rank = 3; this.ev('nuevoCap', { a: this.nm(cand), crew: crew.name }, { ids: [cand.id] }); }
+        }
     a.crew = -1; a.rank = 0;
     this.ev('abandona', { a: this.nm(a), crew: crew.name, esJugador: !!a.user }, { ids: [a.id] });
   };
@@ -1023,6 +1039,7 @@ import { rollLineageRace } from '../races.js';
       return;
     }
     if (a.state === 'navegando') return; // lo mueve el barco
+    if (a.state === 'retirado') return; // leyenda en paz: su taberna es su mundo (antes seguía peleando y navegando)
     if (a.hp < 35) { a.act = 'Descansando'; a.hp = Math.min(100, a.hp + 8); return; }
     if (a.jefe) {
       // EL QUE MANDA NO SE MUDA: sostiene su isla, patrulla, entrena — el mundo
@@ -1235,7 +1252,7 @@ import { rollLineageRace } from '../races.js';
           }
           if (cap && this.rng.chance(enCalma ? 0.45 : 0.3) && cap.state === 'navegando') {
             cap.hp = Math.max(1, cap.hp - 60);
-            if (cap.hp <= 1 && cap.user) this.muerte(cap, 'reymar');
+            if (cap.hp <= 1) this.muerte(cap, 'reymar'); // user: heredero · NPC: retiro (rama diseñada, antes inalcanzable)
           }
         }
       }
@@ -1265,6 +1282,19 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.muerte = function (a, causa) {
     if (!a.user) {
       a.state = 'retirado'; a.act = 'Se retiró. Regenta una taberna en ' + this.isl(a).n;
+      // SUCESIÓN: la tripulación no puede quedarse un capitán de taberna — la
+      // misma cadena de mando que abandonar (soak: retirado era rama muerta)
+      const crew = this.crewOf(a);
+      if (crew) {
+        crew.mem = crew.mem.filter(id => id !== a.id);
+        if (crew.cap === a.id) {
+          // vivos = libre O navegando: si toda la tripulación está en alta mar
+          // igual necesita capitán (soak: sin esto el cap retirado quedaba eterno)
+          const cand = crew.mem.map(id => this.byId(id)).filter(m => m && (m.state === 'libre' || m.state === 'navegando')).sort((p, q) => q.level - p.level)[0];
+          if (cand) { crew.cap = cand.id; cand.rank = 3; this.ev('nuevoCap', { a: this.nm(cand), crew: crew.name, esJugador: cand.user }, { ids: [cand.id] }); }
+        }
+        a.crew = -1; a.rank = 0;
+      }
       this.leaveIsland(a); return;
     }
     const heredero = this.mkAgent({
@@ -1399,7 +1429,7 @@ import { rollLineageRace } from '../races.js';
         for (const m of this.agents) {
           if (m.state === 'navegando' && m.plan && m.plan.ship === s.id) this.llegarIsla(m, s.isl);
         }
-        if (crew) { const cap = this.byId(crew.cap); if (cap && cap.act) cap.act = ''; }
+        if (crew) { const cap = this.byId(crew.cap); if (cap && cap.act && cap.state === 'libre') cap.act = ''; }
       }
     }
     // agentes piensan

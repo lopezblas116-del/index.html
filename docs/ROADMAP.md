@@ -149,3 +149,34 @@
    contenedor del canvas, y `prefers-reduced-motion` respeta a quien pide menos
    movimiento. Fuentes y `theme-color` ya estaban modernos.
 7. Calidad: 221 tests en verde, build OK, verificación en vivo de inert/foco/cola.
+
+## Estado al 2026-12-03 — errores invisibles del mundo autónomo (soak 14 días)
+
+Se corrió el mundo a 7,000 pasos/s por 14 días simulados con un sondeo
+(scripts/soak_mundo.mjs: NaN, coherencia de barcos/crews, economía, sistemas
+que nunca disparan). Los errores invisibles que no crashean pero rompen el
+sandbox, y su cura:
+
+1. **Inflación 27:1** — «monedas» acuñaba ~40M de berries en 14 días contra
+   sumideros de ~1.5M (hallazgo 30% × hasta 900×8). Un alma llegó a 988k.
+   Curado con los parámetros del hallazgo: 12% × 30-320 × ×2/×3 → ratio 8.5
+   (tesoro vivo, valor del oro conservado).
+2. **Barcos fantasma** — al robar/botar bote, `crew.ship` cambiaba pero el
+   barco viejo seguía reclamando la tripulación: varias naves decían ser de
+   la misma crew (44 referencias corruptas). Ahora el viejo queda sin dueño
+   y otra alma lo reclama. Coherencia final: **0**.
+3. **Retiro inalcanzable** — la rama diseñada «NPC se retira, regenta una
+   taberna» era código muerto: la única llamada a `muerte` exigía `user`.
+   Ahora los capitanes heridos al límite por un Rey del Mar se retiran con
+   su leyenda intacta, la tripulación hereda el mando (vivos = libre o
+   navegando) y `piensa` respeta el retiro.
+4. **El índice O(1) se perdía al cargar** — `cargar` pisaba `byId` con
+   búsqueda lineal: toda partida cargada corría O(n) para siempre. Ahora
+   el índice perezoso se reconstruye sobre las almas decodificadas.
+5. **`finCharlas` y el atraque borraban acts de almas retiradas** — la
+   leyenda «Regenta una taberna…» desaparecía minutos después. Los clears
+   ahora solo aplican a almas libres.
+
+Métricas finales del soak: 0 errores de step, 0 NaN, 0 referencias
+fantasma, mundo que cicla (19 leyendas retiradas, prisiones 18, calabozo 4),
+221 tests en verde, build OK.
