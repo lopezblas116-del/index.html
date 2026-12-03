@@ -5,20 +5,21 @@ import { getMapIslands } from '../map.js';
 import { getTavernCandidates } from '../systems.js';
 import { CARAVEL_COST, CHALUPA_COST } from '../config.js';
 import { svgIcon } from '../ui/icons.js';
+import { countUnreadWorldEvents } from './notificaciones.js';
 (function (G) {
   const { esc, fmtBelis, hhmm, esNoche } = G.U;
   const D = G.D;
   const UI = (G.UI = G.UI || {});
   let sim = null; // lo inyecta main
-  let feedInitialized = false;
+  let leidasHasta = -1;
   UI.setSim = function (s) {
+    const changed = s !== sim;
     sim = s;
-    if (!feedInitialized) {
+    if (changed) {
       leidasHasta = (sim?.feed || []).reduce(
         (latest, event) => Math.max(latest, Number(event.i) || -1),
         -1
       );
-      feedInitialized = true;
     }
     pintaBadges();
   };
@@ -48,13 +49,11 @@ import { svgIcon } from '../ui/icons.js';
 
   // ── Feed ──
   let filtro = 'mimar'; // canon por defecto: tu feed narra TU mar, no el mundo entero
-  let leidasHasta = -1; // último id de evento leído: lo que llegó después enciende el aviso rojo
+  // Solo destaca sucesos personales, hitos globales y noticias importantes del mar propio.
   function sinLeer() {
     if (!sim) return 0;
-    return sim.feed.filter((event) =>
-      Number(event.i) > leidasHasta &&
-      (Number(event.imp) >= 4 || (sim.user?.id && event.ids?.includes(sim.user.id)))
-    ).length;
+    const region = sim.user && D.ISLA[sim.user.isl]?.reg;
+    return countUnreadWorldEvents(sim.feed, leidasHasta, sim.user?.id, region);
   }
   function pintaBadges() {
     const n = sinLeer();
