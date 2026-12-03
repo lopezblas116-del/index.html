@@ -130,6 +130,12 @@ body.game-active .one-hud-close:hover { color: var(--r-texto); background: var(-
   }
   body.game-active #hud-header.one-hud-brand { max-width: calc(100vw - 20px); gap: 4px; padding: 4px 5px; }
   body.game-active #hud-header .one-hud-res { padding: 5px 9px; font-size: 12px; }
+  body.game-active #one-hud .one-hud-nav button > span:nth-child(2) { display: block; }
+  body.game-active #one-hud .one-hud-nav button > .mil-badge { display: block; }
+  body.game-active #one-hud .one-hud-nav button { min-width: 0; padding-inline: 2px; font-size: 10px; }
+  body.game-active #one-hud .one-hud-dialog { box-sizing: border-box; max-height: min(80dvh, calc(100dvh - env(safe-area-inset-top))); overflow-x: hidden; overscroll-behavior: contain; }
+  body.game-active #one-hud .one-hud-contract-actions > button,
+  body.game-active #one-hud .one-hud-climate-zones > button { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* ── 4 · CONTENIDO DE PANELES: neutral, jerárquico; oro solo en la CTA ── */

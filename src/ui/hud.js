@@ -4,6 +4,7 @@ import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
 import { resumenGobierno, filosofoDeIsla, planosDeArquitecto, pagarTributo, desoibirTributo } from "../world_government.js";
 import { marketPrices } from "../combat_economy.js";
 import { renderNewspaper, renderPsychology, drawFlag } from "./ui.js";
+import { progressionGuide } from "./progression-guide.js";
 import { getMapIslands } from "../map.js";
 import { RACES } from "../race_system.js";
 import { getGlobalChat, getWhisperHistory, postGlobalChat } from "../chat_engine.js";
@@ -64,7 +65,9 @@ function renderVistaMundial(container,c){
   // OJO: `world` es una variable LOCAL de openPanel — aquí se lee desde el
   // personaje (c.world). Leer el nombre desnudo tiraba un ReferenceError que
   // la promesa async de openPanel se tragaba y el panel quedaba vacío.
-  const cw=c.world||{};const travel=c.travel||{docked:true,logPoseCharge:0,climate:"normal",weather:"clear"};const shared=c.world?.shared||{};const island=getMapIslands(c).find(item=>item.name===c.location?.island);const control=shared.world?.islands_control?.find(item=>item.island_id===island?.id);const connection=shared.status==="online"?"Mundo compartido conectado":shared.status==="connecting"?"Conectando al mundo compartido":shared.status==="offline"?"Sin conexión; simulación local":"Simulación local (servidor no configurado)";stats(container,[["Día",cw.day||0],["Año",cw.year||1],["Era",cw.era||"Era de los Grandes Descubrimientos"],["Ubicación",c.location?.atSea?"Mar abierto":c.location?.island||"Mar abierto"],["Bioma",c.location?.atSea?"Mar abierto":island?.biome||"Desconocido"],["Control",c.location?.atSea?"—":`${control?.faction||island?.control||"Desconocido"}${control?.owner_name?` · ${control.owner_name}`:""}`],["Marea política",describePoliticalStance(c)],["Red",connection],["Clima",climateLabel(travel.climate)],["Cielo",travel.weather==="storm"?"Tormenta":"Despejado"],["Carabela",`${c.ship?.health??100}%`]]);if(shared.error||shared.pending){const p=document.createElement("p");p.textContent=`${shared.error||""}${shared.pending?` · ${shared.pending} eventos pendientes en esta sesión`:""}`;container.append(p)}if(travel.docked)meter(container,"Carga de Log Pose",travel.logPoseCharge||0);const zones=document.createElement("div");zones.className="one-hud-climate-zones";for(const [zone,label] of [["normal","Mar Normal"],["calm-belt","Franja de Calma"],["grand-line","Grand Line"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.setAttribute("aria-pressed",String((c.climateZone||"normal")===zone));button.addEventListener("click",()=>emit("set-climate",{zone}));zones.append(button)}container.append(zones)
+  const cw=c.world||{};const travel=c.travel||{docked:true,logPoseCharge:0,climate:"normal",weather:"clear"};const shared=c.world?.shared||{};const island=getMapIslands(c).find(item=>item.name===c.location?.island);const control=shared.world?.islands_control?.find(item=>item.island_id===island?.id);const connection=shared.status==="online"?"Mundo compartido conectado":shared.status==="connecting"?"Conectando al mundo compartido":shared.status==="offline"?"Sin conexión; simulación local":"Simulación local (servidor no configurado)";stats(container,[["Día",cw.day||0],["Año",cw.year||1],["Era",cw.era||"Era de los Grandes Descubrimientos"],["Ubicación",c.location?.atSea?"Mar abierto":c.location?.island||"Mar abierto"],["Bioma",c.location?.atSea?"Mar abierto":island?.biome||"Desconocido"],["Control",c.location?.atSea?"—":`${control?.faction||island?.control||"Desconocido"}${control?.owner_name?` · ${control.owner_name}`:""}`],["Marea política",describePoliticalStance(c)],["Red",connection],["Clima",climateLabel(travel.climate)],["Cielo",travel.weather==="storm"?"Tormenta":"Despejado"],["Carabela",`${c.ship?.health??100}%`]]);if(shared.error||shared.pending){const p=document.createElement("p");p.textContent=`${shared.error||""}${shared.pending?` · ${shared.pending} eventos pendientes en esta sesión`:""}`;container.append(p)}if(travel.docked)meter(container,"Carga de Log Pose",travel.logPoseCharge||0);const zones=document.createElement("div");zones.className="one-hud-climate-zones";for(const [zone,label] of [["normal","Mar Normal"],["calm-belt","Franja de Calma"],["grand-line","Grand Line"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.setAttribute("aria-pressed",String((c.climateZone||"normal")===zone));button.addEventListener("click",()=>emit("set-climate",{zone}));zones.append(button)}container.append(zones);
+  const guidance=document.createElement("p");guidance.className="one-hud-muted";guidance.textContent=progressionGuide(c).territory;container.append(guidance);
+  if(currentPanel==="mundo"&&shared.status==="local"){const manage=document.createElement("button");manage.type="button";manage.className="one-hud-action";manage.textContent="Administrar soberanía local";manage.addEventListener("click",()=>openPanel("world"));container.append(manage)}
   // EL PULSO DEL ABISMO: rankings vivos del mundo simulado — mercados calientes,
   // frentes abiertos, el evento en curso, los más buscados y las tripulaciones fuertes.
   ;try{const AB=window.AB,sim=window.JUEGO&&window.JUEGO.sim;if(AB&&sim&&sim.mercados){const t=AB.top(sim);const pul=document.createElement("div");pul.className="ab-pulso";const linea=(titulo,items)=>{const p=document.createElement("p");p.innerHTML=`<strong>${titulo}</strong> ${items}`;return p};
@@ -412,6 +415,8 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     cuerpo.append(nombre,lema,busca,chips);
     carta.append(flagBox,retrato,cuerpo,riqueza);content.append(carta);
     meter(content,"Salud",Math.round((c.stats?.health??0)/(c.stats?.maxHealth||100)*100),"baja",`${c.stats?.health??0}/${c.stats?.maxHealth||100}`);
+    const powerGuide=progressionGuide(c);
+    for(const [title,text] of [["Cómo despierta el Haki",powerGuide.haki],["Cómo encuentra una fruta",powerGuide.fruit]]){const details=document.createElement("details");details.className="one-hud-contract";const summary=document.createElement("summary");summary.textContent=title;const p=document.createElement("p");p.textContent=text;details.append(summary,p);content.append(details)}
     // las brújulas morales también con su barra: números desnudos no se leen
     stats(content,[["Ánimo",c.psyche?.mood||"Eufórico"]]);
     const honorVal=c.psyche?.morality?.honor??50,codiciaVal=c.psyche?.morality?.greed??50,libertadVal=c.psyche?.morality?.liberty??50;
@@ -421,8 +426,8 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     const profileActions=document.createElement("div");profileActions.className="one-hud-profile-actions";for(const [label,panel]of [["Árbol de linaje","lineage"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.addEventListener("click",()=>openPanel(panel));profileActions.append(button)}content.append(profileActions);
     
     const choices=document.createElement("div");choices.className="psychology-choices";
-    for(const [attribute,label] of [["strength","Fuerza"],["agility","Agilidad"],["ingenuity","Ingenio"]]){const button=document.createElement("button");button.type="button";button.className="psychology-choice";const icon=document.createElement("span");icon.className="meta-ico";icon.setAttribute("aria-hidden","true");icon.innerHTML=svgIcon(attribute==="strength"?"sword":attribute==="agility"?"walk":"compass");const l=document.createElement("span");l.textContent=label;const v=document.createElement("b");v.textContent=c.stats?.[attribute]??0;button.append(icon,l,v);button.setAttribute("aria-pressed",String(selectedPsych?.attribute===attribute));button.addEventListener("click",()=>{selectedPsych={label,attribute};openPanel("profile")});choices.append(button)}
-    for(const trait of traits){const button=document.createElement("button");button.type="button";button.className="psychology-choice";button.dataset.glifo="✦";const l=document.createElement("span");l.textContent=trait;button.append(l);button.setAttribute("aria-pressed",String(selectedPsych?.label===trait));button.addEventListener("click",()=>{selectedPsych={label:trait};openPanel("profile")});choices.append(button)}content.append(choices);
+    for(const [attribute,label] of [["strength","Fuerza"],["agility","Agilidad"],["ingenuity","Ingenio"]]){const button=document.createElement("button");button.type="button";button.className="psychology-choice";const icon=document.createElement("span");icon.className="meta-ico";icon.setAttribute("aria-hidden","true");icon.innerHTML=svgIcon(attribute==="strength"?"sword":attribute==="agility"?"walk":"compass");const l=document.createElement("span");l.textContent=label;const v=document.createElement("b");v.textContent=c.stats?.[attribute]??0;button.append(icon,l,v);button.setAttribute("aria-pressed",String(selectedPsych?.attribute===attribute));button.addEventListener("click",()=>{selectedPsych={label,attribute};openPanel("profile");content.querySelector(".psychology-card")?.scrollIntoView({block:"nearest"})});choices.append(button)}
+    for(const trait of traits){const button=document.createElement("button");button.type="button";button.className="psychology-choice";button.dataset.glifo="✦";const l=document.createElement("span");l.textContent=trait;button.append(l);button.setAttribute("aria-pressed",String(selectedPsych?.label===trait));button.addEventListener("click",()=>{selectedPsych={label:trait};openPanel("profile");content.querySelector(".psychology-card")?.scrollIntoView({block:"nearest"})});choices.append(button)}content.append(choices);
     if(selectedPsych)renderPsychology(content,c,selectedPsych,(attribute)=>{selectedPsych={...selectedPsych,attribute};emit("training-suggestion",{attribute})});
     meter(content,"Estrés Náutico",c.nauticalStress?.value||0,"alta");meter(content,"Brújula Moral",c.nauticalStress?.moralCompass??50,"neutro");meter(content,"Conocimiento de la Lengua Antigua",c.ancientLanguage?.knowledge||0,"neutro");if(c.ancientLanguage?.finalCoordinates){const clue=document.createElement("p");const p=c.ancientLanguage.finalCoordinates;clue.textContent=`La última ruta: ${p.name} · X:${p.x} Y:${p.y}`;content.append(clue)}}
   else if(panel==="mundo"){
@@ -592,7 +597,18 @@ export function initHud(){
   root.querySelector("[data-hud-map]").addEventListener("click",()=>{closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
   // el hint del mundo: un click te lleva a donde está pasando la cosa
   const hint=root.querySelector("#hud-hint");
-  if(hint)hint.addEventListener("click",()=>{globalThis.__codexTab=null;openPanel("mundo")});
+  if(hint){
+    const followHint=()=>{
+      const story=activeCharacter?.world?.story?.starterAdventure;
+      if(story?.status==="complete"&&!activeCharacter?.ship?.acquired){openPanel("chest");return}
+      const sim=globalThis.JUEGO?.sim;
+      const island=sim?.user&&!activeCharacter?.location?.atSea&&globalThis.D?.ISLA?.[sim.user.isl];
+      if(island&&globalThis.UI?.abrirIsla){globalThis.UI.abrirIsla(island);return}
+      openPanel("mundo");
+    };
+    hint.addEventListener("click",followHint);
+    hint.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();followHint()}});
+  }
   root.hidden=true;
   window.addEventListener("onepiece:block1-render",event=>{if(event.detail?.toast)showToast(event.detail.toast)});
   // el cartel WANTED se estampa solo cuando la recompensa da un salto que el mundo tiene que ver
@@ -660,8 +676,8 @@ export function renderHud(character){
       // LA GUÍA NO TAPA EL MUNDO EN EL SEGUNDO CERO: la izada y el despertar
       // respiran 45 s primero — el mar enseña por sí mismo. Si el jugador ya
       // abrió un panel solo, su curiosidad es mejor maestra y la guía se calla.
-      const tGuia=setTimeout(()=>{try{openPanel("codex")}catch(e){}},45000);
-      document.addEventListener("click",(e)=>{if(e.target.closest("[data-hud-panel]"))clearTimeout(tGuia)},{capture:true,once:true});
+      const tGuia=setTimeout(()=>{if(!currentPanel&&document.getElementById("pop-isla")?.classList.contains("oculto"))openPanel("codex")},45000);
+      document.addEventListener("click",()=>clearTimeout(tGuia),{capture:true,once:true});
     }}catch(e){/*sin localStorage: la ? sigue ahí*/}
   }
   const hour=Math.floor(minute/60);root.dataset.atmosphere=character?.travel?.climate==="calm-belt"?"mist":hour>=19||hour<6?"night":"day";
@@ -674,7 +690,14 @@ export function renderHud(character){
   const writingChat=["chat","quick"].includes(currentPanel)&&[...root.querySelectorAll(".one-hud-content textarea")].some(input=>input.value.trim());
   // Los paneles del nav deben sobrevivir a cada re-render del HUD: si el panel abierto
   // no está en esta lista, el overlay se reconstruye y el usuario lo ve "cerrarse solo".
-  if(!writingChat&&currentPanel&&sig!==panelSig&&["chat","quick","chest","boards","tavern","market","profile","codex","world","more","lineage","networkStatus","settings","adminGM","news","navigation"].includes(currentPanel))openPanel(currentPanel);
+  if(!writingChat&&currentPanel&&sig!==panelSig&&["chat","quick","chest","boards","tavern","market","profile","codex","world","more","lineage","networkStatus","settings","adminGM","news","navigation"].includes(currentPanel)){
+    const dialog=root.querySelector(".one-hud-dialog");
+    const scrollTop=dialog?.scrollTop||0;
+    const details=[...root.querySelectorAll(".one-hud-content details")].map(item=>item.open);
+    openPanel(currentPanel);
+    root.querySelectorAll(".one-hud-content details").forEach((item,index)=>{item.open=Boolean(details[index])});
+    if(dialog)dialog.scrollTop=scrollTop;
+  }
   panelSig=sig;
 }
 export function openIslandPanel(panel){
