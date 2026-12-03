@@ -50,7 +50,7 @@ const STYLE = `
 `;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tripulación y barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Rumbo / Isla"],tavern:["chat","Puerto · ronda, reclutas y mercado"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion"};
-let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="vivo";let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";let focoPrevio=null;const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
+let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="vivo";let __abrirMundoEnHook=null;globalThis.__abrirMundoEn=(tab)=>{if(__abrirMundoEnHook)__abrirMundoEnHook(tab);else{selectedMundoTab=tab||"vivo";if(currentPanel!=="mundo")openPanel("mundo")}};let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";let focoPrevio=null;const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
 function emit(name,detail={}){document.dispatchEvent(new CustomEvent(`onepiece:hud-${name}`,{detail}))}
 // PATRÓN MODERNO DE MODAL: mientras el panel está abierto, el fondo (mapa, carta
 // de isla, dock, cabecera) queda INERT — nada detrás es clicable ni enfocable.
@@ -423,7 +423,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     meter(content,"Honor",honorVal,"neutro",String(honorVal));
     meter(content,"Codicia",codiciaVal,"neutro",String(codiciaVal));
     meter(content,"Libertad",libertadVal,"neutro",String(libertadVal));
-    const profileActions=document.createElement("div");profileActions.className="one-hud-profile-actions";for(const [label,panel]of [["Árbol de linaje","lineage"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.addEventListener("click",()=>openPanel(panel));profileActions.append(button)}content.append(profileActions);
+    const profileActions=document.createElement("div");profileActions.className="one-hud-profile-actions";for(const [label,destino]of [["Árbol de linaje","lineage"],["Mi alma en el mundo","__mundo_alma"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.addEventListener("click",()=>{if(destino==="__mundo_alma"&&globalThis.__abrirMundoEn)globalThis.__abrirMundoEn("alma");else openPanel(destino)});profileActions.append(button)}content.append(profileActions);
     
     const choices=document.createElement("div");choices.className="psychology-choices";
     for(const [attribute,label] of [["strength","Fuerza"],["agility","Agilidad"],["ingenuity","Ingenio"]]){const button=document.createElement("button");button.type="button";button.className="psychology-choice";const icon=document.createElement("span");icon.className="meta-ico";icon.setAttribute("aria-hidden","true");icon.innerHTML=svgIcon(attribute==="strength"?"sword":attribute==="agility"?"walk":"compass");const l=document.createElement("span");l.textContent=label;const v=document.createElement("b");v.textContent=c.stats?.[attribute]??0;button.append(icon,l,v);button.setAttribute("aria-pressed",String(selectedPsych?.attribute===attribute));button.addEventListener("click",()=>{selectedPsych={label,attribute};openPanel("profile");content.querySelector(".psychology-card")?.scrollIntoView({block:"nearest"})});choices.append(button)}
@@ -459,6 +459,9 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         p.append(fila("codex","help","Cómo se juega","La guía del viaje: reglas, ronda y rumbo.","guia"))}}
     ];
     renderTabs(content,secciones,selectedMundoTab||"vivo",key=>{selectedMundoTab=key});
+    // cómodo para el jugador: el hook de módulo ya sabe aterrizar aquí —
+    // solo registro el camino rápido hacia la pestaña pedida
+    __abrirMundoEnHook=(tab)=>{selectedMundoTab=tab||"vivo";openPanel("mundo")};
   }
   else if(panel==="codex"){renderCodex(content,c,(p)=>openPanel(p))}
   else if(panel==="boards"){renderContratos(content,c,traits)}
@@ -710,6 +713,6 @@ export function openIslandPanel(panel){
 // PUENTE PARA EL ORBE (fusion.js): el menú que vive sobre el mapa abre las
 // puertas del HUD desde fuera del módulo — una API mínima, cero duplicación.
 window.ONE_HUD = {
-  abrirMundo(tab) { selectedMundoTab = tab || "atlas"; openPanel("mundo"); },
+  abrirMundo(tab) { selectedMundoTab = tab || "atlas"; openPanel("world"); },
   abrirPanel(tab) { openPanel(tab); }
 };

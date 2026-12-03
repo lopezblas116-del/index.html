@@ -21,6 +21,10 @@ import { getMapIslands } from '../map.js';
     NW: { name: 'Nuevo Mundo (2.ª mitad)', x0: 40, x1: 1260, y0: 565, y1: 885 }
   };
 
+  // jerarquía de la Marina: las sucursales de los Blues forman reclutas; las
+  // fortalezas de la Gran Ruta (Marineford, G-5) atesoran a los veteranos
+  D.RANGOS_MAR = ['Recluta', 'Sargento', 'Capitán', 'Comodoro', 'Vicealmirante', 'Almirante'];
+
   // Isla: id, nombre, región, pos, radio, tema, flags: base (Marina), tribunal, cuartel,
   // noNav (Franja de Calma: no se puede navegar), oculta (solo con pistas), especial (rutas especiales).
   const I = (id, n, reg, x, y, r, tema, f) => Object.assign({ id, n, reg, x, y, r, tema }, f || {});

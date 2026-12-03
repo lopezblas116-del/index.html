@@ -27,10 +27,11 @@ const GOBIERNO_CATALOGO = [
 
 // la voluntad hecha carne: lo que ningún maestro vende y todo mar sabe
 const PODER_CATALOGO = [
-  { id: "haki-obs", name: "Haki de Observación (Kenbunshoku)", texto: "Sentir antes de ver: el golpe que viene, la mentira que camina, la muerte que dobla la esquina. Nadie lo enseña — despierta en quien sobrevive a muchas peleas, sobre todo a las que estuvo a un latido de perder. Los almas del mundo lo despiertan alrededor de sus 25 batallas." },
-  { id: "haki-arm", name: "Haki de Armadura (Busoshoku)", texto: "Templar la voluntad hasta la piel: el puño golpea como acero y el acero se raja como madera. Llega más tarde, al alma con oficio — unas 40 batallas y nivel 10 o más. En el mundo vivo da fuerza real en cada pelea." },
-  { id: "haki-rey", name: "Haki de Reyes (Haoshoku)", texto: "La voluntad de mando que no se entrena ni se hereda: se nace con ella o no. Solo despierta en almas valientes consagradas (nivel 25+) y cuando despierta, los débiles caen sin ser tocados. Un puñado por era." },
-  { id: "reclamo", name: "La Costumbre del Reclamo", texto: "Una isla sin amo es una promesa: el mar aborrece el vacío y tarde o temprano alguien alza bandera en ella — un tirano, una célula, o tu propia alma si manda en la tierra libre con nivel 8+. Derrota al que manda y la isla respira libre; defiéndela y será tuya." }
+  { id: "haki-obs", name: "Haki de Observación (Kenbunshoku)", texto: "Sentir antes de ver: el golpe que viene, la mentira que camina, la muerte que dobla la esquina. En combate es ESQUIVA: quien lo porta recibe un 25% menos de daño — los golpes llegan rozando. Despierta sobreviviendo (unas 25 batallas; al filo de la muerte se acelera), y por eso lo traen los veteranos: años de servicio son la causa, la coraza de percepción es el efecto." },
+  { id: "haki-arm", name: "Haki de Armadura (Busoshoku)", texto: "Templar la voluntad hasta la piel: el puño golpea como acero (+8% de fuerza) y la piel aguanta como coraza (−10% de daño recibido). Llega más tarde, al alma con oficio — unas 40 batallas y nivel 10 o más. Un veterano con Armadura y Observación recibe casi un tercio menos de daño: por eso derribar a un vicealmirante cuesta una era." },
+  { id: "haki-rey", name: "Haki de Reyes (Haoshoku)", texto: "La voluntad de mando que no se entrena ni se hereda: se nace con ella o no. Su efecto es jerarquía pura: ante alguien cinco niveles por debajo, puede NOQUEAR sin tocar — el débil de voluntad cae inconsciente al primer grito (15% al abrir el combate). Solo despierta en almas valientes consagradas (nivel 25+): un puñado por era." },
+  { id: "reclamo", name: "La Costumbre del Reclamo", texto: "Una isla sin amo es una promesa: el mar aborrece el vacío y tarde o temprano alguien alza bandera en ella — un tirano, una célula, o tu propia alma si manda en la tierra libre con nivel 8+. Derrota al que manda y la isla respira libre; defiéndela y será tuya." },
+  { id: "jerarquia", name: "La Jerarquía del Mar", texto: "Hay un porque para todo: la Montaña Inversa y la Franja de Calma custodian la Gran Ruta, así que la gente común vive en los cuatro Blues. La Marina guarda el paso con sucursales en los Blues y fortalezas al otro lado (Marineford, G-5), donde sirven los vicealmirantes que años de caza endurecieron con Haki. Los piratas novatos zarpan de un Blue; solo los que cruzan la montaña —los embarcados— pueblan la Gran Ruta con nivel de superviviente." }
 ];
 
 export const CODEX_CATALOG = Object.freeze({
@@ -77,6 +78,8 @@ export function syncCodex(character) {
   }
   unlock("races", character.race);
   if (character.fruit?.id) unlock("fruits", character.fruit.id);
+  // la jerarquía del mar es conocimiento público: quien navega, la sabe
+  unlock("poder", "jerarquia");
   // el poder se desbloquea al vivirlo: haki despertado y tronos reclamados
   if (character.haki?.kenbunshoku) unlock("poder", "haki-obs");
   if (character.haki?.busoshoku) unlock("poder", "haki-arm");

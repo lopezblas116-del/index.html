@@ -92,7 +92,7 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.crearMundo = function () {
     const R = this.rng;
     // Tripulaciones NPC por región
-    const regiones = [['NB', 5], ['WB', 5], ['EB', 7], ['SB', 5], ['PAR', 8], ['NW', 6]];
+    const regiones = [['NB', 6], ['WB', 6], ['EB', 8], ['SB', 6], ['PAR', 7], ['NW', 5]];
     const nombreCrew = () => 'Los Piratas del ' + R.pick(D.CREW_ANIMAL);
     let idA = 0;
     const mkAgent = (cfg) => {
@@ -123,41 +123,61 @@ import { rollLineageRace } from '../races.js';
       if (mx > idA) idA = mx;
     };
     const islasNav = D.ISLAS.filter(i => !i.noNav && !i.oculta && i.reg !== 'RL' && i.reg !== 'BM');
-    // Marines estructurales en cada base
+    // LA LÓGICA DEL MAR (hay un porque para todo): la Montaña Inversa y la
+    // Franja de Calma custodian la Gran Ruta. La gente común vive en los Blues;
+    // el Paraíso y el Nuevo Mundo son de la Marina (sucursales vs fortalezas),
+    // de los nativos que allí nacen y de los piratas que ya zarparon cruzando.
+    const esGL = (i) => i.reg === 'PAR' || i.reg === 'NW';
+    const bluesNav = islasNav.filter(i => !esGL(i)), glNav = islasNav.filter(esGL);
+    // Marines estructurales: sucursal en los Blues forma reclutas; fortaleza en
+    // la Gran Ruta atesora veteranos con rango — y el Haki que da el servicio
     for (const isl of islasNav.filter(i => i.base)) {
-      for (let k = 0; k < 4; k++) {
-        const a = mkAgent({ fac: 'mar', rank: R.int(0, 3), birthIsl: isl.id, isl: isl.id });
-        a.rasgos.justicia = 1; this.agents.push(a);
+      const fortaleza = esGL(isl);
+      for (let k = 0; k < (fortaleza ? 6 : 4); k++) {
+        const rank = fortaleza ? Math.min(5, R.int(2, 5)) : R.int(0, 2);
+        const a = mkAgent({ fac: 'mar', rank, level: fortaleza ? R.int(12 + rank * 2, 16 + rank * 2) : R.int(4 + rank, 9 + rank * 2), birthIsl: isl.id, isl: isl.id });
+        a.rasgos.justicia = 1;
+        // el porqué: años cazando en aguas donde nadie envía reclutas
+        if (fortaleza) { a.batallas = R.int(15, 55); this.despertarHakiSemilla(a); }
+        this.agents.push(a);
       }
     }
-    // Tripulaciones piratas
+    // Tripulaciones piratas: las de los Blues son novatas; las de la Gran Ruta
+    // ya cruzaron la Montaña Inversa — supervivientes con nivel y capitanes curtidos
     for (const [reg, n] of regiones) {
       for (let c = 0; c < n; c++) {
         const islR = islasNav.filter(i => i.reg === reg);
         const home = R.pick(islR).id;
+        const gl = reg === 'PAR' || reg === 'NW';
         const crew = { id: this.crews.length, name: nombreCrew(), fac: 'pir', cap: null, mem: [], allies: [], wars: [], ship: this.ships.length, base: home, born: 0 };
         const ship = { id: this.ships.length, crew: crew.id, isl: home, dest: null, state: 'puerto', t0: 0, dur: 0, hull: 100, x: 0, y: 0, plan: null };
         this.crews.push(crew); this.ships.push(ship);
-        const nMem = R.int(3, 7);
+        const nMem = gl ? R.int(4, 8) : R.int(3, 6);
         for (let m = 0; m <= nMem; m++) {
-          const a = mkAgent({ fac: 'pir', birthIsl: R.pick(islR).id, isl: home });
+          const a = mkAgent({ fac: 'pir', birthIsl: R.pick(islR).id, isl: home, level: gl ? R.int(8, 18) : R.int(2, 9) });
           a.crew = crew.id;
           this.agents.push(a);
           crew.mem.push(a.id);
-          if (!crew.cap) { crew.cap = a.id; a.rank = 3; }
+          if (!crew.cap) {
+            crew.cap = a.id; a.rank = 3;
+            // el porqué: cruzar la Montaña Inversa es sobrevivir un mar que no perdona
+            if (gl) { a.batallas = R.int(20, 60); this.despertarHakiSemilla(a); }
+          }
         }
         // recompensas iniciales coherentes con la región
         const top = { PAR: 1.5e8, NW: 6e8 }[reg] || 2e7;
         this.agents.slice(-nMem - 1).forEach((a, i) => { a.bounty = Math.round(top * (0.25 + 0.75 * (i === 0 ? 1 : R.rango(0.05, 0.4)))); a.inf = a.bounty; });
       }
     }
-    // Cazarrecompensas sueltos y ciudadanos
+    // Cazarrecompensas y ciudadanos: la vida fácil se vive en los Blues; los
+    // que nacen bajo la Gran Ruta son nativos de esas islas, no aventureros
     for (let k = 0; k < 14; k++) {
-      const a = mkAgent({ fac: 'caz', birthIsl: R.pick(islasNav).id, isl: R.pick(islasNav).id });
+      const isl = R.pick(this.rng.chance(0.7) ? bluesNav : glNav).id;
+      const a = mkAgent({ fac: 'caz', birthIsl: isl, isl });
       this.agents.push(a);
     }
-    for (let k = 0; k < 16; k++) {
-      const isl = R.pick(islasNav).id;
+    for (let k = 0; k < 20; k++) {
+      const isl = R.pick(this.rng.chance(0.8) ? bluesNav : glNav).id;
       const a = mkAgent({ fac: 'ciu', name: R.pick(D.NPC_CIU) + ' ' + String.fromCharCode(65 + (idA % 26)) + '.', birthIsl: isl, isl });
       a.level = R.int(1, 4); this.agents.push(a);
     }
@@ -272,8 +292,41 @@ import { rollLineageRace } from '../races.js';
     return bs > 0.3 ? best : null;
   };
 
+  // EL HAKI TIENE PORQUÉ Y EFECTO:
+  // · Observación: ve venir los golpes → recibe 25% menos de daño.
+  // · Armadura: golpea como acero (+8% fuerza) y aguanta (−10% daño recibido).
+  // · Reyes (Haoshoku): la voluntad de mando noquea a los débiles sin tocarlos.
+  // La CAUSA siempre es la misma: batallas sobrevividas (los años de servicio
+  // comprimen esa causa en despertarHakiSemilla para veteranos de fortaleza).
+  Sim.prototype.danioConVoluntad = function (base, alma) {
+    const red = (alma.haki?.obs ? 0.25 : 0) + (alma.haki?.arm ? 0.1 : 0);
+    return Math.max(1, Math.round(base * (1 - Math.min(0.6, red))));
+  };
+  Sim.prototype.despertarHakiSemilla = function (a) {
+    // misma ley que la pelea, pero la causa son AÑOS de servicio: probabilidades
+    // por carrera (una tirada condensa décadas, no una noche)
+    const hk = a.haki || (a.haki = { obs: false, arm: false, rey: false });
+    if (!hk.obs && a.batallas >= 25 && this.rng.chance(0.35)) hk.obs = true;
+    if (!hk.arm && a.batallas >= 40 && a.level >= 10 && this.rng.chance(0.3)) hk.arm = true;
+    if (!hk.rey && a.level >= 25 && a.rasgos.valor === 0 && this.rng.chance(0.12)) hk.rey = true;
+  };
   Sim.prototype.pelea = function (a, b, contexto) {
     if (!b || b.state !== 'libre') return null;
+    // HAOSHOKU ANTES DEL PRIMER GOLPE: si un rey enfrenta a alguien muy débil,
+    // la voluntad del débil se quiebra — cae inconsciente sin recibir daño real
+    const reyDe = a.haki?.rey ? a : (b.haki?.rey ? b : null);
+    const debil = reyDe === a ? b : a;
+    if (reyDe && debil.level + 5 <= reyDe.level && this.rng.chance(0.15)) {
+      const win = reyDe, lose = debil;
+      const por = 'el Haki de Reyes dobló su voluntad: cayó sin recibir un golpe';
+      lose.hp = Math.max(1, lose.hp - 2);
+      this.ganarXp(win, Math.max(2, Math.round(lose.level * 0.8)));
+      if (lose.fac === 'pir' && win.fac !== 'ciu') this.addInf(lose, lose.bounty ? lose.bounty * 0.06 : 2e6 * (MULT_MAR[this.islReg(lose)] || 1));
+      this.ev('derrota', { a: this.nm(win), b: this.nm(lose), isla: this.isl(win).n, por }, { ids: [win.id, lose.id], impAdd: (win.user || lose.user) ? 1 : 0 });
+      win.victorias = (win.victorias || 0) + 1;
+      win.batallas = (win.batallas || 0) + 1; lose.batallas = (lose.batallas || 0) + 1;
+      return { win, lose, por, esArresto: false };
+    }
     const Ra = this.rng.rango(0.65, 1.35), Rb = this.rng.rango(0.65, 1.35);
     let fa = this.fuerza(a) * Ra * (1 + (a.haki?.obs ? 0.06 : 0) + (a.haki?.arm ? 0.08 : 0)), fb = this.fuerza(b) * Rb * (1 + (b.haki?.obs ? 0.06 : 0) + (b.haki?.arm ? 0.08 : 0));
     // ayudantes: tripulación presente en la isla
@@ -284,9 +337,9 @@ import { rollLineageRace } from '../races.js';
     const ganaA = fa >= fb;
     const win = ganaA ? a : b, lose = ganaA ? b : a;
     const por = this.porQue(win, lose);
-    // daño
-    lose.hp = Math.max(1, lose.hp - Math.round(this.rng.int(25, 55)));
-    win.hp = Math.max(5, win.hp - Math.round(this.rng.int(5, 20)));
+    // daño — y la voluntad que ve venir el golpe esquiv parte de él
+    lose.hp = Math.max(1, lose.hp - this.danioConVoluntad(this.rng.int(25, 55), lose));
+    win.hp = Math.max(5, win.hp - this.danioConVoluntad(this.rng.int(5, 20), win));
     // XP y fama
     this.ganarXp(win, Math.max(2, Math.round(lose.level * 0.8)));
     // ley

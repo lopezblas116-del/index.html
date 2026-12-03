@@ -271,3 +271,51 @@ El repo tiene dos arquitectos; la regla es **complementarse, no mezclarse**:
    se desbloquean VIVIÉNDOLO (haki del capitán RPG; reclamo de soberanía).
    61 → 65 descubrimientos. Regla del arquitecto: todo sistema nuevo entra a
    la Enciclopedia.
+
+## Estado al 2026-12-03 (IV) — jerarquía del mar, causa y efecto, camino cómodo
+
+### La jerarquía del poder con su porqué (ecología de nacimiento reescrita)
+
+- **La gente común vive en los Blues** (74% de civiles y cazadores; antes se
+  repartían al azar entre seis mares y media población "vivía" en el Paraíso).
+  Los que nacen bajo la Gran Ruta son nativos de esas islas, no aventureros.
+- **Piratas**: los novatos zarpan de un Blue (nivel 2-9, nivel medio 5.4);
+  solo los EMBARCADOS — los que cruzaron la Montaña Inversa — pueblan el
+  Paraíso y el Nuevo Mundo (nivel 8-18, medio 13.3, tripulaciones más grandes).
+- **Marina con escalafón real** (D.RANGOS_MAR: Recluta→Almirante): sucursales
+  de los Blues forman reclutas (rango 0-2, nivel 7 de media, cero Haki); las
+  fortalezas de la Gran Ruta (Marineford, G-5) atesoran vicealmirantes
+  (rango 2-5, nivel 19 de media) con **5 veteranos de Haki al nacer el mundo**.
+  El porqué: años de caza en aguas donde no envían reclutas.
+- Todo esto vive narrado en la Enciclopedia («La Jerarquía del Mar», entrada
+  pública — 66 descubrimientos) y en la ficha de cada marine (rango + su
+  explicación).
+
+### El Haki tiene causa y tiene efecto (ya no es un +% invisible)
+
+- **Observación**: esquiva — recibe 25% MENOS de daño. Causa: ~25 batallas
+  sobrevividas (al filo de la muerte se acelera).
+- **Armadura**: golpea como acero (+8% fuerza) y coraza (−10% daño). Causa:
+  ~40 batallas y nivel 10+. Veterano con ambas: casi un tercio menos de daño
+  recibido — por eso derribar a un vicealmirante cuesta una era.
+- **Reyes (Haoshoku)**: jerarquía pura — ante un rival 5+ niveles menor,
+  15% de noquearlo al abrir combate SIN tocarlo (la voluntad del débil cae).
+  Contra un igual no decide nada: peleándolo.
+- Los efectos viven en `danioConVoluntad` + pre-combate en `pelea`, se leen
+  en la ficha («Efectos: Obs ve venir los golpes…») y en la Enciclopedia.
+
+### Comodidad del jugador (donde va cada cosa)
+
+- Panel «Yo» → botón **«Mi alma en el mundo»**: aterriza directo en la
+  pestaña Mi Alma del hub El Mundo Vivo (hook `__abrirMundoEn` a nivel de
+  módulo — descubierto en vivo que sin él el botón caía en Bitácora).
+- Verificado en navegador: Yo → Mi alma → ficha del autómata con batallas,
+  Haki y condiciones.
+
+### El ajuste fino que salvó las guerras
+
+- La ecología nueva endureció a las crews débiles y el ruido de frentes
+  tenía sesgo +1: los frentes ahogados quedaban flotando sin resolverse
+  JAMÁS (error sistémico invisible). Ruido simétrico (-4..5) + novatos más
+  novatos (2-9): los frentes mueren cuando deben morir. Detectado por el
+  test de guerras de abismo — la suite protegió el mundo.

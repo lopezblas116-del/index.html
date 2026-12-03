@@ -980,10 +980,12 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     }
     caja.insertAdjacentHTML('beforeend', '<p class="soul-motto">«' + esc(S ? S.cita : '') + '»</p>');
     fila(caja, fmtBelis(a.berries) + ' Belis' + (a.bounty > 0 ? ' · Cartel: ' + fmtBelis(a.bounty) : ' · Sin cartel. Todavía.'), 'HP ' + a.hp + ' · ' + (a.state === 'libre' ? (a.act || 'Libre') : a.state));
-    // el Haki del alma: existe, se ve y se explica — se despierta sobreviviendo
+    // el Haki del alma: existe, se ve y se explica — con causa y con efecto
     const hk = a.haki || { obs: false, arm: false, rey: false };
     const marca = (x) => x ? '✓' : '—';
-    fila(caja, 'Haki: Observación ' + marca(hk.obs) + ' · Armadura ' + marca(hk.arm) + ' · Reyes ' + marca(hk.rey), (a.batallas || 0) + ' batallas sobrevividas · despierta peleando: Obs. ~25, Arm. ~40 y nivel 10+, Reyes solo nivel 25+ valiente');
+    fila(caja, 'Haki: Observación ' + marca(hk.obs) + ' · Armadura ' + marca(hk.arm) + ' · Reyes ' + marca(hk.rey), (a.batallas || 0) + ' batallas sobrevividas — el Haki no se compra, se sobrevive (Obs. ~25, Arm. ~40 y nivel 10+, Reyes nivel 25+ valiente)');
+    fila(caja, 'Efectos: Obs ' + (hk.obs ? 've venir los golpes (−25% daño recibido)' : '—') + ' · Arm ' + (hk.arm ? 'golpea como acero (+8% fuerza, −10% daño)' : '—') + ' · Reyes ' + (hk.rey ? 'noquea a los débiles sin tocarlos' : '—'), 'Los veteranos de fortaleza lo traen de años de servicio: por eso los marinos de la Gran Ruta son duros');
+    if (a.fac === 'mar' && D.RANGOS_MAR && D.RANGOS_MAR[a.rank]) fila(caja, 'Marina · ' + D.RANGOS_MAR[a.rank], a.rank >= 3 ? 'mando de fortaleza en la Gran Ruta: combate a piratas embarcados' : 'sucursal de los Blues: patrulla aguas tranquilas');
     if (a.fruta) { const F = D.FRUTAS.find(f => f.k === a.fruta); fila(caja, 'Fruta: ' + (F ? F.n : '?'), 'maestría ' + a.maestria); }
     const cofre = (a.cofre || []).slice(-5).reverse();
     if (cofre.length) {

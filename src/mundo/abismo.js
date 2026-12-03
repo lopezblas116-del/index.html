@@ -172,7 +172,9 @@
       const f = frentes[i];
       const at = f.atacante === 'mar' ? 90 : poderCrew(sim, f.atacante);
       const df = f.defensor === 'ley' || f.defensor === 'tirano' ? poderDefensa(sim, f.isl) : poderCrew(sim, f.defensor);
-      f.moral += Math.round((at - df) / 30) + sim.rng.int(-4, 6);
+      // ruido simétrico: la moral la decide el poder, no el sesgo (un sesgo
+      // +1 de media dejaba frentes ahogados flotando sin resolverse jamás)
+      f.moral += Math.round((at - df) / 30) + sim.rng.int(-4, 5);
       f.moral = Math.max(-60, Math.min(100, f.moral));
       if (f.moral >= 100) { resolverFrente(sim, f); frentes.splice(i, 1); }
       else if (f.moral <= -60) {
