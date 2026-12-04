@@ -445,11 +445,11 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       row.append(ic,tx,chev);row.addEventListener("click",()=>{if(codexTab)globalThis.__codexTab=codexTab;openPanel(destino)});return row};
     const intro=t=>{const p=document.createElement("p");p.className="one-hud-muted";p.textContent=t;return p};
     const secciones=[
-      {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa ahora: avisos, encargos y las voces del mar."));
-        p.append(fila("news","news","Bitácora del Mar","Lo que pasó mientras no mirabas: eventos e historia."));
-        p.append(fila("boards","boards","Tablón de encargos","El puerto paga por hacer: contratos y trabajo."));
-        p.append(fila("chat","chat","Chat Global","La plaza de los capitanes: todos hablan."));
-        p.append(fila("whispers","radio","Nexo de Conciencia","Susurros a tu avatar y su reflejo interior."))}},
+      {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa AHORA 👇"));
+        p.append(fila("news","news","Bitácora del Mar","Lo que te perdiste 👀"));
+        p.append(fila("boards","boards","Tablón de encargos","Trabajos que pagan al toque 💸"));
+        p.append(fila("chat","chat","Chat Global","Todos hablan. Entra tú 🗣️"));
+        p.append(fila("whispers","radio","Nexo de Conciencia","Tu alma te habla 🌀"))}},
       {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
       {key:"reinos",label:"Reinos",render:p=>{if(window.UI?.pintaReinosEn)window.UI.pintaReinosEn(p);else p.append("Reinos no disponible")}},
       {key:"alma",label:"Mi Alma",render:p=>{if(window.UI?.pintaFichaEn)window.UI.pintaFichaEn(p);else p.append("Mi alma no disponible")}},
@@ -597,7 +597,7 @@ export function initHud(){
   // Navegación/zoom los maneja el puente del mundo vivo (fusion) en captura:
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
-  root.querySelector("[data-hud-map]").addEventListener("click",()=>{closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
+  root.querySelector("[data-hud-map]").addEventListener("click",()=>{if(!currentPanel)openPanel("mundo");else closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
   // el hint del mundo: un click te lleva a donde está pasando la cosa
   const hint=root.querySelector("#hud-hint");
   if(hint){

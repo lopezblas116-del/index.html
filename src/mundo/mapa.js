@@ -66,7 +66,7 @@
     if (cv.parentElement && !cv.parentElement.querySelector('.pista-globo')) {
       const p = document.createElement('div');
       p.className = 'pista-globo';
-      p.textContent = 'El mar es real: tocá una isla para ver su carta · acercate con el zoom al diorama · alejá para el globo de almas';
+      p.textContent = 'Tocá una isla 👉 su carta se abre. Pellizcá para volar 🏝️';
       p.style.cssText = 'position:absolute;left:50%;bottom:106px;transform:translateX(-50%);max-width:92%;padding:8px 14px;background:rgba(10,18,34,0.82);border:1px solid rgba(255,255,255,0.28);border-radius:999px;color:#e8ecf2;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .8s;z-index:5;opacity:.95';
       if (getComputedStyle(cv.parentElement).position === 'static') cv.parentElement.style.position = 'relative';
       cv.parentElement.appendChild(p);
@@ -2363,7 +2363,13 @@
     ctx.save();
     ctx.translate(ancho / 2, alto / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
     if (g > 0.001) ctx.globalAlpha = 1 - g; // al subir a órbita el mar se disuelve y deja ver la esfera CSS
+    // La base se hornea a 1.4px por unidad y en móvil se blitea a ~3.6px (zoom × DPR):
+    // con el suavizado global apagado ese reescalado la vuelve bloques gordos — la
+    // Muralla Roja salía como manchas cuadradas "distorsionadas" en retrato.
+    // Suavizado SOLO para esta capa: las islas se dibujan vector a la resolución real.
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     for (const off of [-D.W, 0, D.W]) ctx.drawImage(base, off, 0, D.W, D.H);
+    ctx.imageSmoothingEnabled = false;
     // MAR GRANDE bajo las islas: agua viva, el túnel de la Isla Gyojin y el Monte Contracorriente
     if (G.MAR) G.MAR.preIslas(ctx, cam, ancho, alto, t);
     // los Reyes del Mar patrullan las Franjas de Calma: el mapa cuenta la historia

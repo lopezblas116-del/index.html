@@ -128,7 +128,9 @@ body.game-active .one-hud-close:hover { color: var(--r-texto); background: var(-
   body.game-active .one-hud-dialog {
     top: auto; bottom: 0; left: 0; transform: none;
     width: 100%; max-width: none;
-    max-height: 80dvh;
+    /* altura fija: la hoja abre SIEMPRE a la misma marca — antes crecía o se
+       encogía según el panel y saltaba cuando el contenido entraba en caliente */
+    height: min(80dvh, calc(100dvh - env(safe-area-inset-top)));
     border-radius: 20px 20px 0 0;
     border-left: 0; border-right: 0; border-bottom: 0;
     padding-bottom: calc(18px + env(safe-area-inset-bottom));
