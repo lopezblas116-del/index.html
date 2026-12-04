@@ -13,6 +13,7 @@
     pazCrew: { t: '{a} y {b} firman la paz. Los puertos respiran otra vez.', imp: 4 },
     frutaSurge: { t: 'Rumor de mar: {fruta} aparece en {isla}. La caza está abierta.', imp: 4 },
     islaClaim: { t: '{a} reclama {isla} y alza su bandera: la tierra tiene amo.', imp: 6 },
+    pulsoTrono: { t: 'El trono de {isla} está vacío y tu alma pesa lo suficiente: la corona espera a quien la tome.', imp: 1 },
     hakiObs: { t: '{a} siente los golpes antes de verlos: despierta el Haki de Observación.', imp: 5 },
     hakiArm: { t: '{a} templa la voluntad hasta la piel: despierta el Haki de Armadura.', imp: 5 },
     hakiRey: { t: 'La voluntad de {a} aplasta el aire: HAOSHOKU. Los débiles caen sin ser tocados.', imp: 6 },

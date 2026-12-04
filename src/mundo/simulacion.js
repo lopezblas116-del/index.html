@@ -1296,6 +1296,18 @@ import { rollLineageRace } from '../races.js';
         }
       }
     }
+    // EL PULSO DEL TRONO: cada 1-2 días, si tu alma pisa una isla libre con
+    // nivel para mandar, el vacío la llama — un tirón intermitente, no spam:
+    // el jugador no sabía que la corona le esperaba hasta que pasaba el claim.
+    if (this._proxPulso == null) this._proxPulso = 900;
+    if (this.t >= this._proxPulso) {
+      this._proxPulso = this.t + R.int(900, 1800);
+      const u = this.user;
+      const islU = u && u.state === 'libre' && u.level >= 8 ? D.ISLA[u.isl] : null;
+      if (islU && !islU.noNav && !islU.oculta && !islU.base && !islU.natal && this.control[u.isl] !== 'tirano') {
+        this.ev('pulsoTrono', { isla: islU.n }, { ids: [u.id], impAdd: 1 });
+      }
+    }
     // festival
     if (R.chance(0.15)) {
       const isl = R.pick(D.ISLAS.filter(i => !i.noNav && !i.oculta));

@@ -71,16 +71,18 @@
 | # | Tarea | Frente | Estado |
 |---|---|---|---|
 | 8 | Carta de isla tapa el escenario y las burbujas en móvil | ambas | abierta |
-| 4 | Pulso de reclamo de islas libres intermitente | local | abierta |
-| 3 | KO de Haoshoku ignora el contexto narrativo | local | abierta |
 | 5 | Lugares con cuerpo: taberna/astillero/mercado marcados | Copilot | abierta |
 | 6 | Trabajar en el muelle sin escena (acción→recompensa) | ambas | abierta |
 | 7 | Más huellas visibles: hambruna, bloqueos | Copilot | abierta |
-| N1 | Codex/enciclopedia sincronizada con huellas y jornadas nuevas | ambas | nueva |
-| N2 | Modal de encuentro (`mil-encuentro`) pasado por el método de las rects | local | nueva |
-| N3 | Pistas de scroll: el garabato "desliza" en hojas con contenido cortado | Copilot | nueva |
-| N4 | Soak del guardado: recargar 10 veces y verificar frentes/mercados | local | nueva |
-| N5 | Wizard en desktop: mirar fases 1-4 a 1280px con el método de rects | local | nueva |
+| N1 | Codex/enciclopedia sincronizada con huellas y jornadas nuevas | ambas | abierta |
+| N3 | Pistas de scroll: el garabato "desliza" en hojas con contenido cortado | Copilot | abierta |
+| 4 | Pulso del trono: reclamo de islas libres intermitente (director + texto + 2 tests) | local | **hecha** |
+| 3 | KO de Haoshoku con contexto narrativo (lugar y rival en el relato) | local | **hecha** |
+| N2 | Tarjetas de encuentro por el método de las rects (carta breve + llena oculta) | local | **hecha** |
+| N4 | Soak del guardado: 10 recargas — sto/dem/p/evento/reloj intactos | local | **hecha** |
+| N5 | Wizard en desktop 1280px: scroll interno + continuar clavado (fases 0/1/2) | local | **hecha** |
+| N6 | Flecha del mercado sin memoria: persistir pPrev para tendencia histórica real tras reload | local | abierta |
+| N7 | Chispa visual del pulso del trono: ping en la isla reclamable, hoy solo vive en la bitácora | Copilot | abierta |
 
 ## 8 · La frase que gobierna
 

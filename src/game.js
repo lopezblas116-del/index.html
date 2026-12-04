@@ -370,7 +370,14 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
       awardBerries(character, 30 + rivalLevel * 10 + (mission ? 100 : 0));
       updateRank(character);
     } else awardBerries(character, 20 + rivalLevel * 15 + (mission ? 120 : 0));
-    addLog(character, `Victoria contra ${rivalType} nivel ${rivalLevel}${style ? ` usando ${style}` : ""}. +${formatNum(reward)} de renombre${character.faction === "Marine" ? ` · captura ${character.captures} · rango ${character.rank}` : ""}.`);
+    if (conqueror) {
+      // #3: el KO del conquistador merece SU historia — la voluntad que aplasta
+      // sin un golpe, con el lugar y el rival en el relato (no una victoria genérica)
+      const lugar = character.location?.island || "alta mar";
+      addLog(character, `[HAOSHOKU] Su sola voluntad parte el aire en ${lugar}: los ${rivalType} (nivel ${rivalLevel}) caen de rodillas sin que llegue un golpe. Nadie pudo alzar arma; la pelea terminó antes de empezar.`);
+    } else {
+      addLog(character, `Victoria contra ${rivalType} nivel ${rivalLevel}${style ? ` usando ${style}` : ""}. +${formatNum(reward)} de renombre${character.faction === "Marine" ? ` · captura ${character.captures} · rango ${character.rank}` : ""}.`);
+    }
     if (Math.random() < 0.1) character.lineage.legacyChest.push(pick(["Log Pose antiguo", "Brújula de la Grand Line", "Medalla de la Marina", "Mapa del Calm Belt"]));
   } else {
     addLog(character, `Derrota contra ${rivalType} nivel ${rivalLevel}${style ? `; intentó ${style}` : ""}. Pierde ${damage} HP${dangerous ? " en aguas peligrosas" : ""}.`);
