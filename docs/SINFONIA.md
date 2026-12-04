@@ -425,3 +425,30 @@ un solo nombre).
 
 +6 tests (`ruta-de-los-cuatro`) que cruzan lore_data ↔ D.ISLA ↔ la siembra de
 cubos del sim. 287 verdes.
+
+## Entrada del 2026-12-04 (VIII) · El atlas de las ocho piedras
+
+El capitán pidió paneles con sentido: «había más de un tipo de piedra — roja,
+dorra­da y azul — sé lógico, arquitecto». Tenía razón: el juego guardaba tres
+mecánicas de piedra distintas y las mostraba aplastadas en una lista plana de
+calcos que se repetía en el panel del alma y en el tablón. Nace el **panel
+PIEDRAS — Atlas de las Ocho Piedras**, sexta puerta del nav.
+
+**Cada tipo se trata por lo que es.** Rojas (Ruta): cada calco declara su isla
+y a qué Road del mundo vivo señala («Calco en sabaody · señala Totto Land»),
+con las coordenadas reales que su traducción aporta y el metro 4/4 que pliega
+el mar. Azules (Historia): el texto descifrado del Siglo Vacío, sin rutas
+inventadas. Doradas (Tesoro de 800 años): reliquia + pista, y los mapas del
+tesoro que viven en el alma. Cada tarjeta lleva chip de color, glifos en su
+tinta y sus acciones (descifrar/vender) cuando el calco está en mano.
+
+**Arquitectura.** Builder puro `atlasPiedras()` en `src/ui/atlas_piedras.js`
+(testeado en node: conteos canon, roadName resuelto contra D.ISLA, estados
+sin-calco/calco/descifrado/vendido, reliquias, ruta abierta). El HUD solo
+dibuja. Los tests cazaron antes del navegador un bug real: pasar `lore=null`
+(no activa defaults) revientaba el builder — curado con guardia. La lista
+plana se jubiló del panel del alma; el tablón conserva su tab de acciones.
+
+Verificado en vivo: seis botones en el nav, las tres secciones, 4/4 tras leer
+las rojas, «LA ÚLTIMA RUTA: Laugh Tale · X:1185 Y:815 — el mar invisible ya
+se pliega». +6 tests (`atlas-piedras`). 296 verdes.
