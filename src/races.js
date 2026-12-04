@@ -49,3 +49,26 @@ export function cargoCapacity(race) {
 export function isRacePursued(race) {
   return race === "buccaneer" || race === "lunarian";
 }
+
+// ── EL GACHA DEL DESTINO: pesos que suman 100 exacto ──
+// El humano es la base del mundo (80%): el lore manda. Las demás sangres
+// reparten el 20% — el mar guarda linajes y el sorteo lo dice sin mentir:
+// la probabilidad que el jugador lee SE CALCULA de estos pesos, nunca se
+// escribe a mano (antes la tabla decía 87% y los pesos sumaban 99).
+export const GACHA_RAZAS = [
+  ["human", "Humano", "Voluntad y aprendizaje rápido. El mar no les regaló nada: por eso llegan más lejos.", 80],
+  ["fishman", "Gyojin / Tritón", "Nació bajo el agua y la respiración del abismo. Puertos segregados lo mirarán raro.", 5],
+  ["mink", "Mink", "Pelo y trueno. Agilidad felina y una descarga eléctrica guardada en la sangre.", 4],
+  ["threeeye", "Tres Ojos", "Un tercer ojo que lee lo que otros no ven: glifos antiguos, mentiras, rumores.", 3],
+  ["giant", "Gigante", "El puño es la carta de presentación. Come doble y su casco va reforzado.", 1.5],
+  ["sky", "Habitante del Cielo", "Cayó del Mar Blanco. Las alturas lo llaman; el Mar Azul le pesa.", 3],
+  ["longlimb", "Extremidades Largas", "Brazos y piernas que alcanzan donde otros no llegan. Alcance marcial puro.", 2.5],
+  ["tontatta", "Tontatta", "Pequeño como una sombra, fuerte como un andamio. Sigilo nato.", 1]
+];
+
+export function probabilidadGacha(tabla, id) {
+  const total = tabla.reduce((suma, fila) => suma + (fila[3] || 0), 0) || 1;
+  const fila = tabla.find((f) => f[0] === id);
+  if (!fila) return "—";
+  return (fila[3] / total * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + "%";
+}

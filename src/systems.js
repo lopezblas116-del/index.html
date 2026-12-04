@@ -443,7 +443,7 @@ export function advanceAdvancedSystems(character, { action = "", previousIsland 
     if (climate === "grand-line") {
       character.ship.health = Math.max(0, character.ship.health - 1);
       if (travel.weather === "storm" && character.ship.health <= character.ship.maxHealth * 0.7) {
-        const damage = (4 + Math.floor(Math.random() * 8)) * (character.race === "giant" && !character.ship.reinforced ? 2 : 1);
+        const damage = Math.max(1, Math.ceil((4 + Math.floor(Math.random() * 8)) * (character.race === "giant" && !character.ship.reinforced ? 2 : character.race === "fishman" ? 0.5 : 1))); // el mar nato lee la ola
         character.ship.health = Math.max(0, character.ship.health - damage);
         character.log.unshift({ time: new Date().toISOString(), message: `La tormenta daña la carabela (-${damage} integridad; ${character.ship.health}% restante).` });
       }

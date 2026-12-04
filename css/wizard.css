@@ -436,3 +436,53 @@ body.wizard-active #wizard-container::after {
   #wizard-container .fase-identidad input { min-height: 40px; }
   #wizard-container #character-form { padding-bottom: 6px; }
 }
+
+/* ═══ MAREA CALMA: un solo gancho dorado, el resto respira ═══ */
+/* El skip era un segundo gancho que competía con Sorpréndeme y con Siguiente:
+   tres CTAs dorados por el ojo — la jerarquía se ahogaba. Ahora el skip es una
+   puerta tranquila y el dorado queda para el ritual y para avanzar. */
+#wizard-container .button-primary#quick-start {
+  min-height: 42px; padding: 0 22px;
+  background: rgba(22, 34, 56, .55);
+  border: 1px solid rgba(143, 160, 189, .38);
+  color: #a9b8d4; box-shadow: none;
+  transition: border-color .25s, color .25s;
+}
+#wizard-container .button-primary#quick-start:hover {
+  border-color: rgba(244, 180, 26, .55);
+  background: rgba(30, 44, 72, .65);
+  color: #f4d27a;
+}
+.wz-quick-nota { color: #7e8fb0; }
+
+/* LA AGUJA DEL PROGRESO: la línea del stepper se llena hasta tu fase con el
+   mismo cubic-bezier de la brújula del mapa (el avance se siente, no se lee) */
+#wizard-container .wizard-progress::after {
+  content: ""; position: absolute; left: 4%; top: 21px; height: 2px;
+  width: calc(var(--wz-fase, 0) / 3 * 92%);
+  background: linear-gradient(90deg, rgba(244, 180, 26, .9), rgba(255, 214, 107, .85));
+  box-shadow: 0 0 6px rgba(244, 180, 26, .5);
+  transition: width .8s cubic-bezier(.3, 1.5, .5, 1);
+  pointer-events: none;
+}
+/* el paso activo respira como la aguja: un solo halo, no el doble saturado */
+#wizard-container .fase-paso.active::before {
+  box-shadow: 0 0 14px rgba(244, 180, 26, .45), 0 0 4px rgba(244, 180, 26, .35);
+  transform: scale(1.06);
+}
+/* el paso completado marca el tick con el impulso de la aguja */
+#wizard-container .fase-paso.done::before { animation: wz-tick .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes wz-tick {
+  0% { transform: scale(.6); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+/* la fase entra con el mismo impulso que la aguja: entra navegado */
+#wizard-container .wizard-step.active { animation: wz-fade-up .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes wz-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+  #wizard-container .wizard-progress::after { top: 17px; }
+}

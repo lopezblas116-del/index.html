@@ -7,6 +7,7 @@ import { animateCount } from "../vfx_engine.js";
 import { isBiographyValid } from "../character_creation.js";
 import { getLoreByKey } from "../world_lore.js";
 import { svgIcon } from "./icons.js";
+import { GACHA_RAZAS, probabilidadGacha } from "../races.js";
 
 const byId = (id) => document.getElementById(id);
 const number = (value) => new Intl.NumberFormat("es-ES").format(Number(value) || 0);
@@ -575,18 +576,9 @@ const TRAITS = [
   { id: "Feroz", opposite: "Noble" }, { id: "Noble", opposite: "Feroz" }
 ];
 // ── El Gacha del Destino: raza y mar salen del azar; tres monedas para intentar ──
-// las razas pesan según el lore: el humano es la base del mundo (87%);
-// el 13% restante se reparte entre las linajes raras que el mar guarda
-const RAZAS_GACHA = [
-  ["human", "Humano", "Voluntad y aprendizaje rápido. El mar no les regaló nada: por eso llegan más lejos.", 87],
-  ["fishman", "Gyojin / Tritón", "Nació bajo el agua y la respiración del abismo. Puertos segregados lo mirarán raro.", 3.2],
-  ["mink", "Mink", "Pelo y trueno. Agilidad felina y una descarga eléctrica guardada en la sangre.", 2.6],
-  ["threeeye", "Tres Ojos", "Un tercer ojo que lee lo que otros no ven: glifos antiguos, mentiras, rumores.", 1.8],
-  ["giant", "Gigante", "El puño es la carta de presentación. Come doble y su casco va reforzado.", 0.9],
-  ["sky", "Habitante del Cielo", "Cayó del Mar Blanco. Las alturas lo llaman; el Mar Azul le pesa.", 1.2],
-  ["longlimb", "Extremidades Largas", "Brazos y piernas que alcanzan donde otros no llegan. Alcance marcial puro.", 1.6],
-  ["tontatta", "Tontatta", "Pequeño como una sombra, fuerte como un andamio. Sigilo nato.", 0.7]
-];
+// la tabla única vive en races.js: pesos que suman 100 y probabilidades que
+// se MUESTRAN calculadas de esos pesos (nunca escritas a mano)
+const RAZAS_GACHA = GACHA_RAZAS;
 const MARES_GACHA = [
   ["East Blue", "Mar del Este", "El mar de los débiles… dicen. Ahí nacieron los que rompieron el mundo.", 40],
   ["North Blue", "Mar del Norte", "Frío, ambicioso, cuentos de macetas y gigantes legales.", 20],
@@ -1135,15 +1127,18 @@ function configureWizardLayout(form) {
   const resultado = document.createElement("div"); resultado.className = "resultado-destino"; resultado.id = "resultado-destino"; resultado.hidden = true;
   // las cartas están sobre la mesa: qué puede tocar el destino y qué cuesta cada carta
   const FICHAS_RAZA = {
-    human: { prob: "87%", fuerte: "+10% XP por aprender rápido; ningún puerto te cierra la puerta", debil: "Ninguna ventaja física: tu cuerpo es el de cualquiera" },
-    fishman: { prob: "3,2%", fuerte: "+5 vida, +1 fuerza; nada mejor que nadie y cruza la Franja de Calma sin castigo", debil: "Puertos segregados te cobran +50% y pueden cerrarte la taberna" },
-    mink: { prob: "2,6%", fuerte: "+2 agilidad; los rayos casi no te hieren (30% de daño eléctrico)", debil: "El clima seco te agota (-3 HP) y tu luna Sulong depende del calendario" },
-    threeeye: { prob: "1,8%", fuerte: "+1 agilidad; tu tercer ojo abre calcos antiguos y poneglyphs", debil: "Leer glifos exige talento nato: sin él, la ruina se queda muda" },
-    giant: { prob: "0,9%", fuerte: "+40 vida, +4 fuerza; la arena del coliseo te teme", debil: "Come el doble de provisiones y sin casco reforzado no cruzas la Reverse Mountain" },
-    sky: { prob: "1,2%", fuerte: "+1 agilidad; los cielos y las alturas son tu casa", debil: "El Mar Azul te pesa: malestar ocasional (-2 HP)" },
-    longlimb: { prob: "1,6%", fuerte: "+1 fuerza, +1 agilidad y +2 de alcance marcial en combate", debil: "Los espacios estrechos te delatan: infiltrarte es peor" },
-    tontatta: { prob: "0,7%", fuerte: "+2 fuerza, +2 agilidad; sigilo nato para pasar desapercibido", debil: "-10 vida, carga limitada y las lluvias de área te destrozan" }
+    human: { fuerte: "+10% XP por aprender rápido; ningún puerto te cierra la puerta", debil: "Ninguna ventaja física: tu cuerpo es el de cualquiera" },
+    fishman: { fuerte: "+5 vida, +1 fuerza; el mar no lo sorprende: tormenta lo daña a la mitad y cruza la Franja de Calma sin castigo", debil: "Puertos segregados te cobran +50% y pueden cerrarte la taberna" },
+    mink: { fuerte: "+2 agilidad; los rayos casi no te hieren (30% de daño eléctrico)", debil: "El clima seco te agota (-3 HP) y tu luna Sulong depende del calendario" },
+    threeeye: { fuerte: "+1 agilidad, +5% XP: tu tercer ojo aprende de lo que otros no ven y abre calcos antiguos y poneglyphs", debil: "Leer glifos exige talento nato: sin él, la ruina se queda muda" },
+    giant: { fuerte: "+40 vida, +4 fuerza, +2 de alcance; la arena del coliseo te teme", debil: "Come el doble de provisiones y sin casco reforzado no cruzas la Reverse Mountain" },
+    sky: { fuerte: "+1 agilidad y +2 de iniciativa: cuerpo ligero que golpea primero", debil: "El Mar Azul te pesa: malestar ocasional (-2 HP)" },
+    longlimb: { fuerte: "+1 fuerza, +1 agilidad y +2 de alcance marcial en combate", debil: "Los espacios estrechos te delatan: infiltrarte es peor" },
+    tontatta: { fuerte: "+2 fuerza, +2 agilidad; sigilo nato: el golpe peligroso te encuentra menos (daño x1,2)", debil: "-10 vida, carga limitada y las lluvias de área te destrozan" }
   };
+  for (const [id] of RAZAS_GACHA) {
+    if (FICHAS_RAZA[id]) FICHAS_RAZA[id].prob = probabilidadGacha(RAZAS_GACHA, id);
+  }
   const fichaRow = (raceId, nombre, texto) => {
     const ficha = FICHAS_RAZA[raceId] || { prob: "—", fuerte: texto, debil: "El mar te pondrá a prueba" };
     return `<tr><td><b>${nombre}</b></td><td>${ficha.prob}</td><td class="pos-fuerte">${ficha.fuerte}</td><td class="pos-debil">${ficha.debil}</td></tr>`;
@@ -1549,6 +1544,10 @@ function showWizardStep(index) {
     paso.classList.toggle("active", i === currentStep);
     paso.classList.toggle("done", i < currentStep); // el cable de luz se enciende a tu paso
   });
+  // LA AGUJA DEL PROGRESO: la línea del stepper se llena hasta tu fase como una
+  // brújula que gira — el avance se siente en el cuerpo, no se lee en puntos
+  const progreso = document.querySelector(".wizard-progress");
+  if (progreso) progreso.style.setProperty("--wz-fase", String(currentStep));
   if (byId("prev-step")) byId("prev-step").hidden = currentStep === 0;
   if (byId("next-step")) byId("next-step").hidden = currentStep === steps.length - 1;
   if (byId("submit-step")) byId("submit-step").hidden = currentStep !== steps.length - 1;

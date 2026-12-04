@@ -124,7 +124,7 @@ export function createCharacter({ name, username = "@usuario", faction = "Pirata
     world: { day: 0, minuteOfDay: 0, year: 1, era: ERAS[0], news: [], pantheon: [] },
     ship: { health: 100, maxHealth: 100, reinforced: species !== "giant", acquired: !starterChallenge },
     raceHunt: { exposed: isRacePursued(species), alertLevel: species === "lunarian" ? "active" : "latent" },
-    racialLearning: { talentBonus: species === "human" ? 0.1 : 0 },
+    racialLearning: { talentBonus: species === "human" ? 0.1 : species === "threeeye" ? 0.05 : 0 },
     status: "alive",
     log: [{ time: new Date().toISOString(), message: `¡${displayName} (${username}) inicia su aventura en ${route[0]}, ${originSea}! Sueño: ${dream}.` }]
   };
@@ -164,7 +164,7 @@ function normalize(character) {
   character.race = normalizeRace(character.race, { allowRare: true });
   if (!OFICIOS.includes(character.profession)) character.profession = "Grumete";
   character.raceHunt ??= { exposed: isRacePursued(character.race), alertLevel: character.race === "lunarian" ? "active" : "latent" };
-  character.racialLearning ??= { talentBonus: character.race === "human" ? 0.1 : 0 };
+  character.racialLearning ??= { talentBonus: character.race === "human" ? 0.1 : character.race === "threeeye" ? 0.05 : 0 };
   character.ship ??= { health: 100, maxHealth: 100, reinforced: character.race !== "giant" };
   character.ship.reinforced ??= character.race !== "giant";
   character.ship.acquired ??= true;
@@ -309,7 +309,7 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   const conqueror = character.haki.haoshoku && rivalLevel <= character.level + 1 && Math.random() < 0.32;
   const fruitBonus = character.fruit?.bonus ?? 0;
   const technique = character.fruit?.technique;
-  const initiative = character.stats.agility * 1.2 + character.stats.ingenuity + rand(12) + (observation ? 9 : 0);
+  const initiative = character.stats.agility * 1.2 + character.stats.ingenuity + rand(12) + (observation ? 9 : 0) + (character.race === "sky" ? 2 : 0);
   const rivalInitiative = rivalLevel * 2 + rand(14);
   const playerFirst = initiative >= rivalInitiative || observation;
   const race = character.race || "human";
@@ -317,13 +317,13 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   const reverseMountain = route.indexOf("Reverse Mountain");
   const atGrandLine = reverseMountain >= 0 && Number(character.location?.routeIndex) >= reverseMountain;
   const moonlitSulong = race === "mink" && character.world.day % 28 >= 12 && character.world.day % 28 <= 15 && character.world.minuteOfDay >= 19 * 60;
-  const reachBonus = ["longlimb", "tontatta"].includes(race) ? 2 : 0;
+  const reachBonus = ["longlimb", "tontatta", "giant"].includes(race) ? 2 : 0;
   const attackPower = character.stats.strength + character.level * 2 + (armament ? 9 : 0) + fruitBonus + (conqueror ? 12 : 0) + reachBonus + (moonlitSulong ? 5 : 0) + rand(12);
   const rivalPower = rivalLevel * 5 + rand(14) + (dangerous ? 5 : 0);
   const wins = conqueror || attackPower + (playerFirst ? 7 : 0) >= rivalPower;
   let damage = wins ? rand(12) + (dangerous ? 4 : 1) : 12 + rand(18) + (dangerous ? 12 : 0);
   if (race === "mink" && /eléct|electr|rayo/i.test(rivalType)) damage = Math.floor(damage * 0.3);
-  if (race === "tontatta" && dangerous) damage = Math.ceil(damage * 1.5);
+  if (race === "tontatta" && dangerous) damage = Math.ceil(damage * 1.2); // pequeño blanco: el sigilo amortigua
   if (race === "buccaneer") damage = Math.ceil(damage * 0.7);
   if (race === "lunarian" && character.raceHunt?.flameActive !== false && hpRatio > 0.3) damage = Math.ceil(damage * 0.55);
   if (playerFirst) damage = Math.max(0, damage - Math.floor(character.stats.agility / 3));
