@@ -1132,8 +1132,8 @@ button .nautical-icon{ pointer-events:none; }
   width: var(--mil-esfera-d, min(88%, 96vmin)); height: var(--mil-esfera-d, min(88%, 96vmin));
   border-radius: 50%; overflow: hidden;
   background:
-    radial-gradient(circle at 30% 24%, rgba(96,170,235,.62), rgba(21,69,132,0) 62%),
-    linear-gradient(180deg, #0e3f78 0%, #17528e 26%, #1e63a8 50%, #17528e 76%, #0e3f78 100%);
+    radial-gradient(circle at 30% 24%, rgba(105,166,165,.32), rgba(21,69,76,0) 62%),
+    linear-gradient(180deg, #173746 0%, #245465 26%, #2b6671 50%, #214b5c 76%, #163440 100%);
   box-shadow: inset 0 0 60px rgba(4,10,26,.85), inset 0 -18px 44px rgba(3,8,22,.9), inset 10px 14px 60px rgba(140,190,255,.14);
 }
 /* terminador esférico: luz arriba a la izquierda, limbo que cae a la noche */
@@ -1148,6 +1148,6 @@ button .nautical-icon{ pointer-events:none; }
 .mil-esfera-atmosfera {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
   width: calc(var(--mil-esfera-d, min(88%, 96vmin)) * 1.028); height: calc(var(--mil-esfera-d, min(88%, 96vmin)) * 1.028); border-radius: 50%;
-  border: 1px solid rgba(140,190,255,.28);
-  box-shadow: 0 0 24px rgba(90,150,230,.35), 0 0 72px rgba(90,150,230,.16), inset 0 0 34px rgba(90,150,230,.14);
+  border: 1px solid rgba(151,205,202,.28);
+  box-shadow: 0 0 24px rgba(79,152,158,.28), 0 0 72px rgba(79,152,158,.12), inset 0 0 34px rgba(79,152,158,.12);
 }

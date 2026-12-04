@@ -4,10 +4,30 @@ import assert from "node:assert/strict";
 import "../src/mundo/util.js";
 import "../src/mundo/datos_mundo.js";
 import "../src/mundo/mapa.js";
+import { crearProyectorGlobo } from "../src/mundo/globo_textura.js";
 
 const { D, MAPA } = globalThis;
 const original = D.ISLAS;
 const isla = (id, x, y, extra = {}) => ({ id, x, y, r: 30, ...extra });
+
+test("la textura esférica gira con el mapa y conserva polos y costura", () => {
+  const width = 8, height = 4;
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const p = (y * width + x) * 4;
+    data[p] = 20 + x * 25; data[p + 1] = 20 + y * 60; data[p + 3] = 255;
+  }
+  const proyectar = crearProyectorGlobo({ width, height, data }, 101);
+  const pixel = (imagen, x, y) => Array.from(imagen.slice((y * 101 + x) * 4, (y * 101 + x) * 4 + 4));
+  const inicial = new Uint8ClampedArray(proyectar(0));
+  const centro = pixel(inicial, 50, 50);
+  assert.ok(centro[0] > 100 && centro[1] > 120);
+  assert.ok(pixel(inicial, 50, 5)[1] < centro[1]);
+  assert.equal(pixel(inicial, 0, 0)[3], 0);
+  assert.notEqual(pixel(proyectar(Math.PI), 50, 50)[0], centro[0]);
+  assert.deepEqual(pixel(proyectar(2 * Math.PI), 50, 50), centro);
+  assert.deepEqual(pixel(proyectar(-2 * Math.PI), 50, 50), centro);
+});
 
 test("el toque del globo usa los mismos puntos visibles al girar y cerca del polo", () => {
   const centro = isla("centro", D.W / 2, D.H / 2);

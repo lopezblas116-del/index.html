@@ -1,4 +1,5 @@
 import { pintaRelieve } from './relieve.js';
+import { crearProyectorGlobo } from './globo_textura.js';
 
 // Mapa del mundo: GLOBO 16-bit girable que baja al mar con el zoom, mares, Muralla Roja,
 // Franjas de Calma, islas pixel, barcos y tormentas. Zoom con pinza (dos dedos) y rueda.
@@ -1926,7 +1927,39 @@ import { pintaRelieve } from './relieve.js';
     const parG = c.createLinearGradient(D.RL_X + 60, 0, D.W, 0);
     parG.addColorStop(0, 'rgba(255,242,204,0)'); parG.addColorStop(1, 'rgba(255,242,204,0.06)');
     c.fillStyle = parG; c.fillRect(D.RL_X + 60, D.GL_Y0, D.W - D.RL_X - 60, D.GL_Y1 - D.GL_Y0);
-    // ── rótulos: sellos de los océanos — LOS MISMOS del globo (canon One Piece) ──
+    // ── Muralla Roja: cordillera rugosa de polo a polo — EL MISMO relieve que el globo ──
+    const x0 = D.RL_X, paso = 12;
+    const bordeMuro = (dir) => {
+      const pts = [];
+      for (let y = -paso; y <= D.H + paso; y += paso) {
+        const w = (26 + ruido(y * 0.07 + (dir > 0 ? 5 : 9)) * 30) * (1 + 0.22 * Math.sin((y / D.H) * 6));
+        pts.push([x0 + dir * w + Math.sin((y / D.H) * 9 + 1.7) * 14 + (ruido(y * 0.11) - 0.5) * 16, y]);
+      }
+      return pts;
+    };
+    const izqM = bordeMuro(-1), derM = bordeMuro(1);
+    pintaRelieve(c, [...izqM, ...derM.reverse()], 23);
+    // ── El anillo continúa: SEGUNDA franja de la Muralla Roja en el costurero del mapa ──
+    // (la Red Line rodea el mundo: en el mapa plano se ve dos veces, como en la referencia)
+    const hw2 = 20;
+    for (const xs of [0, D.W]) {
+      const pts = [];
+      for (let y = 0; y <= D.H; y += paso) pts.push([xs - hw2 + (ruido(y / paso + 900) - 0.5) * 8, y]);
+      for (let y = D.H; y >= 0; y -= paso) pts.push([xs + hw2 + (ruido(y / paso + 1300) - 0.5) * 8, y]);
+      pintaRelieve(c, pts, 37);
+    }
+    // Guardar solo la superficie: los rótulos y el marco no son parte del planeta.
+    const superficie = document.createElement('canvas');
+    superficie.width = 1300; superficie.height = 700;
+    const superficieCtx = superficie.getContext('2d', { willReadFrequently: true });
+    superficieCtx.drawImage(cb, 0, 0, superficie.width, superficie.height);
+    if (G.MAR && G.MAR.pintaMonte) {
+      superficieCtx.save();
+      superficieCtx.scale(superficie.width / D.W, superficie.height / D.H);
+      G.MAR.pintaMonte(superficieCtx, 0);
+      superficieCtx.restore();
+    }
+    MAPA._superficieGlobo = superficieCtx.getImageData(0, 0, superficie.width, superficie.height);
     c.textAlign = 'center';
     c.font = '600 26px Georgia, serif'; c.fillStyle = 'rgba(255,255,255,0.30)';
     c.fillText('M A R   D E L   N O R T E', 650, 250);
@@ -1941,29 +1974,8 @@ import { pintaRelieve } from './relieve.js';
       c.fillText('F R A N J A   D E   C A L M A', x, (D.CB_T + D.GL_Y0) / 2 + 4);
       c.fillText('F R A N J A   D E   C A L M A', x, (D.GL_Y1 + D.CB_B) / 2 + 4);
     }
-    // ── Muralla Roja: cordillera rugosa de polo a polo — EL MISMO relieve que el globo ──
-    const x0 = D.RL_X, paso = 12;
-    const bordeMuro = (dir) => {
-      const pts = [];
-      for (let y = -paso; y <= D.H + paso; y += paso) {
-        const w = (26 + ruido(y * 0.07 + (dir > 0 ? 5 : 9)) * 30) * (1 + 0.22 * Math.sin((y / D.H) * 6));
-        pts.push([x0 + dir * w + Math.sin((y / D.H) * 9 + 1.7) * 14 + (ruido(y * 0.11) - 0.5) * 16, y]);
-      }
-      return pts;
-    };
-    const izqM = bordeMuro(-1), derM = bordeMuro(1);
-    pintaRelieve(c, [...izqM, ...derM.reverse()], 23);
     c.font = '700 13px Georgia, serif'; c.fillStyle = 'rgba(255,238,226,0.85)';
     c.save(); c.translate(x0 - 8, D.H - 130); c.rotate(-Math.PI / 2); c.fillText('M U R A L L A   R O J A', 0, 0); c.restore();
-    // ── El anillo continúa: SEGUNDA franja de la Muralla Roja en el costurero del mapa ──
-    // (la Red Line rodea el mundo: en el mapa plano se ve dos veces, como en la referencia)
-    const hw2 = 20;
-    for (const xs of [0, D.W]) {
-      const pts = [];
-      for (let y = 0; y <= D.H; y += paso) pts.push([xs - hw2 + (ruido(y / paso + 900) - 0.5) * 8, y]);
-      for (let y = D.H; y >= 0; y -= paso) pts.push([xs + hw2 + (ruido(y / paso + 1300) - 0.5) * 8, y]);
-      pintaRelieve(c, pts, 37);
-    }
     // Ruta canónica: Blues → Reverse Mountain → Paraíso → paso submarino → Nuevo Mundo.
     const isla = (id) => D.ISLA[id];
     const rutaParaiso = [isla('reverse'), ...D.RUTA_GL.PAR.map(isla).filter(Boolean), isla('fishman') && { ...isla('fishman'), x: D.W }].filter(Boolean);
@@ -2048,7 +2060,7 @@ import { pintaRelieve } from './relieve.js';
     ctx.globalAlpha = alpha;
     // el espacio se pinta SOLO fuera de la esfera (agujero even-odd): la esfera
     // vive en CSS debajo del canvas — taparla sería apagar el planeta
-    const RAg = radioGlobo(globoF()) + 5;
+    const RAg = radioGlobo(globoF());
     ctx.fillStyle = '#060d1f';
     ctx.beginPath();
     ctx.rect(0, 0, ancho, alto);
@@ -2073,6 +2085,25 @@ import { pintaRelieve } from './relieve.js';
     const frente = Math.cos(lam) * Math.cos(phi);
     if (frente < 0.15) return null; // de perfil o al otro lado
     return { x: cx + Math.sin(lam) * Math.cos(phi) * R, y: cy + Math.sin(phi) * R, k: frente };
+  }
+
+  let texturaGlobo = null;
+  function dibujaSuperficieGlobo(cx, cy, R, lon) {
+    const lado = ancho < 600 ? 384 : 512;
+    if (!texturaGlobo || texturaGlobo.canvas.width !== lado) {
+      MAPA.capaBase();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = lado;
+      const contexto = canvas.getContext('2d');
+      const imagen = contexto.createImageData(canvas.width, canvas.height);
+      texturaGlobo = { canvas, contexto, imagen, proyectar: crearProyectorGlobo(MAPA._superficieGlobo, canvas.width), lon: null };
+    }
+    if (texturaGlobo.lon !== lon) {
+      texturaGlobo.imagen.data.set(texturaGlobo.proyectar(lon));
+      texturaGlobo.contexto.putImageData(texturaGlobo.imagen, 0, 0);
+      texturaGlobo.lon = lon;
+    }
+    ctx.drawImage(texturaGlobo.canvas, cx - R, cy - R, R * 2, R * 2);
   }
 
   MAPA.proyectaIslaGlobo = function (i, R, cx, cy, lon) {
@@ -2105,18 +2136,17 @@ import { pintaRelieve } from './relieve.js';
     ctx.globalAlpha = alpha;
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-    // las islas del mundo, en miniatura temática: arena, tierra y arbolado
+    // Las mismas siluetas y materiales que aparecen al descender al mar.
     for (const i of D.ISLAS) {
       const p = MAPA.proyectaIslaGlobo(i, R, cx, cy, rotLon); if (!p) continue;
-      const T = D.TEMAS[i.tema] || D.TEMAS.verde;
       const rp = p.r;
-      const col = (c3) => 'rgb(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ')';
-      ctx.fillStyle = 'rgba(236,218,152,0.92)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, rp * 1.18, rp * 0.92, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = col(T.land);
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, rp * 0.8, rp * 0.62, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = col(T.tree);
-      for (let q = 0; q < 3; q++) ctx.fillRect(p.x - rp * 0.4 + q * rp * 0.34, p.y - rp * 0.16, rp * 0.15, rp * 0.15);
+      if (i.id === 'reverse') {
+        ctx.fillStyle = '#d7c3a2';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const sp = spriteLejos(i), radioSprite = sp.R * rp / i.r;
+        ctx.drawImage(sp.c, p.x - radioSprite, p.y - radioSprite, radioSprite * 2, radioSprite * 2);
+      }
       if (selIsl === i) {
         ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(p.x, p.y, rp + 5, 0, 7); ctx.stroke();
@@ -2345,7 +2375,9 @@ import { pintaRelieve } from './relieve.js';
       // vista globo: estrellas + la cara del planeta (muro, franjas, sellos) en el
       // canvas, con la esfera CSS debajo aportando océano y sombreado
       dibujaEstrellas(t, 1);
-      if (G.MAR) G.MAR.caraGlobo(ctx, ancho / 2, alto / 2, radioGlobo(g), rotLon, ancho, alto);
+      const R = radioGlobo(g), cx = ancho / 2, cy = alto / 2;
+      dibujaSuperficieGlobo(cx, cy, R, rotLon);
+      if (G.MAR) G.MAR.caraGlobo(ctx, cx, cy, R, (x, y) => proyectaGlobo(x, y, R, cx, cy));
       dibujaCapaVivaGlobo(t, 1);
       return;
     }
@@ -2442,7 +2474,9 @@ import { pintaRelieve } from './relieve.js';
       dibujaEstrellas(t, clamp((g - 0.5) / 0.45, 0, 1));
       ctx.save();
       ctx.globalAlpha = clamp((g - 0.5) / 0.5, 0, 1);
-      if (G.MAR) G.MAR.caraGlobo(ctx, ancho / 2, alto / 2, radioGlobo(g), rotLon, ancho, alto);
+      const R = radioGlobo(g), cx = ancho / 2, cy = alto / 2;
+      dibujaSuperficieGlobo(cx, cy, R, rotLon);
+      if (G.MAR) G.MAR.caraGlobo(ctx, cx, cy, R, (x, y) => proyectaGlobo(x, y, R, cx, cy));
       ctx.restore();
       dibujaCapaVivaGlobo(t, g);
     }

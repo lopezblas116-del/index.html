@@ -11,8 +11,8 @@ import { pintaRelieve } from './relieve.js';
 //     + el Monte Contracorriente con sus cuatro corrientes ascendentes.
 //   · MAR.sobreIslas — el palacio de Mary Geoise y el sello del paso
 //     prohibido, coronando el cruce de la Muralla Roja con la Gran Ruta.
-//   · MAR.esfera    — el NIVEL 1: globo terráqueo en CSS puro (estrellas,
-//     bandas, sellos de los mares) que el mapa transparenta al alejar.
+//   · MAR.esfera    — el fondo y atmósfera de la vista orbital; el mapa
+//     proyecta la superficie y los sellos en canvas.
 // ═══════════════════════════════════════════════════════════════════════
 (function (G) {
   const D = G.D;
@@ -228,6 +228,7 @@ import { pintaRelieve } from './relieve.js';
     ctx.beginPath(); ctx.arc(0, 0, 4, 0.2, 4.8); ctx.stroke();
     ctx.restore();
   }
+  MAR.pintaMonte = pintaMonte;
 
   // ═══ 4. SOBRE LAS ISLAS: Mary Geoise coronando el muro + sello del paso ═══
   MAR.sobreIslas = function (ctx, cam, ancho, alto, t) {
@@ -320,20 +321,14 @@ import { pintaRelieve } from './relieve.js';
   }
 
   // ═══ 5. NIVEL 1: EL GLOBO TERRÁQUEO EN CSS ═══
-  // Una esfera DOM bajo el canvas: estrellas propias del canvas arriba, océano
-  // profundo, la Muralla Roja girando como banda vertical, la Gran Ruta y sus
-  // Franjas de Calma horizontales, y los sellos de los seis mares.
-  // El canvas se vuelve transparente en órbita y dibuja ENCIMA la capa viva
-  // (islas, barcos, avisos) con su proyección esférica intacta.
+  // El fondo DOM acompaña la superficie y la capa viva proyectadas en canvas.
   const esfera = { el: null, muro: null, listo: false };
   MAR.esfera = esfera;
   esfera.instalar = function (contenedor, canvas) {
     if (esfera.listo || !contenedor) return;
     const el = document.createElement('div');
     el.className = 'mil-esfera';
-    // SOLO océano + brillo + atmósfera en DOM: el muro, las franjas y los sellos
-    // se dibujan EN EL CANVAS (MAR.caraGlobo) — la misma capa que las islas
-    // proyectadas, sin depender del apilamiento DOM bajo un canvas
+    // Océano de fondo, brillo y atmósfera; la superficie se proyecta en canvas.
     el.innerHTML =
       '<div class="mil-esfera-disc"></div>' +
       '<div class="mil-esfera-brillo"></div>' +
@@ -374,73 +369,26 @@ import { pintaRelieve } from './relieve.js';
 
 
   // ═══ LA CARA DEL GLOBO EN EL CANVAS ═══
-  // Dibujada dentro del círculo proyectado, en la MISMA capa que las islas:
-  // la Muralla Roja gira con la rotación (dos pasos por vuelta), la Gran Ruta
-  // y sus Franjas de Calma cruzan horizontales, y los seis sellos nombran los mares.
+  // Los nombres se proyectan junto con sus posiciones geográficas.
   const SELLOS = [
     ['MAR DEL NORTE', 0.25, 0.22, 0], ['MAR DEL ESTE', 0.75, 0.22, 0],
     ['MAR DEL SUR', 0.75, 0.74, 0], ['MAR DEL OESTE', 0.25, 0.74, 0],
     ['PARAÍSO', 0.75, 0.465, 1], ['NUEVO MUNDO', 0.25, 0.465, 1],
-    ['FRANJA DE CALMA', 0.5, 0.385, 2], ['FRANJA DE CALMA', 0.5, 0.615, 2]
+    ['FRANJA DE CALMA', 0.5, (D.CB_T + D.GL_Y0) / (2 * D.H), 2],
+    ['FRANJA DE CALMA', 0.5, (D.GL_Y1 + D.CB_B) / (2 * D.H), 2]
   ];
-  MAR.caraGlobo = function (ctx, cx, cy, R, lon, ancho, alto) {
+  MAR.caraGlobo = function (ctx, cx, cy, R, proyecta) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
     ctx.clip();
-    // ── la Gran Ruta y sus Franjas de Calma (latitudes fijas) ──
-    const yGL0 = cy + Math.sin((D.GL_Y0 / D.H) * Math.PI - Math.PI / 2) * R;
-    const yGL1 = cy + Math.sin((D.GL_Y1 / D.H) * Math.PI - Math.PI / 2) * R;
-    const yCBT = cy + Math.sin((D.CB_T / D.H) * Math.PI - Math.PI / 2) * R;
-    const yCBB = cy + Math.sin((D.CB_B / D.H) * Math.PI - Math.PI / 2) * R;
-    ctx.fillStyle = 'rgba(226,244,252,0.13)';
-    ctx.fillRect(cx - R, yGL0, R * 2, yGL1 - yGL0);
-    ctx.fillStyle = 'rgba(74,124,126,0.34)';
-    ctx.fillRect(cx - R, yCBT, R * 2, yGL0 - yCBT);
-    ctx.fillRect(cx - R, yGL1, R * 2, yCBB - yGL1);
-    // ── la Muralla Roja: banda vertical que gira — dos pasos por vuelta ──
-    for (const off of [0, -D.W]) {
-      const wx = D.RL_X + off;
-      let lam = (wx / D.W) * TAU - lon - Math.PI;
-      lam = ((lam + Math.PI * 3) % TAU) - Math.PI;
-      if (Math.abs(lam) > 1.5) continue;
-      const frente = Math.cos(lam);
-      const X = cx + Math.sin(lam) * R;
-      const anchoB = Math.max(3, (120 / D.W) * TAU * R * frente * 0.5);
-      const gr = ctx.createLinearGradient(X - anchoB, 0, X + anchoB, 0);
-      gr.addColorStop(0, 'rgba(96,34,26,0)');
-      gr.addColorStop(0.32, 'rgba(150,52,38,0.92)');
-      gr.addColorStop(0.5, 'rgba(206,86,58,0.98)');
-      gr.addColorStop(0.68, 'rgba(150,52,38,0.92)');
-      gr.addColorStop(1, 'rgba(96,34,26,0)');
-      ctx.fillStyle = gr;
-      ctx.fillRect(X - anchoB, cy - R, anchoB * 2, R * 2);
-      // vetas rocosas: trazos verticales curvos dentro del muro
-      ctx.strokeStyle = 'rgba(40,12,8,0.4)';
-      ctx.lineWidth = 1.2;
-      for (let q = 0; q < 5; q++) {
-        const xq = X - anchoB * 0.7 + (q / 4) * anchoB * 1.4;
-        ctx.beginPath();
-        ctx.moveTo(xq + Math.sin(q * 2.2) * 3, cy - R);
-        ctx.bezierCurveTo(xq + Math.sin(q * 3.1) * 5, cy - R * 0.4, xq + Math.sin(q * 1.7) * 5, cy + R * 0.4, xq + Math.sin(q * 2.9) * 3, cy + R);
-        ctx.stroke();
-      }
-      // cumbres iluminadas
-      ctx.strokeStyle = 'rgba(255,170,140,0.35)';
-      ctx.lineWidth = 1;
-      for (let q = 0; q < 7; q++) {
-        const yq = cy - R + (q / 6) * R * 2;
-        const xq = X - anchoB * 0.5 + ruido(q * 7.7 + Math.floor(lon * 3)) * anchoB;
-        ctx.beginPath(); ctx.moveTo(xq, yq); ctx.lineTo(xq + 4 + ruido(q) * 5, yq); ctx.stroke();
-      }
-    }
-    // ── sellos de los seis mares ──
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const [txt, fx, fy, tipo] of SELLOS) {
-      const sx = cx + (fx - 0.5) * 2 * R, sy = cy + (fy - 0.5) * 2 * R;
+      const punto = proyecta(fx * D.W, fy * D.H);
+      if (!punto || punto.k < 0.45) continue;
       if (tipo === 0) {
         ctx.font = '600 ' + Math.max(9, R * 0.055).toFixed(0) + 'px Manrope, system-ui, sans-serif';
-        ctx.fillStyle = 'rgba(222,242,255,0.85)';
+        ctx.fillStyle = 'rgba(222,232,224,0.72)';
       } else if (tipo === 1) {
         ctx.font = '700 ' + Math.max(10, R * 0.062).toFixed(0) + 'px Manrope, system-ui, sans-serif';
         ctx.fillStyle = 'rgba(255,240,198,0.95)';
@@ -450,7 +398,7 @@ import { pintaRelieve } from './relieve.js';
       }
       ctx.shadowColor = 'rgba(4,10,26,0.95)'; ctx.shadowBlur = 5;
       const esp = txt.split('').join(' ');
-      ctx.fillText(esp, sx, sy);
+      ctx.fillText(esp, punto.x, punto.y);
       ctx.shadowBlur = 0;
     }
     ctx.restore();

@@ -35,6 +35,9 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
    El relieve rojo de la cordillera y el Monte Contracorriente comparte textura;
    las aldeas genéricas se distribuyen de forma determinista y los sprites lejanos
    distinguen día y noche. Es una base común, no un rediseño individual de cada isla.
+   El globo proyecta la misma superficie del mapa sobre una esfera y usa las
+   mismas miniaturas de isla; no es una malla 3D con relieve físico. Los rótulos
+   giran con sus posiciones geográficas, sin alterar la selección ni las rutas.
 2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
    de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.
