@@ -313,8 +313,12 @@ body.wizard-active .masthead {display:none }
 .vfx-dock-work strong,.vfx-dock-work div>span:not(.vfx-dock-crate) {display:block}
 .vfx-dock-work strong {color:#f6d88c}
 .vfx-dock-scene {position:relative;flex:0 0 74px;height:68px;overflow:hidden;border-radius:6px;background:linear-gradient(to bottom,#4b8197 0 65%,#745039 65% 100%)}
-.vfx-dock-scene canvas {position:absolute;left:1px;bottom:2px;width:64px;height:64px;image-rendering:pixelated}
-.vfx-dock-crate {position:absolute;right:4px;bottom:7px;width:19px;height:18px;border:2px solid #523720;background:linear-gradient(45deg,transparent 42%,#6b472b 44% 56%,transparent 58%),#b78248}
+.vfx-dock-scene canvas {position:absolute;left:1px;bottom:2px;width:64px;height:64px;image-rendering:pixelated;transform-origin:50% 90%;animation:muelle-esfuerzo 1.4s ease-in-out infinite}
+.vfx-dock-crate {position:absolute;right:4px;bottom:7px;width:19px;height:18px;border:2px solid #523720;background:linear-gradient(45deg,transparent 42%,#6b472b 44% 56%,transparent 58%),#b78248;animation:muelle-caja 1.4s ease-in-out infinite}
+@keyframes muelle-esfuerzo {0%,100% {transform:rotate(0)} 35%,60% {transform:rotate(6deg) translateX(2px)}}
+@keyframes muelle-caja {0%,100% {transform:translate(0,0)} 35%,60% {transform:translate(-3px,-7px) rotate(-4deg)}}
+@media (prefers-reduced-motion: reduce) {.vfx-dock-scene canvas,.vfx-dock-crate {animation:none}}
+body.reduced-motion .vfx-dock-scene canvas,body.reduced-motion .vfx-dock-crate {animation:none}
 
 @keyframes vfx-rise{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(1.08)}}
 .vfx-loot-backdrop {position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(3,8,20,.82);pointer-events:auto;animation:loot-fade .2s ease-out }
