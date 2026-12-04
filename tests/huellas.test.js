@@ -26,6 +26,17 @@ test("huellas: el frente de guerra y la crisis dejan marca visible, y Ohara su �
   assert.deepEqual(HUELLAS.lee({ guerra: { frentes: [] }, control: { ohara: "tirano" } }, isla).control, "tirano");
 });
 
+test("el árbol estático de Ohara no se duplica, pero las huellas siguen visibles", () => {
+  const sim = { guerra: { frentes: [] }, control: {} };
+  const calma = ctxEspia();
+  HUELLAS.pinta(calma, isla, 0, 0, 30, 1000, sim, true, true);
+  assert.equal(calma.llamadas.length, 0);
+  sim._fusionCrisisIsland = "ohara";
+  const crisis = ctxEspia();
+  HUELLAS.pinta(crisis, isla, 0, 0, 30, 1000, sim, true, true);
+  assert.ok(crisis.llamadas.length > 0);
+});
+
 test("reserva de grano baja: la marca sigue al mercado real y desaparece al reponer", () => {
   const puerto = { id: "foosha", x: 1, y: 2 };
   const sim = { mercados: { foosha: { grano: { sto: 28 } } } };

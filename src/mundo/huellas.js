@@ -227,12 +227,12 @@
     ctx.restore();
   }
 
-  function pinta(ctx, isla, cx, cy, r, t, sim, cercano) {
+  function pinta(ctx, isla, cx, cy, r, t, sim, cercano, anclaEstatica = false) {
     if (!sim) return;
     const e = lee(sim, isla);
     const fase = ((isla.x * 7 + isla.y * 13) % 100) / 100;
     const ancla = ANCLAS[isla.id];
-    if (ancla === 'arbol' && cercano) arbolOhara(ctx, cx, cy, r, t);
+    if (ancla === 'arbol' && cercano && !anclaEstatica) arbolOhara(ctx, cx, cy, r, t);
     if (ancla === 'fortaleza' && cercano) fortalezaMarineford(ctx, cx, cy, r, t);
     if (ancla === 'wano' && cercano) wanoTorii(ctx, cx, cy, r, t);
     if (ancla === 'palacio' && cercano) palacioArabasta(ctx, cx, cy, r, t);

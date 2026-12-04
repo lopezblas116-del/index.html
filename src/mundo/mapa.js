@@ -1514,7 +1514,7 @@
     }
     dibujaIsla(i, off, t);
     pintaVidaIsla(i, cx, cy, r, t); // aves en órbita, humo de chimeneas, el hito de la isla
-    if (window.HUELLAS) window.HUELLAS.pinta(ctx, i, cx, cy, r, t, MAPA._sim, cam.z >= DETALLE_Z * 0.6); // lo que el mundo le hizo a la isla
+    if (window.HUELLAS) window.HUELLAS.pinta(ctx, i, cx, cy, r, t, MAPA._sim, cam.z >= DETALLE_Z * 0.6, i.id === 'ohara'); // lo que el mundo le hizo a la isla
     ctx.restore();
   }
   MAPA.pintaIslaConVida = pintaIslaConVida;
