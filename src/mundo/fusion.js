@@ -363,6 +363,18 @@ function importEvents(character) {
     character.log.unshift({ time: new Date().toISOString(), message });
     character.world.news.unshift({ type: "living-world", text: message, day: character.world.day, location: character.location?.island });
     changed = true;
+    // LA MAREA TRAE COSAS: la pieza del cofre simulado cruza el espejo — la
+    // reliquia poética o la botella del mar llega al cofre REAL del alma.
+    const pieza = event.obj;
+    if (pieza && sim.user && Array.isArray(event.ids) && event.ids.includes(sim.user.id)) {
+      const inventario = character.inventory ??= { provisions: 0, equipment: [], items: [] };
+      inventario.items ??= [];
+      const nombre = /Mensaje en botella/.test(String(pieza.n)) ? `Mensaje en botella («${pieza.d}»)` : String(pieza.n);
+      if (!inventario.items.some((item) => String(item) === nombre)) {
+        inventario.items.push(nombre);
+        character.log.unshift({ time: new Date().toISOString(), message: `[BOTÍN] ${nombre} cruzó el espejo del mundo vivo a tu cofre.` });
+      }
+    }
   }
   sim._fusionLastEventId = sim.evId;
   if (changed) {

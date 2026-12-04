@@ -452,3 +452,28 @@ plana se jubiló del panel del alma; el tablón conserva su tab de acciones.
 Verificado en vivo: seis botones en el nav, las tres secciones, 4/4 tras leer
 las rojas, «LA ÚLTIMA RUTA: Laugh Tale · X:1185 Y:815 — el mar invisible ya
 se pliega». +6 tests (`atlas-piedras`). 296 verdes.
+
+## Entrada del 2026-12-04 (IX) · La marea trae cosas
+
+El capitán pidió más: «hay más cosas que existían y tareas nuevas». La
+auditoría sistemática (exports sin consumidores → falsos positivos; llaves de
+D vs usos → el filón) encontró tumbas de contenido: **los cofres de los NPCs
+acumulaban 12 objetos poéticos («Brújula sin aguja: apunta a ninguna parte.
+Un viejo juraría que apunta a casa») y 8 mensajes en botella que NADIE veía
+jamás** — `a.cofre` se escribía y nunca se leía. Las botellas ni siquiera
+tenían evento propio: el mar susurraba en silencio.
+
+**La marea tiene tres mareas.** (1) *El saqueo de los caídos*: en cada pelea,
+una pieza del cofre del vencido pasa al vencedor y el mundo lo narra
+(«saqueo» imp 3) — las reliquias circulan por el mundo vivo en vez de
+enterrarse con su dueño. (2) *Las botellas hablan*: hallar una botella narra
+el mensaje completo y, si el alma es jugable, viaja con imp 8. (3) *El cruce
+del espejo*: los eventos con pieza (`rec.obj`) y ids del alma jugable llegan
+AL COFRE REAL — inventario, dedup, y línea [BOTÍN] en la bitácora. La
+reliquia hallada en playa también cruza ahora (impAdd user 3 → imp 8).
+
+Verificado en vivo: el alma halló «Corona de feria» y una botella («Me
+juraron que el Log Pose apuntaba al Paraíso. Apunta a una taberna. Quizá es
+lo mismo.»), ambas cruzaron al cofre real y el panel del Barco las muestra;
+el feed del mundo lee «Juno la Honrada lee una botella varada en Villa
+Foosha». +4 tests (`marea-trae-cosas`). 303 verdes.

@@ -237,6 +237,7 @@ import { rollLineageRace } from '../races.js';
     const islaMencionada = vars && (vars.isla || vars.dest);
     const reg = (islaMencionada && D.MAR_POR_ISLA[islaMencionada]) || null;
     const rec = { i: ++this.evId, t: this.t, txt: t, imp, ids: (opts && opts.ids) || [], key, reg };
+    if (opts && opts.pieza) rec.obj = opts.pieza; // LA MAREA TRAE COSAS: la pieza viaja con el evento y cruza el espejo (fusion)
     this.feed.push(rec);
     if (this.feed.length > 500) this.feed.splice(0, this.feed.length - 500);
     if (imp >= 5) { this.archive.push(rec); if (this.archive.length > 400) this.archive.splice(0, this.archive.length - 400); }
@@ -379,6 +380,18 @@ import { rollLineageRace } from '../races.js';
       lose._jefeCaeT = this.t;
       this.ev('jefecae', { a: this.nm(win), jefe: lose.name, isla: this.isl(win).n, esJugador: !!win.user }, { ids: [win.id], impAdd: win.user ? 2 : 0 });
       if (win.user) { win.insignias['cazajefes'] = 'cazajefes'; this.addInf(win, Math.max(2e7, lose.bounty || 0)); }
+    }
+    // EL SAQUEO DE LOS CAÍDOS: una pieza del cofre del vencido pasa al vencedor.
+    // Las reliquias poéticas y botellas por fin circulan por el mundo; cuando el
+    // alma jugable gana o pierde, el feed lo narra con imp alta y fusion cruza la pieza.
+    if (Array.isArray(lose.cofre) && lose.cofre.length) {
+      const pieza = lose.cofre.splice(this.rng.int(0, lose.cofre.length - 1), 1)[0];
+      win.cofre = win.cofre || [];
+      if (!win.cofre.some((x) => x.k === pieza.k)) {
+        win.cofre.push(pieza);
+        const cruzando = !!(win.user || lose.user);
+        this.ev('saqueo', { a: this.nm(win), b: this.nm(lose), obj: pieza.n, isla: this.isl(win).n, esJugador: cruzando }, { ids: cruzando ? [win.id] : [], impAdd: cruzando ? 3 : 0, pieza });
+      }
     }
     win.victorias = (win.victorias || 0) + 1;
     if (win.victorias >= 10 && !win.insignias['veterano']) win.insignias['veterano'] = 'veterano';
@@ -969,7 +982,7 @@ import { rollLineageRace } from '../races.js';
       a.cofre = a.cofre || [];
       if (!a.cofre.some(x => x.k === o.k)) {
         a.cofre.push({ k: o.k, n: o.n, r: o.r, d: o.d });
-        this.ev('reliquia', { a: this.nm(a), obj: o.n, isla: this.isl(a).n, esJugador: !!a.user }, { ids: [a.id], impAdd: o.r === 'legendaria' ? 2 : 0 });
+        this.ev('reliquia', { a: this.nm(a), obj: o.n, isla: this.isl(a).n, esJugador: !!a.user }, { ids: [a.id], impAdd: o.r === 'legendaria' ? 2 : (a.user ? 3 : 0), pieza: o });
       }
     }
     if (R.chance(0.06 * suerte) && this.cofres[a.isl] && this.cofres[a.isl].until > this.t) {
@@ -988,6 +1001,9 @@ import { rollLineageRace } from '../races.js';
       const b = R.pick(D.BOTELLAS);
       a.cofre = a.cofre || [];
       a.cofre.push({ k: 'botella' + R.int(0, 9999), n: 'Mensaje en botella', r: 'pococomun', d: b });
+      // LAS BOTELLAS HABLAN: el mensaje se narra al mundo; si el alma es jugable
+      // (impAdd 4 → imp 8) cruza el espejo y llega al cofre real (fusion).
+      this.ev('botella', { a: this.nm(a), isla: this.isl(a).n, msg: b, esJugador: !!a.user }, { ids: [a.id], impAdd: a.user ? 4 : 0, pieza: { n: 'Mensaje en botella', r: 'pococomun', d: b } });
     }
   };
 

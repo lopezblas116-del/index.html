@@ -49,6 +49,10 @@
     monedas: { t: '{a} encuentra una bolsa con {n} ฿ en {isla}. La moneda no pregunta de quién era.', imp: 1 },
     reliquia: { t: '{a} encuentra {obj} en {isla}.', imp: 3 },
     hallazgo: { t: '{a} devuelve su ancla al barco fantasma de {isla}. La niebla le acompaña.', imp: 4 },
+    // EL SAQUEO DE LOS CAÍDOS y LAS BOTELLAS HABLANTES: el cofre del vencido
+    // circula (12 objetos poéticos y 8 mensajes de mar ya no se entierran con su dueño).
+    saqueo: { t: '{a} despoja el cofre de {b} en {isla}: se lleva {obj}.', imp: 3 },
+    botella: { t: '{a} lee una botella varada en {isla}: {msg}', imp: 2 },
     primera: { t: '{a} pisa {isla} por primera vez y su nombre queda grabado en ella.', imp: 5 },
     recluta: { t: '{a} se une al {crew}.', imp: 2 },
     funda: { t: '{a} funda el {crew} en {isla}.', imp: 4 },
