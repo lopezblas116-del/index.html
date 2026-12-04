@@ -445,11 +445,11 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       row.append(ic,tx,chev);row.addEventListener("click",()=>{if(codexTab)globalThis.__codexTab=codexTab;openPanel(destino)});return row};
     const intro=t=>{const p=document.createElement("p");p.className="one-hud-muted";p.textContent=t;return p};
     const secciones=[
-      {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa AHORA 👇"));
-        p.append(fila("news","news","Bitácora del Mar","Lo que te perdiste 👀"));
-        p.append(fila("boards","boards","Tablón de encargos","Trabajos que pagan al toque 💸"));
-        p.append(fila("chat","chat","Chat Global","Todos hablan. Entra tú 🗣️"));
-        p.append(fila("whispers","radio","Nexo de Conciencia","Tu alma te habla 🌀"))}},
+      {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa AHORA en el mar"));
+        p.append(fila("news","news","Bitácora del Mar","Lo que ocurrió en tu ausencia"));
+        p.append(fila("boards","boards","Tablón de encargos","Trabajos que pagan en berries al toque"));
+        p.append(fila("chat","chat","Chat Global","Todos hablan. Entra tú."));
+        p.append(fila("whispers","radio","Nexo de Conciencia","Tu alma susurra. Escuchá."))}},
       {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
       {key:"reinos",label:"Reinos",render:p=>{if(window.UI?.pintaReinosEn)window.UI.pintaReinosEn(p);else p.append("Reinos no disponible")}},
       {key:"alma",label:"Mi Alma",render:p=>{if(window.UI?.pintaFichaEn)window.UI.pintaFichaEn(p);else p.append("Mi alma no disponible")}},

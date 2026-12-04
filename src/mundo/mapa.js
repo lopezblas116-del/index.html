@@ -66,7 +66,7 @@
     if (cv.parentElement && !cv.parentElement.querySelector('.pista-globo')) {
       const p = document.createElement('div');
       p.className = 'pista-globo';
-      p.textContent = 'Tocá una isla 👉 su carta se abre. Pellizcá para volar 🏝️';
+      p.textContent = 'Tocá una isla y su carta se abrirá. Pellizcá para volar.';
       p.style.cssText = 'position:absolute;left:50%;bottom:106px;transform:translateX(-50%);max-width:92%;padding:8px 14px;background:rgba(10,18,34,0.82);border:1px solid rgba(255,255,255,0.28);border-radius:999px;color:#e8ecf2;font:600 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .8s;z-index:5;opacity:.95';
       if (getComputedStyle(cv.parentElement).position === 'static') cv.parentElement.style.position = 'relative';
       cv.parentElement.appendChild(p);

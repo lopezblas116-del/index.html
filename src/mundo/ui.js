@@ -731,17 +731,17 @@ import { countUnreadWorldEvents } from './notificaciones.js';
           isla?.pois?.find((poi) => poi.type === 'dock');
         const nombrePista = pista?.name || 'un lugar del puerto';
         txt = avatar.location?.atSea
-          ? 'Pista en ' + nombrePista + ' ⚓ ' + islaInicio
-          : 'Pista en ' + nombrePista + ' 🔍 Tocá tu isla';
+          ? 'La pista espera en ' + nombrePista + ', ' + islaInicio
+          : 'La pista canta en ' + nombrePista + '. Tocá tu isla.';
       } else if (aventura?.status === 'decision-ready') {
-        txt = '¡Pista conseguida! 👀 Decidí tu rumbo';
+        txt = '¡Pista conseguida! Decidí tu rumbo';
       } else if (aventura?.status === 'complete' && !avatar.ship?.acquired) {
         const madera = Number(avatar.inventory?.timber) || 0;
         const berries = Number(avatar.berries) || 0;
         if (madera >= 3 && berries >= CHALUPA_COST) {
-          txt = 'Materiales listos 🪵 Construí tu chalupa';
+          txt = 'Materiales listos. Construí tu chalupa.';
         } else if (madera >= 3) {
-          txt = 'Te faltan ฿' + (CHALUPA_COST - berries).toLocaleString('es') + ' 💸 El muelle paga';
+          txt = 'Te faltan ฿' + (CHALUPA_COST - berries).toLocaleString('es') + '. El muelle paga.';
         }
       } else if (ev) {
         txt = '' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';

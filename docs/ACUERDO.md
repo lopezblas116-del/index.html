@@ -45,9 +45,10 @@
    que scrollea (`scrollHeight > clientHeight` con `overflow-y:auto`).
    *Ningún panel nuevo puede nacer vertedor.*
 4. Sin placeholders 【…】 ni títulos por llenar: lo que se anuncia, existe.
-5. **Regla de la retención**: la gente llega de TikTok y tiene poca retención —
-   textos de UI en frases cortas de gancho (verbo + recompensa), un emoji si
-   suma, cero párrafos didácticos. Si un texto necesita dos líneas, sobra una.
+5. **Regla de la retención**: la gente lee poco y decide rápido — textos de UI
+   atrapantes: frases cortas con alma de One Piece (verbo + recompensa + mar),
+   **cero emojis**, cero párrafos didácticos. Si un texto necesita dos líneas,
+   sobra una. Atrapar con la palabra, no con el dibujo.
 
 ## 5 · División de frentes (lo que cada mano mejor teje)
 
