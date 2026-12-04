@@ -355,7 +355,16 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     // control político: ley / tirano / libre (la cadena raza→opresión→revuelta vive aquí)
     const ctrl = sim.control && sim.control[i.id];
     const ctrlEl = $('pi-control');
-    if (ctrlEl) ctrlEl.innerHTML = ctrl ? '<span class="mil-ctrl c-' + ctrl + '">' + (ctrl === 'ley' ? 'Bajo la ley de la Marina' : ctrl === 'tirano' ? 'Gobernador tirano · el tributo sangra' : 'Libre') + '</span>' : '';
+    if (ctrlEl) {
+      ctrlEl.innerHTML = ctrl ? '<span class="mil-ctrl c-' + ctrl + '">' + (ctrl === 'ley' ? 'Bajo la ley de la Marina' : ctrl === 'tirano' ? 'Gobernador tirano · el tributo sangra' : 'Libre') + '</span>' : '';
+      const grano = window.HUELLAS?.lee(sim, i).granoEscaso;
+      if (grano != null) {
+        const aviso = document.createElement('span');
+        aviso.className = 'mil-ctrl c-escasez';
+        aviso.textContent = 'Reserva de grano baja';
+        ctrlEl.append(aviso);
+      }
+    }
     // LA VISTA DE LEJOS: papeles públicos de la isla mientras tu avatar no esté en ella
     const u = sim.user;
     const aqui = u && !sim._fusionAtSea && u.isl === i.id;

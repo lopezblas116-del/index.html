@@ -8,11 +8,13 @@
 
   function lee(sim, isla) {
     const frente = (sim.guerra && sim.guerra.frentes || []).find((f) => f.isl === isla.id) || null;
+    const stock = sim.mercados?.[isla.id]?.grano?.sto;
     return {
       frente,
       crisis: sim._fusionCrisisIsland === isla.id,
       control: (sim.control && sim.control[isla.id]) || '',
-      evento: Boolean(sim.evento && sim.evento.isl === isla.id)
+      evento: Boolean(sim.evento && sim.evento.isl === isla.id),
+      granoEscaso: Number.isFinite(stock) && stock >= 0 && stock < 28 ? stock : null
     };
   }
 
@@ -61,11 +63,27 @@
     ctx.fillStyle = '#2b6cb0'; ctx.fillRect(x - 2, y - 0.6, 4.4, 1.4);
   }
 
+  function marcaGrano(ctx, cx, cy, r) {
+    const x = cx + r * 0.8, y = cy - r * 0.7;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#172234'; ctx.fill();
+    ctx.strokeStyle = '#f1c96b'; ctx.lineWidth = 0.9; ctx.stroke();
+    ctx.strokeStyle = '#f1c96b'; ctx.lineWidth = 0.85;
+    ctx.beginPath(); ctx.moveTo(x, y + 3); ctx.lineTo(x, y - 3);
+    ctx.moveTo(x, y - 1); ctx.lineTo(x - 2, y - 2.5);
+    ctx.moveTo(x, y); ctx.lineTo(x + 2, y - 1.5);
+    ctx.moveTo(x, y + 1.5); ctx.lineTo(x - 2, y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function pinta(ctx, isla, cx, cy, r, t, sim, cercano) {
     if (!sim) return;
     const e = lee(sim, isla);
     const fase = ((isla.x * 7 + isla.y * 13) % 100) / 100;
     if (ANCLAS[isla.id] === 'arbol' && cercano) arbolOhara(ctx, cx, cy, r, t);
+    if (e.granoEscaso !== null) marcaGrano(ctx, cx, cy, r);
     if (e.control === 'ley' && cercano) patrulla(ctx, cx, cy, r, t, fase);
     if (e.control === 'tirano') {
       ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.18, r * 0.92, 0, 0, 7);

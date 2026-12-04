@@ -9,10 +9,12 @@ import "../src/mundo/datos_mundo.js";
 import "../src/mundo/datos_textos.js";
 import "../src/mundo/simulacion.js";
 import "../src/mundo/abismo.js";
+import "../src/mundo/huellas.js";
 
 const Sim = globalThis.Sim;
 const AB = globalThis.AB;
 const D = globalThis.D;
+const HUELLAS = globalThis.HUELLAS;
 
 function mundo(seed = 42) {
   const sim = new Sim(seed);
@@ -63,4 +65,15 @@ test("restaurar con un guardado viejo (sin campos del abismo) no rompe: ensure m
   assert.ok(Array.isArray(sim.cargas), "cargas existen");
   AB.restaurar(sim, null); // incluso con null: silencio, no excepción
   assert.ok(sim.guerra, "null no tumba la restauración");
+});
+
+test("la señal de escasez permanece al restaurar el mercado y se retira al reponer", () => {
+  const original = mundo();
+  original.mercados.foosha.grano.sto = 10;
+  const guardado = JSON.parse(JSON.stringify(AB.serializar(original)));
+  const restaurado = mundo();
+  AB.restaurar(restaurado, guardado);
+  assert.equal(HUELLAS.lee(restaurado, D.ISLA.foosha).granoEscaso, 10);
+  restaurado.mercados.foosha.grano.sto = 28;
+  assert.equal(HUELLAS.lee(restaurado, D.ISLA.foosha).granoEscaso, null);
 });

@@ -25,3 +25,25 @@ test("huellas: el frente de guerra y la crisis dejan marca visible, y Ohara su Ã
   assert.ok(guerra.llamadas.length > calma.llamadas.length * 2, "guerra + crisis aÃ±aden humo, llamas y halo");
   assert.deepEqual(HUELLAS.lee({ guerra: { frentes: [] }, control: { ohara: "tirano" } }, isla).control, "tirano");
 });
+
+test("reserva de grano baja: la marca sigue al mercado real y desaparece al reponer", () => {
+  const puerto = { id: "foosha", x: 1, y: 2 };
+  const sim = { mercados: { foosha: { grano: { sto: 28 } } } };
+  const pintar = () => {
+    const ctx = ctxEspia();
+    HUELLAS.pinta(ctx, puerto, 0, 0, 30, 1000, sim, true);
+    return ctx.llamadas;
+  };
+  assert.equal(HUELLAS.lee(sim, puerto).granoEscaso, null);
+  assert.equal(pintar().length, 0);
+  sim.mercados.foosha.grano.sto = 27.5;
+  assert.equal(HUELLAS.lee(sim, puerto).granoEscaso, 27.5);
+  assert.ok(pintar().includes("stroke"));
+  sim.mercados.foosha.grano.sto = 0;
+  assert.equal(HUELLAS.lee(sim, puerto).granoEscaso, 0);
+  sim.mercados.foosha.grano.sto = 50;
+  assert.equal(HUELLAS.lee(sim, puerto).granoEscaso, null);
+  assert.equal(pintar().length, 0);
+  delete sim.mercados.foosha;
+  assert.equal(HUELLAS.lee(sim, puerto).granoEscaso, null);
+});
