@@ -324,7 +324,10 @@ import { rollLineageRace } from '../races.js';
     const debil = reyDe === a ? b : a;
     if (reyDe && debil.level + 5 <= reyDe.level && this.rng.chance(0.15)) {
       const win = reyDe, lose = debil;
-      const por = 'el Haki de Reyes dobló su voluntad: cayó sin recibir un golpe';
+      // el KO del rey también narra el móvil: un robo que termina en noqueo
+      // se cuenta CON el robo (mismo mapa que la rama normal de la pelea)
+      const movil = { robo: ' — el móvil fue el robo' }[contexto] || (contexto ? ' — ' + contexto : '');
+      const por = 'el Haki de Reyes dobló su voluntad: cayó sin recibir un golpe' + movil;
       lose.hp = Math.max(1, lose.hp - 2);
       this.ganarXp(win, Math.max(2, Math.round(lose.level * 0.8)));
       if (lose.fac === 'pir' && win.fac !== 'ciu') this.addInf(lose, lose.bounty ? lose.bounty * 0.06 : 2e6 * (MULT_MAR[this.islReg(lose)] || 1));
@@ -1281,7 +1284,11 @@ import { rollLineageRace } from '../races.js';
       if (libres.length) {
         const u = this.user;
         const islaDelAlma = u && u.state === 'libre' && u.level >= 8 ? libres.find(i => i.id === u.isl) : null;
-        const isl = islaDelAlma || R.pick(libres);
+        // el pulso prefiere islas CON jefe digno: el reclamo ocurre donde puede
+        // ocurrir (antes tiraba un dado doble: isla al azar Y que un capitán de
+        // nivel 10+ estuviese justo ahí — la composición dejaba eras sin corona)
+        const conJefe = libres.filter(i => this.agents.some(a => a.isl === i.id && a.state === 'libre' && a.level >= 10));
+        const isl = islaDelAlma || (conJefe.length ? R.pick(conJefe) : R.pick(libres));
         const jefeLocal = islaDelAlma ? u : this.agents.filter(a => a.isl === isl.id && a.state === 'libre' && a.level >= 10).sort((x, y) => y.level - x.level)[0];
         this.control[isl.id] = 'tirano';
         if (jefeLocal) {

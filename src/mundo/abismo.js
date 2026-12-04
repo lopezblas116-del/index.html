@@ -461,6 +461,9 @@
     if (cargaDe(sim) >= cargaCap(sim)) return { ok: false, msg: 'Tu carga va llena: el barco no aguanta más.' };
     const p = precio(sim, u.isl, k);
     if (u.berries < p) return { ok: false, msg: 'No te alcanza para ' + k + ' (฿' + p.toLocaleString('es') + ').' };
+    // el stock manda: nadie vende lo que no tiene (antes cobraba y sumaba carga
+    // aunque el almacén estuviera en cero — el Math.max lo tapaba, no lo curaba)
+    if ((m[k]?.sto || 0) <= 0) return { ok: false, msg: k + ' agotado: el almacén del puerto está vacío.' };
     u.berries -= p;
     u.cargo = u.cargo || {};
     const c = u.cargo[k] || { n: 0, costo: 0 };

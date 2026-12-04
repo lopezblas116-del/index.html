@@ -424,6 +424,22 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     ['astillero', 'anchor', 'Astillero', 'El casco que te salva el viaje', 'mar'],
     ['almas', 'captain', 'Almas presentes', 'Quien anda por el puerto ahora', 'arcano']
   ];
+  // ── LA ISLA DICE QUÉ TIENE: el menú se filtra con tema y flags reales ──
+  // Antes: seis tarjetas idénticas en todas las islas, hasta en Impel Down.
+  // Ahora: la prisión no tiene mercado ni muelle (nada atraca), las islas sin
+  // puerto (noNav) tampoco, y el coliseo solo donde hay multitud urbana.
+  UI.lugaresDeIsla = function (isla) {
+    if (!isla) return LUGARES;
+    const esPrision = isla.tema === 'prision' || Boolean(isla.prision);
+    const aislada = Boolean(isla.noNav) || esPrision;
+    const urbana = ['ciudad', 'fortaleza', 'agua', 'burbujas'].includes(isla.tema);
+    return LUGARES.filter(([key]) => {
+      if (key === 'almas') return true; // donde hay almas, se ven
+      if (key === 'coliseo') return urbana && !aislada; // la arena necesita gradas que llenar
+      return !aislada; // puerto de verdad: mercado, taberna, tablón, astillero
+    });
+  };
+
   UI.renderLugares = function (i) {
     const caja = $('pi-lugares');
     if (!caja) return;
@@ -435,7 +451,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     caja.append(h);
     const grid = document.createElement('div');
     grid.className = 'mil-lugares';
-    for (const [key, icono, nom, desc, tono] of LUGARES) {
+    for (const [key, icono, nom, desc, tono] of UI.lugaresDeIsla(i)) {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'mil-lugar tono-' + tono + (aqui ? ' abierto' : ' a-distancia');

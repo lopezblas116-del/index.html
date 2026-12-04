@@ -72,3 +72,28 @@ test("reinos: los datos que pintaReinosEn muestra existen y son coherentes", () 
   const ret = sim.agents.filter(a => a.state === "retirado");
   for (const a of ret) assert.ok(a.act && a.act.length > 5, "cada leyenda retirada tiene su texto visible");
 });
+
+test("el pulso de reclamo no duerme: corona donde hay jefe digno, tirón abstracto donde no", () => {
+  const sim = new Sim(4242);
+  // el mundo vivo tiene capitanes con nivel 10+ circulando: uno acampa en una isla libre
+  const libre = D.ISLAS.find((i) => !i.noNav && !i.oculta && !i.base && !i.natal && i.reg !== "RL" && sim.control[i.id] !== "tirano");
+  assert.ok(libre, "hay isla libre de prueba");
+  const acampe = sim.agents.find((a) => a.state === "libre");
+  assert.ok(acampe, "hay agente de prueba");
+  acampe.isl = libre.id; acampe.level = 12; acampe.state = "libre";
+  const feed0 = sim.evId;
+  sim._proxTirano = sim.t; // la cita del pulso llega ahora
+  sim.director();
+  const eventos = sim.feed.slice(feed0).map((e) => e.key);
+  assert.ok(eventos.includes("islaClaim"), "el mundo corona donde hay jefe digno: " + JSON.stringify(eventos));
+  const alguna = D.ISLAS.find((i) => sim.control[i.id] === "tirano");
+  assert.ok(alguna, "una isla cambió de manos");
+  // sin jefe digno NINGUNO en el mar, el tirón abstracto igual narra el mundo
+  const sinJefes = new Sim(4242);
+  for (const a of sinJefes.agents) if (a.state === "libre") a.level = 1; // nadie digno en ningún lado
+  const feed1 = sinJefes.evId;
+  sinJefes._proxTirano = sinJefes.t;
+  sinJefes.director();
+  const ev2 = sinJefes.feed.slice(feed1).map((e) => e.key);
+  assert.ok(ev2.some((k) => k === "tirano" || k === "tiranoCanon" || k === "islaClaim"), "el pulso abstracto narra igual: " + JSON.stringify(ev2));
+});

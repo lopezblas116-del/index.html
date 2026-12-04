@@ -101,6 +101,26 @@ test("la economía responde: comprar encarece, vender abarata, y la carga tiene 
   if (oculta) { u.isl = oculta.id; const r3 = AB.accion(sim, "comprar", "grano"); assert.ok(!r3.ok, "sin puerto oculto"); u.isl = isl; }
 });
 
+test("el stock manda: almacén en cero no vende ni cobra", () => {
+  const sim = mundo(7);
+  const u = sim.agents.find((a) => a.state === "libre");
+  sim.user = u;
+  u.berries = 500000; u.level = 10; u.cargo = {};
+  const isl = u.isl;
+  AB.ensure(sim);
+  const m = sim.mercados[isl];
+  m.grano.sto = 0;
+  const antes = u.berries;
+  const r = AB.accion(sim, "comprar", "grano");
+  assert.ok(!r.ok, "rechaza compra sin stock: " + r.msg);
+  assert.equal(u.berries, antes, "no cobra por mercancía que no existe");
+  assert.ok(!u.cargo.grano || !u.cargo.grano.n, "no suma carga fantasma");
+  // repuesto el almacén, el puerto vuelve a vender
+  m.grano.sto = 100;
+  const r2 = AB.accion(sim, "comprar", "grano");
+  assert.ok(r2.ok, "con stock vuelve a vender: " + r2.msg);
+});
+
 test("la guerra resuelve: un frente con moral alta cambia el control del mundo", () => {
   const sim = mundo(13);
   // un tirano toma una isla libre y una crew pirata fuerte la asalta

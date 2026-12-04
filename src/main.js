@@ -523,7 +523,18 @@ listen(document, "onepiece:hud-territory-blockade", (event) => {
     durationDays: Number(event.detail?.durationDays),
     day: Number(world.last_cycle_day ?? character.world.day) || 0
   }));
-  if (result?.ok) persistRender(true);
+  if (result?.ok) {
+    persistRender(true);
+    // EL ESPEJO DEL BLOQUEO: la huella del mapa lee el sim, y el bloqueo vive
+    // en el mundo compartido — aquí lo copio con la fecha de vencimiento (en
+    // día del sim, que nace en 1; el bloqueo dura lo anunciado y la marca muere sola)
+    const sim = window.JUEGO && window.JUEGO.sim;
+    const islaBloqueada = result.island;
+    if (sim && islaBloqueada) {
+      sim._bloqueos = sim._bloqueos || {};
+      sim._bloqueos[islaBloqueada.island_id] = { hasta: (Number(islaBloqueada.blockade_until_day) || 0) + 1, por: character.name };
+    }
+  }
   else if (character.berries !== berries) character.berries = berries;
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result?.message || "No se pudo guardar el mundo local." } }));
 });
