@@ -408,7 +408,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   (island.pois || []).forEach((poi) => {
     const canRead = character?.race === "threeeye" ||
         /(archaeolog|arqueolog)/i.test(normalizeText(character?.profession)) ||
-        (character?.inventory?.items || []).some((item) => /ancient (?:cipher )?(?:tome|primer)|tomo antiguo|manual de glifos/i.test(String(item)));
+        (character?.inventory?.items || []).some((item) => /ancient (?:cipher )?(?:tome|primer)|tomo de glifos|tomo antiguo|manual de glifos/i.test(String(item)));
     if (poi.type === "poneglyph" && !canRead) {
       const x = Number(poi.x);
       const y = Number(poi.y);

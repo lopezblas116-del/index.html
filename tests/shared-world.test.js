@@ -23,7 +23,7 @@ test("ancient fragments are unique and the heir retains the final route", () => 
     assert.equal(discoverAncient(c, () => 0), null);
   }
   assert.equal(c.ancientLanguage.knowledge, 100);
-  assert.deepEqual(c.ancientLanguage.finalCoordinates, { x: 1130, y: 375, name: "Horizonte velado" });
+  assert.deepEqual(c.ancientLanguage.finalCoordinates, { x: 1185, y: 815, name: "Laugh Tale" });
   c.status = "dead";
   const heir = createHeir(c);
   assert.deepEqual(heir.ancientLanguage, c.ancientLanguage);

@@ -35,7 +35,7 @@ export function canReadAncient(character) {
   if (!character) return false;
   if (character.race === "threeeye" || /(archaeolog|arqueolog)/i.test(normalizeText(character.profession))) return true;
   return (character.inventory?.items || []).some((item) =>
-    /ancient (?:cipher )?(?:tome|primer)|tomo antiguo|manual de glifos/i.test(String(item))
+    /ancient (?:cipher )?(?:tome|primer)|tomo de glifos|tomo antiguo|manual de glifos/i.test(String(item))
   );
 }
 
@@ -114,7 +114,16 @@ export function translateRubbing(character, rubbingId) {
     const routeFragments = state.translations.filter((entry) => entry.type === "red").length;
     translation.coordinates = lore?.routeCoordinates?.[rubbing.siteId] || null;
     ancient.routeFragments = routeFragments;
-    if (routeFragments >= 4 && !ancient.finalCoordinates) ancient.finalCoordinates = lore?.finalCoordinates || null;
+    if (routeFragments >= 4 && !ancient.finalCoordinates) {
+      ancient.finalCoordinates = lore?.finalCoordinates || null;
+      // LA SABIDURÍA ABRE EL MAR: cuatro Piedras de la Ruta leídas por el alma
+      // equivalen a los cuatro Cubos Rojos del mundo vivo — la ruta final se abre
+      // para todos, y el mar entero lo narra. Antes esta verdad terminaba en un
+      // texto en la Tarjeta del Alma: coordenadas que nadie podía pisar.
+      const sim = (typeof window !== "undefined" ? window.JUEGO?.sim : globalThis.JUEGO?.sim) || null;
+      if (sim?.abrirRutaPorSabiduria) sim.abrirRutaPorSabiduria(character.name);
+      log(character, "[RUTA FINAL] Cuatro Piedras de la Ruta leídas: el mar invisible se pliega.");
+    }
   } else if (translation.type === "gold") {
     translation.relic = lore?.relicLocations?.[rubbing.siteId] || null;
     if (translation.relic) {

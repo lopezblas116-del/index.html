@@ -305,12 +305,20 @@ export function resolverEncargo(character, random = Math.random, sim = null) {
   if (encargo.id === "sangre" && sim && Array.isArray(sim.agents)) {
     const presa = sim.agents.find((a) => a.id === encargo.presaId);
     if (presa && presa.state === "libre") {
-      presa.state = "calabozo";
+      // la regla del mundo es una sola: cartel ≥฿30M cruza la puerta de Impel Down
+      // (el resto espera en el calabozo del puerto). Antes el contrato pisaba esa
+      // ley y mandaba cabezas de ฿50M a la cárcel del muelle.
+      const granCabeza = (presa.bounty || 0) >= 3e7;
+      presa.state = granCabeza ? "prision" : "calabozo";
       presa.stateSince = sim.t;
-      presa.duracion = 360;
-      mundo = ` La presa (${presa.name}) está en un calabozo y el puerto lo cuenta.`;
+      presa.duracion = granCabeza ? 900 : 360;
+      if (granCabeza && sim.mover) { try { sim.mover(presa, "impel"); } catch (e) { /* sin ruta: queda donde cayó */ } }
+      mundo = granCabeza
+        ? ` La presa (${presa.name}) cruzó la puerta de Impel Down y el mar entero lo cuenta.`
+        : ` La presa (${presa.name}) está en un calabozo y el puerto lo cuenta.`;
       try {
-        if (sim.ev) sim.ev("caceriaPirata", { a: character.name, b: presa.name, isla: encargo.isla || sim.isl?.(presa)?.n || "un puerto" }, { ids: [presa.id] });
+        if (granCabeza && sim.ev) sim.ev("arresto_gran", { a: character.name, b: presa.name, isla: "Impel Down", por: "El contrato del tablón", recompensa: "฿" + Math.round(presa.bounty).toLocaleString("es-AR") }, { ids: [presa.id] });
+        else if (sim.ev) sim.ev("caceriaPirata", { a: character.name, b: presa.name, isla: encargo.isla || sim.isl?.(presa)?.n || "un puerto" }, { ids: [presa.id] });
       } catch (e) { /* un feed roto no cobra el contrato */ }
     }
   }

@@ -386,3 +386,42 @@ haki, la misericordia que nadie trajo, el hambre que pelea por comer.
 +8 tests (`mar-canonico`). 279 verdes. Deploy tras re-run del CI por el
 artefacto perdido (carrera de pushes; el PAT no puede re-ejecutar: el
 re-lanzamiento sale de este mismo push).
+
+## Entrada del 2026-12-04 (VII) · La ruta de los cuatro
+
+El capitán preguntó qué se había pisado. Auditado el historial: Copilot solo
+dibuja (Water 7 y Ohara guardados por `i.id === 'water7'`), la suite respira.
+El pisón real estaba dentro del propio juego: **los Poneglyphs tenían dos
+verdades contradictorias** y un final huérfano.
+
+**Dos verdades, una sola.** El mundo vivo (el sim) guarda sus cuatro Cubos
+Rojos en tottoland, wano, zou y hachinosu — canon exacto. El sistema
+arqueológico del alma repartía sus Piedras de la Ruta por sabaody, paradise,
+onyigashima y rusty, con las categorías barajadas (Plutón y Urano doradas,
+Wano dorada en vez de Road). Ahora cada piedra roja es un **calco de la Road
+que el mar realmente guarda** y lo declara: «Piedra de la Ruta: señala Totto
+Land» — leído en vivo sobre la carta de Sabaody. Las calcas apuntan a las
+coordenadas reales del mundo vivo; Plutón vuelve a ser Historia (con sus
+planos como tesoro en Reverse), Poseidón Historia, Urano tesoro del cráneo
+de Onigashima, Wano Road con la crónica del país sellado.
+
+**El final ya no queda en un texto.** `finalCoordinates` se escribía y nadie
+la consumía: cuatro calcos leídos terminaban en una línea de la Tarjeta del
+Alma con coordenadas de un mapa viejo (1130,375 «Horizonte velado»). Ahora
+apuntan a Laugh Tale (1185,815) y al traducir la cuarta Piedra el alma avisa
+al mundo vivo: `abrirRutaPorSabiduria` abre la misma ruta g5→laugh que los
+Cubos Rojos, el feed narra («Cuatro Piedras de la Ruta leídas por...») y el
+mar responde — verificado en vivo: ruta abierta, rutaFinal en el feed, y un
+náufrago ya buscando bolsas en Laugh Tale.
+
+**Los candados que sobraban.** El «Tomo de glifos antiguos» era un item que
+nadie entregaba y cuya regex ni lo aceptaba: ahora el contrato «Rastrear una
+reliquia» lo trae del botín, y la lectura lo honra. La regla de Impel Down
+que mi contrato de sangre pisaba (≥฿30M iba al calabozo del puerto) es una
+sola ley: la cabeza grande cruza la gran puerta, con arresto_gran en el feed.
+
+**Typo canónico:** onyigashima se escribe como el mundo lo nombra (una clave,
+un solo nombre).
+
++6 tests (`ruta-de-los-cuatro`) que cruzan lore_data ↔ D.ISLA ↔ la siembra de
+cubos del sim. 287 verdes.

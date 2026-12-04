@@ -107,6 +107,14 @@ export function resolvePortContracts(character, previousIsland, localWorld = cha
     const gross = Math.max(0, Number(contract.reward) || 0);
     const tax = localWorld ? assessPortTax(localWorld, island?.id, gross, character.id) : { net: gross, tax: 0 };
     awardBerries(character, tax.net);
+    // rastrear una reliquia termina en libros: quien hurga en ruinas vuelve con
+    // un manual de glifos bajo el brazo — el mundo vende lectura, no suerte
+    if (contract.category === "archaeology" && !(character.inventory?.items || []).some((item) => /tomo de glifos|ancient (?:cipher )?(?:tome|primer)|tomo antiguo|manual de glifos/i.test(String(item)))) {
+      character.inventory ??= { items: [], equipment: [], provisions: 0 };
+      character.inventory.items ??= [];
+      character.inventory.items.push("Tomo de glifos antiguos");
+      log(character, "[ARQUEOLOGÍA] Del botín de la reliquia: un Tomo de glifos antiguos.");
+    }
     const text = `${character.name} completa «${contract.title}» en ${character.location.island}${tax.tax ? `; ฿${tax.tax} se destina al impuesto portuario` : ""}.`;
     log(character, `${text}`);
     addNotice(character, "contract", "Contrato completado", text);

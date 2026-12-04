@@ -41,7 +41,8 @@ test("red and gold Poneglyphs award route fragments and relic maps", () => {
   const islands = getMapIslands();
   const captain = createCharacter({ name: "Arqueóloga", race: "threeeye" });
   ensureBlockOneData(captain);
-  for (const island of islands.filter((entry) => ["reverse", "wano"].includes(entry.id))) {
+  // el oro es tesoro: los planos de Plutón (Reverse) y el botín del cráneo (Onigashima)
+  for (const island of islands.filter((entry) => ["reverse", "onyigashima"].includes(entry.id))) {
     const poi = island.pois.find((entry) => entry.type === "poneglyph");
     captain.location.island = island.name;
     captain.location.localVenue = { id: poi.id, name: poi.name, type: poi.type };
@@ -50,8 +51,12 @@ test("red and gold Poneglyphs award route fragments and relic maps", () => {
   }
   assert.equal(captain.systems.treasureMaps.length, 2);
 
-  for (const island of islands.filter((entry) => ["sabaody", "paradise", "onyigashima", "rusty"].includes(entry.id))) {
+  // las rojas son Piedras de la Ruta y cada una apunta a la isla del mundo vivo
+  // donde el mar guarda su Cubo Rojo: wano→wano, sabaody→tottoland,
+  // paradise→zou, rusty→hachinosu (dos verdades, una sola verdad)
+  for (const island of islands.filter((entry) => ["sabaody", "paradise", "rusty", "wano"].includes(entry.id))) {
     const poi = island.pois.find((entry) => entry.type === "poneglyph");
+    assert.ok(poi.road, `la piedra de ${island.id} declara su Road`);
     captain.location.island = island.name;
     captain.location.localVenue = { id: poi.id, name: poi.name, type: poi.type };
     const rubbing = examinePoneglyph(captain, island, poi);
@@ -59,7 +64,7 @@ test("red and gold Poneglyphs award route fragments and relic maps", () => {
     assert.ok(captain.archaeology.translations.at(-1).coordinates);
   }
   assert.equal(captain.ancientLanguage.routeFragments, 4);
-  assert.equal(captain.ancientLanguage.finalCoordinates.name, "Horizonte velado");
+  assert.equal(captain.ancientLanguage.finalCoordinates.name, "Laugh Tale");
 });
 
 test("Three Eyes read automatically and local rubbing sales collect port tax", () => {

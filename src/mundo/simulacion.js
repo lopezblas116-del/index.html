@@ -854,6 +854,17 @@ import { rollLineageRace } from '../races.js';
     return true;
   };
   // con los 4 rojos leídos, el mar dibuja la ruta final (persistente entre sesiones)
+  // LA SABIDURÍA ABRE EL MAR: el alma que leyó las cuatro Piedras de la Ruta
+  // hace lo mismo que reunir los cuatro Cubos Rojos — la ruta final abre igual,
+  // porque las dos verdades son la misma verdad. Idempotente.
+  Sim.prototype.abrirRutaPorSabiduria = function (quien) {
+    if (this.cubosFin || !D.ISLA['laugh']) return false;
+    this.cubosFin = true;
+    this.ev('rutaSabia', { a: quien || 'un lector sin nombre' }, {});
+    this.abrirRutaFinal();
+    return true;
+  };
+
   Sim.prototype.abrirRutaFinal = function () {
     if (!this.cubosFin || !D.ISLA['laugh']) return;
     if (this.rutas.some(r => r.a === 'g5' && r.b === 'laugh')) return;

@@ -75,6 +75,7 @@
     cuboRival: { t: 'El {crew} se hace con un Cubo Rojo en {isla}. La carrera por el mundo ha empezado.', imp: 6 },
     cubosFin: { t: 'Los cuatro Cubos Rojos brillan reunidos. La isla final abre sus puertas: una era termina y otra comienza.', imp: 8 },
     rutaFinal: { t: 'Un mar invisible se pliega: ahora existe una ruta hacia Laugh Tale. Solo los dignos la verán.', imp: 7 },
+    rutaSabia: { t: 'Cuatro Piedras de la Ruta leídas por {a}: el mar invisible se pliega y Laugh Tale deja de ser leyenda.', imp: 7 },
     cuboAzul: { t: '{a} revela un Cubo Azul en {isla}: un silencio del Siglo Vacío vuelve a hablar.', imp: 6 },
     historiaSecreta: { t: 'Los tres Cubos Azules han sido leídos. La historia que el Gobierno enterró queda al descubierto.', imp: 7 },
     cuboDorado: { t: '{a} sostiene el Cubo Dorado en la isla final. El mar entero le llama REY DE LOS PIRATAS.', imp: 9 },
