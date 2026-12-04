@@ -294,11 +294,11 @@
     // para que el recién llegado vea el diorama Y el dock; la inmersión total queda
     // como decisión del jugador (lupa o pinza), no como sorpresa del arranque.
     const zMax = (opts && opts.zMax) || 7;
-    const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 2.6)), 1.35, zMax);
+    const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 3.6)), 1.35, zMax);
     vuelo = null;
     estela = null;
     cam.x = envuelveX(i.x);
-    cam.y = clamp(i.y + 22, 0, D.H);
+    cam.y = clamp(i.y + 8, 0, D.H);
     cam.z = zT = z;
   };
   // ── Vuelo cinematográfico ──
@@ -610,7 +610,7 @@
       const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7 + 2, s = 0.9 + rIsla(i, 160 + q) * 0.5;
       casas.push({ x, y, wy: y - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
     }
-    const nArb = Math.round((7 + (T.trees || 0.3) * 10) * Math.max(1, Math.min(1.5, r / 27)));
+    const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
       const a = (q / nArb) * 6.2832 + (rIsla(i, 200 + q) - 0.5) * 0.5;
@@ -678,15 +678,17 @@
     };
     const clipLand = () => { g.save(); g.beginPath(); pts.forEach(([dx, dy], k) => { const X = dx * 0.82, Y = dy * 0.82; if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); g.clip(); };
 
-    // ── sombra, aguas costeras orgánicas y arena ──
-    // los aros SIGUEN la forma real de la costa (polígono escalado): nada de óvalos
-    el(2, 5, r * 1.62, r * 1.3, 'rgba(6,26,48,0.30)'); // sombra de asiento
-    poly(1.72, 'rgba(16,58,110,0.14)');                // borde cartográfico de aguas profundas
-    poly(1.52, 'rgba(150,205,232,0.18)');
-    poly(1.32, 'rgba(172,218,240,0.27)');
-    poly(1.14, 'rgba(196,232,250,0.28)');
-    poly(1.04, rgb2(T.sand), 'rgba(255,255,255,0.5)', 1.2);
-    poly(0.92, 'rgba(196,168,104,0.55)'); // arena mojada
+    // Bajío translúcido y borde de roca: la costa tiene volumen sin aros concéntricos.
+    el(2, 5, r * 1.3, r, 'rgba(5,32,49,0.20)');
+    poly(1.34, 'rgba(71,190,192,0.12)');
+    poly(1.18, 'rgba(131,225,209,0.24)');
+    poly(1.08, 'rgba(217,244,227,0.30)');
+    g.save();
+    g.translate(0, r * 0.08);
+    poly(1.01, rgb2(T.sand.map(c => Math.round(c * 0.68))));
+    g.restore();
+    poly(1.04, rgb2(T.sand), 'rgba(255,250,220,0.72)', 0.9);
+    poly(0.92, 'rgba(171,133,81,0.30)');
     poly(0.82, rgb2(T.land));
     // textura dither del terreno: grano determinista en dos tonos
     clipLand();
@@ -736,6 +738,15 @@
       tri(x, y - 8 * s, 4 * s, 7 * s, rgb2(T.tree));
       tri(x, y - 12 * s, 2.6 * s, 5 * s, rgb2(T.tree));
       if (nieve) { tri(x, y - 12 * s, 2.4 * s, 4 * s, 'rgba(238,248,255,0.9)'); rc(x - 3 * s, y - 6 * s, 6 * s, 1.2 * s, 'rgba(238,248,255,0.75)'); }
+    };
+    const frondosoP = (x, y, s, flor) => {
+      el(x + 1, y + 1, 5 * s, 2 * s, 'rgba(6,26,48,0.22)');
+      rc(x - 1.2 * s, y - 7 * s, 2.4 * s, 7 * s, '#70503a');
+      const base = flor ? '#b76579' : rgb2(T.tree);
+      el(x, y - 8 * s, 5.3 * s, 3.8 * s, base);
+      el(x - 2.4 * s, y - 9.5 * s, 3.6 * s, 3 * s, base);
+      el(x + 2.5 * s, y - 9.2 * s, 3.6 * s, 3 * s, base);
+      el(x - 1.2 * s, y - 10.6 * s, 3.4 * s, 2.5 * s, flor ? '#edb4b9' : 'rgba(190,230,160,0.32)');
     };
     const cactusP = (x, y, s) => {
       el(x + 1, y + 1, 3.6 * s, 1.6 * s, 'rgba(6,26,48,0.25)');
@@ -796,6 +807,15 @@
 
     // ── aldea temática: el LAYOUT compartido — las mismas casas a todo zoom ──
     const lay = layoutIsla(i);
+    const pintaArbol = (a2) => {
+      const px = a2.x, py = a2.y, s = a2.s;
+      if (T.palms || tema === 'jungla') palmeraP(px, py, tema === 'jungla' ? s * 1.3 : s);
+      else if (tema === 'desierto') cactusP(px, py, s);
+      else if (tema === 'oscuro') { rc(px - 0.7, py - 5 * s, 1.4, 5 * s, '#3c3440'); rc(px - 3 * s, py - 7 * s, 2.6 * s, 1.2, '#3c3440'); rc(px + 0.6, py - 9 * s, 1.2, 2.8 * s, '#3c3440'); }
+      else if (nieveTema || tema === 'rocosa' || tema === 'blanco') pinoP(px, py, s, nieveTema);
+      else frondosoP(px, py, s, tema === 'japon');
+    };
+    for (const a of lay.arboles) if (a.y < 0) pintaArbol(a);
     // caminos de tierra: del muelle a la plaza y de la plaza a cada casa
     clipLand();
     const camino = (x0, y0, x1, y1, w) => {
@@ -952,14 +972,17 @@
       rc(-r * 0.16, -r * 0.36, r * 0.32, 2.2, '#8a7a5c');
       i._flag = [0, -r * 0.36]; rc(-0.7, -r * 0.36 - 7, 1.4, 7, '#5b3f28');
     }
-    if (i.id === 'ohara') { // el Árbol del Conocimiento: la biblioteca vive en la copa
-      el(r * 0.3, r * 0.3 + 1, r * 0.2, r * 0.07, 'rgba(6,26,48,0.18)');
-      rc(r * 0.26, -r * 0.3, r * 0.09, r * 0.58, '#6b4a2f');
-      el(r * 0.3, -r * 0.42, r * 0.3, r * 0.24, '#3e7c48');
-      el(r * 0.3, -r * 0.5, r * 0.2, r * 0.16, '#4a9060');
-      rc(r * 0.24, -r * 0.48, r * 0.14, r * 0.1, '#e8d9b8');
-      rc(r * 0.26, -r * 0.46, r * 0.03, r * 0.03, '#4a6fa5'); rc(r * 0.3, -r * 0.46, r * 0.03, r * 0.03, '#4a6fa5'); rc(r * 0.34, -r * 0.46, r * 0.03, r * 0.03, '#4a6fa5');
-      el(r * 0.3, -r * 0.42, r * 0.22, r * 0.12, 'rgba(255,255,255,0.12)');
+    if (i.id === 'ohara') { // Árbol del Conocimiento: biblioteca en el tronco y copa dominante
+      el(r * 0.12, r * 0.22, r * 0.34, r * 0.09, 'rgba(6,26,48,0.22)');
+      rc(-r * 0.03, -r * 0.53, r * 0.3, r * 0.71, '#76503a');
+      rc(r * 0.12, -r * 0.48, r * 0.12, r * 0.63, 'rgba(41,32,28,0.22)');
+      rc(0, -r * 0.3, r * 0.24, r * 0.32, '#e8d9b8');
+      rc(-r * 0.02, -r * 0.34, r * 0.28, r * 0.06, '#a35f48');
+      for (const x of [0.03, 0.1, 0.17]) rc(r * x, -r * 0.23, r * 0.04, r * 0.08, '#507d8a');
+      el(r * 0.12, -r * 0.57, r * 0.43, r * 0.29, '#3b7653');
+      el(-r * 0.08, -r * 0.63, r * 0.24, r * 0.22, '#498d5e');
+      el(r * 0.28, -r * 0.67, r * 0.26, r * 0.2, '#4c9061');
+      el(r * 0.09, -r * 0.76, r * 0.24, r * 0.15, 'rgba(172,220,145,0.34)');
     }
     if (i.id === 'lily') { // los arcos de la tribuna Kuja: serpientes de piedra
       for (const [ax, ay, w] of [[-r * 0.34, r * 0.3, r * 0.34], [r * 0.3, r * 0.16, r * 0.3]]) {
@@ -984,20 +1007,8 @@
       el(-r * 0.5, r * 0.1 - r * 0.3 + 1, r * 0.06, r * 0.03, '#d65a3a');
       el(-r * 0.5, r * 0.1 - r * 0.44, r * 0.1, r * 0.04, 'rgba(200,190,180,0.4)');
     }
-    // árboles por tema en el anillo — el LAYOUT compartido (los mismos a todo zoom)
-    for (const a2 of lay.arboles) {
-      const px = a2.x, py = a2.y, s = a2.s;
-      if (T.palms || tema === 'jungla') palmeraP(px, py, tema === 'jungla' ? s * 1.3 : s);
-      else if (tema === 'desierto') cactusP(px, py, s);
-      else if (tema === 'oscuro') { rc(px - 0.7, py - 5 * s, 1.4, 5 * s, '#3c3440'); rc(px - 3 * s, py - 7 * s, 2.6 * s, 1.2, '#3c3440'); rc(px + 0.6, py - 9 * s, 1.2, 2.8 * s, '#3c3440'); }
-      else if (i.natal) {
-        rc(px - 1.2 * s, py - 7 * s, 2.4 * s, 7 * s, '#70543b');
-        el(px, py - 8 * s, 5 * s, 4.1 * s, '#3d914f');
-        el(px - 2.2 * s, py - 9.2 * s, 3.2 * s, 2.5 * s, '#64a85a');
-        el(px + 2.3 * s, py - 9.1 * s, 3.1 * s, 2.6 * s, '#4b9b52');
-      }
-      else pinoP(px, py, s, nieveTema);
-    }
+    // Los árboles del primer plano quedan delante; los del fondo no tapan el hito.
+    for (const a of lay.arboles) if (a.y >= 0) pintaArbol(a);
     // adornos de interior: arbustos, matas de hierba, rocas y flores
     for (const ad of lay.adornos) {
       const px = ad.x, py = ad.y;
@@ -1209,6 +1220,9 @@
     }
   }
 
+  MAPA.escalaCapitan = function (zoom, raza) {
+    return 1.15 * clamp(2.6 / zoom, 0.65, 1.4) * (raza === 'giant' ? 1.32 : raza === 'tontatta' ? 0.72 : 1);
+  };
   function avatarMundo(sim, t) {
     const u = sim && sim.user;
     // el interruptor 🚶 existe SOLO con tu isla bajo los pies y zoom de diorama
@@ -1245,7 +1259,7 @@
       // propios hexes y tu capitán «no se parecía al que creé».
       const AP = u._apariencia || {};
       const RAZA = AP.race || 'human';
-      const s = 1.15 * clamp(cam.z / 2.6, 1, 2.0) * (RAZA === 'giant' ? 1.32 : RAZA === 'tontatta' ? 0.72 : 1);
+      const s = MAPA.escalaCapitan(cam.z, RAZA);
       const O = 'rgba(30,22,12,0.55)';
       const PIEL = { 'Clara': '#e4b991', 'Bronceada': '#b77a4b', 'Oscura': '#754b35' };
       const piel = (RAZA === 'fishman') ? '#7fb3c9' : (PIEL[AP.skin] || '#e4b991');
@@ -1453,9 +1467,10 @@
     ctx.fillStyle = 'rgba(4,12,26,0.5)'; ctx.fill();
   }
 
-  // ── flotación: cada isla sube y baja lento con su propia fase (el mar la mece) ──
-  // La sombra del agua NO flota: la isla se mece sobre su sombra, como en UMP.
-  function bobIsla(i, t) { return Math.sin(t / 2800 + i.x * 0.13) * 3 - 3; }
+  // La tierra permanece fija; solo las islas del cielo flotan.
+  function bobIsla(i, t) {
+    return i.cielo || i.tema === 'nubes' ? Math.sin(t / 2800 + i.x * 0.13) * 3 - 3 : 0;
+  }
   MAPA.bobIsla = bobIsla;
 
   // ── pintaIslaConVida: flotación + resaltado al pasar el cursor ──
@@ -1506,8 +1521,7 @@
 
   // ══ LA VIDA DE LA ISLA: efectos vivos alrededor del sprite cacheado ══
   // El sprite es arte quieto por diseño (pre-render LRU); la vida va ENCIMA por frame:
-  // espuma que respira, el color del tema tiñendo el agua, gaviotas, humo de chimeneas
-  // y un hito por familia de tema — la isla deja de ser un dibujo quieto.
+  // espuma que respira, el color del tema tiñendo el agua, gaviotas y humo.
   const AURA_TEMA = { verde: '90,160,90', bosque: '70,120,70', tropical: '240,180,80', ciudad: '160,170,190', desierto: '224,190,110', nieve: '190,225,255', jungla: '60,140,80', industrial: '120,120,130', futurista: '120,200,230', mar: '110,180,220', fortaleza: '140,130,150', oscuro: '120,80,150', rocosa: '150,130,110', puerto: '230,200,140', blanco: '230,235,245', japon: '200,90,80', dulce: '240,160,190', prision: '120,110,110', gobierno: '210,180,100', burbujas: '160,220,230', nubes: '220,230,250' };
   function pintaVidaMar(i, cx, cy, r, t) {
     const h0 = hIsla(i, 900) * 6.2832; // fase propia: las islas no respiran al unísono
@@ -1545,7 +1559,7 @@
       ctx.moveTo(ax - 2.6, ay + bat); ctx.lineTo(ax, ay); ctx.lineTo(ax + 2.6, ay + bat);
       ctx.stroke();
     }
-    // a zoom de diorama: humo de chimeneas (y faroles encendidos de noche) + el hito
+    // a zoom de diorama: humo y faroles encendidos de noche
     if (cam.z < DETALLE_Z) return;
     const casas = (layoutIsla(i).casas || []).slice(0, 3);
     const noche = esNoche();
@@ -1566,44 +1580,6 @@
         ctx.fillStyle = 'rgba(246,200,90,' + (0.16 + Math.sin(t / 300 + q) * 0.05).toFixed(3) + ')';
         ctx.fill();
       }
-    }
-    // EL HITO: una firma por familia de tema — la silueta que se recuerda al zarpar
-    const hx2 = cx + (hIsla(i, 930) - 0.5) * r * 0.9, hy2 = cy - r * (0.34 + hIsla(i, 931) * 0.16);
-    const tema = i.tema || 'verde';
-    const O = 'rgba(30,22,12,0.5)';
-    if (tema === 'japon' || tema === 'dulce') { // pagoda de tres techos (o torre de dulces)
-      ctx.fillStyle = tema === 'japon' ? '#b03a3a' : '#d478a0';
-      for (let p = 0; p < 3; p++) {
-        const w = 7 - p * 1.8;
-        ctx.fillRect(hx2 - w / 2, hy2 - p * 4, w, 2.2);
-        ctx.fillRect(hx2 - (w - 3) / 2, hy2 - p * 4 + 2.2, w - 3, 2);
-      }
-      ctx.strokeStyle = O; ctx.lineWidth = 0.3; ctx.strokeRect(hx2 - 3.5, hy2 - 8.6, 7, 10);
-    } else if (tema === 'nieve' || tema === 'blanco') { // pináculos de hielo
-      ctx.fillStyle = 'rgba(225,242,255,0.92)';
-      for (let p = 0; p < 3; p++) {
-        const bx = hx2 + (p - 1) * 4.2, alto = 7 + hIsla(i, 940 + p) * 5;
-        ctx.beginPath(); ctx.moveTo(bx - 2.4, hy2 + 4); ctx.lineTo(bx, hy2 + 4 - alto); ctx.lineTo(bx + 2.4, hy2 + 4); ctx.closePath(); ctx.fill();
-      }
-    } else if (tema === 'industrial' || tema === 'futurista') { // chimenea con franjas / antena latiendo
-      ctx.fillStyle = '#5a5a64'; ctx.fillRect(hx2 - 2, hy2 - 9, 4, 13);
-      ctx.fillStyle = '#b03a3a'; ctx.fillRect(hx2 - 2, hy2 - 9, 4, 2); ctx.fillRect(hx2 - 2, hy2 - 5, 4, 2);
-      ctx.strokeStyle = O; ctx.lineWidth = 0.3; ctx.strokeRect(hx2 - 2, hy2 - 9, 4, 13);
-      if (tema === 'futurista') { ctx.fillStyle = 'rgba(120,220,255,' + (0.5 + Math.sin(t / 260) * 0.4).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(hx2, hy2 - 11, 1.4, 0, 7); ctx.fill(); }
-    } else if (tema === 'gobierno' || tema === 'fortaleza' || tema === 'prision') { // torre con estandarte
-      ctx.fillStyle = tema === 'prision' ? '#5f5f66' : '#6e7a8a'; ctx.fillRect(hx2 - 2.5, hy2 - 10, 5, 14);
-      ctx.fillStyle = tema === 'gobierno' ? '#d6c46a' : '#2b2f3a'; ctx.fillRect(hx2 - 3.5, hy2 - 12, 7, 2.6);
-      ctx.fillStyle = '#8a2b22'; ctx.fillRect(hx2 + 2.5, hy2 - 11, 4.5, 2.4);
-      ctx.strokeStyle = O; ctx.lineWidth = 0.3; ctx.strokeRect(hx2 - 2.5, hy2 - 10, 5, 14);
-    } else if (tema === 'tropical' || tema === 'verde' || tema === 'jungla' || tema === 'bosque') { // palmera alta
-      ctx.fillStyle = '#6e4a2a'; ctx.fillRect(hx2 - 0.9, hy2 - 9, 1.8, 13);
-      ctx.fillStyle = '#3e8e4f';
-      for (let p = 0; p < 4; p++) { const ang = (p / 4) * 3.1416 - 3.1416 / 2 + 0.4; ctx.fillRect(hx2 + Math.cos(ang) * 3.6 - 1.6, hy2 - 9 + Math.sin(ang) * 2.4 - 1.4, 3.2, 1.4); }
-      ctx.strokeStyle = O; ctx.lineWidth = 0.3; ctx.strokeRect(hx2 - 0.9, hy2 - 9, 1.8, 13);
-    } else { // la torre del reloj del puerto para todos los demás temas
-      ctx.fillStyle = '#8a7a5e'; ctx.fillRect(hx2 - 2.2, hy2 - 8, 4.4, 12);
-      ctx.beginPath(); ctx.arc(hx2, hy2 - 8, 2.6, 0, 7); ctx.fillStyle = '#e8e4da'; ctx.fill();
-      ctx.strokeStyle = O; ctx.stroke();
     }
   }
 
@@ -1796,15 +1772,25 @@
     }
     s._px = x; s._py = y;
     y += Math.sin(t / 700 + s.id * 1.7) * 0.9; // balanceo: ningún barco quieto en el agua
-    // estela
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(x - Math.cos(ang) * 9, y - Math.sin(ang) * 9); ctx.lineTo(x - Math.cos(ang) * 16, y - Math.sin(ang) * 16); ctx.stroke();
-    // casco
-    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-    ctx.fillStyle = '#6b4a2f'; ctx.fillRect(-5, -3, 10, 6);
-    ctx.fillStyle = '#f0e6d2'; ctx.fillRect(-1, -4, 2, 8);
-    ctx.fillStyle = s.crew >= 0 && sim.crews[s.crew] ? '#d33' : '#8a6d3b';
-    ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(0, -10); ctx.lineTo(7, -6); ctx.closePath(); ctx.fill();
+    if (s.state === 'navegando') {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x - Math.cos(ang) * 9, y - Math.sin(ang) * 9); ctx.lineTo(x - Math.cos(ang) * 16, y - Math.sin(ang) * 16); ctx.stroke();
+    }
+    // Casco, vela y bandera con silueta legible incluso en el mapa general.
+    ctx.save(); ctx.translate(x, y);
+    if (Math.cos(ang) < 0) ctx.scale(-1, 1);
+    ctx.fillStyle = 'rgba(5,26,43,0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 3.5, 7.5, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#694531'; ctx.strokeStyle = '#362d2b'; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(-7, -1.5); ctx.lineTo(7, -1.5); ctx.lineTo(4.5, 3); ctx.lineTo(-4.5, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c3935b'; ctx.fillRect(-5.4, -1.7, 10.8, 1);
+    ctx.strokeStyle = '#503d31'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-1, -1.5); ctx.lineTo(-1, -12); ctx.stroke();
+    ctx.fillStyle = '#f4e8c9';
+    ctx.beginPath(); ctx.moveTo(0, -11); ctx.quadraticCurveTo(6, -8, 4.5, -3); ctx.lineTo(0, -3); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(85,67,48,0.6)'; ctx.lineWidth = 0.5; ctx.stroke();
+    ctx.fillStyle = s.crew >= 0 && sim.crews[s.crew] ? '#ba5346' : '#c6a45e';
+    ctx.beginPath(); ctx.moveTo(-1, -12); ctx.lineTo(3, -11); ctx.lineTo(-1, -9.5); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
 

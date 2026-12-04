@@ -1,0 +1,43 @@
+# Dirección visual · Aventura náutica ilustrada
+
+El juego debe sentirse como un atlas de aventuras que cobra vida, no como una
+planilla ni como una colección de iconos. La referencia es la energía de una
+aventura pirata: horizonte, descubrimiento y lugares con personalidad. El arte
+es original y se construye con el motor 2D actual; no se presenta como 3D real.
+
+## Lenguaje común
+
+- **Mar:** azul profundo, agua turquesa cerca de la costa y espuma clara. Las
+  olas acompañan al escenario sin competir con barcos o nombres.
+- **Islas:** silueta irregular, playa cálida y borde con profundidad. Su
+  vegetación y arquitectura expresan el clima; el hito principal se reconoce
+  antes que los adornos. La tierra no flota; las islas del cielo son excepción.
+- **Personajes y barcos:** formas simples, contrastadas y reconocibles a escala
+  de juego. La apariencia, bandera y posición deben corresponder al personaje
+  y a la navegación reales, no a una animación inventada.
+- **Interfaz:** tinta marina oscura, papel claro y acentos cálidos reservados
+  para acciones o información importante. No cubrir el protagonista ni usar
+  adornos que parezcan botones. Mantener el trabajo del frente de interfaz.
+- **Profundidad:** luz desde arriba a la izquierda, sombra suave abajo a la
+  derecha y orden de capas consistente; el mapa, el globo y el diorama deben
+  parecer distintas distancias del mismo mundo.
+- **Movimiento:** olas, velas y vida ambiental discretas; respetar la
+  preferencia de movimiento reducido. No simular sucesos que no ocurrieron.
+
+## Etapas
+
+1. **Base del mundo:** costa menos cargada, vegetación diferenciada por clima,
+   capas de árboles, barcos legibles y una silueta protagonista en Ohara. Hecho
+   en `src/mundo/mapa.js`; el globo y la selección se corrigieron previamente.
+2. **Islas con identidad:** rediseñar progresivamente siluetas y puertos
+   emblemáticos; conectar los edificios interactivos con lugares existentes.
+   No hacer que un edificio decorativo prometa una acción inexistente.
+3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
+   reales, conservando las elecciones de apariencia y la lectura en móvil.
+4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin
+   cambios bruscos, cortes de pantalla o pérdida de orientación.
+5. **Interfaz coordinada:** el otro frente adapta paneles y wizard a este
+   lenguaje, verificando legibilidad y uso en móvil y escritorio.
+
+En cada etapa comprobar vistas de día y noche, 375×667 y 1280×800, zoom lejano
+y cercano, estados reales de la simulación y el costo de render en móviles.

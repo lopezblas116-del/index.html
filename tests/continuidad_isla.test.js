@@ -30,10 +30,12 @@ test("el layout es determinista: el mismo arte en cada frame y tras recalcular",
   assert.equal(JSON.stringify(MAPA.layoutIsla(isl)), a); // recalculado
 });
 
-test("todas las islas tienen vegetación y las grandes tienen aldea", () => {
+test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
   for (const isl of D.ISLAS.filter(x => !x.oculta)) {
     const lay = MAPA.layoutIsla(isl);
-    assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
+    const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
+    if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
+    else if (tema.trees >= 0.3) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
     assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
     if (isl.r >= 24 && isl.tema !== 'prision') assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
@@ -41,6 +43,20 @@ test("todas las islas tienen vegetación y las grandes tienen aldea", () => {
       assert.ok(Math.hypot(c.x, c.y / 0.7) < isl.r, isl.id + ': casa fuera de la isla');
     }
   }
+});
+
+test("solo las islas del cielo flotan; el resto permanece sobre el mar", () => {
+  for (const t of [0, 1000, 5000]) assert.equal(MAPA.bobIsla(D.ISLA.ohara, t), 0);
+  assert.notEqual(MAPA.bobIsla(D.ISLA.skypiea, 0), MAPA.bobIsla(D.ISLA.skypiea, 1000));
+});
+
+test("el capitán sigue legible sin crecer más rápido que los edificios al acercar", () => {
+  const normal = MAPA.escalaCapitan(7, 'human');
+  assert.ok(normal < MAPA.escalaCapitan(2.6, 'human'));
+  assert.ok(normal * 7 * 6.35 >= 25);
+  assert.ok(normal * 6.35 < 6);
+  assert.ok(MAPA.escalaCapitan(7, 'giant') > normal);
+  assert.ok(MAPA.escalaCapitan(7, 'tontatta') < normal);
 });
 
 test("el layout respeta el número temático de casas (aldea densa donde toca)", () => {
