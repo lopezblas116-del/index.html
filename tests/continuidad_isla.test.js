@@ -59,6 +59,42 @@ test("las aldeas genéricas se distribuyen en lugar de apilar casas", () => {
   }
 });
 
+test("el arbolado delantero deja visibles las casas y el castillo de Drum", () => {
+  for (const isl of D.ISLAS.filter(x => !x.oculta && x.id !== "water7")) {
+    const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
+    const { casas, arboles } = MAPA.layoutIsla(isl);
+    for (const [indice, a] of arboles.entries()) {
+      for (const otro of arboles.slice(indice + 1)) {
+        assert.ok(Math.hypot(a.x - otro.x, a.y - otro.y) >= 4, isl.id + ": árboles apilados");
+      }
+      const ancho = (tema.palms || isl.tema === "jungla" ? 12 : 7) * a.s;
+      const alto = (isl.tema === "jungla" ? 23 : 18) * a.s;
+      if (a.y >= 0) for (const c of casas) {
+        const tapa = a.x + ancho > c.x - 7.4 * c.s && a.x - ancho < c.x + 7.4 * c.s &&
+          a.y + 2 * a.s > c.y - 12.2 * c.s && a.y - alto < c.y + 2.6 * c.s;
+        assert.equal(tapa, false, isl.id);
+      }
+      if (isl.id === "drum") {
+        const tapa = a.x + ancho > -isl.r * 0.14 && a.x - ancho < isl.r * 0.14 &&
+          a.y + 2 * a.s > -isl.r * 1.16 && a.y - alto < -isl.r * 0.56;
+        assert.equal(tapa, false, "el castillo debe verse");
+      }
+    }
+  }
+});
+
+test("Arabasta deja espacio al palacio y Drum conserva casas al pie de la montaña", () => {
+  const arabasta = D.ISLA.arabasta;
+  for (const c of MAPA.layoutIsla(arabasta).casas) {
+    const tocaPalacio = c.x + 7.4 * c.s > -arabasta.r * 0.34 &&
+      c.x - 7.4 * c.s < arabasta.r * 0.34 &&
+      c.y + 2.6 * c.s > -arabasta.r * 0.75 && c.y - 12.2 * c.s < arabasta.r * 0.3;
+    assert.equal(tocaPalacio, false);
+  }
+  assert.equal(MAPA.layoutIsla(D.ISLA.drum).casas.length, 4);
+  assert.ok(MAPA.layoutIsla(D.ISLA.drum).casas.every(c => c.y > -D.ISLA.drum.r * 0.05));
+});
+
 test("los sprites lejanos respetan día y noche y se dibujan todos los temas", () => {
   const anteriorWindow = globalThis.window, anteriorDocument = globalThis.document;
   const imagenes = [];
@@ -90,7 +126,10 @@ test("los sprites lejanos respetan día y noche y se dibujan todos los temas", (
     MAPA.pintaIslaConVida(D.ISLA.baratie, 0, 1000);
     assert.equal(imagenes.at(-1), dia);
     MAPA.cam.z = 2;
+    let anclaEstatica = false;
+    window.HUELLAS = { pinta: (...args) => { if (args[1].id === "arabasta") anclaEstatica = args[8]; } };
     for (const isl of D.ISLAS.filter(x => !x.oculta)) MAPA.pintaIslaConVida(isl, 0, 1000);
+    assert.equal(anclaEstatica, true);
   } finally {
     globalThis.window = anteriorWindow;
     globalThis.document = anteriorDocument;

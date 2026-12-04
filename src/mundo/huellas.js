@@ -235,7 +235,7 @@
     if (ancla === 'arbol' && cercano && !anclaEstatica) arbolOhara(ctx, cx, cy, r, t);
     if (ancla === 'fortaleza' && cercano) fortalezaMarineford(ctx, cx, cy, r, t);
     if (ancla === 'wano' && cercano) wanoTorii(ctx, cx, cy, r, t);
-    if (ancla === 'palacio' && cercano) palacioArabasta(ctx, cx, cy, r, t);
+    if (ancla === 'palacio' && cercano && !anclaEstatica) palacioArabasta(ctx, cx, cy, r, t);
     if (e.granoEscaso !== null) marcaGrano(ctx, cx, cy, r);
     if (e.bloqueo) cadenaBloqueo(ctx, cx, cy, r, t);
     if (e.presos > 0) jaulaPresos(ctx, cx, cy, r);

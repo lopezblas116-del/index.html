@@ -44,6 +44,9 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
    Water 7 se reconoce por sus canales, barrios escalonados, fuente y astillero.
    El astillero es paisaje: sus acciones siguen disponibles en el menú de lugares,
    no al tocar el dibujo. No prometer acciones inexistentes.
+   Arabasta reserva espacio al palacio y Drum dispone su pueblo al pie del
+   castillo; el arbolado delantero evita tapar casas y los árboles no se apilan.
+   Otros hitos todavía necesitan su propia composición y conexión con los lugares.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.
 4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin

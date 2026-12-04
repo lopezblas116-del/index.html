@@ -37,6 +37,18 @@ test("el árbol estático de Ohara no se duplica, pero las huellas siguen visibl
   assert.ok(crisis.llamadas.length > 0);
 });
 
+test("el palacio estático de Arabasta no se duplica y conserva las huellas", () => {
+  const arabasta = { id: "arabasta", x: 10, y: 20 };
+  const sim = { guerra: { frentes: [] }, control: {} };
+  const calma = ctxEspia();
+  HUELLAS.pinta(calma, arabasta, 0, 0, 48, 1000, sim, true, true);
+  assert.equal(calma.llamadas.length, 0);
+  sim._fusionCrisisIsland = "arabasta";
+  const crisis = ctxEspia();
+  HUELLAS.pinta(crisis, arabasta, 0, 0, 48, 1000, sim, true, true);
+  assert.ok(crisis.llamadas.length > 0);
+});
+
 test("reserva de grano baja: la marca sigue al mercado real y desaparece al reponer", () => {
   const puerto = { id: "foosha", x: 1, y: 2 };
   const sim = { mercados: { foosha: { grano: { sto: 28 } } } };

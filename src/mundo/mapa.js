@@ -616,13 +616,37 @@ import { crearProyectorGlobo } from './globo_textura.js';
       const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7 + 2, s = 0.72 + rIsla(i, 160 + q) * 0.18;
       casas.push({ x, y, wy: y - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
     }
+    const barrios = {
+      arabasta: [[-0.60, -0.18], [0.60, -0.18], [-0.67, 0.17], [0.67, 0.17], [-0.25, 0.55], [0.25, 0.55]],
+      drum: [[-0.62, -0.02], [0.62, -0.02], [-0.32, 0.48], [0.32, 0.48]]
+    }[i.id];
+    if (barrios) {
+      casas.length = 0;
+      for (const [q, [x, y]] of barrios.entries()) {
+        const s = 0.72 + rIsla(i, 160 + q) * 0.12;
+        casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
+      }
+    }
     casas.sort((a, b) => a.y - b.y);
     const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
-      const a = (q / nArb) * 6.2832 + (rIsla(i, 200 + q) - 0.5) * 0.5;
-      const rr = r * (0.5 + rIsla(i, 230 + q) * 0.3);
-      arboles.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr * 0.76, s: 0.8 + rIsla(i, 260 + q) * 0.5 });
+      const s = 0.8 + rIsla(i, 260 + q) * 0.5;
+      for (let intento = 0; intento < 36; intento++) {
+        const a = (q / nArb) * 6.2832 + (rIsla(i, 200 + q) - 0.5) * 0.5 + intento * 2.4;
+        const rr = r * (0.5 + ((rIsla(i, 230 + q) + intento * 0.173) % 1) * 0.3);
+        const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.76;
+        const anchoArbol = (T.palms || tema === 'jungla' ? 12 : 7) * s;
+        const altoArbol = (tema === 'jungla' ? 23 : 18) * s;
+        const tapaCasa = y >= 0 && casas.some(c =>
+          x + anchoArbol > c.x - 7.4 * c.s && x - anchoArbol < c.x + 7.4 * c.s &&
+          y + 2 * s > c.y - 12.2 * c.s && y - altoArbol < c.y + 2.6 * c.s);
+        const tapaCastillo = i.id === 'drum' &&
+          x + anchoArbol > -r * 0.14 && x - anchoArbol < r * 0.14 &&
+          y + 2 * s > -r * 1.16 && y - altoArbol < -r * 0.56;
+        const apilado = arboles.some(a => Math.hypot(a.x - x, a.y - y) < 4);
+        if (!tapaCasa && !tapaCastillo && !apilado) { arboles.push({ x, y, s }); break; }
+      }
     }
     // adornos de interior: arbustos, matas, rocas y flores (la vida de cerca)
     const adornos = [];
@@ -851,6 +875,43 @@ import { crearProyectorGlobo } from './globo_textura.js';
       el(r * 0.3, r * 0.42, r * 0.44, r * 0.12, '#dfbe7e');
     }
 
+    const pintaHitoFondo = () => {
+      if (i.id === 'arabasta') {
+        el(0, r * 0.3 + 2, r * 0.4, r * 0.12, 'rgba(6,26,48,0.22)');
+        rc(-r * 0.34, -r * 0.16, r * 0.68, r * 0.42, '#e8d9b8');
+        rc(-r * 0.34, -r * 0.16, r * 0.68, r * 0.09, 'rgba(255,255,255,0.22)');
+        rc(-r * 0.34, r * 0.18, r * 0.68, r * 0.09, 'rgba(0,0,0,0.12)');
+        for (const tx of [-r * 0.34, r * 0.16]) { rc(tx, -r * 0.5, r * 0.18, r * 0.38, '#dccdaa'); el(tx + r * 0.09, -r * 0.5, r * 0.09, r * 0.09, '#c9a227'); }
+        rc(-r * 0.12, -r * 0.66, r * 0.24, r * 0.5, '#e8d9b8');
+        g.fillStyle = '#d4af37'; g.beginPath(); g.arc(0, -r * 0.66, r * 0.16, Math.PI, 0); g.closePath(); g.fill();
+        el(-r * 0.05, -r * 0.72, r * 0.06, r * 0.05, 'rgba(255,246,214,0.55)');
+        el(0, r * 0.3, r * 0.06, r * 0.05, '#4a90c2');
+      }
+      if (i.id === 'drum') {
+        // La montaña queda detrás del pueblo, no sobre las casas y los pinos.
+        const base = r * 0.13;
+        g.fillStyle = '#667682';
+        g.beginPath(); g.moveTo(-r * 0.68, base); g.lineTo(-r * 0.46, -r * 0.25);
+        g.lineTo(-r * 0.35, -r * 0.30); g.lineTo(-r * 0.16, -r * 0.62);
+        g.lineTo(-r * 0.06, -r * 0.58); g.lineTo(0, -r * 0.78);
+        g.lineTo(r * 0.19, -r * 0.46); g.lineTo(r * 0.32, -r * 0.42);
+        g.lineTo(r * 0.67, base); g.closePath(); g.fill();
+        g.fillStyle = '#526371';
+        g.beginPath(); g.moveTo(0, -r * 0.78); g.lineTo(r * 0.19, -r * 0.46);
+        g.lineTo(r * 0.32, -r * 0.42); g.lineTo(r * 0.67, base);
+        g.lineTo(r * 0.04, base); g.closePath(); g.fill();
+        g.fillStyle = '#d8e5e8';
+        g.beginPath(); g.moveTo(-r * 0.16, -r * 0.62); g.lineTo(-r * 0.06, -r * 0.58);
+        g.lineTo(0, -r * 0.78); g.lineTo(r * 0.12, -r * 0.56);
+        g.lineTo(r * 0.04, -r * 0.61); g.lineTo(-r * 0.02, -r * 0.55); g.closePath(); g.fill();
+        const dy = -r * 0.58;
+        rc(-r * 0.11, dy - r * 0.22, r * 0.22, r * 0.24, '#e8e4d4');
+        for (const tx of [-r * 0.13, r * 0.04]) { rc(tx, dy - r * 0.34, r * 0.09, r * 0.36, '#e8e4d4'); tri(tx + r * 0.045, dy - r * 0.34, r * 0.07, r * 0.12, '#4a6fa5'); }
+        tri(0, dy - r * 0.34, r * 0.12, r * 0.14, '#4a6fa5');
+        rc(0, dy - r * 0.58, 1.2, r * 0.14, '#5b3f28'); el(0.6, dy - r * 0.6, 2.2, 1.6, '#e8a0c0');
+      }
+    };
+
     // ── aldea temática: el LAYOUT compartido — las mismas casas a todo zoom ──
     const lay = layoutIsla(i);
     const pintaArbol = (a2) => {
@@ -870,15 +931,18 @@ import { crearProyectorGlobo } from './globo_textura.js';
       g.quadraticCurveTo((x0 + x1) / 2 + (y1 - y0) * 0.18, (y0 + y1) / 2 - (x1 - x0) * 0.18, x1, y1);
       g.stroke();
     };
+    const plazaY = r * (i.id === 'arabasta' ? 0.43 : i.id === 'drum' ? 0.27 : 0.04);
+    const nexoY = i.id === 'arabasta' || i.id === 'drum' ? plazaY : r * 0.1;
     if (i.id !== 'water7') {
-      camino(0, r * 0.78, 0, r * 0.1, 2.6);
-      for (const c of lay.casas) camino(0, r * 0.1, c.x, c.y, 1.7);
+      camino(0, r * 0.78, 0, nexoY, 2.6);
+      for (const c of lay.casas) camino(0, nexoY, c.x, c.y, 1.7);
     }
     g.restore();
+    pintaHitoFondo();
     // plaza central: pozo de piedra donde todo converge
     if (i.id !== 'water7') {
-      el(0, r * 0.06 + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
-      el(0, r * 0.04, 3.2, 2.4, '#9aa8b4'); el(0, r * 0.04, 1.5, 1.1, '#5d6a76');
+      el(0, plazaY + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
+      el(0, plazaY, 3.2, 2.4, '#9aa8b4'); el(0, plazaY, 1.5, 1.1, '#5d6a76');
     }
     for (const c of lay.casas) casaP(c.x, c.y, c.s, c.roof);
     if (i.id === 'water7') {
@@ -963,29 +1027,6 @@ import { crearProyectorGlobo } from './globo_textura.js';
     // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
     // ── LANDMARKS CANÓNICOS: cada isla icónica con su hito propio de One Piece ──
     // (misma mano que el resto del arte: bloques planos, luz del norte, sombra del este)
-    if (i.id === 'arabasta') { // el palacio de Alubarna: cúpula dorada sobre el desierto
-      el(0, r * 0.3 + 2, r * 0.4, r * 0.12, 'rgba(6,26,48,0.22)');
-      rc(-r * 0.34, -r * 0.16, r * 0.68, r * 0.42, '#e8d9b8');
-      rc(-r * 0.34, -r * 0.16, r * 0.68, r * 0.09, 'rgba(255,255,255,0.22)');
-      rc(-r * 0.34, r * 0.18, r * 0.68, r * 0.09, 'rgba(0,0,0,0.12)');
-      for (const tx of [-r * 0.34, r * 0.16]) { rc(tx, -r * 0.5, r * 0.18, r * 0.38, '#dccdaa'); el(tx + r * 0.09, -r * 0.5, r * 0.09, r * 0.09, '#c9a227'); }
-      rc(-r * 0.12, -r * 0.66, r * 0.24, r * 0.5, '#e8d9b8');
-      g.fillStyle = '#d4af37'; g.beginPath(); g.arc(0, -r * 0.66, r * 0.16, Math.PI, 0); g.closePath(); g.fill();
-      el(-r * 0.05, -r * 0.72, r * 0.06, r * 0.05, 'rgba(255,246,214,0.55)');
-      el(0, r * 0.3, r * 0.06, r * 0.05, '#4a90c2'); // el oasis bajo el palacio
-      palmeraP(-r * 0.42, r * 0.34, 1); palmeraP(r * 0.44, r * 0.3, 1);
-    }
-    if (i.id === 'drum') { // castillo Drum: la fortaleza en la cima de la montaña nevada
-      tri(0, r * 0.62, r * 1.05, r * 1.15, '#7f8ea0');
-      tri(r * 0.4, r * 0.62, r * 0.62, r * 0.98, 'rgba(255,255,255,0.16)');
-      tri(0, r * 0.62 - r * 0.86, r * 0.3, r * 0.32, 'rgba(240,248,255,0.92)');
-      const dy = r * 0.62 - r * 0.9;
-      el(0, dy + 2, r * 0.16, r * 0.06, 'rgba(6,26,48,0.25)');
-      rc(-r * 0.11, dy - r * 0.22, r * 0.22, r * 0.24, '#e8e4d4');
-      for (const tx of [-r * 0.13, r * 0.04]) { rc(tx, dy - r * 0.34, r * 0.09, r * 0.36, '#e8e4d4'); tri(tx + r * 0.045, dy - r * 0.34, r * 0.07, r * 0.12, '#4a6fa5'); }
-      tri(0, dy - r * 0.34, r * 0.12, r * 0.14, '#4a6fa5');
-      rc(0, dy - r * 0.58, 1.2, r * 0.14, '#5b3f28'); el(0.6, dy - r * 0.6, 2.2, 1.6, '#e8a0c0'); // la bandera del cerezo rosa
-    }
     if (i.id === 'skypiea') { // el arca con la campana dorada de Shandora
       rc(-r * 0.44, -r * 0.06, r * 0.88, r * 0.12, '#d8cfa8');
       rc(-r * 0.36, -r * 0.12, r * 0.72, r * 0.07, '#c9bd92');
@@ -1572,7 +1613,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     }
     dibujaIsla(i, off, t);
     pintaVidaIsla(i, cx, cy, r, t); // aves en órbita, humo de chimeneas, el hito de la isla
-    if (window.HUELLAS) window.HUELLAS.pinta(ctx, i, cx, cy, r, t, MAPA._sim, cam.z >= DETALLE_Z * 0.6, i.id === 'ohara'); // lo que el mundo le hizo a la isla
+    if (window.HUELLAS) window.HUELLAS.pinta(ctx, i, cx, cy, r, t, MAPA._sim, cam.z >= DETALLE_Z * 0.6, i.id === 'ohara' || i.id === 'arabasta'); // lo que el mundo le hizo a la isla
     ctx.restore();
   }
   MAPA.pintaIslaConVida = pintaIslaConVida;
