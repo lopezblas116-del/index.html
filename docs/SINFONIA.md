@@ -224,3 +224,22 @@ retención — textos de UI en frases cortas de gancho (verbo + recompensa), un
 emoji si suma, cero párrafos didácticos. 11 textos reescritos: pista-globo,
 subtítulos del Mundo Vivo, pistas de aventura. Verificado en producción con
 ojos: MAR abre el mundo y los ganchos viven.
+
+## Entrada del 2026-12-04 (II) · La palabra atrapa sola
+
+**Cero emojis, cerrado**: los 11 textos de gancho reescritos sin pictogramas y
+con alma de One Piece ("Lo que pasa AHORA en el mar", "Tu alma susurra.
+Escuchá.", "La pista canta en…", "Lo que ocurrió en tu ausencia"). La regla de
+retención del ACUERDO corregida: atrapar con la palabra, no con el dibujo.
+
+**Cacería de errores invisibles — ronda limpia**: barrido de los 9
+paneles/tabs del HUD sin un solo texto muerto (nada de undefined/NaN/"no
+disponible"), consola sin errores, Caminar vivo, carta de isla abre con
+lugares, y el zarpar RESULTÓ estar vivo: el avatar evalúa el rumbo y niega el
+zarpe sin barco con un toast honesto ("Sin barco no hay zarpe: el astillero de
+este puerto espera"). pi-frente y pi-evento vacíos por diseño: solo se llenan
+con guerra o evento activo en esa isla. Los prefijos 🐌📡📜 del toast son
+protocolo interno que se limpia antes de mostrarse — el jugador no los ve.
+
+Un mundo sano tras tantas mareas: esta vez no hubo nada que curar, solo
+verificar con ojos propios que todo respira.
