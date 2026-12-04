@@ -268,3 +268,35 @@ recargas (sto/dem/p/evento/reloj intactos — el guardado es sólido; la flecha
 **Backlog al día**: cerradas #4, #3, N2, N4, N5; nuevas **N6** (persistir
 pPrev para tendencia histórica real) y **N7** (chispa visual del pulso en el
 mapa — ping en la isla reclamable).
+
+## Entrada del 2026-12-04 (IV) · Marea calma, sangres equitativas
+
+**El wizard respira** (pedido directo del capitán: "saturado y desordenado"):
+el skip "Zarpar ahora" era un segundo gancho que competía con Sorpréndeme y con
+Siguiente — tres CTAs dorados por el ojo. Ahora el skip es una puerta fantasma
+y el dorado queda para el ritual y para avanzar. La línea del stepper se llena
+hasta tu fase como la aguja de la brújula (mismo cubic-bezier .3,1.5,.5,1, 0.8s
+con impulso), el paso completado marca el tick, las fases entran navegadas.
+La cache venció la primera cura (CSSOM sin mis reglas): wizard.css?v=6.
+
+**Sangres equitativas**: el humano tenía dos multiplicadores permanentes (+10%
+XP, +10% hallazgos) sin una sola pena; gigante y cielo cargaban penas sin
+dones. Ahora cada linaje tiene su regalo: tres ojos +5% XP (aprende de lo
+oculto), cielo +2 de iniciativa (cuerpo ligero que golpea primero), gigante
++2 de alcance, tontatta con sigilo real (daño peligroso x1.2, antes x1.5),
+gyojin con calma de mar (la tormenta lo daña a la mitad). Las penas quedan
+como intercambio del lore, no como castigo de jugar algo distinto.
+(De camino, un TDZ: usé `race` antes de su declaración y tres tests de combate
+cayeron — curado con `character.race`.)
+
+**Tasas que no mienten**: la tabla mostraba "87%" pero los pesos sumaban 99.
+Ahora la tabla única del gacha vive en races.js, los pesos suman 100 exacto
+(humano 80%, las linajes del mar reparten 20%) y la probabilidad que el
+jugador lee SE CALCULA de los pesos — jamás escrita a mano otra vez.
+Seis tests nuevos: suma de pesos, probabilidad mostrada, sorteo de 20.000
+tiros contra lo prometido, nadie sin regalo, talento por sangre, herencia de
+linaje. 257 verdes.
+
+**Cero RPG al jugador**: tres guías de progresión, la meta del documento y el
+arranque ("ONE-LATAM · Un mar vivo") ya no etiquetan el género. El mundo no
+necesita decir lo que es.
