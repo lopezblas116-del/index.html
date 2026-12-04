@@ -1,3 +1,5 @@
+import { pintaRelieve } from './relieve.js';
+
 // Mapa del mundo: GLOBO 16-bit girable que baja al mar con el zoom, mares, Muralla Roja,
 // Franjas de Calma, islas pixel, barcos y tormentas. Zoom con pinza (dos dedos) y rueda.
 (function (G) {
@@ -585,7 +587,9 @@
   function hIsla(i, k) { // hash determinista isla+slot: el mismo arte cada frame
     let h = 7;
     for (const ch of i.id + '#' + k) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return (h ^ (h >>> 13)) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
+    h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
+    return (h ^ (h >>> 16)) >>> 0;
   }
   const rIsla = (i, k) => (hIsla(i, k) % 1000) / 1000;
   const ES_MOVIL = (typeof screen !== 'undefined' && Math.min(screen.width || 0, screen.height || 0) < 820) || (typeof navigator !== 'undefined' && /Mobi|Android/i.test(navigator.userAgent || ''));
@@ -603,14 +607,15 @@
     const r = i.r;
     const baseCasas = { ciudad: 6, puerto: 4, fortaleza: 3, prision: 0, japon: 5, dulce: 4, gobierno: 5 }[tema] ?? (3 + Math.floor(rIsla(i, 7) * 4));
     const dens = Math.max(1, Math.min(1.6, r / 27)); // islas más grandes: más pueblo, misma proporción
-    const nCasas = Math.round(baseCasas * dens);
+    const nCasas = Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
-      const a = rIsla(i, 100 + q * 3) * 6.2832;
-      const rr = r * (0.14 + rIsla(i, 130 + q) * 0.36);
-      const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7 + 2, s = 0.9 + rIsla(i, 160 + q) * 0.5;
+      const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
+      const rr = r * (0.48 + rIsla(i, 130 + q) * 0.06);
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7 + 2, s = 0.72 + rIsla(i, 160 + q) * 0.18;
       casas.push({ x, y, wy: y - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
     }
+    casas.sort((a, b) => a.y - b.y);
     const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
@@ -675,7 +680,9 @@
     g.imageSmoothingEnabled = false;
     g.scale(SPR_S, SPR_S);
     g.translate(R, R);
-    const rgb2 = (col) => 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+    const tono = (col) => col.map((v, k) => Math.round(v * 0.88 + [39, 54, 57][k] * 0.12));
+    const rgb2 = (col) => typeof col === 'string' ? col : 'rgb(' + tono(col).join(',') + ')';
+    const tierra2 = tono(T.land2).join(',');
     const el = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
     const rc = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
     const pts = suaviza(formaIsla(i), 2);
@@ -686,32 +693,29 @@
       if (col) { g.fillStyle = col; g.fill(); }
       if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); }
     };
-    const clipLand = () => { g.save(); g.beginPath(); pts.forEach(([dx, dy], k) => { const X = dx * 0.82, Y = dy * 0.82; if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); g.clip(); };
+    const clipLand = () => { g.save(); g.beginPath(); pts.forEach(([dx, dy], k) => { const X = dx * 0.90, Y = dy * 0.90; if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); g.clip(); };
 
     // Bajío translúcido y borde de roca: la costa tiene volumen sin aros concéntricos.
-    el(2, 5, r * 1.3, r, 'rgba(5,32,49,0.20)');
-    poly(1.34, 'rgba(71,190,192,0.12)');
-    poly(1.18, 'rgba(131,225,209,0.24)');
-    poly(1.08, 'rgba(217,244,227,0.30)');
+    poly(1.16, 'rgba(97,168,158,0.14)');
     g.save();
     g.translate(0, r * 0.08);
     poly(1.01, rgb2(T.sand.map(c => Math.round(c * 0.68))));
     g.restore();
-    poly(1.04, rgb2(T.sand), 'rgba(255,250,220,0.72)', 0.9);
+    poly(1.04, rgb2(T.sand), 'rgba(222,229,205,0.38)', 0.7);
     poly(0.92, 'rgba(171,133,81,0.30)');
-    poly(0.82, rgb2(T.land));
+    poly(0.90, rgb2(T.land));
     // textura dither del terreno: grano determinista en dos tonos
     clipLand();
     for (let yy = -r * 0.9; yy < r * 0.9; yy += 1.4) {
       for (let xx = -r * 0.9; xx < r * 0.9; xx += 1.4) {
         const n = rIsla(i, Math.floor(xx * 3.7 + yy * 91) % 9973);
-        if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + T.land2.join(',') + ',0.6)');
+        if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + tierra2 + ',0.6)');
         else if (n < 0.1) rc(xx, yy, 1.1, 1.1, 'rgba(255,255,255,0.08)');
       }
     }
     for (let q = 0; q < 4; q++) {
       const a = rIsla(i, 40 + q) * 6.2832, rr = r * (0.16 + rIsla(i, 60 + q) * 0.3);
-      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + T.land2.join(',') + ',0.75)');
+      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + tierra2 + ',0.75)');
     }
     // luz solar del noroeste: el terreno brilla hacia el sol, se apaga al sureste
     const sol = g.createRadialGradient(-r * 0.45, -r * 0.5, r * 0.15, 0, 0, r * 1.35);
@@ -823,13 +827,22 @@
     // ── relieve: montañas con cara en luz y en sombra (por tema) ──
     const tri = (x0, y0, w0, h0, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x0 - w0, y0); g.lineTo(x0, y0 - h0); g.lineTo(x0 + w0, y0); g.closePath(); g.fill(); };
     const nieveTema = tema === 'nieve' || tema === 'blanco';
-    const nMont = i.id === 'water7' ? 0 : ({ rocosa: 2, japon: 1, oscuro: 1, nieve: 1, blanco: 1, bosque: 1, burbujas: 0 }[tema] ?? (rIsla(i, 5) > 0.6 ? 1 : 0));
+    const nMont = { rocosa: 2, japon: 1, oscuro: 1, nieve: 1, blanco: 1, jungla: 1 }[tema] || 0;
     for (let q = 0; q < nMont; q++) {
       const mx = (rIsla(i, 70 + q) - 0.5) * r * 0.9, my = (rIsla(i, 80 + q) - 0.3) * r * 0.5;
       const mw = r * (0.5 + rIsla(i, 90 + q) * 0.3), mh = mw * (0.72 + rIsla(i, 95 + q) * 0.4);
       el(mx + mw * 0.15, my + 1.6, mw * 0.85, mw * 0.2, 'rgba(6,26,48,0.18)'); // asiento en el terreno
-      tri(mx, my, mw, mh, '#5d6a76');
-      tri(mx + mw * 0.42, my, mw * 0.58, mh * 0.86, 'rgba(255,255,255,0.14)');
+      g.fillStyle = '#59645f';
+      g.beginPath(); g.moveTo(mx - mw, my); g.lineTo(mx - mw * 0.45, my - mh * 0.65);
+      g.lineTo(mx - mw * 0.2, my - mh * 0.7); g.lineTo(mx, my - mh);
+      g.lineTo(mx + mw * 0.22, my - mh * 0.68); g.lineTo(mx + mw * 0.48, my - mh * 0.54);
+      g.lineTo(mx + mw, my); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(34,40,43,0.3)';
+      g.beginPath(); g.moveTo(mx, my - mh); g.lineTo(mx + mw * 0.22, my - mh * 0.68);
+      g.lineTo(mx + mw, my); g.lineTo(mx + mw * 0.12, my); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(215,212,190,0.25)'; g.lineWidth = 0.9;
+      g.beginPath(); g.moveTo(mx, my - mh); g.lineTo(mx - mw * 0.16, my - mh * 0.53);
+      g.lineTo(mx - mw * 0.34, my - mh * 0.28); g.stroke();
       if (nieveTema) tri(mx, my - mh * 0.78, mw * 0.3, mh * 0.3, 'rgba(240,248,255,0.92)');
     }
     if (tema === 'desierto') {
@@ -1066,7 +1079,7 @@
     // adornos de interior: arbustos, matas de hierba, rocas y flores
     for (const ad of lay.adornos) {
       const px = ad.x, py = ad.y;
-      if (ad.t < 0.38) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + T.land2.join(',') + ',0.95)'); el(px - 0.8, py - 0.4, 1.6, 1.2, 'rgba(255,255,255,0.14)'); }
+      if (ad.t < 0.38) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + tierra2 + ',0.95)'); el(px - 0.8, py - 0.4, 1.6, 1.2, 'rgba(255,255,255,0.14)'); }
       else if (ad.t < 0.62) {
         g.strokeStyle = rgb2(T.tree); g.lineWidth = 0.8; g.lineCap = 'round';
         for (const dx of [-1, 0, 1]) { g.beginPath(); g.moveTo(px + dx * 1.1, py + 1); g.lineTo(px + dx * 1.6, py - 2.4); g.stroke(); }
@@ -1106,8 +1119,9 @@
   //    De cerca el sprite grande toma el relevo: ES el mismo arte, solo más cerca. ──
   const cacheLejos = new Map();
   function spriteLejos(i) {
-    const hit = cacheLejos.get(i.id);
-    if (hit) { cacheLejos.delete(i.id); cacheLejos.set(i.id, hit); return hit; }
+    const clave = (esNoche() ? 'n:' : 'd:') + i.id;
+    const hit = cacheLejos.get(clave);
+    if (hit) { cacheLejos.delete(clave); cacheLejos.set(clave, hit); return hit; }
     const big = spriteDetalle(i);
     const F = 1.7; // píxeles del mini-sprite por unidad de mundo
     const c = document.createElement('canvas');
@@ -1119,7 +1133,7 @@
     g.drawImage(big.c, 0, 0, c.width, c.height);
     const entry = { c, R: big.R };
     if (cacheLejos.size > 64) cacheLejos.delete(cacheLejos.keys().next().value);
-    cacheLejos.set(i.id, entry);
+    cacheLejos.set(clave, entry);
     return entry;
   }
 
@@ -1140,18 +1154,18 @@
       for (let blade = 0; blade < 4; blade++) {
         ctx.rotate(Math.PI / 2);
         ctx.fillStyle = '#69482f';
-        ctx.fillRect(0, -1.6, r * 0.36, 3.2);
+        ctx.fillRect(0, -1, r * 0.25, 2);
         ctx.fillStyle = '#f0e6d2';
         ctx.beginPath();
-        ctx.moveTo(r * 0.09, -r * 0.12);
-        ctx.lineTo(r * 0.35, -r * 0.035);
-        ctx.lineTo(r * 0.35, r * 0.035);
-        ctx.lineTo(r * 0.09, r * 0.12);
+        ctx.moveTo(r * 0.07, -r * 0.08);
+        ctx.lineTo(r * 0.25, -r * 0.025);
+        ctx.lineTo(r * 0.25, r * 0.025);
+        ctx.lineTo(r * 0.07, r * 0.08);
         ctx.closePath();
         ctx.fill();
       }
       ctx.fillStyle = '#c0533d';
-      ctx.fillRect(-3, -3, 6, 6);
+      ctx.fillRect(-2, -2, 4, 4);
       ctx.restore();
     }
     if (!lejos) { // espuma y crestas solo de cerca: de lejos la costa horneada basta
@@ -1541,22 +1555,6 @@
     // escala de hover suavizada (lerp por frame: entra y sale sin salto)
     i._hs = (i._hs || 1) + ((hov ? 1.035 : 1) - (i._hs || 1)) * 0.12;
     const cx = i.x + off, cy = i.y, r = i.r;
-    // halo de agua somera horneado: el gradiente se cocina UNA vez, cada frame es un blit
-    if (!MAPA._haloSprite) {
-      const H = 96, hc = document.createElement('canvas');
-      hc.width = hc.height = H * 2;
-      const hg = hc.getContext('2d');
-      const grad = hg.createRadialGradient(H, H, H * 0.42, H, H, H);
-      grad.addColorStop(0, 'rgba(130,225,255,0.18)');
-      grad.addColorStop(0.55, 'rgba(110,205,255,0.07)');
-      grad.addColorStop(1, 'rgba(110,205,255,0)');
-      hg.fillStyle = grad; hg.fillRect(0, 0, H * 2, H * 2);
-      MAPA._haloSprite = hc;
-    }
-    const HR = r * 1.32;
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(MAPA._haloSprite, cx - HR, cy - HR, HR * 2, HR * 2);
-    ctx.imageSmoothingEnabled = false;
     if (hov) {
       const pulso = 1 + Math.sin(t / 500) * 0.03;
       ctx.save();
@@ -1566,7 +1564,6 @@
       ctx.strokeStyle = 'rgba(190,235,255,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.restore();
     }
-    pintaVidaMar(i, cx, cy, r, t); // espuma que respira + aura del tema: el agua también actúa
     ctx.save();
     ctx.translate(0, bobIsla(i, t));
     if (i._hs !== 1) {
@@ -1581,34 +1578,11 @@
 
   // ══ LA VIDA DE LA ISLA: efectos vivos alrededor del sprite cacheado ══
   // El sprite es arte quieto por diseño (pre-render LRU); la vida va ENCIMA por frame:
-  // espuma que respira, el color del tema tiñendo el agua, gaviotas y humo.
-  const AURA_TEMA = { verde: '90,160,90', bosque: '70,120,70', tropical: '240,180,80', ciudad: '160,170,190', desierto: '224,190,110', nieve: '190,225,255', jungla: '60,140,80', industrial: '120,120,130', futurista: '120,200,230', mar: '110,180,220', fortaleza: '140,130,150', oscuro: '120,80,150', rocosa: '150,130,110', puerto: '230,200,140', blanco: '230,235,245', japon: '200,90,80', dulce: '240,160,190', prision: '120,110,110', gobierno: '210,180,100', burbujas: '160,220,230', nubes: '220,230,250' };
-  function pintaVidaMar(i, cx, cy, r, t) {
-    const h0 = hIsla(i, 900) * 6.2832; // fase propia: las islas no respiran al unísono
-    // espuma costera fragmentada: una señal de bajío, no un halo alrededor de cada isla
-    for (let f = 0; f < 2; f++) {
-      const fase = (t / 2400 + f * 0.5 + h0 / 6.2832) % 1;
-      const rf = r * (1.06 + fase * 0.3);
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rf, rf * 0.78, 0, 0, 7);
-      ctx.setLineDash([Math.max(3, r * 0.18), Math.max(8, r * 0.5)]);
-      ctx.strokeStyle = 'rgba(205,235,239,' + (0.18 * (1 - fase)).toFixed(3) + ')';
-      ctx.lineWidth = 1 + fase * 0.4;
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    // el color del tema tiñe el agua: la isla anuncia su clima antes de pisarse
-    const tono = AURA_TEMA[i.tema] || '110,180,220';
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, r * 1.32, r * 1.02, 0, 0, 7);
-    ctx.strokeStyle = 'rgba(' + tono + ',0.12)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-  }
+  // espuma costera, gaviotas y humo.
   function pintaVidaIsla(i, cx, cy, r, t) {
-    const h0 = hIsla(i, 900) * 6.2832;
+    const h0 = rIsla(i, 900) * 6.2832;
     // gaviotas del puerto: dos a veces, una a veces — nunca un rebaño previsible
-    const nAves = hIsla(i, 910) > 0.25 ? 2 : 1;
+    const nAves = rIsla(i, 910) > 0.25 ? 2 : 1;
     for (let a = 0; a < nAves; a++) {
       const fase = t / (2600 + a * 900) + h0 + a * 3.1;
       const ax = cx + Math.cos(fase) * r * 1.5, ay = cy + Math.sin(fase) * r * 0.55 - r * 1.15 - Math.sin(t / 700 + a) * 1.5;
@@ -1626,7 +1600,7 @@
     for (let q = 0; q < casas.length; q++) {
       const c = casas[q];
       for (let k = 0; k < 3; k++) {
-        const fase = (t / 2000 + q * 0.33 + k * 0.11 + hIsla(i, 920 + q)) % 1;
+        const fase = (t / 2000 + q * 0.33 + k * 0.11 + rIsla(i, 920 + q)) % 1;
         const hx = cx + c.x + k * 1.4 + fase * 2.2;
         const hy = cy + c.wy - fase * 7;
         ctx.beginPath();
@@ -1646,7 +1620,7 @@
   // ── hover: isla bajo el cursor (resalta y pone el cursor de mano) ──
   function contieneIsla(i, wx, wy, off, margen) {
     if (i.id === 'reverse' && G.MAR) {
-      const dx = (wx - i.x - off) / (78 + margen), dy = (wy - i.y) / (63 + margen);
+      const dx = (wx - i.x - off) / (78 + margen), dy = (wy - i.y) / (75 + margen);
       return dx * dx + dy * dy < 1;
     }
     return dist(wx, wy, i.x + off, i.y) < Math.max(14, i.r + margen);
@@ -1767,7 +1741,7 @@
     if (selIsl === i) {
       ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
       ctx.beginPath();
-      if (i.id === 'reverse' && G.MAR) ctx.ellipse(i.x + ox, i.y, 85, 70, 0, 0, 7);
+      if (i.id === 'reverse' && G.MAR) ctx.ellipse(i.x + ox, i.y, 85, 82, 0, 0, 7);
       else ctx.arc(i.x + ox, i.y, i.r + 7, 0, 7);
       ctx.stroke();
     }
@@ -1879,11 +1853,11 @@
     // océano VIVO: gradiente de profundidad norte→sur + fondos irregulares +
     // grano dither — el mar deja de ser un rectángulo plano y gana relieve cartográfico
     const marBase = c.createLinearGradient(0, 0, 0, D.H);
-    marBase.addColorStop(0, '#183f70');
-    marBase.addColorStop(0.28, '#23699d');
-    marBase.addColorStop(0.52, '#28799b');
-    marBase.addColorStop(0.76, '#20547f');
-    marBase.addColorStop(1, '#153b68');
+    marBase.addColorStop(0, '#173746');
+    marBase.addColorStop(0.28, '#245465');
+    marBase.addColorStop(0.52, '#2b6671');
+    marBase.addColorStop(0.76, '#214b5c');
+    marBase.addColorStop(1, '#163440');
     c.fillStyle = marBase;
     c.fillRect(0, 0, D.W, D.H);
     // manchas amplias, deterministas y sutiles: el océano mantiene su azul claro.
@@ -1891,7 +1865,7 @@
       const bx = ruido(q * 13.7 + 3) * D.W, by = ruido(q * 7.9 + 11) * D.H;
       const br = 120 + ruido(q * 5.3) * 260;
       const g = c.createRadialGradient(bx, by, 0, bx, by, br);
-      g.addColorStop(0, 'rgba(35,101,173,0.16)');
+      g.addColorStop(0, 'rgba(83,139,145,0.10)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.beginPath(); c.ellipse(bx, by, br, br * 0.72, 0, 0, 7); c.fill();
     }
@@ -1937,23 +1911,6 @@
       c.beginPath(); c.moveTo(0, a + 1); c.lineTo(D.W, a + 1); c.moveTo(0, b - 1); c.lineTo(D.W, b - 1); c.stroke();
       c.setLineDash([]);
     }
-    // ── aguas costeras de CADA isla: aros concéntricos que siguen la costa real ──
-    // (la forma orgánica de la isla escalada: el mar alrededor ya no es un halo radial)
-    for (const isl of D.ISLAS) {
-      if (isl.oculta) continue;
-      const pts = suaviza(formaIsla(isl), 2);
-      const aro = (esc, col, lw) => {
-        c.beginPath();
-        pts.forEach(([dx, dy], k) => { const X = isl.x + dx * esc, Y = isl.y + dy * esc * 1.0; if (k) c.lineTo(X, Y); else c.moveTo(X, Y); });
-        c.closePath(); c.strokeStyle = col; c.lineWidth = lw; c.stroke();
-      };
-      // bajío exterior → medio → interior: tres pasos de aguas someras
-      c.fillStyle = 'rgba(150,205,232,0.07)';
-      c.beginPath(); pts.forEach(([dx, dy], k) => { const X = isl.x + dx * 1.72, Y = isl.y + dy * 1.72 * 0.82 / 0.82; if (k) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.closePath(); c.fill();
-      aro(1.42, 'rgba(160,212,238,0.07)', 2.8);
-      aro(1.2, 'rgba(198,234,250,0.11)', 1.5);
-      aro(1.08, 'rgba(255,255,255,0.12)', 0.8);
-    }
     // ── Gran Ruta: corredor más claro, sin cuadrícula ni retícula ──
     const corrienteCentral = c.createLinearGradient(0, D.GL_Y0, 0, D.GL_Y1);
     corrienteCentral.addColorStop(0, 'rgba(135,207,219,0.025)');
@@ -1986,8 +1943,6 @@
     }
     // ── Muralla Roja: cordillera rugosa de polo a polo — EL MISMO relieve que el globo ──
     const x0 = D.RL_X, paso = 12;
-    const muroGrad = c.createLinearGradient(0, 0, 0, D.H);
-    muroGrad.addColorStop(0, '#a94e3d'); muroGrad.addColorStop(0.5, '#b15f47'); muroGrad.addColorStop(1, '#a94e3d');
     const bordeMuro = (dir) => {
       const pts = [];
       for (let y = -paso; y <= D.H + paso; y += paso) {
@@ -1997,51 +1952,17 @@
       return pts;
     };
     const izqM = bordeMuro(-1), derM = bordeMuro(1);
-    c.beginPath();
-    izqM.forEach(([X, y], k) => { if (k) c.lineTo(X, y); else c.moveTo(X, y); });
-    derM.reverse().forEach(([X, y]) => c.lineTo(X, y));
-    c.closePath();
-    c.fillStyle = muroGrad; c.fill();
-    // vetas rocosas y cumbres iluminadas: trazos curvos orgánicos (los mismos del globo)
-    for (let q = 0; q < 110; q++) {
-      const y = ruido(q * 3.3) * D.H;
-      const X = x0 + (ruido(q * 7.7) - 0.5) * 70 + Math.sin((y / D.H) * 9 + 1.7) * 14;
-      const an = 3 + ruido(q * 9.1) * 8;
-      c.strokeStyle = q % 3 ? 'rgba(70,26,18,0.5)' : 'rgba(230,150,120,0.4)';
-      c.lineWidth = 1.5 + ruido(q) * 1.8;
-      c.beginPath();
-      c.moveTo(X - an, y - 4 + ruido(q * 2) * 7);
-      c.quadraticCurveTo(X + (ruido(q * 5.5) - 0.5) * 9, y + (ruido(q * 6.1) - 0.5) * 7, X + an * 0.8, y + 3 + ruido(q * 4.4) * 5);
-      c.stroke();
-    }
-    // pliegues secundarios: dos crestas oscuras paralelas dan volumen de cordillera
-    for (const desp of [-14, 11]) {
-      c.strokeStyle = 'rgba(58,20,14,0.32)'; c.lineWidth = 2.6;
-      c.beginPath();
-      for (let y = 0; y <= D.H; y += 22) {
-        const X = x0 + desp + Math.sin((y / D.H) * 9 + 1.7) * 12 + (ruido(y * 0.13 + desp) - 0.5) * 12;
-        if (y) c.lineTo(X, y); else c.moveTo(X, y);
-      }
-      c.stroke();
-    }
-    // sombra de altura en el agua: la cordillera proyecta borde a sus costados
-    const sombIzq = c.createLinearGradient(x0 - 115, 0, x0 - 45, 0);
-    sombIzq.addColorStop(0, 'rgba(6,20,40,0)'); sombIzq.addColorStop(1, 'rgba(6,20,40,0.26)');
-    c.fillStyle = sombIzq; c.fillRect(x0 - 115, 0, 70, D.H);
-    const sombDer = c.createLinearGradient(x0 + 115, 0, x0 + 45, 0);
-    sombDer.addColorStop(0, 'rgba(6,20,40,0)'); sombDer.addColorStop(1, 'rgba(6,20,40,0.26)');
-    c.fillStyle = sombDer; c.fillRect(x0 + 45, 0, 70, D.H);
+    pintaRelieve(c, [...izqM, ...derM.reverse()], 23);
     c.font = '700 13px Georgia, serif'; c.fillStyle = 'rgba(255,238,226,0.85)';
     c.save(); c.translate(x0 - 8, D.H - 130); c.rotate(-Math.PI / 2); c.fillText('M U R A L L A   R O J A', 0, 0); c.restore();
     // ── El anillo continúa: SEGUNDA franja de la Muralla Roja en el costurero del mapa ──
     // (la Red Line rodea el mundo: en el mapa plano se ve dos veces, como en la referencia)
     const hw2 = 20;
     for (const xs of [0, D.W]) {
-      c.beginPath();
-      for (let y = 0; y <= D.H; y += paso) c.lineTo(xs - hw2 + (ruido(y / paso + 900) - 0.5) * 8, y);
-      for (let y = D.H; y >= 0; y -= paso) c.lineTo(xs + hw2 + (ruido(y / paso + 1300) - 0.5) * 8, y);
-      c.closePath(); c.fillStyle = '#b15f47'; c.fill();
-      c.fillStyle = '#c97a5a'; c.fillRect(xs - 9, 0, 4, D.H);
+      const pts = [];
+      for (let y = 0; y <= D.H; y += paso) pts.push([xs - hw2 + (ruido(y / paso + 900) - 0.5) * 8, y]);
+      for (let y = D.H; y >= 0; y -= paso) pts.push([xs + hw2 + (ruido(y / paso + 1300) - 0.5) * 8, y]);
+      pintaRelieve(c, pts, 37);
     }
     // Ruta canónica: Blues → Reverse Mountain → Paraíso → paso submarino → Nuevo Mundo.
     const isla = (id) => D.ISLA[id];
@@ -2432,7 +2353,7 @@
     // azul profundo tipo UMP: sin cuadrícula, el brillo lo ponen las olas y la espuma
     // el fondo azul acompaña la disolución del mar: en órbita deja ver la esfera CSS
     ctx.globalAlpha = 1 - g;
-    ctx.fillStyle = '#2161a7'; ctx.fillRect(0, 0, ancho, alto);
+    ctx.fillStyle = '#245465'; ctx.fillRect(0, 0, ancho, alto);
     ctx.globalAlpha = 1;
     if (!base) base = crearBase();
     ctx.save();

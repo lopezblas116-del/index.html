@@ -9,8 +9,9 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 
 ## Lenguaje común
 
-- **Mar:** azul profundo, agua turquesa cerca de la costa y espuma clara. Las
-  olas acompañan al escenario sin competir con barcos o nombres.
+- **Mar:** azul verdoso profundo y espuma clara, sin anillos decorativos repetidos
+  alrededor de cada costa. Las olas acompañan al escenario sin competir con
+  barcos o nombres.
 - **Islas:** silueta irregular, playa cálida y borde con profundidad. Su
   vegetación y arquitectura expresan el clima; el hito principal se reconoce
   antes que los adornos. La tierra no flota; las islas del cielo son excepción.
@@ -31,6 +32,9 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 1. **Base del mundo:** costa menos cargada, vegetación diferenciada por clima,
    capas de árboles, barcos legibles y una silueta protagonista en Ohara. Hecho
    en `src/mundo/mapa.js`; el globo y la selección se corrigieron previamente.
+   El relieve rojo de la cordillera y el Monte Contracorriente comparte textura;
+   las aldeas genéricas se distribuyen de forma determinista y los sprites lejanos
+   distinguen día y noche. Es una base común, no un rediseño individual de cada isla.
 2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
    de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.

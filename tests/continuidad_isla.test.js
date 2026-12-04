@@ -6,8 +6,26 @@ import assert from "node:assert/strict";
 import "../src/mundo/util.js";
 import "../src/mundo/datos_mundo.js";
 import "../src/mundo/mapa.js";
+import { pintaRelieve } from "../src/mundo/relieve.js";
 
 const { MAPA, D } = globalThis;
+
+test("el relieve compartido limita el trabajo por superficie y es determinista", () => {
+  const pintar = () => {
+    const trazos = [];
+    const ctx = new Proxy({}, { get: (obj, k) => {
+      if (k in obj) return obj[k];
+      if (k === "createLinearGradient") return () => ({ addColorStop() {} });
+      if (k === "moveTo" || k === "lineTo") return (...args) => trazos.push([k, ...args]);
+      return () => {};
+    } });
+    pintaRelieve(ctx, [[0, 0], [100, 0], [100, 1400], [0, 1400]], 23);
+    return trazos;
+  };
+  const trazos = pintar();
+  assert.ok(trazos.length > 100 && trazos.length < 10000);
+  assert.deepEqual(pintar(), trazos);
+});
 
 test("edificiosIsla = las casas del layout compartido, una por una (la noche enciende lo que se ve)", () => {
   for (const isl of D.ISLAS.filter(x => !x.oculta).slice(0, 14)) {
@@ -28,6 +46,55 @@ test("el layout es determinista: el mismo arte en cada frame y tras recalcular",
   assert.equal(JSON.stringify(MAPA.layoutIsla(isl)), a); // desde la caché
   delete isl._lay;
   assert.equal(JSON.stringify(MAPA.layoutIsla(isl)), a); // recalculado
+});
+
+test("las aldeas genéricas se distribuyen en lugar de apilar casas", () => {
+  for (const isl of D.ISLAS.filter(x => !x.oculta && x.id !== "water7")) {
+    const casas = MAPA.layoutIsla(isl).casas;
+    for (let a = 0; a < casas.length; a++) {
+      for (let b = a + 1; b < casas.length; b++) {
+        assert.ok(Math.hypot(casas[a].x - casas[b].x, casas[a].y - casas[b].y) > isl.r * 0.2, isl.id);
+      }
+    }
+  }
+});
+
+test("los sprites lejanos respetan día y noche y se dibujan todos los temas", () => {
+  const anteriorWindow = globalThis.window, anteriorDocument = globalThis.document;
+  const imagenes = [];
+  const contexto = (esMapa = false) => new Proxy({}, {
+    get: (obj, k) => {
+      if (k in obj) return obj[k];
+      if (k === "createLinearGradient" || k === "createRadialGradient") return () => ({ addColorStop() {} });
+      if (k === "drawImage") return (imagen) => { if (esMapa) imagenes.push(imagen); };
+      return () => {};
+    }
+  });
+  const ctx = contexto(true);
+  const padre = { getBoundingClientRect: () => ({ width: 375, height: 667 }), querySelector: () => ({}) };
+  const canvas = { parentElement: padre, style: {}, getContext: () => ctx, addEventListener() {} };
+  globalThis.window = { devicePixelRatio: 1, addEventListener() {} };
+  globalThis.document = {
+    body: { dataset: { atmosphere: "day" } },
+    createElement: () => ({ getContext: () => contexto() })
+  };
+  try {
+    MAPA.init(canvas, () => {});
+    MAPA.cam.z = 0.8;
+    MAPA.pintaIslaConVida(D.ISLA.baratie, 0, 1000);
+    const dia = imagenes.at(-1);
+    document.body.dataset.atmosphere = "night";
+    MAPA.pintaIslaConVida(D.ISLA.baratie, 0, 1000);
+    assert.notEqual(imagenes.at(-1), dia);
+    document.body.dataset.atmosphere = "day";
+    MAPA.pintaIslaConVida(D.ISLA.baratie, 0, 1000);
+    assert.equal(imagenes.at(-1), dia);
+    MAPA.cam.z = 2;
+    for (const isl of D.ISLAS.filter(x => !x.oculta)) MAPA.pintaIslaConVida(isl, 0, 1000);
+  } finally {
+    globalThis.window = anteriorWindow;
+    globalThis.document = anteriorDocument;
+  }
 });
 
 test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {

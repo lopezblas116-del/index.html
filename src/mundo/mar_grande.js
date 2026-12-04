@@ -1,3 +1,5 @@
+import { pintaRelieve } from './relieve.js';
+
 // ═══════════════════════════════════════════════════════════════════════
 //  MAR GRANDE — el motor visual del mundo, escrito desde cero.
 //  Ocupa el hueco del extinto GFX (cargaba sprites que nunca existieron):
@@ -157,42 +159,43 @@
 
   // ═══ 3. MONTE CONTRACORRIENTE: el único embudo entre los Blues y la Gran Ruta ═══
   // Cuatro corrientes suben hasta la cumbre y salen por un quinto cauce.
+  let relieveMonte;
   function pintaMonte(ctx, t) {
     const cx = MONTE.x, cy = MONTE.y;
+    if (!relieveMonte) {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 600;
+      const roca = cv.getContext('2d');
+      roca.scale(3, 3); roca.translate(100, 100);
+      pintaRelieve(roca, [
+        [-42, -80], [-56, -67], [-61, -51], [-76, -36], [-70, -18],
+        [-78, 4], [-71, 23], [-75, 38], [-56, 58], [-44, 80],
+        [44, 80], [57, 59], [73, 42], [70, 22], [78, 4],
+        [70, -18], [77, -35], [60, -53], [54, -68], [42, -80]
+      ], 47);
+      roca.globalCompositeOperation = 'destination-in';
+      const borde = roca.createLinearGradient(0, -80, 0, 80);
+      borde.addColorStop(0, 'rgba(0,0,0,0)');
+      borde.addColorStop(0.13, 'rgba(0,0,0,1)');
+      borde.addColorStop(0.87, 'rgba(0,0,0,1)');
+      borde.addColorStop(1, 'rgba(0,0,0,0)');
+      roca.fillStyle = borde; roca.fillRect(-100, -100, 200, 200);
+      relieveMonte = cv;
+    }
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.fillStyle = 'rgba(9,17,29,0.38)';
-    ctx.beginPath(); ctx.ellipse(0, 6, 88, 70, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#594348';
-    ctx.beginPath();
-    ctx.moveTo(-78, -8); ctx.lineTo(-69, -39); ctx.lineTo(-42, -60);
-    ctx.lineTo(-10, -70); ctx.lineTo(22, -66); ctx.lineTo(58, -51);
-    ctx.lineTo(76, -24); ctx.lineTo(78, 20); ctx.lineTo(55, 48);
-    ctx.lineTo(19, 62); ctx.lineTo(-18, 63); ctx.lineTo(-57, 48);
-    ctx.lineTo(-77, 25); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#745455';
-    ctx.beginPath();
-    ctx.moveTo(-72, -22); ctx.lineTo(-42, -60); ctx.lineTo(-10, -70);
-    ctx.lineTo(1, -24); ctx.lineTo(-20, -8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#382e37';
-    ctx.beginPath();
-    ctx.moveTo(20, 12); ctx.lineTo(74, 15); ctx.lineTo(55, 48);
-    ctx.lineTo(19, 62); ctx.lineTo(-18, 63); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(24,22,30,0.45)'; ctx.lineWidth = 1.5;
-    for (const [x, y, dx, dy] of [[-60,-30,28,8], [-58,25,30,10], [27,-50,20,14], [35,37,22,-9]]) {
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy); ctx.stroke();
-    }
+    ctx.drawImage(relieveMonte, -100, -100, 200, 200);
 
     // Cada trazo mantiene el agua continua; solo la espuma se anima.
     const canales = [
-      [-80, -60, -30, -40, 0, 0],
-      [80, -60, 30, -40, 0, 0],
-      [-80, 60, -30, 40, 0, 0],
-      [80, 60, 30, 40, 0, 0],
-      [0, 0, 48, -5, 94, 0]
+      [-85, -65, -72, -49, -30, -42, 0, 0],
+      [85, -65, 67, -60, 31, -27, 0, 0],
+      [-85, 65, -67, 60, -31, 27, 0, 0],
+      [85, 65, 72, 49, 30, 42, 0, 0],
+      [0, 0, 25, -5, 65, 4, 94, 0]
     ];
     ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
-    for (const [x, y, qx, qy, ex, ey] of canales) {
+    for (const [x, y, x1, y1, x2, y2, ex, ey] of canales) {
       const salida = x === 0 && y === 0;
       const gradiente = (color) => {
         const g = ctx.createLinearGradient(x, y, ex, ey);
@@ -201,26 +204,28 @@
         g.addColorStop(1, salida ? 'rgba(0,0,0,0)' : color);
         return g;
       };
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(qx, qy, ex, ey);
-      ctx.strokeStyle = gradiente('#263d46'); ctx.lineWidth = 14; ctx.stroke();
-      ctx.strokeStyle = gradiente('#4d91a4'); ctx.lineWidth = 9; ctx.stroke();
-      ctx.strokeStyle = 'rgba(209,239,235,0.75)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x1, y1, x2, y2, ex, ey);
+      ctx.strokeStyle = gradiente('rgba(48,35,34,0.40)'); ctx.lineWidth = 13; ctx.stroke();
+      ctx.strokeStyle = gradiente('#699ba0'); ctx.lineWidth = 8; ctx.stroke();
+      ctx.strokeStyle = 'rgba(211,232,218,0.62)'; ctx.lineWidth = 1;
       for (let k = 0; k < 4; k++) {
         const u = (t / 4500 + k / 4) % 1;
-        const px = (1 - u) * (1 - u) * x + 2 * (1 - u) * u * qx + u * u * ex;
-        const py = (1 - u) * (1 - u) * y + 2 * (1 - u) * u * qy + u * u * ey;
-        const dx = (1 - u) * (qx - x) + u * (ex - qx), dy = (1 - u) * (qy - y) + u * (ey - qy);
+        const v = 1 - u;
+        const px = v * v * v * x + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * ex;
+        const py = v * v * v * y + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * ey;
+        const dx = v * v * (x1 - x) + 2 * v * u * (x2 - x1) + u * u * (ex - x2);
+        const dy = v * v * (y1 - y) + 2 * v * u * (y2 - y1) + u * u * (ey - y2);
         const len = Math.hypot(dx, dy) || 1;
         ctx.beginPath();
-        ctx.moveTo(px - dx / len * 2 - dy / len * 2, py - dy / len * 2 + dx / len * 2);
-        ctx.lineTo(px + dx / len * 2 + dy / len * 2, py + dy / len * 2 - dx / len * 2);
+        ctx.moveTo(px - dx / len * 2 - dy / len, py - dy / len * 2 + dx / len);
+        ctx.lineTo(px + dx / len * 2 + dy / len, py + dy / len * 2 - dx / len);
         ctx.stroke();
       }
     }
-    ctx.fillStyle = '#78bac1';
-    ctx.beginPath(); ctx.ellipse(0, 0, 11, 8, 0, 0, TAU); ctx.fill();
-    ctx.strokeStyle = 'rgba(230,246,241,0.8)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.ellipse(0, 0, 8, 5, 0, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#8ab9b5';
+    ctx.beginPath(); ctx.ellipse(0, 0, 7, 5, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(226,239,224,0.65)'; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.arc(0, 0, 4, 0.2, 4.8); ctx.stroke();
     ctx.restore();
   }
 
