@@ -79,6 +79,22 @@
       sim.abrirRutaFinal(); // las rutas se recalculan al cargar: reabre la final si la saga ya cerró
       sim.resemillarIds && sim.resemillarIds(); // los ids nuevos no pueden colisionar con herederos guardados
       sim.ensureJefes && sim.ensureJefes(); // el que manda existe también en mundos guardados antes
+      // MIGRACIÓN DE NOMBRES: los mundos viejos sembraron leyendas del canon como
+      // peones (un Usopp M. robando bolsas en Downs). El canon vive en sus tronos
+      // (D.JEFES), no en la multitud: las almas anónimas con nombre de leyenda se
+      // renombran del pool nuevo. El alma del jugador no se toca — es su nombre.
+      const CANON_VIEJO = ['Usopp', 'Kaya', 'Yasopp', 'Nico', 'Croco', 'Dofla', 'Boorsalino', 'Cavendish', 'Bepo', 'Shachi', 'Penguin', 'Lucky', 'Mone', 'Bibi', 'Sai', 'Leo', 'Wicca', 'Vito', 'Baby'];
+      if (Array.isArray(sim.agents) && D.NOMBRES && D.NOMBRES.length) {
+        let cursor = d.seed || 1;
+        for (const alma of sim.agents) {
+          if (!alma || alma.user || alma.jefe) continue;
+          const nom = String(alma.name || '');
+          if (CANON_VIEJO.some((c) => nom.startsWith(c + ' '))) {
+            cursor = (cursor * 31 + 7) >>> 0;
+            alma.name = D.NOMBRES[cursor % D.NOMBRES.length] + nom.slice(-3); // conserva la inicial del apellido
+          }
+        }
+      }
       // migración de mundos antiguos (creados antes de las razas y la política):
       // cada alma recibe raza por sorteo ponderado con la semilla del mundo, y
       // el mapa político arranca si no existía (bases de la Marina, tirano, células rev)

@@ -137,6 +137,10 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     if (aqui) partes.push('Tu puerto: tu gente, tus precios, tus deudas.');
     const tem = HOOK_TEMA[i.tema] || 'una isla que no está en ninguna carta oficial';
     partes.push(tem.charAt(0).toUpperCase() + tem.slice(1) + '.');
+    // LA MEMORIA DEL MAR: la cicatriz canónica de esta tierra (D.LORE) —
+    // Ohara no es solo bosque, God Valley no es solo jungla. Un fan lo siente.
+    const memoria = D.LORE && D.LORE[i.id];
+    if (memoria) partes.push(memoria);
     const jefe = D.JEFES && D.JEFES[i.id];
     const vive = jefe ? (sim.agents || []).some((a) => a.jefe && a.isl === i.id && a.state !== 'retirado') : false;
     if (jefe && vive) partes.push('Manda ' + jefe.nombre + ' aquí: no le sonríen dos veces.');
@@ -530,11 +534,9 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     for (const ch of h) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
     const ale = () => { s = (s * 1103515245 + 12345) >>> 0; return (s >>> 16) % 100; };
     const lineas = [];
-    const filas = AB ? AB.precioFila(sim, i.id) : [];
-    if (filas.length) {
-      const f = filas[(ale() % filas.length + filas.length) % filas.length];
-      lineas.push('Dicen que ' + f.n + ' se paga a ' + belis(f.p) + ' en este muelle' + (f.dir > 0 ? ' — y no deja de subir' : f.dir < 0 ? ' — dicen que cayó de golpe' : ''));
-    }
+    // el orden importa: las historias van primero, los números se susurran al final.
+    // antes la primera frase de la taberna era una cotización: planilla de cálculo
+    // con ron encima, y la mesa se quedaba muda.
     const ctrl = sim.control && sim.control[i.id];
     if (ctrl === 'tirano') lineas.push('El gobernador subió el tributo otra vez: las mesas hablan de poco más.');
     if (ctrl === 'libre') lineas.push('Sin amo que cobre, el puerto respira — por ahora.');
@@ -545,7 +547,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     const ABt = AB && sim && globalThis.AB.top ? globalThis.AB.top(sim) : null;
     if (ABt && ABt.buscados.length) {
       const b = ABt.buscados[ale() % Math.min(3, ABt.buscados.length)];
-      lineas.push('Cartel nuevo en la comisaría: ' + b.n + ' — la cabeza vale ' + belis(b.b || 0) + '.');
+      lineas.push('Cartel nuevo en la comisaría: ' + b.n + ' — la cabeza vale ' + belis(b.bounty || 0) + '.');
     }
     const jefe = sim.agents && sim.agents.find((a) => a.jefe && a.isl === i.id && a.state !== 'retirado');
     if (jefe) lineas.push('Un pescador jura que vio a ' + sim.nm(jefe) + ' desembarcar al alba. Mejor no mirarle la cara.');
@@ -555,7 +557,13 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     const yo = sim.user;
     if (yo && yo.bounty > 0 && ABt && ABt.buscados.length) {
       const rival = ABt.buscados[0];
-      if (rival && (rival.b || 0) < yo.bounty) lineas.push('Tu cartel (' + belis(yo.bounty) + ') ya cubre al de ' + rival.n + ' — en este puerto hay quien cobra dos cabezas con una sola bala.');
+      if (rival && (rival.bounty || 0) < yo.bounty) lineas.push('Tu cartel (' + belis(yo.bounty) + ') ya cubre al de ' + rival.n + ' — en este puerto hay quien cobra dos cabezas con una sola bala.');
+    }
+    // y cuando las historias ya están sobre la mesa, el dinero habla bajito
+    const filas = AB ? AB.precioFila(sim, i.id) : [];
+    if (filas.length) {
+      const f = filas[(ale() % filas.length + filas.length) % filas.length];
+      lineas.push('El especulador del muelle, bajito: «' + f.n + ' hoy cotiza a ' + belis(f.p) + (f.dir > 0 ? ' — y el que tiene bodega finge que no la tiene.»' : f.dir < 0 ? ' — el que compró caro ya no mira el mar.»' : ' — nadie sabe por qué, el puerto lo sabe.»'));
     }
     if (lineas.length && ale() < 30) lineas.push('…pero la boca que lo contó ya había corrido tres rones.');
     return lineas.length ? lineas : ['En la taberna solo se habla del viento: nada digno de copla.'];
@@ -613,7 +621,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
   UI.lugarTablon = function (cuerpo, i) {
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
     const TAB = window.__TABLON__;
-    const encargos = TAB && car ? TAB.encargos(car) : [];
+    const encargos = TAB && car ? TAB.encargos(car, sim) : [];
     if (!encargos.length) {
       cuerpo.innerHTML = '<p class="mil-muted">El tablón queda en silencio hoy (o tu avatar está en mar abierto).</p>';
       return;

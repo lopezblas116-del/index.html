@@ -95,7 +95,7 @@ import { getMapIslands } from '../map.js';
     I('greenbit', 'Green Bit', 'NW', 850, 640, 30, 'jungla'),
     I('zou', 'Zou', 'NW', 985, 795, 43, 'bosque', { elefante: 1 }),
     I('egghead', 'Egghead', 'NW', 1100, 610, 36, 'futurista', { tienda: 1 }),
-    I('laugh', 'Isla JAJAJA', 'NW', 1185, 815, 42, 'calavera', { oculta: 1, final: 1 })
+    I('laugh', 'Laugh Tale', 'NW', 1185, 815, 42, 'calavera', { oculta: 1, final: 1 })
   ];
   // el canon del spec completa el mundo: los gigantes de Elbaf y el reino de Sabo
   D.ISLAS.push(I('elbaf', 'Elbaf, Tierra de Gigantes', 'NW', 390, 600, 46, 'bosque', { pirata: 1 }));
@@ -244,7 +244,45 @@ import { getMapIslands } from '../map.js';
   };
 
   // ── Personajes ──
-  D.NOMBRES = ['Astorr', 'Bohemio', 'Alieven', 'Ferx', 'Hbkiii', 'abraxas', 'Azar', 'chris', 'Minibull', 'Parche', 'Ratbiz', 'Greta', 'Sazyrus', 'Frater', 'Davy', 'Hugop', 'Glogary', 'Morpheo', 'Valen', 'Slacer', 'Alemanser', 'Vale', 'Nitti', 'Alvin', 'Thigaz', 'Boorsalino', 'Edxardd', 'Raulito', 'MISA', 'Nailik', 'Chormario', 'Hirayama', 'Mistress', 'TitoKaos', 'Deivid', 'Juanpie', 'Eclipsa', 'Iria', 'Marlo', 'Teo', 'Bepo', 'Shachi', 'Penguin', 'Nico', 'Kaya', 'Usopp', 'Yasopp', 'Lucky', 'Lars', 'Mone', 'Bibi', 'Kaya', 'Perla', 'Rio', 'Mato', 'Zuni', 'Vito', 'Croco', 'Dofla', 'Baby', 'Cavendish', 'Sai', 'Leo', 'Wicca', 'Cabji'];
+  // NOMBRES de almas sin historia: nadie del canon camina aquí abajo como
+  // peón — las leyendas tienen su isla y su trono (D.JEFES). El resto del mar
+  // es gente nueva: mareas, vientos y deudas con nombres propios de este mar.
+  // LA MEMORIA DEL MAR: lo que un fan reconoce y el mapa no cuenta. Una línea
+  // por isla, dura, canónica, sin adornos. No es decoración: es la cicatriz
+  // que hace que el jugador mire la isla de otra manera.
+  D.LORE = {
+    foosha: 'De este muelle zarpó el niño que juró ser el Rey de los Piratas. El pueblo le levantó una estatua antes de que fuera nadie: la fe es barata cuando es local.',
+    logue: 'La escalera donde Gol D. Roger sonrió ante la muerte. La Marina barre la plaza cada mañana: las flores aparecen igual, todas las noches.',
+    ohara: 'Ardieron los arqueólogos enteros por leer la historia prohibida. Los troncos siguen quemados: el fuego del Buster Call no se apaga con lluvia.',
+    godvalley: 'La isla que el Gobierno borró de los mapas hace una generación. Nadie explica por qué los Celestial Dragons guardan un minuto de silencio en esta fecha.',
+    impel: 'El infierno tiene niveles y todos son aquí. Abajo duermen leyendas que la Marina prefiere vivas; en el nivel cinco hay historias que enloquecen a los carceleros.',
+    marineford: 'La bahía donde la era de un hombre ardió en directo ante el mundo. La plaza sigue marcada: la Marina no pinta sobre sus derrotas.',
+    wano: 'El país cerrado bebe sake sobre fábricas de armas y la cascada guarda la frontera. El último extranjero que entró sin permiso tardó veinte años en salir.',
+    arabasta: 'La arena niega lo que guarda: algo duerme bajo el desierto desde antes del Siglo Vacío. Los excavadores ilegales no vuelven, y el reino no pregunta.',
+    sabaody: 'Los árboles de resina venden sueños al pisar. En el hueso 11 la puja sube por carne humana: los timbres de esclavo no suenan solos.',
+    drum: 'El reino que expulsó a sus médicos por creer en milagros. El castillo del tirano sigue vacío: el invierno aquí castiga más que la ley.',
+    enies: 'La isla judicial que pidió el fuego de la Bermota por cinco almas. El Gobierno reconstruyó la fachada; el pedido sigue quemando las columnas.',
+    water7: 'La ciudad del agua construye barcos que respiran. Hace años un barco se fue solo de noche, y la ciudad todavía le pide perdón al mar.',
+    baratie: 'El restaurante flotante donde los cocineros patean con razón y sin ella. El que se queda a lavar platos acaba siendo temible.',
+    thriller: 'El barco más grande del mundo vuela velas de neblina: lo que entra de noche en su sombra no siempre sale por la mañana.',
+    jaya: 'En Mock Town la fe es un mal negocio y el tesoro una excusa. Se insulta los sueños en voz alta… sobre la cabeza de la isla que dice lo contrario.',
+    skypiea: 'La isla del cielo que las cartas niegan. La campana dorada espera a que alguien la haga sonar para despertar la ciudad que se cae.',
+    zou: 'El elefante milenario camina y nadie sabe hacia dónde. En su espalda, una nación prohibida guarda la historia que el mundo no puede leer.',
+    dressrosa: 'El reino de la sonrisa forzada: los juguetes hablan cuando la gente no mira. Hace una generación el país olvidó un día entero de su historia.',
+    tottoland: 'El Imperio de los dulces cobra la vida en años: la gente trabaja sonriendo y no recuerda por qué sonríe.',
+    hachinosu: 'La isla pirata donde el botín es la ley. Las banderas viejas cuelgan como trofeos: cada una fue un capitán que creyó estar en casa.',
+    egghead: 'La isla del futuro: el genio que el Gobierno financia y teme a partes iguales trabaja aquí. Lo que sale del laboratorio ya no parece humano.',
+    elbaf: 'La nación de gigantes donde los juramentos se pagan en sangre y una guerra de un siglo es una pendencia de borrachos.',
+    whisky: 'Whisky Peak te recibe con fiesta y te mide para la tumba. Los agentes de la ley aquí usan otro sombrero.',
+    littlegarden: 'Dos gigantes llevan un siglo guerreando por un honor que nadie recuerda ya. El dinosaurio que te mira es el menor de los peligros.',
+    reverse: 'La montaña tragó barcos por generaciones: la corriente contraria es la única puerta al Grand Line, y cobra peaje en sueños.',
+    geoise: 'Mary Geoise: los dioses caminan con burbujas en la cabeza y el mundo paga el alquiler de sus caprichos. Abajo, entre las raíces, se oye todo.',
+    fishman: 'La isla que el sol no alcanza: abajo creció el rencor más viejo del mar. Las burbujas recuerdan a los paseantes de quién es el permiso.',
+    laugh: 'La isla final que solo alcanza el que ríe último. La brújula no la señala: la señala el fin de una era.'
+  };
+
+  D.NOMBRES = ['Astorr', 'Bohemio', 'Alieven', 'Ferx', 'Hbkiii', 'abraxas', 'Azar', 'chris', 'Minibull', 'Parche', 'Ratbiz', 'Greta', 'Sazyrus', 'Frater', 'Davy', 'Hugop', 'Glogary', 'Morpheo', 'Valen', 'Slacer', 'Alemanser', 'Vale', 'Nitti', 'Alvin', 'Thigaz', 'Edxardd', 'Raulito', 'MISA', 'Nailik', 'Chormario', 'Hirayama', 'Mistress', 'TitoKaos', 'Deivid', 'Juanpie', 'Eclipsa', 'Iria', 'Marlo', 'Teo', 'Cabji',
+    'Bruma', 'Salaz', 'Risco', 'Ceniza', 'Ulmar', 'Gavira', 'Nácar', 'Estigia', 'Corvo', 'Maleza', 'Vencejo', 'Sargazo', 'Mármol', 'Brezo', 'Vendaval', 'Carena', 'Lastre', 'Marejada', 'Tempest', 'Grumete'];
   D.EPITETOS = ['El Estratega', 'Skull Crusher', 'El Elegido', 'El Perico Azul', 'La Tormenta Roja', 'Demonio Dorado', 'Diente de Oro', 'Mini Bull', 'Pata de Palo', 'Sirena de Agua Dulce', 'El Farol', 'Marea Alta', 'Cuchillo Lento', 'Vela Rota', 'El Almizcle', 'Niebla Blanca', 'Cazador de Calamares', 'Puño de Coral', 'Brújula Loca', 'El Ancla', 'Chispa del Sur', 'Cortamástil', 'El Borracho Serio', 'Lengua de Serpiente', 'Sal Amarilla', 'El Comedor', 'Pies Cansados', 'Mil Mapas', 'Gaviota Gris', 'El Fondo del Barril', 'Rey de la Fiesta', 'La Cuerda Floja', 'Tijera de Mar', 'El Tímido', 'Mano de Piedra', 'La Cita Falsa', 'Muy Persona', 'El Resabio', 'Cofre Ambulante', 'Trueno Chico'];
   D.CREW_ANIMAL = ['Pulpo Hambriento', 'Kraken Dormido', 'Jabalí Borracho', 'Lobo Loco', 'Escorpión Negro', 'Gaviota Pirata', 'Tiburón Sonriente', 'Caballito de Mar', 'Ballena Cantora', 'Cangrejo Vengativo', 'Avestruz Veloz', 'Murciélago Azul', 'Calamar Borracho', 'Medusa Tranquila', 'Erizo Viajero', 'Caimán Estudioso'];
   D.CREW_ADJ = ['de Plata', 'sin Bandera', 'de la Niebla', 'Amarillos', 'del Amanecer', 'Cansados', 'de Segunda Mano', 'Imbéciles', 'Honrados', 'del Mediodía', 'de Agua Dulce', 'Rojos', 'Veloces', 'de Bolsillo', 'de la Ley Seca'];
@@ -402,7 +440,7 @@ import { getMapIslands } from '../map.js';
     nemesis: { n: 'El Retorno', r: 'negro', d: 'Fugó de prisión y vino por su trono. Y lo recuperó.' },
     fruta: { n: 'Fruta maldita', r: 'negro', d: 'Comió una Fruta del Diablo. Ya no sabe nadar.' },
     descifrador: { n: 'Descifrador', r: 'negro', d: 'Reunió los cuatro rojos.' },
-    final: { n: 'El final del mar', r: 'negro', d: 'Llegó a la Isla JAJAJA.' },
+    final: { n: 'El final del mar', r: 'negro', d: 'Llegó a Laugh Tale.' },
     nuevomundo: { n: 'Nuevo Mundo', r: 'oro', d: 'Cruzó a la segunda mitad de la Gran Ruta.' },
     cielo: { n: 'Por encima de las nubes', r: 'oro', d: 'Subió a la Isla del Cielo.' },
     bajomar: { n: 'Diez mil metros', r: 'oro', d: 'Bajó a la Isla del Hombre-Pez.' },

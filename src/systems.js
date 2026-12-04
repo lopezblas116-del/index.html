@@ -208,7 +208,7 @@ export function enGrandLine(character) {
 // ── El Tablón de Puerto: encargos con riesgo, de menor a mayor ──
 // el papel se renueva cada día en cada isla (determinista: la misma isla y el
 // mismo día ofrecen lo mismo — el mar no cambia los encargos por capricho)
-export function tablonDelPuerto(character) {
+export function tablonDelPuerto(character, sim = null) {
   const isla = character?.location?.island || "—";
   const dia = Number(character?.world?.day) || 1;
   const semilla = hash(`${isla}:${dia}`);
@@ -229,7 +229,42 @@ export function tablonDelPuerto(character) {
     { id: "tesoro", nombre: "Sondear el naufragio del banco de arena", riesgo: 3, pago: 300, texto: "Un galeón viejo con caja fuerte sin abrir. La marea da dos horas." }
   ];
   const offset = semilla % ENCARGOS.length;
-  return [0, 1, 2, 3].map((i) => ENCARGOS[(offset + i) % ENCARGOS.length]);
+  const base = [0, 1, 2, 3].map((i) => ENCARGOS[(offset + i) % ENCARGOS.length]);
+  // EL CONTRATO DE SANGRE: One Piece se paga en carteles. Si en este puerto
+  // duerme una cabeza cobrable (cartel real del sim, sin ser jefe canon),
+  // la Compañía pone su nombre en el tablón — y el pago es una parte del cartel.
+  const sangre = encargoSangre(character, sim, semilla);
+  if (sangre) base[3] = sangre; // la más jugosa reemplaza la changa de riesgo alto
+  return base;
+}
+
+// una cabeza cobrable: pirata o revolucionario libre en esta isla, cartel entre
+// ฿2M y ฿100M (más grande es pelea de leyendas, no changa de tablón), que no
+// sea el alma del jugador ni gente de su tripulación
+export function encargoSangre(character, sim, semilla = 7) {
+  if (!sim || !Array.isArray(sim.agents) || !character?.location?.island || character.location?.atSea) return null;
+  const D = globalThis.D;
+  // el modelo raíz llama a las islas por su nombre de carta («Isla Ohara»), el sim
+  // por su id de juego ('ohara'): la unión vive en getMapIslands().juegoId
+  const raiz = getMapIslands(character).find((x) => x.name === character.location.island);
+  const idIsla = raiz?.id || raiz?.juegoId || D?.ISLAS?.find((x) => x.n === character.location.island)?.id;
+  if (!idIsla) return null;
+  const crewDelAlma = sim.user && sim.user.crew;
+  const candidatas = sim.agents.filter((a) =>
+    a.isl === idIsla && a.state === "libre" && !a.user && !a.jefe &&
+    (a.fac === "pir" || a.fac === "rev") && (a.bounty || 0) >= 2e6 && (a.bounty || 0) <= 1e8 &&
+    !(crewDelAlma != null && a.crew === crewDelAlma && a.crew >= 0));
+  if (!candidatas.length) return null;
+  const presa = candidatas[semilla % candidatas.length];
+  const cartel = presa.bounty;
+  const cartelTxt = cartel >= 1e6 ? (Math.round(cartel / 1e5) / 10) + "M" : Math.round(cartel / 1e3) + "K";
+  const pago = Math.max(200, Math.round(cartel / 4));
+  return {
+    id: "sangre", riesgo: 3, pago,
+    presaId: presa.id,
+    nombre: `Contrato de sangre: ${presa.name}`,
+    texto: `La Compañía paga por la cabeza de ${presa.name} (cartel ฿${cartelTxt}). En vivo paga menos; el cartel cuenta mejor la historia.`
+  };
 }
 
 // ── sugerir, no controlar: el jugador señala el encargo, el avatar decide ir ──
@@ -246,7 +281,8 @@ export function sugerirEncargo(character, encargo) {
 }
 
 // la ejecución del encargo: el avatar ya está en el tablón, el mundo responde
-export function resolverEncargo(character, random = Math.random) {
+// (sim opcional: los contratos de sangre sacan a la presa de circulación)
+export function resolverEncargo(character, random = Math.random, sim = null) {
   const encargo = character.encargoSugerido;
   if (!encargo) return { message: "El tablón no guarda ningún encargo sugerido." };
   delete character.encargoSugerido;
@@ -263,7 +299,22 @@ export function resolverEncargo(character, random = Math.random) {
   character.experience = (Number(character.experience) || 0) + experiencia;
   character.avatarActivity = "victory";
   character.log.unshift({ time: new Date().toISOString(), message: `Encargo cumplido: «${encargo.nombre}» (+฿${encargo.pago}, +${experiencia} XP). El tablón anota tu nombre.` });
-  return { message: `Encargo cumplido: +฿${encargo.pago}.` };
+  // EL MUNDO RESPONDE: la cabeza del contrato deja de caminar — entra al
+  // calabozo y el mar entero lo narra. Sin sim (tests, memoria vieja), paga y calla.
+  let mundo = "";
+  if (encargo.id === "sangre" && sim && Array.isArray(sim.agents)) {
+    const presa = sim.agents.find((a) => a.id === encargo.presaId);
+    if (presa && presa.state === "libre") {
+      presa.state = "calabozo";
+      presa.stateSince = sim.t;
+      presa.duracion = 360;
+      mundo = ` La presa (${presa.name}) está en un calabozo y el puerto lo cuenta.`;
+      try {
+        if (sim.ev) sim.ev("caceriaPirata", { a: character.name, b: presa.name, isla: encargo.isla || sim.isl?.(presa)?.n || "un puerto" }, { ids: [presa.id] });
+      } catch (e) { /* un feed roto no cobra el contrato */ }
+    }
+  }
+  return { message: `Encargo cumplido: +฿${encargo.pago}.${mundo}` };
 }
 // en los Cuatro Blues cualquiera baja del barco. En la Grand Line la gente que
 // entró contigo espera llegar contigo: despedir o desertar despierta furia, y

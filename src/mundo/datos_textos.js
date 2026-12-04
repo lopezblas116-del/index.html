@@ -28,6 +28,7 @@
     frenteCae: { t: '{isla} CAE. El control del mundo se movió: {atacante} manda ahora.', imp: 6 },
     mercadoGanancia: { t: '{a} revolvió el mercado de {isla}: {bien} barato, vendido caro. En la taberna ya le dicen brujo de la especia.', imp: 5 },
     caceria_a: { t: 'LA GRAN CACERÍA: un Rey del Mar acecha las aguas de {isla}. Los cazadores cobran por cazarlo.', imp: 5 },
+    caceriaPirata: { t: '{a} cobró la cabeza de {b} en {isla}. El tablón pagó y el puerto respira un poco más libre.', imp: 5 },
     caceria_c: { t: 'La Gran Cacería termina: {crew} cobró la presa. Los mares respiran.', imp: 6 },
     hambruna_a: { t: 'LA BODEGA VACÍA: el hambre se extiende por el {mar}. El grano vale oro y los convoyes de ayuda zarpan.', imp: 5 },
     hambruna_c: { t: 'El hambre retrocede del {mar}. Los granjeros vuelven a sembrar.', imp: 5 },
@@ -45,7 +46,7 @@
     robo: { t: '{a} robó una bolsa en la taberna de {isla}. Nadie vio nada. Casi nadie.', imp: 3 },
     robo_pilla: { t: 'Pillaron a {a} con la mano en el bolsillo de {b} en {isla}. Mala noche.', imp: 3 },
     ronda: { t: '{a} invita a una ronda en {isla}. El barrio le cae mejor que ayer.', imp: 2 },
-    monedas: { t: '{a} encuentra una bolsa con {n} Berries (฿) en {isla}.', imp: 1 },
+    monedas: { t: '{a} encuentra una bolsa con {n} ฿ en {isla}. La moneda no pregunta de quién era.', imp: 1 },
     reliquia: { t: '{a} encuentra {obj} en {isla}.', imp: 3 },
     hallazgo: { t: '{a} devuelve su ancla al barco fantasma de {isla}. La niebla le acompaña.', imp: 4 },
     primera: { t: '{a} pisa {isla} por primera vez y su nombre queda grabado en ella.', imp: 5 },
@@ -73,7 +74,7 @@
     cuboHallado: { t: '{a} levanta un Cubo Rojo en {isla}. El mundo entero lo sentirá.', imp: 7 },
     cuboRival: { t: 'El {crew} se hace con un Cubo Rojo en {isla}. La carrera por el mundo ha empezado.', imp: 6 },
     cubosFin: { t: 'Los cuatro Cubos Rojos brillan reunidos. La isla final abre sus puertas: una era termina y otra comienza.', imp: 8 },
-    rutaFinal: { t: 'Un mar invisible se pliega: ahora existe una ruta hacia la Isla JAJAJA. Solo los dignos la verán.', imp: 7 },
+    rutaFinal: { t: 'Un mar invisible se pliega: ahora existe una ruta hacia Laugh Tale. Solo los dignos la verán.', imp: 7 },
     cuboAzul: { t: '{a} revela un Cubo Azul en {isla}: un silencio del Siglo Vacío vuelve a hablar.', imp: 6 },
     historiaSecreta: { t: 'Los tres Cubos Azules han sido leídos. La historia que el Gobierno enterró queda al descubierto.', imp: 7 },
     cuboDorado: { t: '{a} sostiene el Cubo Dorado en la isla final. El mar entero le llama REY DE LOS PIRATAS.', imp: 9 },
@@ -113,7 +114,13 @@
     'Ganó con ayuda de su tripulación.',
     'Ganó por ingenio, usando la isla en su contra.',
     'Ganó porque el otro estaba cansado.',
-    'Ganó por experiencia: se le notan los días de mar.'
+    'Ganó por experiencia: se le notan los días de mar.',
+    'Ganó por brutalidad: el otro pidió clemencia y nadie la trajo.',
+    'Ganó por alcance: la distancia fue la única misericordia.',
+    'Ganó con haki: el otro sintió el golpe antes del golpe.',
+    'Ganó por hambre: peleó como se pelea por comer.',
+    'Ganó porque el mar ya lo había derrotado a él primero.',
+    'Ganó y no miró atrás: los que miran atrás no vuelven a ganar.'
   ];
 
   // Charlas guionizadas (formato de la referencia). rel: mal|bien|neutro.
@@ -128,7 +135,7 @@
     { cat: 'pique', rel: 'mal', l: [['A', 'Hueles a red de pesca olvidada en la playa.'], ['B', 'Y tú a bodega que nadie ha abierto en diez años.'], ['A', 'Es perfume de aventura.'], ['B', 'Es humedad, *calamar reseco*.'], ['A', 'Pues tu aventura huele a sardina de lata.'], ['B', 'Sardina viajada. Algo que tú no sabes lo que es.']] },
     { cat: 'pique', rel: 'mal', l: [['A', '¿Ese es el tesoro que tanto contabas?'], ['B', 'Es una caja fuerte. No se abre porque sí.'], ['A', 'Se abre con llave. ¿La tienes?'], ['B', 'La tengo. La llave es otra cosa, *cofre con candado mental*.'], ['A', 'Pues guarda la caja en el mismo sitio que la llave.'], ['B', 'Ese es el problema.']] },
     // ── Picaresca (rel bien/neutro) ──
-    { cat: 'picaresca', rel: 'neutro', l: [['A', 'Te vendo un mapa del tesoro. Auténtico. Solo 50.000 Berries (฿).'], ['B', '¿Y por qué no vas tú a por el tesoro?'], ['A', 'Porque soy generoso. Y porque me mareo.'], ['B', 'Aquí la X está en mitad del mar.'], ['A', 'El tesoro es el viaje.'], ['B', 'Entonces el viaje vale 25.000, y ya te estoy pagando de más.']] },
+    { cat: 'picaresca', rel: 'neutro', l: [['A', 'Te vendo un mapa del tesoro. Auténtico. Solo 50.000 ฿.'], ['B', '¿Y por qué no vas tú a por el tesoro?'], ['A', 'Porque soy generoso. Y porque me mareo.'], ['B', 'Aquí la X está en mitad del mar.'], ['A', 'El tesoro es el viaje.'], ['B', 'Entonces el viaje vale 25.000, y ya te estoy pagando de más.']] },
     { cat: 'picaresca', rel: 'neutro', l: [['A', 'Ayer pesqué un pez así de grande.'], ['B', 'Ayer estuviste durmiendo en la taberna hasta mediodía.'], ['A', 'Lo pesqué en sueños. Cuenta igual.'], ['B', 'Entonces yo soy Almirante, rico y guapo.'], ['A', 'Tampoco te pases. En los sueños también hay límites.']] },
     { cat: 'picaresca', rel: 'bien', l: [['A', 'Si alguien pregunta, anoche estuviste conmigo.'], ['B', 'Anoche no estuviste conmigo.'], ['A', 'Por eso te lo pido ahora y no anoche.'], ['B', '¿Qué hiciste?'], ['A', 'Nada malo. Unos dados. Un barril. Una cabra que no era mía.'], ['B', 'Eso son dos rondas. Una por mentir y una por la cabra.']] },
     // ── Amigos ──
