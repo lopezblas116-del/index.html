@@ -4,6 +4,7 @@
   const { clamp, dist } = G.U;
   const D = G.D;
   const MAPA = (G.MAPA = {});
+  const GLIFO_CAMINAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg>';
 
   // Zoom: 0.5 = globo completo (esfera), 0.62 = aterrizando en el mar, 6.0 = dioramas.
   // La rueda y los botones mueven un OBJETIVO (zT) y la cámara lo persigue: zoom lupa, no salto.
@@ -89,7 +90,6 @@
     }
     // ── VER o CAMINAR: el interruptor del capitán (desarmado = mirar) ──
     // glifo dibujado, no emoji de celular — misma familia que la mira del minimapa
-    const GLIFO_CAMINAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg>';
     if (cv.parentElement && !cv.parentElement.querySelector('#mil-caminar')) {
       const caminar = document.createElement('button');
       caminar.type = 'button';
@@ -111,7 +111,7 @@
     // el joystick se jubiló: el dedo manda — arrastre mueve, pinza acerca, rueda fija
 
     // ── interacción: arrastre, rueda, y PINZA con dos dedos centrada en el punto medio ──
-    let drag = null, pellizco = null;
+    let drag = null, pellizco = null, ignorarClick = false;
     // fluidez: mientras hay gestos el mapa corre a 60 fps (animaMapa consulta este flag)
     MAPA.interactuando = false;
     let quietoTimer = null;
@@ -120,22 +120,25 @@
       clearTimeout(quietoTimer);
       quietoTimer = setTimeout(() => { MAPA.interactuando = false; }, 450);
     };
-    const gira = (dx) => { rotLon += dx * 0.0045; };
+    const gira = (dx) => {
+      rotLon = ((rotLon + dx * 0.0045 + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    };
     cv.addEventListener('mousedown', e => {
       cancelaVuelo(); // el arrastre toma el control
       toca();
-      drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, movio: false };
+      ignorarClick = false;
+      drag = { x: e.clientX, y: e.clientY, inicioX: e.clientX, inicioY: e.clientY, cx: cam.x, cy: cam.y, movio: false };
     });
     window.addEventListener('mousemove', e => {
       if (!drag) return;
       toca();
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) drag.movio = true;
+      if (Math.hypot(e.clientX - drag.inicioX, e.clientY - drag.inicioY) > 4) drag.movio = true;
       if (globoF() > 0.5) gira(dx);
       else { cam.x = envuelveX(drag.cx - dx / cam.z); cam.y = clamp(drag.cy - dy / cam.z, 0, D.H); }
       drag.x = e.clientX; drag.y = e.clientY; drag.cx = cam.x; drag.cy = cam.y;
     });
-    window.addEventListener('mouseup', e => { if (drag && !drag.movio) MAPA.click(e); drag = null; toca(); });
+    window.addEventListener('mouseup', () => { if (drag) ignorarClick = drag.movio; drag = null; toca(); });
     // hover sin arrastre: isla bajo el cursor → resalte + cursor de mano (no corre en globo)
     window.addEventListener('mousemove', e => {
       if (drag) { cv.style.cursor = 'grabbing'; return; }
@@ -161,7 +164,7 @@
       cancelaVuelo(); // el dedo toma el control
       toca();
       if (e.touches.length === 1) {
-        drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, cx: cam.x, cy: cam.y, movio: false };
+        drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, inicioX: e.touches[0].clientX, inicioY: e.touches[0].clientY, cx: cam.x, cy: cam.y, movio: false };
       } else if (e.touches.length >= 2) {
         drag = null;
         const [a, b] = e.touches;
@@ -200,7 +203,7 @@
       if (drag && e.touches.length === 1) {
         e.preventDefault();
         const dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
-        if (Math.abs(dx) + Math.abs(dy) > 4) drag.movio = true;
+        if (Math.hypot(e.touches[0].clientX - drag.inicioX, e.touches[0].clientY - drag.inicioY) > 4) drag.movio = true;
         if (globoF() > 0.5) gira(dx);
         else { cam.x = envuelveX(drag.cx - dx / cam.z); cam.y = clamp(drag.cy - dy / cam.z, 0, D.H); }
         drag.x = e.touches[0].clientX; drag.y = e.touches[0].clientY; drag.cx = cam.x; drag.cy = cam.y;
@@ -209,18 +212,20 @@
     cv.addEventListener('touchend', e => {
       if (pellizco && e.touches.length < 2) {
         pellizco = null;
-        if (e.touches.length === 1) drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, cx: cam.x, cy: cam.y, movio: true };
+        if (e.touches.length === 1) drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, inicioX: e.touches[0].clientX, inicioY: e.touches[0].clientY, cx: cam.x, cy: cam.y, movio: true };
       }
+      if (e.touches.length === 0) e.preventDefault();
       if (drag && e.touches.length === 0 && !drag.movio) {
         const t = e.changedTouches[0];
         MAPA.click({ clientX: t.clientX, clientY: t.clientY });
       }
       if (e.touches.length === 0) drag = null;
       toca();
+    }, { passive: false });
+    cv.addEventListener('click', e => {
+      if (!ignorarClick) MAPA.click(e);
+      ignorarClick = false;
     });
-    // MOUSE de escritorio: el toque de isla era solo-touch y la carta quedaba
-    // inalcanzable con mouse (hint dice «abre la carta» y no había camino)
-    cv.addEventListener('click', e => MAPA.click(e));
   };
 
   // Clic / toque: convierte pantalla → punto del mundo (o del globo) y busca la isla.
@@ -230,16 +235,10 @@
     const g = globoF();
     let wx, wy;
     if (g > 0.5) {
-      // desproyección esférica: toque sobre el globo → longitud/latitud → mundo
       const R = radioGlobo(g);
-      const dx = (px - ancho / 2) / R, dy = (py - alto / 2) / R;
-      if (dx * dx + dy * dy > 1) { selIsl = null; onSel && onSel(null); return; } // toque en el espacio
-      const phi = Math.asin(clamp(dy, -1, 1)); // latitud real: y = R·sen(φ)
-      const cf = Math.max(0.3, Math.cos(phi));
-      const lam = Math.asin(clamp(dx / cf, -1, 1));
-      wx = (((rotLon + lam + Math.PI) / (2 * Math.PI)) % 1) * D.W;
-      if (wx < 0) wx += D.W;
-      wy = clamp((phi + Math.PI / 2) / Math.PI, 0.02, 0.98) * D.H;
+      selIsl = MAPA.islaEnGlobo(px, py, R, ancho / 2, alto / 2, rotLon);
+      onSel && onSel(selIsl);
+      return;
     } else {
       wx = px / cam.z + cam.x - ancho / (2 * cam.z);
       wy = py / cam.z + cam.y - alto / (2 * cam.z);
@@ -265,7 +264,7 @@
           // siguiente abre tu carta. Así «quiero ver» es el estado de reposo.
           MAPA._modoCaminar = false;
           if (MAPA._btnCaminar) {
-            MAPA._btnCaminar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg><span>Caminar</span>';
+            MAPA._btnCaminar.innerHTML = GLIFO_CAMINAR + '<span>Caminar</span>';
             MAPA._btnCaminar.setAttribute('aria-pressed', 'false');
             MAPA._btnCaminar.classList.remove('armado');
           }
@@ -277,6 +276,7 @@
     }
     // islas (con envoltura horizontal)
     for (const i of D.ISLAS) {
+      if (i.oculta) continue;
       for (const off of [0, -D.W, D.W]) {
         if (dist(wx, wy, i.x + off, i.y) < Math.max(14, i.r + (cam.z < 1 ? 10 : 0))) { selIsl = i; onSel && onSel(i); return; }
       }
@@ -2066,7 +2066,8 @@
   //    tema, barcos, avisos y etiquetas — la misma proyección esférica de siempre. ──
   let estrellado = null;
   function radioGlobo(g) {
-    return Math.min(ancho, alto) * 0.48 * (0.58 + 0.42 * (1 - g));
+    const disponible = Math.max(alto * 0.2, alto / 2 - 145);
+    return Math.min(Math.min(ancho, alto) * (0.44 + 0.04 * (1 - g)), disponible);
   }
 
   function dibujaEstrellas(t, alpha) {
@@ -2085,9 +2086,10 @@
     ctx.beginPath();
     ctx.rect(0, 0, ancho, alto);
     ctx.moveTo(ancho / 2 + RAg, alto / 2); // subruta propia: sin esta línea, el rect se conecta al arco y la paridad even-odd abre una cuña por la esquina
-    ctx.arc(ancho / 2, alto / 2, RAg, 0, 7, true);
+    ctx.arc(ancho / 2, alto / 2, RAg, 0, Math.PI * 2, true);
     ctx.fill('evenodd');
     for (const s of estrellado) {
+      if (Math.hypot(s.x - ancho / 2, s.y - alto / 2) <= RAg) continue;
       ctx.globalAlpha = alpha * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 900 + s.tw)));
       ctx.fillStyle = '#cfe2ff';
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
@@ -2095,11 +2097,10 @@
     ctx.restore();
   }
 
-  // proyección mundo→esfera: la MISMA convención que la textura del globo viejo
-  // y el clic desproyectado (antes quedaba espejado 180°; esta es la correcta)
-  function proyectaGlobo(wx, wy, R, cx, cy) {
-    let lam = (wx / D.W) * 2 * Math.PI - rotLon - Math.PI;
-    lam = ((lam + Math.PI * 3) % (2 * Math.PI)) - Math.PI;
+  // La proyección se comparte entre el dibujo y la selección.
+  function proyectaGlobo(wx, wy, R, cx, cy, lon = rotLon) {
+    let lam = (wx / D.W) * 2 * Math.PI - lon - Math.PI;
+    lam = ((lam + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     if (Math.abs(lam) > 1.45) return null;
     const phi = (wy / D.H) * Math.PI - Math.PI / 2;
     const frente = Math.cos(lam) * Math.cos(phi);
@@ -2107,14 +2108,27 @@
     return { x: cx + Math.sin(lam) * Math.cos(phi) * R, y: cy + Math.sin(phi) * R, k: frente };
   }
 
-  function posBarcoGlobo(s, t) {
-    if (s.plan && Number.isFinite(s.plan.x1)) {
-      const kk = clamp(((t - s.plan.t0) / Math.max(1, s.plan.dur)), 0, 1);
-      return { x: s.plan.x0 + (s.plan.x1 - s.plan.x0) * kk, y: s.plan.y0 + (s.plan.y1 - s.plan.y0) * kk };
+  MAPA.proyectaIslaGlobo = function (i, R, cx, cy, lon) {
+    if (i.oculta) return null;
+    const p = proyectaGlobo(i.x, i.y, R, cx, cy, lon);
+    if (!p) return null;
+    return { ...p, r: clamp(i.r / D.W * Math.PI * R * (0.5 + 0.5 * p.k), 3, 10) };
+  };
+
+  MAPA.islaEnGlobo = function (x, y, R, cx, cy, lon) {
+    if (Math.hypot(x - cx, y - cy) > R) return null;
+    let mejor = null, distancia = Infinity;
+    for (const i of D.ISLAS) {
+      const p = MAPA.proyectaIslaGlobo(i, R, cx, cy, lon);
+      if (!p) continue;
+      const d = Math.hypot(x - p.x, y - p.y);
+      if (d <= Math.max(12, p.r * 1.18) && d < distancia) {
+        mejor = i;
+        distancia = d;
+      }
     }
-    const isl = D.ISLA[s.isl];
-    return isl ? { x: isl.x, y: isl.y } : null;
-  }
+    return mejor;
+  };
 
   function dibujaCapaVivaGlobo(t, alpha) {
     const cx = ancho / 2, cy = alto / 2;
@@ -2122,12 +2136,13 @@
     const proyecta = (wx, wy) => proyectaGlobo(wx, wy, R, cx, cy);
     ctx.save();
     ctx.globalAlpha = alpha;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
     // las islas del mundo, en miniatura temática: arena, tierra y arbolado
     for (const i of D.ISLAS) {
-      if (i.oculta) continue;
-      const p = proyecta(i.x, i.y); if (!p) continue;
+      const p = MAPA.proyectaIslaGlobo(i, R, cx, cy, rotLon); if (!p) continue;
       const T = D.TEMAS[i.tema] || D.TEMAS.verde;
-      const rp = clamp(i.r * 0.5 * p.k + 3, 4, 24);
+      const rp = p.r;
       const col = (c3) => 'rgb(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ')';
       ctx.fillStyle = 'rgba(236,218,152,0.92)';
       ctx.beginPath(); ctx.ellipse(p.x, p.y, rp * 1.18, rp * 0.92, 0, 0, 7); ctx.fill();
@@ -2142,7 +2157,7 @@
     }
     // avisos: crisis o tormenta sobre una isla (pulso dorado)
     for (const id of eventoIsl) {
-      const i = D.ISLA[id]; if (!i) continue;
+      const i = D.ISLA[id]; if (!i || i.oculta) continue;
       const p = proyecta(i.x, i.y); if (!p) continue;
       ctx.strokeStyle = 'rgba(246,224,94,' + (0.45 + 0.35 * Math.sin(t / 320)).toFixed(3) + ')';
       ctx.lineWidth = 2;
@@ -2150,13 +2165,25 @@
     }
     // barcos navegando: velitas doradas que cuentan que el mundo se mueve
     if (MAPA._sim) for (const s of MAPA._sim.ships || []) {
-      const pos = posBarcoGlobo(s, t); if (!pos) continue;
+      if (s.state !== 'navegando' || !s.plan) continue;
+      const pos = MAPA._sim.posBarco(s);
       const p = proyecta(pos.x, pos.y); if (!p) continue;
       ctx.fillStyle = 'rgba(255,232,150,' + (0.55 + 0.35 * p.k).toFixed(3) + ')';
       ctx.beginPath();
       ctx.moveTo(p.x, p.y - 4); ctx.lineTo(p.x + 3.4, p.y + 2); ctx.lineTo(p.x - 3.4, p.y + 2);
       ctx.closePath(); ctx.fill();
     }
+    const capitan = G.ATM && G.ATM.posicionCapitan(MAPA._sim);
+    if (capitan) {
+      const p = proyecta(capitan.x, capitan.y);
+      if (p) {
+        ctx.strokeStyle = '#fff3a1'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fff3a1';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
     // etiquetas de las islas mayores, sin amontonarse: se prioriza por tamaño
     ctx.textAlign = 'center';
     const puestas = [];
@@ -2166,8 +2193,9 @@
       ctx.font = '600 10px system-ui, sans-serif';
       const wT = ctx.measureText(i.n).width;
       const caja = { x0: p.x - wT / 2 - 3, x1: p.x + wT / 2 + 3, y0: p.y + 4, y1: p.y + 18 };
+      if (caja.x0 < 4 || caja.x1 > ancho - 4 || caja.y0 < 4 || caja.y1 > alto - 4) continue;
       if (puestas.some(q => caja.x0 < q.x1 && caja.x1 > q.x0 && caja.y0 < q.y1 && caja.y1 > q.y0)) continue;
-      if (puestas.length >= 9) break;
+      if (puestas.length >= (ancho < 600 ? 6 : 9)) break;
       puestas.push(caja);
       ctx.lineWidth = 2.6;
       ctx.strokeStyle = 'rgba(6,12,26,0.78)';
@@ -2335,13 +2363,15 @@
     // al zarpar el modo caminar se desarma solo (la condición fina vive en avatarMundo)
     if (MAPA._btnCaminar && MAPA._btnCaminar.hidden && MAPA._modoCaminar) {
       MAPA._modoCaminar = false;
-      MAPA._btnCaminar.textContent = 'Caminar';
+      MAPA._btnCaminar.innerHTML = GLIFO_CAMINAR + '<span>Caminar</span>';
       MAPA._btnCaminar.setAttribute('aria-pressed', 'false');
       MAPA._btnCaminar.classList.remove('armado');
     }
     pasaZoom(t); // la lupa persigue su objetivo ANTES de calcular la mezcla del globo
     actualizaCine(); // el HUD se retira solo al acercar (modo inmersión), antes de cualquier retorno
     const g = globoF();
+    if (g > 0.5 && MAPA._btnCaminar) MAPA._btnCaminar.hidden = true;
+    actualizaEventos(sim, t);
     if (G.MAR && G.MAR.esfera) G.MAR.esfera.sincronizar(g, rotLon, ancho, alto, radioGlobo(g)); // NIVEL 1: la esfera CSS respira con la órbita
     ctx.imageSmoothingEnabled = g < 0.5; // en el mar, píxeles nítidos; en el globo, mezcla suave de celdas
     if (g >= 0.999) {
@@ -2359,7 +2389,6 @@
     ctx.fillStyle = '#2161a7'; ctx.fillRect(0, 0, ancho, alto);
     ctx.globalAlpha = 1;
     if (!base) base = crearBase();
-    actualizaEventos(sim, t);
     ctx.save();
     ctx.translate(ancho / 2, alto / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y);
     if (g > 0.001) ctx.globalAlpha = 1 - g; // al subir a órbita el mar se disuelve y deja ver la esfera CSS

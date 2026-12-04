@@ -1126,7 +1126,7 @@ button .nautical-icon{ pointer-events:none; }
    y queda la órbita — océano profundo, la Muralla Roja girando como banda
    vertical, la Gran Ruta con sus Franjas de Calma y los sellos de los mares.
    El canvas transparente dibuja encima la capa viva: islas, barcos, avisos. */
-.mil-esfera { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; animation: mil-esfera-flotar 9s ease-in-out infinite; }
+.mil-esfera { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; }
 .mil-esfera-disc {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
   width: var(--mil-esfera-d, min(88%, 96vmin)); height: var(--mil-esfera-d, min(88%, 96vmin));
@@ -1151,6 +1151,3 @@ button .nautical-icon{ pointer-events:none; }
   border: 1px solid rgba(140,190,255,.28);
   box-shadow: 0 0 24px rgba(90,150,230,.35), 0 0 72px rgba(90,150,230,.16), inset 0 0 34px rgba(90,150,230,.14);
 }
-@keyframes mil-esfera-flotar { 0%,100% { transform: translateY(-0.4%); } 50% { transform: translateY(0.4%); } }
-body.reduced-motion .mil-esfera { animation: none; }
-@media (prefers-reduced-motion: reduce) { .mil-esfera { animation: none; } }
