@@ -90,3 +90,34 @@ test("mouse y toque seleccionan una vez; un arrastre lento no selecciona", () =>
     globalThis.window = viejoWindow;
   }
 });
+
+test("el monte visible responde al toque y el encuadre acerca sin cortar el paisaje", () => {
+  const padre = { getBoundingClientRect: () => ({ width: 375, height: 667 }), querySelector: () => ({}) };
+  const cv = {
+    parentElement: padre, style: {}, getContext: () => ({ setTransform() {} }),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 375, height: 667 }),
+    addEventListener() {}
+  };
+  const viejaWindow = globalThis.window, viejoMar = globalThis.MAR;
+  globalThis.window = { devicePixelRatio: 1, addEventListener() {} };
+  globalThis.MAR = {};
+  let seleccion;
+  try {
+    MAPA.init(cv, i => { seleccion = i; });
+    MAPA.enfocarIsla(D.ISLA.ohara);
+    assert.ok(2 * D.ISLA.ohara.r * MAPA.cam.z > 220);
+    MAPA.enfocarIsla(D.ISLA.ohara, { zMax: 1.9 });
+    assert.equal(MAPA.cam.z, 1.9);
+    const monte = D.ISLA.reverse;
+    MAPA.enfocarIsla(monte);
+    assert.ok(200 * MAPA.cam.z <= 375);
+    MAPA.clickEn(monte.x - 65, monte.y);
+    assert.equal(seleccion, monte);
+    assert.equal(MAPA.islaEn(monte.x - 65, monte.y), monte);
+    MAPA.clickEn(monte.x - 90, monte.y);
+    assert.notEqual(seleccion, monte);
+  } finally {
+    globalThis.window = viejaWindow;
+    globalThis.MAR = viejoMar;
+  }
+});

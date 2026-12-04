@@ -1,8 +1,10 @@
-# Dirección visual · Aventura náutica ilustrada
+# Dirección visual · Atlas náutico sombrío
 
 El juego debe sentirse como un atlas de aventuras que cobra vida, no como una
 planilla ni como una colección de iconos. La referencia es la energía de una
-aventura pirata: horizonte, descubrimiento y lugares con personalidad. El arte
+aventura pirata: horizonte, peligro, descubrimiento y lugares con personalidad.
+La paleta prioriza mar profundo, roca gastada, sombras y luz contenida sobre
+colores infantiles; la aventura sigue siendo legible, no oscura por ocultación. El arte
 es original y se construye con el motor 2D actual; no se presenta como 3D real.
 
 ## Lenguaje común
@@ -29,13 +31,16 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 1. **Base del mundo:** costa menos cargada, vegetación diferenciada por clima,
    capas de árboles, barcos legibles y una silueta protagonista en Ohara. Hecho
    en `src/mundo/mapa.js`; el globo y la selección se corrigieron previamente.
-2. **Islas con identidad:** rediseñar progresivamente siluetas y puertos
+2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
+   de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.
    No hacer que un edificio decorativo prometa una acción inexistente.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.
 4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin
-   cambios bruscos, cortes de pantalla o pérdida de orientación.
+   cambios bruscos, cortes de pantalla o pérdida de orientación. El Monte
+   Contracorriente muestra cuatro corrientes que convergen y una salida al
+   Paraíso; es una representación visual, no modifica las rutas simuladas.
 5. **Interfaz coordinada:** el otro frente adapta paneles y wizard a este
    lenguaje, verificando legibilidad y uso en móvil y escritorio.
 

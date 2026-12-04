@@ -278,7 +278,7 @@
     for (const i of D.ISLAS) {
       if (i.oculta) continue;
       for (const off of [0, -D.W, D.W]) {
-        if (dist(wx, wy, i.x + off, i.y) < Math.max(14, i.r + (cam.z < 1 ? 10 : 0))) { selIsl = i; onSel && onSel(i); return; }
+        if (contieneIsla(i, wx, wy, off, cam.z < 1 ? 10 : 0)) { selIsl = i; onSel && onSel(i); return; }
       }
     }
     selIsl = null; onSel && onSel(null);
@@ -294,7 +294,8 @@
     // para que el recién llegado vea el diorama Y el dock; la inmersión total queda
     // como decisión del jugador (lupa o pinza), no como sorpresa del arranque.
     const zMax = (opts && opts.zMax) || 7;
-    const z = clamp(Math.min(ancho / (i.r * 4.4), alto / (i.r * 3.6)), 1.35, zMax);
+    const radioVisual = i.id === 'reverse' ? 100 : i.r;
+    const z = clamp(Math.min(ancho / (radioVisual * 3.2), alto / (radioVisual * 3.6)), 1.35, zMax);
     vuelo = null;
     estela = null;
     cam.x = envuelveX(i.x);
@@ -1477,6 +1478,11 @@
   // Un solo envoltorio para mapa base y GFX: bajo el cursor la isla crece un
   // 3.5% con suavizado y su bajío se enciende (luz de agua poco profunda).
   function pintaIslaConVida(i, off, t) {
+    if (i.id === 'reverse' && G.MAR) {
+      dibujaIsla(i, off, t);
+      if (window.HUELLAS) window.HUELLAS.pinta(ctx, i, i.x + off, i.y, i.r, t, MAPA._sim, cam.z >= DETALLE_Z * 0.6, false);
+      return;
+    }
     const hov = MAPA._hoverIsla === i;
     // escala de hover suavizada (lerp por frame: entra y sale sin salto)
     i._hs = (i._hs || 1) + ((hov ? 1.035 : 1) - (i._hs || 1)) * 0.12;
@@ -1584,10 +1590,18 @@
   }
 
   // ── hover: isla bajo el cursor (resalta y pone el cursor de mano) ──
+  function contieneIsla(i, wx, wy, off, margen) {
+    if (i.id === 'reverse' && G.MAR) {
+      const dx = (wx - i.x - off) / (78 + margen), dy = (wy - i.y) / (63 + margen);
+      return dx * dx + dy * dy < 1;
+    }
+    return dist(wx, wy, i.x + off, i.y) < Math.max(14, i.r + margen);
+  }
   const islaEn = (wx, wy) => {
     for (const i of D.ISLAS) {
+      if (i.oculta) continue;
       for (const off of [0, -D.W, D.W]) {
-        if (dist(wx, wy, i.x + off, i.y) < Math.max(14, i.r + 10)) return i;
+        if (contieneIsla(i, wx, wy, off, 10)) return i;
       }
     }
     return null;
@@ -1694,11 +1708,14 @@
     // UN SOLO ARTISTA a todo zoom: la MISMA isla pixel-art (sprite) de lejos a cerca.
     // El acercamiento no cambia de dibujo: el arte escala y gana nitidez —
     // así la entrada a la isla es un adentrarse real, sin salto ni cambio de artista.
-    pintaIslaDetalle(i, ox, t);
+    if (i.id !== 'reverse' || !G.MAR) pintaIslaDetalle(i, ox, t);
     anilloIsla(i, ox, t);
     if (selIsl === i) {
       ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(i.x + ox, i.y, i.r + 7, 0, 7); ctx.stroke();
+      ctx.beginPath();
+      if (i.id === 'reverse' && G.MAR) ctx.ellipse(i.x + ox, i.y, 85, 70, 0, 0, 7);
+      else ctx.arc(i.x + ox, i.y, i.r + 7, 0, 7);
+      ctx.stroke();
     }
     MAPA.marcasIsla(ctx, i, t, ox);
     // islas del cielo: puff de nubes sosteniendo la isla (Skypiea y compañía)
@@ -1972,17 +1989,6 @@
       c.closePath(); c.fillStyle = '#b15f47'; c.fill();
       c.fillStyle = '#c97a5a'; c.fillRect(xs - 9, 0, 4, D.H);
     }
-    // Corrientes del Reverse Mountain: confluyen en el primer cruce de la Gran Ruta.
-    c.save();
-    c.strokeStyle = 'rgba(140,200,255,0.5)'; c.lineWidth = 3;
-    const cruce = { x: D.RL_X, y: D.GL_MID_Y };
-    for (const a of [0.62, Math.PI - 0.62, Math.PI + 0.62, -0.62]) {
-      c.beginPath();
-      c.moveTo(cruce.x + Math.cos(a) * 130, cruce.y + Math.sin(a) * 78);
-      c.lineTo(cruce.x + Math.cos(a) * 14, cruce.y + Math.sin(a) * 9);
-      c.stroke();
-    }
-    c.restore();
     // Ruta canónica: Blues → Reverse Mountain → Paraíso → paso submarino → Nuevo Mundo.
     const isla = (id) => D.ISLA[id];
     const rutaParaiso = [isla('reverse'), ...D.RUTA_GL.PAR.map(isla).filter(Boolean), isla('fishman') && { ...isla('fishman'), x: D.W }].filter(Boolean);

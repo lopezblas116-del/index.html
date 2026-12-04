@@ -87,9 +87,13 @@
       ctx.fillRect(x, y2, 2.2, 1.1);
     }
     ctx.restore();
-    // el Monte Contracorriente se yergue ANTES de las islas: es el pedestal del
-    // cruce — la isla de la cumbre y sus vecinas dibujan ENCIMA de su roca
-    if (MONTE.x + 130 > vx0 && MONTE.x - 130 < vx1 && MONTE.y + 110 > vy0 && MONTE.y - 80 < vy1) pintaMonte(ctx, t);
+    // El monte es el propio lugar, no un pedestal para una isla genérica.
+    if (MONTE.y + 110 > vy0 && MONTE.y - 80 < vy1) {
+      for (const off of [-D.W, 0, D.W]) {
+        if (MONTE.x + off + 130 <= vx0 || MONTE.x + off - 130 >= vx1) continue;
+        ctx.save(); ctx.translate(off, 0); pintaMonte(ctx, t); ctx.restore();
+      }
+    }
   };
 
   // ═══ 2. EL TÚNEL DE LA ISLA GYOJIN: el ÚNICO paso al Nuevo Mundo, por debajo ═══
@@ -152,106 +156,72 @@
   }
 
   // ═══ 3. MONTE CONTRACORRIENTE: el único embudo entre los Blues y la Gran Ruta ═══
-  // Cuatro corrientes (una por cuadrante) suben en cascada INVERTIDA hasta la
-  // balsa de la cumbre, y de allí el mundo entero se derrama al Paraíso.
+  // Cuatro corrientes suben hasta la cumbre y salen por un quinto cauce.
   function pintaMonte(ctx, t) {
     const cx = MONTE.x, cy = MONTE.y;
-    // asiento: sombra compacta en el agua — el monte mide lo que una isla grande,
-    // no un continente: sus vecinos y el pueblo de la cumbre deben respirar
-    ctx.fillStyle = 'rgba(6,20,40,0.30)';
-    ctx.beginPath(); ctx.ellipse(cx, cy + 30, 94, 12, 0, 0, TAU); ctx.fill();
-    // CUERPO: doble lomo con la collada honda — el mar sube por los flancos y se
-    // junta al centro; la isla de la cumbre (su sprite) puebla la meseta ENCIMA
-    ctx.fillStyle = '#42556a';
-    ctx.beginPath();
-    ctx.moveTo(cx - 82, cy + 26);                               // pie oeste
-    ctx.quadraticCurveTo(cx - 66, cy - 42, cx - 32, cy - 58);   // lomo oeste
-    ctx.quadraticCurveTo(cx - 10, cy - 36, cx + 12, cy - 44);   // collada y arranque este
-    ctx.quadraticCurveTo(cx + 42, cy - 56, cx + 64, cy - 28);   // lomo este
-    ctx.quadraticCurveTo(cx + 80, cy + 2, cx + 82, cy + 26);    // pie este
-    ctx.closePath(); ctx.fill();
-    // luz del noroeste y sombra del sudeste: la roca tiene volumen, no es una losa
-    ctx.fillStyle = 'rgba(214,236,252,0.16)';
-    ctx.beginPath();
-    ctx.moveTo(cx - 82, cy + 26);
-    ctx.quadraticCurveTo(cx - 66, cy - 42, cx - 32, cy - 58);
-    ctx.quadraticCurveTo(cx - 16, cy - 40, cx - 2, cy + 12);
-    ctx.lineTo(cx - 40, cy + 26);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(10,22,36,0.32)';
-    ctx.beginPath();
-    ctx.moveTo(cx + 12, cy - 44);
-    ctx.quadraticCurveTo(cx + 42, cy - 56, cx + 64, cy - 28);
-    ctx.quadraticCurveTo(cx + 80, cy + 2, cx + 82, cy + 26);
-    ctx.lineTo(cx + 20, cy + 26);
-    ctx.quadraticCurveTo(cx + 26, cy - 10, cx + 12, cy - 44);
-    ctx.closePath(); ctx.fill();
-    // estratos: la roca sedimentada que el mar escaló
-    ctx.strokeStyle = 'rgba(20,34,50,0.45)'; ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(cx - 62, cy + 2); ctx.quadraticCurveTo(cx - 34, cy - 18, cx - 6, cy - 14);
-    ctx.moveTo(cx + 28, cy - 12); ctx.quadraticCurveTo(cx + 52, cy - 18, cx + 68, cy + 4);
-    ctx.stroke();
-    // collada: el mar subido se junta al centro y brilla (bajo el pueblo de la cumbre)
-    const vC = 0.5 + 0.5 * Math.sin(t / 700);
-    const gs = ctx.createRadialGradient(cx + 10, cy - 30, 3, cx + 10, cy - 30, 30);
-    gs.addColorStop(0, 'rgba(220,244,255,' + (0.42 + vC * 0.16).toFixed(3) + ')');
-    gs.addColorStop(0.6, 'rgba(150,215,250,0.18)');
-    gs.addColorStop(1, 'rgba(150,215,250,0)');
-    ctx.fillStyle = gs;
-    ctx.beginPath(); ctx.ellipse(cx + 10, cy - 30, 30, 14, 0, 0, TAU); ctx.fill();
-    // canales: el agua de los cuatro Blues SUBE por el flanco — cortos, sin pisar
-    // islas vecinas: alcanzan el radio del propio monte y mueren en la collada
-    const canales = [
-      { a: -2.32 }, { a: -0.79 }, { a: 2.32 }, { a: 0.79 }
-    ];
-    for (const c of canales) {
-      const R = 74;
-      const x1 = cx + Math.cos(c.a) * R, y1 = cy + Math.sin(c.a) * R * 0.72;
-      const xm = cx + Math.cos(c.a) * 38, ym = cy + Math.sin(c.a) * 26;
-      ctx.save();
-      ctx.strokeStyle = 'rgba(150,215,250,0.5)';
-      ctx.lineWidth = 4.5; ctx.lineCap = 'round';
-      ctx.setLineDash([11, 9]); ctx.lineDashOffset = -t / 22;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.quadraticCurveTo(xm, ym - 10, cx + Math.cos(c.a) * 20, cy - 24 + Math.sin(c.a) * 8);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(220,242,255,0.26)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([6, 12]);
-      ctx.lineDashOffset = -t / 13;
-      ctx.stroke();
-      ctx.restore();
-      // espuma en la boca de cada canal
-      const vb = 0.5 + 0.5 * Math.sin(t / 900 + c.a * 3);
-      ctx.fillStyle = 'rgba(235,248,255,' + (0.16 + vb * 0.12).toFixed(3) + ')';
-      ctx.beginPath(); ctx.ellipse(x1, y1, 8 + vb * 3, 4.5 + vb * 1.5, 0, 0, TAU); ctx.fill();
-    }
-    // el derrame al Paraíso: la cascada cae al arranque de la Gran Ruta, por el
-    // canal de agua al sudeste — sin derramarse sobre la isla ni sus vecinos
     ctx.save();
-    ctx.strokeStyle = 'rgba(190,232,255,0.5)';
-    ctx.lineWidth = 6; ctx.lineCap = 'round';
-    ctx.setLineDash([16, 11]); ctx.lineDashOffset = -t / 16;
+    ctx.translate(cx, cy);
+    ctx.fillStyle = 'rgba(9,17,29,0.38)';
+    ctx.beginPath(); ctx.ellipse(0, 6, 88, 70, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#594348';
     ctx.beginPath();
-    ctx.moveTo(cx + 34, cy - 16);
-    ctx.quadraticCurveTo(cx + 62, cy - 4, cx + 74, cy + 34);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.32)';
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([8, 13]);
-    ctx.lineDashOffset = -t / 9;
-    ctx.stroke();
+    ctx.moveTo(-78, -8); ctx.lineTo(-69, -39); ctx.lineTo(-42, -60);
+    ctx.lineTo(-10, -70); ctx.lineTo(22, -66); ctx.lineTo(58, -51);
+    ctx.lineTo(76, -24); ctx.lineTo(78, 20); ctx.lineTo(55, 48);
+    ctx.lineTo(19, 62); ctx.lineTo(-18, 63); ctx.lineTo(-57, 48);
+    ctx.lineTo(-77, 25); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#745455';
+    ctx.beginPath();
+    ctx.moveTo(-72, -22); ctx.lineTo(-42, -60); ctx.lineTo(-10, -70);
+    ctx.lineTo(1, -24); ctx.lineTo(-20, -8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#382e37';
+    ctx.beginPath();
+    ctx.moveTo(20, 12); ctx.lineTo(74, 15); ctx.lineTo(55, 48);
+    ctx.lineTo(19, 62); ctx.lineTo(-18, 63); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(24,22,30,0.45)'; ctx.lineWidth = 1.5;
+    for (const [x, y, dx, dy] of [[-60,-30,28,8], [-58,25,30,10], [27,-50,20,14], [35,37,22,-9]]) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy); ctx.stroke();
+    }
+
+    // Cada trazo mantiene el agua continua; solo la espuma se anima.
+    const canales = [
+      [-80, -60, -30, -40, 0, 0],
+      [80, -60, 30, -40, 0, 0],
+      [-80, 60, -30, 40, 0, 0],
+      [80, 60, 30, 40, 0, 0],
+      [0, 0, 48, -5, 94, 0]
+    ];
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+    for (const [x, y, qx, qy, ex, ey] of canales) {
+      const salida = x === 0 && y === 0;
+      const gradiente = (color) => {
+        const g = ctx.createLinearGradient(x, y, ex, ey);
+        g.addColorStop(0, salida ? color : 'rgba(0,0,0,0)');
+        g.addColorStop(salida ? 0.7 : 0.3, color);
+        g.addColorStop(1, salida ? 'rgba(0,0,0,0)' : color);
+        return g;
+      };
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(qx, qy, ex, ey);
+      ctx.strokeStyle = gradiente('#263d46'); ctx.lineWidth = 14; ctx.stroke();
+      ctx.strokeStyle = gradiente('#4d91a4'); ctx.lineWidth = 9; ctx.stroke();
+      ctx.strokeStyle = 'rgba(209,239,235,0.75)'; ctx.lineWidth = 1.4;
+      for (let k = 0; k < 4; k++) {
+        const u = (t / 4500 + k / 4) % 1;
+        const px = (1 - u) * (1 - u) * x + 2 * (1 - u) * u * qx + u * u * ex;
+        const py = (1 - u) * (1 - u) * y + 2 * (1 - u) * u * qy + u * u * ey;
+        const dx = (1 - u) * (qx - x) + u * (ex - qx), dy = (1 - u) * (qy - y) + u * (ey - qy);
+        const len = Math.hypot(dx, dy) || 1;
+        ctx.beginPath();
+        ctx.moveTo(px - dx / len * 2 - dy / len * 2, py - dy / len * 2 + dx / len * 2);
+        ctx.lineTo(px + dx / len * 2 + dy / len * 2, py + dy / len * 2 - dx / len * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle = '#78bac1';
+    ctx.beginPath(); ctx.ellipse(0, 0, 11, 8, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(230,246,241,0.8)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(0, 0, 8, 5, 0, 0, TAU); ctx.stroke();
     ctx.restore();
-    // salpicadura al pie de la cascada
-    const vS = 0.5 + 0.5 * Math.sin(t / 500);
-    ctx.fillStyle = 'rgba(240,250,255,' + (0.18 + vS * 0.1).toFixed(3) + ')';
-    ctx.beginPath(); ctx.ellipse(cx + 76, cy + 38, 18 + vS * 4, 7, 0, 0, TAU); ctx.fill();
-    // casquetes de espuma en los dos lomos: el agua rompe ahí arriba
-    ctx.fillStyle = 'rgba(230,246,255,0.6)';
-    ctx.beginPath(); ctx.ellipse(cx - 32, cy - 58, 10, 3.4, -0.35, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(cx + 44, cy - 52, 9, 3.2, 0.3, 0, TAU); ctx.fill();
   }
 
   // ═══ 4. SOBRE LAS ISLAS: Mary Geoise coronando el muro + sello del paso ═══
