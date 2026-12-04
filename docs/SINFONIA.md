@@ -243,3 +243,28 @@ protocolo interno que se limpia antes de mostrarse — el jugador no los ve.
 
 Un mundo sano tras tantas mareas: esta vez no hubo nada que curar, solo
 verificar con ojos propios que todo respira.
+
+## Entrada del 2026-12-04 (III) · El trono vacío llama
+
+**Dos tareas del backlog hechas de verdad**:
+
+- **#4 El pulso del trono**: cada 1-2 días de mar, si tu alma libre de nivel 8+
+  pisa una isla sin amo, el vacío la llama por su nombre ("El trono de {isla}
+  está vacío y tu alma pesa lo suficiente"). Antes la corona te caía sin avisar;
+  ahora el mundo te tira del gabardina a tiempo. Intermitente por diseño: se
+  agenda y calla hasta su cita. Dos tests nuevos (llama una vez y agenda; calla
+  sin nivel o con trono ocupado). 249 verdes.
+- **#3 El KO del Haoshoku tiene historia**: cuando la voluntad del conquistador
+  gana sola, el log narra el HECHO — lugar, rival, la pelea terminada antes de
+  empezar — en vez de una victoria genérica.
+
+**Auditorías del método de las rects (todas sanas)**: N2 las tarjetas de
+encuentro (Poneglyph visible en carta breve; las condicionales pre-renderizan
+en la carta llena oculta — los 0×0 eran padre oculto, no bug); N4 el soak de 10
+recargas (sto/dem/p/evento/reloj intactos — el guardado es sólido; la flecha
+`dir` muere por el tick, no por el reload → tarea N6); N5 el wizard en desktop
+(scroll interno + continuar clavado fuera del scroll en fases 0/1/2).
+
+**Backlog al día**: cerradas #4, #3, N2, N4, N5; nuevas **N6** (persistir
+pPrev para tendencia histórica real) y **N7** (chispa visual del pulso en el
+mapa — ping en la isla reclamable).
