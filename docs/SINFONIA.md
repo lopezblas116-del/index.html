@@ -300,3 +300,47 @@ linaje. 257 verdes.
 **Cero RPG al jugador**: tres guías de progresión, la meta del documento y el
 arranque ("ONE-LATAM · Un mar vivo") ya no etiquetan el género. El mundo no
 necesita decir lo que es.
+
+## Entrada del 2026-12-04 (V) · Los issues del arquitecto
+
+El capitán repartió el mar: Copilot dibuja (mapa y diorama), yo hago el resto.
+Cinco issues cerrados con evidencia, uno a medias entregado.
+
+**#2 · El título que no se iba**: closePanel deja #hud-dialog-title vacío —
+el audit ya no caza texto sin dialog. Verificado en vivo: abierto dice
+«Tarjeta del Alma», cerrado queda en blanco. (Y atrapé mi propia trampa: un
+comentario `//` dentro de la línea minificada partía la sintaxis y colgaba el
+boot entero — la suite no lo vio porque nadie importa hud.js en node. Ahora
+`/* */` y el arranque verificado a mano.)
+
+**#3 · El rey narra el móvil**: el KO de Haoshoku usa el mismo mapa de
+contexto que la pelea normal — un robo que termina en noqueo se cuenta CON
+el robo.
+
+**#4 · La corona busca su digno**: el pulso de reclamo ya no tira el dado
+doble (isla al azar Y capitán 10+ justo ahí). Elige entre las islas libres
+CON jefe digno; sin nadie en el mar, el tirón abstracto narra igual.
+Soak con la semilla del repro: 4242 ya no deja eras sin corona.
+
+**#5 · La isla dice qué tiene (mitad lógica)**: UI.lugaresDeIsla filtra el
+menú con tema y flags reales — Impel Down y las noNav solo muestran almas,
+la arena exige multitud urbana. Verificado en vivo: Impel 1, ciudad 6,
+puerto 5. El diorama de edificios queda para Copilot (issue abierto).
+
+**#7 · Lo que el mundo le hace a una isla se dibuja**: bloqueo naval (anillo
+de cadenas con cascos en órbita — main.js espeja el mundo compartido a
+sim._bloqueos con vencimiento), arrestos (jaula), recompensa (cartel de
+cabezas ≥฿100M), trono vacío (corona rota que muere cuando alguien toma la
+corona), especulación (moneda a +50% del base). Identidades que un fan
+reconoce desde el mar: Marineford, Wano, Arabasta (existe con id 'arabasta';
+la variante con doble ele no se inventa). El bloqueo verificado en vivo
+alrededor de Villa Foosha.
+
+**#11 · Nadie vende lo que no tiene**: comprar() mira el stock antes de
+cobrar — el Math.max lo tapaba, no lo curaba.
+
+**#10 · El pipeline respira solo**: los runs action_required eran de commits
+viejos ya superados; los 5 deploys recientes (incluidos los de Copilot) en
+success y producción 200. Cerrado con evidencia.
+
++10 tests (265 verdes). Deploy c7c0446 success.
