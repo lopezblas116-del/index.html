@@ -344,3 +344,45 @@ viejos ya superados; los 5 deploys recientes (incluidos los de Copilot) en
 success y producción 200. Cerrado con evidencia.
 
 +10 tests (265 verdes). Deploy c7c0446 success.
+
+## Entrada del 2026-12-04 (VI) · El mar canónico
+
+El capitán mandó jugar el juego con ojos de fan y cazar lo que no engancha.
+Jugué: creé un alma, pisé puertos, leí tabernas, tablones y el feed. Catalogué
+y curé con audacia:
+
+**El canon ya no es peón.** El generador de almas repartía leyendas como
+nadie: un Usopp M. robaba bolsas en Downs, un Dofla nivel 3, una Kaya doble,
+Boorsalino de paseo por G-6. El canon tiene trono (D.JEFES) y la multitud
+tiene nombres de este mar (Bruma, Salaz, Ceniza, Vendaval...). Los mundos
+guardados migran: Lucky B. → Vale B., verificado en vivo sobre 332 almas.
+
+**Los carteles valen lo que dicen.** La taberna leía `b.b` donde el pulso
+manda `bounty`: toda la mesa veía «Kaido — ฿0». Ahora Big Mom cuelga con
+฿2.000.000.000 y el «tu cartel ya cubre al de X» compara de verdad.
+
+**La isla final deja de reírse de sí misma.** Isla JAJAJA es Laugh Tale —
+isla, heridos y ruta final. El que ríe último llega; el nombre no chiste.
+
+**La taberna narra primero.** La primera frase era una cotización (planilla
+de cálculo con ron). Ahora las historias abren la mesa y el dinero cierra
+bajito: «el especulador del muelle, bajito...»
+
+**La memoria del mar (D.LORE).** 29 islas canon llevan su cicatriz en la
+carta del puerto: Ohara arde con su Buster Call, God Valley es la isla que
+el Gobierno borró (y su minuto de silencio), Sabaody recuerda el mercado de
+esclavos, Impel Down sus niveles. Leído en vivo sobre la carta de Ohara.
+
+**Contratos de sangre.** El tablón era un gremio de changas: pesca, cartas,
+afilado. Ahora cuelga lo que un pirata de verdad haría: la Compañía paga por
+una cabeza real del sim (pirata/rev libre, cartel ฿2M–฿100M, nunca jefes
+canon ni tu propia gente), pago = un cuarto del cartel, y cobrar saca la
+presa del mar: calabozo + `caceriaPirata` narrada en el feed. El mapeo
+raíz↔sim («Isla Ohara» ≠ «Ohara») va por getMapIslands().id.
+
+**Las peleas dejan secuelas en el relato.** PORQUE sumó variantes con coste:
+haki, la misericordia que nadie trajo, el hambre que pelea por comer.
+
++8 tests (`mar-canonico`). 279 verdes. Deploy tras re-run del CI por el
+artefacto perdido (carrera de pushes; el PAT no puede re-ejecutar: el
+re-lanzamiento sale de este mismo push).
