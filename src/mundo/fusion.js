@@ -17,12 +17,24 @@ const DREAMS = {
   Conocimiento: "conocimiento",
   "Destrucción": "destruccion"
 };
+// EL MAPA COMPLETO: el asistente ofrece 15 oficios y solo 5 cruzaban — el resto
+// jugaba como navegante sin identidad. Exactos exactamente; los artes del mar
+// (Timonel, Vigía, Cartógrafo) navegan; Herrero repara; Cazarecompensas golpea primero.
 const PROFESSIONS = {
   Navegante: "navegante",
+  Arqueólogo: "arqueologo",
   Arqueóloga: "arqueologo",
   Médico: "medico",
   Cocinero: "cocinero",
-  Artillero: "tirador"
+  Carpintero: "carpintero",
+  Artillero: "tirador",
+  Espadachín: "espadachin",
+  Músico: "musico",
+  Cazarecompensas: "tirador",
+  Timonel: "navegante",
+  Vigía: "navegante",
+  Cartógrafo: "navegante",
+  Herrero: "carpintero"
 };
 const TRAIT_POLES = {
   Valiente: ["valor", 0],
@@ -343,6 +355,11 @@ function syncCharacter(character) {
   if (character.race && window.D.RAZAS_SIM[character.race]) user.raza = character.race;
   user.state = character.status === "dead" ? "muerto" : "libre";
 
+  // EL MAR TE NOMBRA: el epíteto ganado en el mundo vivo cruza a la tarjeta del alma.
+  if (sim.user.epi && character.epiteto !== sim.user.epi) {
+    character.epiteto = sim.user.epi;
+    character.log.unshift({ time: new Date().toISOString(), message: `[NOMBRE] El mar te nombra: «${sim.user.epi}».` });
+  }
   syncLocation(character);
   sim._fusionCrisisIsland = window.D.islaDeJuego(character.world?.story?.activeCrisis?.location)?.id || null;
   cacheAlmas = { t: 0, mapa: new Map() };

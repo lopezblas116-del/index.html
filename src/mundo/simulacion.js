@@ -226,6 +226,14 @@ import { rollLineageRace } from '../races.js';
   };
   Sim.prototype.crewOf = function (a) { return a.crew >= 0 ? this.crews[a.crew] : null; };
   Sim.prototype.nm = function (a) { return a.epi ? a.name + ' «' + a.epi + '»' : a.name; };
+  // EL MAR TE NOMBRA: los hitos (cazajefes, veterano, primer cartel, fruta,
+  // descifrador, explorador) encienden el epíteto del alma jugable — antes los
+  // 40 epítetos eran solo para NPCs. Una vez: el nombre queda y cruza el espejo.
+  Sim.prototype.meritoEpiteto = function (a) {
+    if (!a.user || a.epi) return;
+    a.epi = this.rng.pick(D.EPITETOS);
+    this.ev('epiteto', { a: this.nm(a), epi: a.epi, isla: this.isl(a).n, esJugador: true }, { ids: [a.id], impAdd: 6 });
+  };
   Sim.prototype.isl = function (a) { return D.ISLA[a.isl]; };
 
   // ── Eventos (feed) ──
@@ -379,7 +387,7 @@ import { rollLineageRace } from '../races.js';
       // máximo una vez cada 12 h de sim por jefe: la caída es un HITO, no ruido
       lose._jefeCaeT = this.t;
       this.ev('jefecae', { a: this.nm(win), jefe: lose.name, isla: this.isl(win).n, esJugador: !!win.user }, { ids: [win.id], impAdd: win.user ? 2 : 0 });
-      if (win.user) { win.insignias['cazajefes'] = 'cazajefes'; this.addInf(win, Math.max(2e7, lose.bounty || 0)); }
+      if (win.user) { win.insignias['cazajefes'] = 'cazajefes'; this.addInf(win, Math.max(2e7, lose.bounty || 0)); this.meritoEpiteto(win); }
     }
     // EL SAQUEO DE LOS CAÍDOS: una pieza del cofre del vencido pasa al vencedor.
     // Las reliquias poéticas y botellas por fin circulan por el mundo; cuando el
@@ -395,6 +403,7 @@ import { rollLineageRace } from '../races.js';
     }
     win.victorias = (win.victorias || 0) + 1;
     if (win.victorias >= 10 && !win.insignias['veterano']) win.insignias['veterano'] = 'veterano';
+    if (win.insignias['veterano']) this.meritoEpiteto(win);
     // VOLUNTADES QUE DESPIERTAN: el Haki no se compra ni se hereda — se sobrevive.
     // Observación ~25 batallas (sobrevivir al filo la acelera), Armadura ~40 con
     // oficio (nivel 10+), Reyes: solo voluntades valientes consagradas (25+).
@@ -458,7 +467,7 @@ import { rollLineageRace } from '../races.js';
         if (!a.epi && nuevo >= 1e6) {
           a.epi = this.rng.pick(D.EPITETOS);
           this.ev('cartel', Object.assign({ a: this.nm(a), recompensa: fmtBelis(nuevo), isla: this.isl(a).n, esJugador: !!a.user }), { ids: [a.id] });
-          if (a.user) a.insignias['primer cartel'] = 'primer cartel';
+          if (a.user) { a.insignias['primer cartel'] = 'primer cartel'; this.meritoEpiteto(a); }
         } else {
           this.ev(sube ? 'sube' : 'cartel', { a: this.nm(a), recompensa: fmtBelis(nuevo), isla: this.isl(a).n, esJugador: !!a.user }, { ids: [a.id], impAdd: sube ? 0 : 1 });
         }
@@ -502,7 +511,7 @@ import { rollLineageRace } from '../races.js';
     a.fruta = k; a.maestria = 1;
     if (!a.epi) { const f = D.FRUTAS.find(x => x.k === k); if (f) a.epi = f.n.replace('Fruta ', ''); }
     if (conEvento) this.ev('fruta', { a: this.nm(a), fruta: (D.FRUTAS.find(x => x.k === k) || {}).n, esJugador: !!a.user }, { ids: [a.id] });
-    if (a.user) a.insignias['fruta'] = 'fruta';
+    if (a.user) { a.insignias['fruta'] = 'fruta'; this.meritoEpiteto(a); }
   };
   Sim.prototype.comerFruta = function (a, k) {
     if (a.fruta || !k) return false;
@@ -705,7 +714,7 @@ import { rollLineageRace } from '../races.js';
       this.cubosFin = true;
       this.ev('cubosFin', {}, {});
       this.abrirRutaFinal();
-      if (a.user) a.insignias['descifrador'] = 'descifrador'; // reunió los cuatro rojos
+      if (a.user) { a.insignias['descifrador'] = 'descifrador'; this.meritoEpiteto(a); } // reunió los cuatro rojos
     }
     return true;
   };
@@ -733,7 +742,7 @@ import { rollLineageRace } from '../races.js';
     (a.momentos = a.momentos || []).push({ t: Math.floor(this.t), txt: 'Descubriste en ' + D.ISLA[a.isl].n + ': ' + s.obj });
     if (a.user) {
       a.secretosHallados = (a.secretosHallados || 0) + 1;
-      if (a.secretosHallados >= 5) a.insignias['explorador'] = 'explorador';
+      if (a.secretosHallados >= 5) { a.insignias['explorador'] = 'explorador'; this.meritoEpiteto(a); }
       this.ev('secreto', { a: this.nm(a), isla: D.ISLA[a.isl].n, obj: s.obj }, { ids: [a.id], impAdd: 1 });
     } else {
       this.ev('secreto', { a: this.nm(a), isla: D.ISLA[a.isl].n, obj: s.obj }, {});

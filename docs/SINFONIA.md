@@ -477,3 +477,29 @@ juraron que el Log Pose apuntaba al Paraíso. Apunta a una taberna. Quizá es
 lo mismo.»), ambas cruzaron al cofre real y el panel del Barco las muestra;
 el feed del mundo lee «Juno la Honrada lee una botella varada en Villa
 Foosha». +4 tests (`marea-trae-cosas`). 303 verdes.
+
+## Entrada del 2026-12-04 (X) · Las vetas encendidas
+
+Las vetas anunciadas en la ronda anterior, ejecutadas: **RAREZAS, OFICIOS y
+EPITETOS** existían y nadie los mostraba. (1) *Rareza honesta*: `rarezaDe()`
+(puro, en `src/ui/vetas.js`) lee la rareza que las piezas DECLARAN en sus
+datos — las 12 objetos + 3 conchas con el color de D.RAREZAS; las botellas
+cruzan como poco común; el cofre pinta el borde de cada slot con su color y
+title «Rareza: X», y los filtros pasan de 3 a 5 tiers. En vivo: «Corona de
+feria» resultó ÉPICA (violeta #d6bcfa). (2) *Oficios que dicen lo que hacen*:
+el asistente ofrece 15 oficios y solo 5 cruzaban al espejo — el mapa completo
+ahora es uno solo en espejo y display (exactos exactos; Timonel/Vigía/
+Cartógrafo navegan, Herrero repara, Cazarecompensas golpea primero); la
+carta del alma muestra «Cazarecompensas · Golpea primero». (3) *EL MAR TE
+NOMBRA*: los 40 epítetos ya no son exclusividad de NPCs — `meritoEpiteto()`
+enciende el nombre del alma en 6 hitos (cazajefes, veterano, primer cartel,
+fruta, descifrador, explorador), una sola vez, con evento «epiteto» imp 10
+que cruza el espejo; la carta lo muestra en oro: «Mano de Piedra».
+
+Nota de arquitectura: la primera pasada del epíteto y el fx fue al render
+heredado de la tarjeta; la carta REAL («la carta, no el recibo», hud.js:428)
+es la que manda — ahí quedaron los dos cortes.
+
+Verificado en vivo: décimo triunfo → «Mano de Piedra» cruza y brilla en la
+carta; cofre coloreado por rareza declarada. +4 tests (`vetas-encendidas`).
+307 verdes.
