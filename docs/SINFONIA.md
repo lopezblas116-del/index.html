@@ -201,3 +201,26 @@ siempre, la regla del pipeline (#10: el push de Copilot queda action_required
 y el siguiente push humano lo despliega), reglas de caché, contrato de calidad
 (tests + capturas + método de las rects), división de frentes y backlog
 ampliado (N1-N5). El pacto por fin tiene casa.
+
+## Entrada del 2026-12-04 · El mar que no miente (tres curas con ojos)
+
+**1 · El botón muerto era MAR**: solo hacía `closePanel()` — sin panel abierto
+no hacía NADA visible y el capitán lo leía como roto. Ahora, en reposo, abre
+El Mundo Vivo (ver islas); con un panel abierto, vuelve al mapa como siempre.
+
+**2 · La distorsión de "ver islas" era matemática**: la capa base se hornea a
+1.4px por unidad de mundo y en móvil se blitea a ~3.6px (zoom 1.8 × DPR 2) con
+el suavizado global apagado — cada píxel de la base se pintaba como bloque
+gordo: la Muralla Roja salía en manchas cuadradas. Desktop (DPR 1) casi no
+upscaleaba y por eso se veía fina. Cura: suavizado SOLO al blitear la base —
+las islas siguen dibujándose vector a resolución nativa y quedan nítidas.
+
+**3 · El "sale raro" al presionar**: la hoja tenía max-height y crecía o se
+encogía según el panel, saltando cuando el contenido entraba en caliente.
+Ahora altura fija `min(80dvh, 100dvh - safe-area)`: la muesca nunca se mueve.
+
+**Regla de la retención** (al ACUERDO): la gente llega de TikTok con poca
+retención — textos de UI en frases cortas de gancho (verbo + recompensa), un
+emoji si suma, cero párrafos didácticos. 11 textos reescritos: pista-globo,
+subtítulos del Mundo Vivo, pistas de aventura. Verificado en producción con
+ojos: MAR abre el mundo y los ganchos viven.
