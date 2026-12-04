@@ -34,7 +34,9 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
    de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.
-   No hacer que un edificio decorativo prometa una acción inexistente.
+   Water 7 se reconoce por sus canales, barrios escalonados, fuente y astillero.
+   El astillero es paisaje: sus acciones siguen disponibles en el menú de lugares,
+   no al tocar el dibujo. No prometer acciones inexistentes.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.
 4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin

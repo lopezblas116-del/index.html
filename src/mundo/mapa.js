@@ -626,6 +626,15 @@
       const rr = r * (0.2 + rIsla(i, 430 + q) * 0.52);
       adornos.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr * 0.66, t: rIsla(i, 460 + q) });
     }
+    if (i.id === 'water7') {
+      casas.length = 0;
+      for (const [q, [x, y]] of [[-0.44, -0.18], [0.44, -0.18], [-0.62, 0.08], [0.62, 0.08], [-0.38, 0.31], [0.38, 0.31]].entries()) {
+        const s = 0.8;
+        casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
+      }
+      arboles.length = 0;
+      adornos.length = 0;
+    }
     i._lay = { casas, arboles, adornos };
     return i._lay;
   }
@@ -719,6 +728,28 @@
     }
     g.restore();
 
+    if (i.id === 'water7') {
+      // Ciudad de piedra escalonada, con el canal conectado al puerto.
+      el(0, r * 0.12, r * 0.79, r * 0.55, '#4b4d4d');
+      el(0, r * 0.06, r * 0.78, r * 0.53, '#b8a78d');
+      el(0, -r * 0.05, r * 0.63, r * 0.40, '#766f65');
+      el(0, -r * 0.09, r * 0.61, r * 0.38, '#c7baa0');
+      g.strokeStyle = '#345b65'; g.lineWidth = r * 0.13;
+      g.beginPath(); g.ellipse(0, r * 0.1, r * 0.61, r * 0.38, 0, 0, 7); g.stroke();
+      g.strokeStyle = '#548995'; g.lineWidth = r * 0.075; g.stroke();
+      const canalMar = (color) => {
+        const grad = g.createLinearGradient(0, r * 0.42, 0, r * 0.92);
+        grad.addColorStop(0, color); grad.addColorStop(0.65, color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        return grad;
+      };
+      g.strokeStyle = canalMar('#345b65'); g.lineWidth = r * 0.16;
+      g.beginPath(); g.moveTo(0, r * 0.42); g.lineTo(0, r * 0.92); g.stroke();
+      g.strokeStyle = canalMar('#548995'); g.lineWidth = r * 0.1; g.stroke();
+      rc(-r * 0.12, r * 0.5, r * 0.24, r * 0.06, '#ded1b4');
+      rc(-r * 0.12, r * 0.545, r * 0.24, r * 0.025, '#74685b');
+    }
+
     // ── vegetación en el anillo exterior (determinista, con sombra) ──
     const palmeraP = (x, y, s) => {
       el(x + 1, y + 1, 5 * s, 2 * s, 'rgba(6,26,48,0.25)');
@@ -792,7 +823,7 @@
     // ── relieve: montañas con cara en luz y en sombra (por tema) ──
     const tri = (x0, y0, w0, h0, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x0 - w0, y0); g.lineTo(x0, y0 - h0); g.lineTo(x0 + w0, y0); g.closePath(); g.fill(); };
     const nieveTema = tema === 'nieve' || tema === 'blanco';
-    const nMont = { rocosa: 2, japon: 1, oscuro: 1, nieve: 1, blanco: 1, bosque: 1, burbujas: 0 }[tema] ?? (rIsla(i, 5) > 0.6 ? 1 : 0);
+    const nMont = i.id === 'water7' ? 0 : ({ rocosa: 2, japon: 1, oscuro: 1, nieve: 1, blanco: 1, bosque: 1, burbujas: 0 }[tema] ?? (rIsla(i, 5) > 0.6 ? 1 : 0));
     for (let q = 0; q < nMont; q++) {
       const mx = (rIsla(i, 70 + q) - 0.5) * r * 0.9, my = (rIsla(i, 80 + q) - 0.3) * r * 0.5;
       const mw = r * (0.5 + rIsla(i, 90 + q) * 0.3), mh = mw * (0.72 + rIsla(i, 95 + q) * 0.4);
@@ -825,13 +856,35 @@
       g.quadraticCurveTo((x0 + x1) / 2 + (y1 - y0) * 0.18, (y0 + y1) / 2 - (x1 - x0) * 0.18, x1, y1);
       g.stroke();
     };
-    camino(0, r * 0.78, 0, r * 0.1, 2.6);
-    for (const c of lay.casas) camino(0, r * 0.1, c.x, c.y, 1.7);
+    if (i.id !== 'water7') {
+      camino(0, r * 0.78, 0, r * 0.1, 2.6);
+      for (const c of lay.casas) camino(0, r * 0.1, c.x, c.y, 1.7);
+    }
     g.restore();
     // plaza central: pozo de piedra donde todo converge
-    el(0, r * 0.06 + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
-    el(0, r * 0.04, 3.2, 2.4, '#9aa8b4'); el(0, r * 0.04, 1.5, 1.1, '#5d6a76');
+    if (i.id !== 'water7') {
+      el(0, r * 0.06 + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
+      el(0, r * 0.04, 3.2, 2.4, '#9aa8b4'); el(0, r * 0.04, 1.5, 1.1, '#5d6a76');
+    }
     for (const c of lay.casas) casaP(c.x, c.y, c.s, c.roof);
+    if (i.id === 'water7') {
+      // La fuente alta domina los barrios; el cobertizo es el astillero existente.
+      el(0, -r * 0.32, r * 0.23, r * 0.13, '#365d69');
+      el(0, -r * 0.36, r * 0.19, r * 0.09, '#78b7bd');
+      rc(-r * 0.1, -r * 0.87, r * 0.2, r * 0.52, '#d8cbb1');
+      rc(r * 0.035, -r * 0.87, r * 0.065, r * 0.52, '#9d927f');
+      rc(-r * 0.13, -r * 0.89, r * 0.26, r * 0.06, '#675d56');
+      rc(-r * 0.06, -r * 0.96, r * 0.12, r * 0.08, '#d8cbb1');
+      tri(0, -r * 0.96, r * 0.09, r * 0.1, '#596d78');
+      rc(-r * 0.025, -r * 0.83, r * 0.05, r * 0.32, '#609ea9');
+      el(0, -r * 0.35, r * 0.1, r * 0.05, '#b7e0dd');
+      rc(-r * 0.68, r * 0.37, r * 0.26, r * 0.19, '#706357');
+      rc(-r * 0.71, r * 0.32, r * 0.32, r * 0.07, '#8a594b');
+      rc(-r * 0.59, r * 0.43, r * 0.08, r * 0.13, '#302d30');
+      g.strokeStyle = '#a89075'; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(-r * 0.75, r * 0.32); g.lineTo(-r * 0.75, r * 0.03);
+      g.lineTo(-r * 0.53, r * 0.03); g.lineTo(-r * 0.53, r * 0.16); g.stroke();
+    }
     if (i.base || tema === 'fortaleza') { // bastión de la Marina: muralla + torres + asta
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.5, '#9aa8b4');
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.1, 'rgba(255,255,255,0.25)');
@@ -1030,11 +1083,12 @@
     }
     // ── muelle con bote y farol ──
     if (r >= 22 && tema !== 'nubes') {
-      const my = r * 0.82;
-      rc(-3.6, my, 7.2, r * 0.5, '#8a5a33');
-      for (let q = 1; q < 5; q++) rc(-3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
-      rc(r * 0.26, my + r * 0.5 + 1, 12, 5, '#614536');
-      rc(r * 0.26 + 4, my + r * 0.5 - 4, 1.6, 5, '#e6dec4');
+      const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
+      rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
+      for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
+      const boteX = i.id === 'water7' ? r * 0.48 : r * 0.26;
+      rc(boteX, my + r * 0.5 + 1, 12, 5, '#614536');
+      rc(boteX + 4, my + r * 0.5 - 4, 1.6, 5, '#e6dec4');
       rc(-r * 0.62, my - 6, 2.4, 6, '#e8e2d2'); rc(-r * 0.62 + 0.4, my - 8.4, 1.6, 2.6, '#d33');
     }
     i._chimeneas = chimeneas;

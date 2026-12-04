@@ -36,13 +36,28 @@ test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
     const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
     if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
     else if (tema.trees >= 0.3) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
-    assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
+    if (isl.id !== 'water7') assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
     if (isl.r >= 24 && isl.tema !== 'prision') assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
       assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.wy), isl.id);
       assert.ok(Math.hypot(c.x, c.y / 0.7) < isl.r, isl.id + ': casa fuera de la isla');
     }
   }
+});
+
+test("Water 7 distribuye sus edificios alrededor del canal sin el bosque genérico", () => {
+  const ciudad = D.ISLA.water7;
+  const lay = MAPA.layoutIsla(ciudad);
+  assert.ok(ciudad.astillero);
+  assert.equal(lay.casas.length, 6);
+  assert.equal(lay.arboles.length, 0);
+  for (let a = 0; a < lay.casas.length; a++) {
+    assert.ok(Math.abs(lay.casas[a].x) > ciudad.r * 0.25, "el canal central queda libre");
+    for (let b = a + 1; b < lay.casas.length; b++) {
+      assert.ok(Math.hypot(lay.casas[a].x - lay.casas[b].x, lay.casas[a].y - lay.casas[b].y) > 10, "las casas no se apilan");
+    }
+  }
+  assert.deepEqual(MAPA.edificiosIsla(ciudad), lay.casas);
 });
 
 test("solo las islas del cielo flotan; el resto permanece sobre el mar", () => {
