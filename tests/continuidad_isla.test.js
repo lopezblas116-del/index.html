@@ -136,6 +136,60 @@ test("los sprites lejanos respetan día y noche y se dibujan todos los temas", (
   }
 });
 
+test("the world-map diorama renders distinct landmark silhouettes across island groups", () => {
+  const anteriorWindow = globalThis.window, anteriorDocument = globalThis.document;
+  const marcas = new Map();
+  const contexto = (id = null) => new Proxy({}, {
+    get: (obj, key) => {
+      if (key in obj) return obj[key];
+      if (key === "fillRect") return (...rect) => {
+        if (id) {
+          if (!marcas.has(id)) marcas.set(id, new Set());
+          marcas.get(id).add(obj.fillStyle);
+        }
+      };
+      if (key === "fill") return () => {
+        if (id) {
+          if (!marcas.has(id)) marcas.set(id, new Set());
+          marcas.get(id).add(obj.fillStyle);
+        }
+      };
+      if (key === "createLinearGradient" || key === "createRadialGradient") return () => ({ addColorStop() {} });
+      if (key === "fillStyle") return obj.fillStyle;
+      return () => {};
+    },
+    set: (obj, key, value) => { obj[key] = value; return true; }
+  });
+  const padre = { getBoundingClientRect: () => ({ width: 375, height: 667 }), querySelector: () => ({}) };
+  const canvas = { parentElement: padre, style: {}, getContext: () => contexto(), addEventListener() {} };
+  globalThis.window = { devicePixelRatio: 1, addEventListener() {} };
+  globalThis.document = {
+    body: { dataset: { atmosphere: "night" } },
+    createElement: (tag) => ({ width: 0, height: 0, getContext: () => contexto(tag) })
+  };
+  const esperados = {
+    shells: "#89959b", naranja: "#a84736", syrup: "#ded5bd", arlong: "#6d9394",
+    germa: "#667987", lvneel: "#806947", downs: "#74736c", flence: "#e5e9e5",
+    basen: "#87949b", minion: "#8297a2", ilusia: "#a79c83", kano: "#8c604b",
+    baseo: "#87949b", torino: "#4c814b", baterilla: "#80583a", bases: "#87949b",
+    quebrada: "#74736c", rusukaina: "#355e3d", redport: "#a79b83",
+    cactus: "#478b4c", momoiro: "#d9c4a4", boin: "#638f4b", longring: "#6f9c50",
+    kuraigana: "#5b5363", g5: "#87949b", punk: "#a74f3c", greenbit: "#43824a",
+    sorbet: "#c9bea3"
+  };
+  try {
+    MAPA.init(canvas, () => {});
+    MAPA.cam.z = 2;
+    for (const [id, color] of Object.entries(esperados)) {
+      MAPA.pintaIslaConVida(D.ISLAS.find((island) => island.id === id), 0, 1000);
+      assert.ok(marcas.get("canvas")?.has(color), `${id} must render its island-specific landmark`);
+    }
+  } finally {
+    globalThis.window = anteriorWindow;
+    globalThis.document = anteriorDocument;
+  }
+});
+
 test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
   for (const isl of D.ISLAS.filter(x => !x.oculta)) {
     const lay = MAPA.layoutIsla(isl);
