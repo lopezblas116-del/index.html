@@ -95,8 +95,19 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
       headers: { apikey: config.publishableKey, Authorization: `Bearer ${token || config.publishableKey}`, "Content-Type": "application/json", ...options.headers },
       signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) throw new Error(`Servicio compartido: HTTP ${response.status}`);
+    if (!response.ok) {
+      const error = new Error(`Servicio compartido: HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     return response.status === 204 ? null : response.json();
+  }
+  function persistSession(next) {
+    if (!next?.access_token || !next?.refresh_token || !next?.user?.id) throw new Error("Supabase no devolvió una sesión válida.");
+    next.expires_at ??= Math.floor(Date.now() / 1000) + next.expires_in;
+    if (!storage || !writeStorage(sessionKey, JSON.stringify(next), storage)) throw new Error("No se pudo guardar la sesión compartida en el navegador.");
+    session = next;
+    return session;
   }
   async function authenticate() {
     if (session?.expires_at > Date.now() / 1000 + 60) return;
@@ -105,17 +116,81 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
       catch { session = null; }
     }
     if (session?.expires_at > Date.now() / 1000 + 60) return;
-    const refresh = session?.refresh_token;
-    session = await request(refresh ? "/auth/v1/token?grant_type=refresh_token" : "/auth/v1/signup", {
-      method: "POST", body: JSON.stringify(refresh ? { refresh_token: refresh } : { data: {} })
-    });
-    if (!session?.access_token || !session?.refresh_token || !session?.user?.id) throw new Error("Supabase no devolvió una sesión anónima válida.");
-    session.expires_at ??= Math.floor(Date.now() / 1000) + session.expires_in;
-    try {
-      if (!storage) throw new Error("Almacenamiento no disponible.");
-      if (!writeStorage(sessionKey, JSON.stringify(session), storage)) throw new Error("Almacenamiento no disponible.");
+    const previous = session;
+    const refresh = previous?.refresh_token;
+    if (refresh) {
+      try {
+        session = await request("/auth/v1/token?grant_type=refresh_token", {
+          method: "POST", body: JSON.stringify({ refresh_token: refresh })
+        });
+      } catch (reason) {
+        if (![400, 401, 403].includes(reason?.status)) throw reason;
+        session = previous;
+        if (previous?.user?.is_anonymous !== true) throw new Error("La sesión de esta cuenta venció. Inicia sesión con tu correo y contraseña para recuperarla.");
+        if (pending.length) throw new Error("La sesión venció y hay acciones pendientes. Inicia sesión con la misma cuenta para conservar su propietario.");
+        session = null;
+      }
+    } else if (previous?.user) {
+      if (previous.user.is_anonymous !== true) throw new Error("La sesión de esta cuenta venció. Inicia sesión con tu correo y contraseña para recuperarla.");
+      session = null;
     }
-    catch { throw new Error("No se pudo guardar la sesión compartida en el navegador."); }
+    if (!session) {
+      session = await request("/auth/v1/signup", {
+        method: "POST", body: JSON.stringify({ data: {} })
+      });
+    }
+    persistSession(session);
+  }
+  function credentials(email, password) {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const phrase = String(password || "");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) return { error: "Escribe un correo electrónico válido." };
+    if (phrase.length < 8) return { error: "La contraseña debe tener al menos 8 caracteres." };
+    return { email: normalizedEmail, password: phrase };
+  }
+  async function linkAccount(email, password) {
+    const input = credentials(email, password);
+    if (input.error) return { ok: false, message: input.error };
+    if (!configured) return { ok: false, message: "La cuenta recuperable requiere configurar el servidor compartido." };
+    try {
+      await authenticate();
+      if (session.user.is_anonymous !== true) return { ok: false, message: "Esta sesión ya tiene una cuenta vinculada. Usa Iniciar sesión para recuperarla en otro dispositivo." };
+      const user = await request("/auth/v1/user", {
+        method: "PUT",
+        body: JSON.stringify({ email: input.email, password: input.password })
+      }, session.access_token);
+      const updatedUser = user?.user || user;
+      if (updatedUser?.id !== session.user.id) throw new Error("Supabase devolvió una identidad distinta; no se modificó la sesión local.");
+      persistSession({ ...session, user: updatedUser });
+      return { ok: true, message: "Cuenta vinculada. Confirma el correo si Supabase te lo solicita; conserva estos datos para iniciar sesión en otro dispositivo." };
+    } catch (reason) {
+      return { ok: false, message: reason instanceof Error ? reason.message : "No se pudo vincular la cuenta." };
+    }
+  }
+  async function signIn(email, password) {
+    const input = credentials(email, password);
+    if (input.error) return { ok: false, message: input.error };
+    if (!configured) return { ok: false, message: "La cuenta recuperable requiere configurar el servidor compartido." };
+    let previous = session;
+    if (!previous) {
+      try { previous = JSON.parse(readStorage(sessionKey, storage) || "null"); }
+      catch { previous = null; }
+    }
+    try {
+      const next = await request("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        body: JSON.stringify({ email: input.email, password: input.password })
+      });
+      if (!next?.access_token || !next?.refresh_token || !next?.user?.id) throw new Error("Supabase no devolvió una sesión válida.");
+      if (pending.length && next.user.id !== previous?.user?.id) {
+        return { ok: false, message: "Hay acciones pendientes de otra sesión. No se cambiará de cuenta para evitar atribuirlas a otra persona." };
+      }
+      persistSession(next);
+      await scheduleSync();
+      return { ok: true, message: status === "online" ? "Sesión recuperada y mundo sincronizado." : "Sesión recuperada. La sincronización continuará cuando vuelva la conexión." };
+    } catch (reason) {
+      return { ok: false, message: reason instanceof Error ? reason.message : "No se pudo iniciar sesión." };
+    }
   }
   async function sync() {
     if (!configured) { if (configError) setStatus("offline", "Configuración incompleta: se necesitan URL y clave pública."); else notify(); return; }
@@ -160,7 +235,7 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
   }
   return {
     subscribe(listener) { listeners.add(listener); listener({ status, error, world, pending: pending.length }); return () => listeners.delete(listener); },
-    sync: scheduleSync, publish, snapshot: () => ({ status, error, world, pending: pending.length }),
+    sync: scheduleSync, publish, linkAccount, signIn, snapshot: () => ({ status, error, world, pending: pending.length }),
     batch(callback) {
       batchDepth += 1;
       try { return callback(); }

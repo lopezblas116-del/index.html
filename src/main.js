@@ -201,6 +201,14 @@ initWizard();
 initHud();
 initBlock1({ getCharacter: () => character, onChange: () => persistRender(), onPublicAction: (type, data, actor) => network.publish(type, data, actor) });
 network.subscribe((state) => { sharedState = state; if (character) paint(); });
+listen(document, "onepiece:hud-account-link", async (event) => {
+  const result = await network.linkAccount(event.detail?.email, event.detail?.password);
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+});
+listen(document, "onepiece:hud-account-sign-in", async (event) => {
+  const result = await network.signIn(event.detail?.email, event.detail?.password);
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+});
 network.sync();
 window.addEventListener("mil-almas:ready", () => {
   if (!character) return;

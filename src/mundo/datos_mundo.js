@@ -278,8 +278,41 @@ import { getMapIslands } from '../map.js';
     reverse: 'La montaña tragó barcos por generaciones: la corriente contraria es la única puerta al Grand Line, y cobra peaje en sueños.',
     geoise: 'Mary Geoise: los dioses caminan con burbujas en la cabeza y el mundo paga el alquiler de sus caprichos. Abajo, entre las raíces, se oye todo.',
     fishman: 'La isla que el sol no alcanza: abajo creció el rencor más viejo del mar. Las burbujas recuerdan a los paseantes de quién es el permiso.',
-    laugh: 'La isla final que solo alcanza el que ríe último. La brújula no la señala: la señala el fin de una era.'
+    laugh: 'La isla final que solo alcanza el que ríe último. La brújula no la señala: la señala el fin de una era.',
+    shells: 'La base de Morgan dominó Shells Town hasta que Zoro y Luffy desafiaron su autoridad.',
+    naranja: 'Orange Town quedó bajo el control de Buggy; Chouchou siguió protegiendo la tienda de su antiguo dueño.',
+    syrup: 'Usopp defendió Villa Syrup cuando el plan de Kuro puso en peligro a Kaya y a la aldea.',
+    arlong: 'El Parque Arlong fue el centro de la ocupación de Nami y Cocoyasi hasta que la tripulación de Luffy la liberó.',
+    germa: 'Germa 66 es un reino itinerante y una fuerza militar dirigida por la familia Vinsmoke.',
+    lvneel: 'El Reino Lvneel recuerda a Mont Blanc Noland, explorador cuya verdad fue convertida en leyenda.',
+    downs: 'Downs figura como escala rocosa en este atlas; no se le atribuye un episodio que el canon no establece.',
+    flence: 'Flevance prosperó con el plomo ámbar y pagó el costo de su contaminación; allí comenzó la historia de Trafalgar Law.',
+    basen: 'La base G-6 del Norte es una instalación de la Marina de este atlas; su presencia no crea un episodio canónico.',
+    minion: 'En la isla Minion, Corazón ayudó a Law a buscar una cura para la enfermedad del plomo ámbar.',
+    ilusia: 'El Reino Ilusia es miembro del Gobierno Mundial y aparece entre los reinos afectados por conflictos revolucionarios.',
+    baseo: 'La base G-2 del Oeste es una instalación de la Marina de este atlas, representada sin añadir eventos al canon.',
+    torino: 'Chopper pasó dos años en el Reino Torino, donde aprendió medicina entre aves gigantes y habitantes desconfiados.',
+    baterilla: 'Portgas D. Rouge protegió el nacimiento de Ace en Baterilla con una determinación que le costó la vida.',
+    bases: 'La base G-14 del Sur es una instalación de la Marina creada para completar el atlas del juego.',
+    quebrada: 'Isla Quebrada es una escala rocosa original del atlas; no se le atribuyen personajes ni sucesos canónicos.',
+    lily: 'Amazon Lily es el hogar de las Kuja, una nación guerrera gobernada por Boa Hancock.',
+    rusukaina: 'En Rusukaina, Luffy entrenó durante el salto temporal bajo la guía de Silvers Rayleigh.',
+    redport: 'Red Port es uno de los puertos de la Línea Roja y conecta con el tránsito hacia Mary Geoise.',
+    cactus: 'Whiskey Peak, conocida también como Cactus Island, recibió a los viajeros con una celebración organizada por Baroque Works.',
+    momoiro: 'Momoiro es el reino de Kamabakka, refugio de Ivankov y de los revolucionarios que apoyan a la tripulación.',
+    boin: 'El Archipiélago Boin está cubierto de plantas carnívoras; Heracles enseñó a Usopp a sobrevivir allí.',
+    longring: 'En Long Ring Long Land, los animales y el terreno se extienden de forma extraordinaria; la tripulación participó en un Davy Back Fight.',
+    kuraigana: 'Kuraigana alberga las ruinas de un reino y el castillo de Mihawk; allí Zoro entrenó durante el salto temporal.',
+    g5: 'La base G-5 opera en el Nuevo Mundo; Smoker y Tashigi estuvieron al frente de sus marines.',
+    punk: 'Punk Hazard quedó partida entre fuego y hielo tras la batalla de dos almirantes; Caesar Clown instaló allí su laboratorio.',
+    greenbit: 'Bajo la vegetación de Green Bit vive la tribu Tontatta, aliada de la rebelión contra Doflamingo.',
+    sorbet: 'El Reino Sorbet es la tierra natal de Bartholomew Kuma y Bonney, marcada por el pasado de Kuma como rey.',
+    karakuri: 'Karakuri es una isla invernal de mecanismos y el lugar de nacimiento del científico Vegapunk.'
   };
+  for (const island of getMapIslands()) {
+    const mapped = D.ISLAS.find((entry) => entry.juegoId === island.id);
+    if (mapped && island.lore) D.LORE[mapped.id] = island.lore;
+  }
 
   D.NOMBRES = ['Astorr', 'Bohemio', 'Alieven', 'Ferx', 'Hbkiii', 'abraxas', 'Azar', 'chris', 'Minibull', 'Parche', 'Ratbiz', 'Greta', 'Sazyrus', 'Frater', 'Davy', 'Hugop', 'Glogary', 'Morpheo', 'Valen', 'Slacer', 'Alemanser', 'Vale', 'Nitti', 'Alvin', 'Thigaz', 'Edxardd', 'Raulito', 'MISA', 'Nailik', 'Chormario', 'Hirayama', 'Mistress', 'TitoKaos', 'Deivid', 'Juanpie', 'Eclipsa', 'Iria', 'Marlo', 'Teo', 'Cabji',
     'Bruma', 'Salaz', 'Risco', 'Ceniza', 'Ulmar', 'Gavira', 'Nácar', 'Estigia', 'Corvo', 'Maleza', 'Vencejo', 'Sargazo', 'Mármol', 'Brezo', 'Vendaval', 'Carena', 'Lastre', 'Marejada', 'Tempest', 'Grumete'];

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { getMapIslands } from "../src/map.js";
 import { ISLAND_DATA } from "../src/islands_data.js";
 import { drawIslandScene, drawIslandSceneContext, drawPixelAvatar, npcAppearanceFor } from "../src/island_renderer.js";
+import "../src/mundo/datos_mundo.js";
 
 test("each mapped island has its own stable scene and island-specific options", () => {
   const islands = getMapIslands({ id: "captain" });
@@ -17,6 +18,25 @@ test("each mapped island has its own stable scene and island-specific options", 
   assert.ok(islands.find((item) => item.id === "sabaody").localScene.options.includes("blackmarket"));
   assert.ok(islands.find((item) => item.id === "ohara").localScene.options.includes("poneglyph"));
   assert.ok(!islands.find((item) => item.id === "dawn").localScene.options.includes("blackmarket"));
+});
+
+test("every playable and world-map island has its own landmark and lore", () => {
+  const islands = getMapIslands();
+  for (const island of islands) {
+    assert.ok(island.landmark, `${island.id} is missing its landmark`);
+    assert.ok(island.lore, `${island.id} is missing its lore`);
+    assert.ok(island.districts.length >= 3, `${island.id} is missing local districts`);
+    assert.equal(island.localScene.landmark, island.landmark);
+    const calls = [];
+    const ctx = { fillStyle: "", fillRect(...rect) { calls.push([this.fillStyle, ...rect]); } };
+    drawIslandScene({ getContext: () => ctx }, island, null);
+    assert.ok(calls.length > 80, `${island.id} landmark did not render`);
+  }
+  const world = globalThis.D;
+  assert.ok(world.ISLAS.length > islands.length);
+  for (const island of world.ISLAS) {
+    assert.ok(world.LORE[island.id]?.trim(), `${island.id} is missing world-map lore`);
+  }
 });
 
 test("requested island venues are loaded from island data with medium-map coordinates", () => {
@@ -47,6 +67,31 @@ test("scene renderer uses each island design without changing game state", () =>
   assert.ok(calls.length > islands.length * 20);
 });
 
+test("island scenes use an organic shoreline and a restrained color grade", () => {
+  const ellipses = [];
+  let coastlineCurves = 0;
+  const filters = [];
+  const ctx = {
+    fillStyle: "",
+    beginPath() {},
+    moveTo() {},
+    quadraticCurveTo() { coastlineCurves++; },
+    closePath() {},
+    ellipse(...shape) { ellipses.push(shape); },
+    fill() {},
+    stroke() {},
+    fillRect() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
+    set filter(value) { filters.push(value); }
+  };
+  const island = getMapIslands().find((item) => item.id === "dawn");
+  drawIslandScene({ getContext: () => ctx }, island, null);
+  assert.ok(coastlineCurves >= 32, "the coast must be irregular, not a repeated oval or rectangular tile");
+  assert.ok(ellipses.some(([, , rx]) => rx === 226), "the terrain keeps only a few contour marks");
+  assert.equal(filters[0], "saturate(.76) contrast(1.04)");
+  assert.equal(filters.at(-1), "none", "the grade must not desaturate UI or characters");
+});
+
 test("remote previews do not draw the avatar at the dock", () => {
   const calls = [];
   const canvas = { getContext: () => ({ fillRect: (...args) => calls.push(args), createLinearGradient: () => ({ addColorStop() {} }) }) };
@@ -70,6 +115,40 @@ test("fortified Shells Town and Loguetown have distinct city landmarks", () => {
   assert.ok(shells.some(([color, x, y]) => color === "#aab7b2" && x === 305 && y === 13));
   assert.ok(loguetown.some(([color, x, y]) => color === "#73533d" && x === 297 && y === 151));
   assert.notDeepEqual(shells, loguetown);
+});
+
+test("Water 7 has a canal, two bridges, stepped districts, and a fountain", () => {
+  const islands = getMapIslands();
+  const render = (id) => {
+    const calls = [];
+    const ctx = { fillRect: (...args) => calls.push([ctx.fillStyle, ...args]) };
+    drawIslandScene({ getContext: () => ctx }, islands.find((island) => island.id === id), null);
+    return calls;
+  };
+  const water7 = render("water7");
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#397d8d" && x === 294 && y === 26 && width === 42 && height === 244));
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#a7835a" && x === 268 && y === 95 && width === 104 && height === 9));
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#a7835a" && x === 268 && y === 184 && width === 104 && height === 9));
+  assert.ok(water7.some(([color, x, y]) => color === "#c6bea5" && x === 316 && y === 237));
+  assert.ok(!water7.some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
+  assert.ok(render("dawn").some(([color, x, y, width, height]) =>
+    color === "#ad8058" && x === 424 && y === 63 && width === 8 && height === 63));
+});
+
+test("Sabaody has giant mangroves and bubbles instead of the generic harbor", () => {
+  const islands = getMapIslands();
+  const calls = [];
+  const ctx = { fillRect: (...args) => calls.push([ctx.fillStyle, ...args]) };
+  drawIslandScene({ getContext: () => ctx }, islands.find((island) => island.id === "sabaody"), null);
+  assert.ok(calls.some(([color, x, y, width, height]) =>
+    color === "#866047" && x === 82 && y === 57 && width === 21 && height === 154));
+  assert.ok(calls.some(([color, x, y, width, height]) =>
+    color === "rgba(227,245,237,.75)" && x === 352 && y === 61 && width === 13 && height === 13));
+  assert.ok(calls.some(([color, x, y]) => color === "#75543f" && x === 61 && y === 191));
+  assert.ok(!calls.some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
 });
 
 test("32-pixel full-body sprite adds legs without drawing outside the portrait canvas", () => {

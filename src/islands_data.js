@@ -15,6 +15,7 @@ export function islandDetails(island) {
     id: `${island?.id || "unknown"}-${poi.id}`
   }));
   const loreSite = loreData.sites[island?.id]?.poi;
+  const islandProfile = loreData.islandProfiles?.[island?.id] || {};
   const topic = loreData.poneglyphTopics.find((entry) => entry.id === loreSite?.lore);
   const bossName = typeof details.boss === "string" ? details.boss : details.boss?.name || `Guardián de ${details.name || island?.name || "la isla"}`;
   const basePois = details.pois || defaultPois;
@@ -25,12 +26,25 @@ export function islandDetails(island) {
   const pois = [...basePois.map((poi) => poi === bossPoi ? { ...poi, boss: bossName, guarded: true } : poi),
     ...(basePois.includes(bossPoi) ? [] : [bossPoi]),
     ...(loreSite ? [{ ...loreSite, glyphType: topic?.type || "blue" }] : [])];
-  const districts = details.districts || missionData.defaultDistricts;
+  const districts = islandProfile.districts || details.districts || missionData.defaultDistricts;
   const seed = [...String(island?.id || "")].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const biome = details.biome.toLowerCase();
   const theme = /cielo|nubes/.test(biome) ? "sky" : /nevad|invernal/.test(biome) ? "snow" : /desierto/.test(biome) ? "desert" : /volcán|tempestuoso/.test(biome) ? "volcanic" : /ciudad|fortaleza|fortificado/.test(biome) ? "stone" : "green";
   const options = ["tavern"];
   if (details.auctionHouse) options.push("blackmarket");
   if (loreSite) options.push("poneglyph");
-  return { ...details, boss: bossName, pois, districts, localScene: { theme, seed, architecture: details.architecture || theme, options } };
+  return {
+    ...details,
+    ...islandProfile,
+    boss: bossName,
+    pois,
+    districts,
+    localScene: {
+      theme,
+      seed,
+      architecture: details.architecture || theme,
+      landmark: islandProfile.landmark || details.landmark || null,
+      options
+    }
+  };
 }

@@ -629,7 +629,8 @@ import { crearProyectorGlobo } from './globo_textura.js';
     const r = i.r;
     const baseCasas = { ciudad: 6, puerto: 4, fortaleza: 3, prision: 0, japon: 5, dulce: 4, gobierno: 5 }[tema] ?? (3 + Math.floor(rIsla(i, 7) * 4));
     const dens = Math.max(1, Math.min(1.6, r / 27)); // islas más grandes: más pueblo, misma proporción
-    const nCasas = Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
+    const nCasas = tema === 'prision' ? 0
+      : Math.min(Math.max(2, Math.round(baseCasas * dens * 0.62)), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
       const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
@@ -649,7 +650,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       }
     }
     casas.sort((a, b) => a.y - b.y);
-    const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
+    const nArb = tema === 'prision' ? 0 : Math.round((1 + (T.trees ?? 0.3) * 8) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
       const s = 0.8 + rIsla(i, 260 + q) * 0.5;
@@ -671,7 +672,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     }
     // adornos de interior: arbustos, matas, rocas y flores (la vida de cerca)
     const adornos = [];
-    const nAd = 6 + Math.floor(rIsla(i, 9) * 5);
+    const nAd = 3 + Math.floor(rIsla(i, 9) * 2);
     for (let q = 0; q < nAd; q++) {
       const a = rIsla(i, 400 + q) * 6.2832;
       const rr = r * (0.2 + rIsla(i, 430 + q) * 0.52);
@@ -683,6 +684,20 @@ import { crearProyectorGlobo } from './globo_textura.js';
         const s = 0.8;
         casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
       }
+      arboles.length = 0;
+      adornos.length = 0;
+    }
+    if (i.id === 'marineford') {
+      casas.length = 0;
+      for (const [q, [x, y]] of [[-0.49, 0.39], [0.49, 0.39], [-0.34, 0.53], [0.34, 0.53]].entries()) {
+        const s = 0.7 + rIsla(i, 720 + q) * 0.1;
+        casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
+      }
+      arboles.length = 0;
+      adornos.length = 0;
+    }
+    if (['fishman', 'skypiea', 'geoise', 'zou'].includes(i.id)) {
+      casas.length = 0;
       arboles.length = 0;
       adornos.length = 0;
     }
@@ -724,6 +739,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     c.width = c.height = R * 2 * SPR_S;
     const g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
+    g.filter = 'saturate(.68) contrast(1.04)';
     g.scale(SPR_S, SPR_S);
     g.translate(R, R);
     const tono = (col) => col.map((v, k) => Math.round(v * 0.88 + [39, 54, 57][k] * 0.12));
@@ -752,16 +768,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
     poly(0.90, rgb2(T.land));
     // textura dither del terreno: grano determinista en dos tonos
     clipLand();
-    for (let yy = -r * 0.9; yy < r * 0.9; yy += 1.4) {
-      for (let xx = -r * 0.9; xx < r * 0.9; xx += 1.4) {
+    for (let yy = -r * 0.9; yy < r * 0.9; yy += 2.8) {
+      for (let xx = -r * 0.9; xx < r * 0.9; xx += 2.8) {
         const n = rIsla(i, Math.floor(xx * 3.7 + yy * 91) % 9973);
-        if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + tierra2 + ',0.6)');
-        else if (n < 0.1) rc(xx, yy, 1.1, 1.1, 'rgba(255,255,255,0.08)');
+        if (n > 0.8) rc(xx, yy, 1.5, 1.5, 'rgba(' + tierra2 + ',0.48)');
+        else if (n < 0.08) rc(xx, yy, 1.5, 1.5, 'rgba(255,255,255,0.07)');
       }
     }
-    for (let q = 0; q < 4; q++) {
+    for (let q = 0; q < 3; q++) {
       const a = rIsla(i, 40 + q) * 6.2832, rr = r * (0.16 + rIsla(i, 60 + q) * 0.3);
-      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + tierra2 + ',0.75)');
+      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.26, r * 0.18, 'rgba(' + tierra2 + ',0.45)');
     }
     // luz solar del noroeste: el terreno brilla hacia el sol, se apaga al sureste
     const sol = g.createRadialGradient(-r * 0.45, -r * 0.5, r * 0.15, 0, 0, r * 1.35);
@@ -769,13 +785,6 @@ import { crearProyectorGlobo } from './globo_textura.js';
     sol.addColorStop(0.55, 'rgba(255,255,255,0)');
     sol.addColorStop(1, 'rgba(8,20,40,0.16)');
     g.fillStyle = sol; g.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
-    // hallazgos de playa: conchas y madera a la deriva en el anillo de arena
-    for (let q = 0; q < 4; q++) {
-      const a = rIsla(i, 500 + q) * 6.2832, rr = r * (0.9 + rIsla(i, 530 + q) * 0.1);
-      const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.8;
-      if (q % 2) { el(px, py, 1.4, 1.1, 'rgba(255,252,240,0.85)'); el(px + 0.5, py - 0.4, 0.5, 0.4, '#e8a0c0'); }
-      else { g.strokeStyle = 'rgba(122,82,54,0.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 2.4, py + 0.8); g.lineTo(px + 2.2, py - 0.6); g.stroke(); }
-    }
     g.restore();
 
     if (i.id === 'water7') {
@@ -944,7 +953,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       else frondosoP(px, py, s, tema === 'japon');
     };
     for (const a of lay.arboles) if (a.y < 0) pintaArbol(a);
-    // caminos de tierra: del muelle a la plaza y de la plaza a cada casa
+    // Un sendero tenue basta para dar escala; se evita el patrón radial repetido.
     clipLand();
     const camino = (x0, y0, x1, y1, w) => {
       g.strokeStyle = 'rgba(146,112,66,0.55)'; g.lineWidth = w; g.lineCap = 'round';
@@ -954,17 +963,9 @@ import { crearProyectorGlobo } from './globo_textura.js';
     };
     const plazaY = r * (i.id === 'arabasta' ? 0.43 : i.id === 'drum' ? 0.27 : 0.04);
     const nexoY = i.id === 'arabasta' || i.id === 'drum' ? plazaY : r * 0.1;
-    if (i.id !== 'water7') {
-      camino(0, r * 0.78, 0, nexoY, 2.6);
-      for (const c of lay.casas) camino(0, nexoY, c.x, c.y, 1.7);
-    }
+    if (i.id !== 'water7' && lay.casas.length) camino(0, r * 0.78, lay.casas[0].x, lay.casas[0].y, 1.05);
     g.restore();
     pintaHitoFondo();
-    // plaza central: pozo de piedra donde todo converge
-    if (i.id !== 'water7') {
-      el(0, plazaY + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
-      el(0, plazaY, 3.2, 2.4, '#9aa8b4'); el(0, plazaY, 1.5, 1.1, '#5d6a76');
-    }
     for (const c of lay.casas) casaP(c.x, c.y, c.s, c.roof);
     if (i.id === 'water7') {
       // La fuente alta domina los barrios; el cobertizo es el astillero existente.
@@ -984,7 +985,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       g.beginPath(); g.moveTo(-r * 0.75, r * 0.32); g.lineTo(-r * 0.75, r * 0.03);
       g.lineTo(-r * 0.53, r * 0.03); g.lineTo(-r * 0.53, r * 0.16); g.stroke();
     }
-    if (i.base || tema === 'fortaleza') { // bastión de la Marina: muralla + torres + asta
+    if ((i.base || tema === 'fortaleza') && i.id !== 'marineford') { // bastión de la Marina: muralla + torres + asta
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.5, '#9aa8b4');
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.1, 'rgba(255,255,255,0.25)');
       for (const tx of [-r * 0.62, 0, r * 0.5]) {
@@ -996,7 +997,39 @@ import { crearProyectorGlobo } from './globo_textura.js';
       i._flag = [0, r * 0.1 - r * 0.62 - 6];
       rc(-0.7, r * 0.1 - r * 0.62 - 8, 1.4, 8, '#5b3f28');
     }
-    if (i.tribunal && i.id !== 'enies') { rc(-r * 0.4, -r * 0.62, r * 0.8, r * 0.4, '#e8e2d2'); rc(-r * 0.44, -r * 0.68, r * 0.88, r * 0.1, '#d69e2e'); el(0, -r * 0.48, r * 0.12, r * 0.12, '#d69e2e'); }
+    if (i.id === 'marineford') {
+      // La bahía en herradura y el cuartel central distinguen el cuartel general
+      // de la Marina de una fortaleza genérica, sin alterar su zona navegable.
+      el(0, r * 0.43 + 2, r * 0.4, r * 0.19, 'rgba(6,26,48,0.28)');
+      el(0, r * 0.4, r * 0.36, r * 0.16, '#315f69');
+      g.strokeStyle = '#b7a982'; g.lineWidth = r * 0.065;
+      g.beginPath(); g.ellipse(0, r * 0.4, r * 0.41, r * 0.2, 0, Math.PI, Math.PI * 2); g.stroke();
+      g.strokeStyle = 'rgba(227,211,169,0.72)'; g.lineWidth = r * 0.025; g.stroke();
+      rc(-r * 0.59, r * 0.05, r * 1.18, r * 0.13, '#8a969b');
+      rc(-r * 0.59, r * 0.05, r * 1.18, r * 0.035, 'rgba(255,255,255,0.3)');
+      for (const tx of [-r * 0.57, -r * 0.39, r * 0.39, r * 0.57]) {
+        rc(tx, -r * 0.11, r * 0.12, r * 0.2, '#78878e');
+        rc(tx - r * 0.025, -r * 0.15, r * 0.17, r * 0.055, '#9ba6a8');
+        rc(tx + r * 0.025, -r * 0.06, r * 0.025, r * 0.07, '#303e49');
+      }
+      // La sede sobresale sobre la muralla: alas escalonadas y torre del mando.
+      rc(-r * 0.36, -r * 0.31, r * 0.72, r * 0.36, '#b7b6aa');
+      rc(-r * 0.3, -r * 0.43, r * 0.6, r * 0.16, '#d0cbbb');
+      rc(-r * 0.22, -r * 0.59, r * 0.44, r * 0.2, '#e0dccd');
+      rc(-r * 0.39, -r * 0.33, r * 0.78, r * 0.055, '#6d7a80');
+      rc(-r * 0.26, -r * 0.48, r * 0.52, r * 0.04, '#78858a');
+      for (const x of [-r * 0.25, -r * 0.12, r * 0.02, r * 0.15]) {
+        rc(x, -r * 0.27, r * 0.055, r * 0.12, '#324955');
+        rc(x, -r * 0.4, r * 0.045, r * 0.09, '#324955');
+      }
+      rc(-r * 0.09, -r * 0.77, r * 0.18, r * 0.2, '#b7b6aa');
+      rc(-r * 0.14, -r * 0.8, r * 0.28, r * 0.055, '#d0cbbb');
+      tri(0, -r * 0.8, r * 0.13, r * 0.14, '#6f7d83');
+      g.strokeStyle = '#66533b'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(0, -r * 0.8); g.lineTo(0, -r * 0.99); g.stroke();
+      i._flag = [0, -r * 0.99];
+    }
+    if (i.tribunal && i.id !== 'enies' && i.id !== 'marineford') { rc(-r * 0.4, -r * 0.62, r * 0.8, r * 0.4, '#e8e2d2'); rc(-r * 0.44, -r * 0.68, r * 0.88, r * 0.1, '#d69e2e'); el(0, -r * 0.48, r * 0.12, r * 0.12, '#d69e2e'); }
     if (tema === 'prision') {
       rc(-r * 0.66, -r * 0.5, r * 1.32, r * 0.8, '#3a4658');
       for (let m = 0; m < 8; m++) rc(-r * 0.6 + m * r * 0.16, -r * 0.7, r * 0.05, r * 1.1, '#4a5568');
@@ -1004,7 +1037,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       i._flag = [r * 0.1, -r * 1.05 - 6];
       rc(r * 0.1 - 0.7, -r * 1.05 - 8, 1.4, 8, '#5b3f28');
     }
-    if (i.restaurante || tema === 'mar') { // casco flotante estilo Baratie
+    if (i.restaurante) { // casco flotante estilo Baratie
       rc(-r * 0.62, r * 0.24, r * 1.24, r * 0.3, '#6b4a2f');
       casaP(0, r * 0.24, 1.5, '#c0392b');
       rc(0 - 0.8, r * 0.24 - r * 0.9, 1.6, r * 0.7, '#8a6d3b');
@@ -1048,7 +1081,26 @@ import { crearProyectorGlobo } from './globo_textura.js';
     // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
     // ── LANDMARKS CANÓNICOS: cada isla icónica con su hito propio de One Piece ──
     // (misma mano que el resto del arte: bloques planos, luz del norte, sombra del este)
-    if (i.id === 'skypiea') { // el arca con la campana dorada de Shandora
+    if (i.id === 'skypiea') { // Shandora, la campana dorada y el tallo que une cielo y tierra
+      // Ruinas escalonadas de Shandora a un lado de la campana para que ambos
+      // hitos sigan legibles incluso en el zoom de mapa.
+      rc(r * 0.27, -r * 0.12, r * 0.42, r * 0.12, '#8f805c');
+      rc(r * 0.32, -r * 0.24, r * 0.32, r * 0.12, '#a99869');
+      rc(r * 0.38, -r * 0.34, r * 0.2, r * 0.1, '#c2ae79');
+      for (const x of [r * 0.34, r * 0.52, r * 0.66]) {
+        rc(x, -r * 0.27, r * 0.035, r * 0.15, '#75684e');
+      }
+      g.strokeStyle = '#6e9a55'; g.lineWidth = r * 0.09; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-r * 0.7, r * 0.52);
+      g.bezierCurveTo(-r * 0.52, r * 0.08, -r * 0.56, -r * 0.34, -r * 0.31, -r * 0.77);
+      g.stroke();
+      g.strokeStyle = 'rgba(177,211,137,0.8)'; g.lineWidth = r * 0.025;
+      g.beginPath(); g.moveTo(-r * 0.68, r * 0.44);
+      g.bezierCurveTo(-r * 0.5, r * 0.08, -r * 0.53, -r * 0.32, -r * 0.3, -r * 0.73);
+      g.stroke();
+      for (const [x, y] of [[-r * 0.51, r * 0.04], [-r * 0.46, -r * 0.2], [-r * 0.38, -r * 0.47]]) {
+        rc(x, y, r * 0.18, r * 0.045, '#80a95f');
+      }
       rc(-r * 0.44, -r * 0.06, r * 0.88, r * 0.12, '#d8cfa8');
       rc(-r * 0.36, -r * 0.12, r * 0.72, r * 0.07, '#c9bd92');
       for (const tx of [-r * 0.32, r * 0.2]) rc(tx, -r * 0.4, 2, r * 0.34, '#b8a878');
@@ -1073,17 +1125,41 @@ import { crearProyectorGlobo } from './globo_textura.js';
       rc(-r * 0.6, r * 0.4, r * 0.24, r * 0.34, 'rgba(150,205,238,0.6)'); // la cascada que cae al vacío
       for (let q = 0; q < 3; q++) el(-r * 0.48 + q * 2, r * 0.76 + q * 2, 3, 1.2, 'rgba(150,205,238,0.4)');
     }
-    if (i.id === 'zou') { // ¡el gigante elefante Zunesha! la isla es su espalda
-      const ey = r * 0.62;
-      g.strokeStyle = '#6f7d8c'; g.lineWidth = r * 0.1; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(r * 0.72, ey - r * 0.3); g.quadraticCurveTo(r * 1.05, ey - r * 0.1, r * 1.0, ey + r * 0.5); g.stroke();
-      g.strokeStyle = '#5d6a78'; g.lineWidth = r * 0.055;
-      g.beginPath(); g.moveTo(r * 0.78, ey - r * 0.24); g.quadraticCurveTo(r * 1.02, ey - r * 0.05, r * 0.98, ey + r * 0.44); g.stroke();
-      el(r * 0.62, ey - r * 0.38, r * 0.34, r * 0.3, '#7f8ea0');
-      el(r * 0.44, ey - r * 0.44, r * 0.16, r * 0.24, '#5d6a78');
-      el(r * 0.72, ey - r * 0.42, r * 0.05, r * 0.05, '#f2eee2'); el(r * 0.72, ey - r * 0.42, r * 0.022, r * 0.022, '#1a202c');
-      el(r * 0.62, ey - r * 0.34, r * 0.1, r * 0.05, 'rgba(255,255,255,0.15)');
-      for (const lx of [-r * 0.52, -r * 0.2, r * 0.18]) { rc(lx, ey + r * 0.2, r * 0.14, r * 0.5, '#6f7d8c'); rc(lx + 1, ey + r * 0.2, r * 0.05, r * 0.5, 'rgba(255,255,255,0.12)'); }
+    if (i.id === 'zou') { // Zunesha se lee como elefante; Mokomo ocupa la espalda
+      // Patas primero para que el lomo-isla se apoye claramente sobre ellas.
+      for (const [x, ancho] of [[-r * 0.48, r * 0.14], [-r * 0.16, r * 0.13], [r * 0.18, r * 0.13], [r * 0.46, r * 0.14]]) {
+        rc(x, r * 0.27, ancho, r * 0.65, '#65798d');
+        rc(x + ancho * 0.12, r * 0.82, ancho * 1.08, r * 0.1, '#4d6173');
+        rc(x + ancho * 0.18, r * 0.34, ancho * 0.2, r * 0.48, 'rgba(210,223,227,0.18)');
+      }
+      el(-r * 0.02, r * 0.1, r * 0.69, r * 0.43, '#73869a');
+      el(-r * 0.02, r * 0.02, r * 0.57, r * 0.32, '#62864d');
+      // Arboleda y casas diminutas identifican la ciudad sobre la espalda.
+      for (const [x, y, size] of [[-0.43, -0.07, 0.1], [-0.27, -0.2, 0.12], [0.06, -0.21, 0.1], [0.35, -0.11, 0.12]]) {
+        el(r * x, r * y, r * size, r * size * 0.75, '#3e7046');
+        rc(r * (x - 0.035), r * (y + 0.02), r * 0.07, r * 0.08, '#75543a');
+      }
+      for (const [x, y, w, h] of [[-0.28, 0.02, 0.16, 0.11], [0.08, -0.08, 0.18, 0.12], [0.28, 0.05, 0.13, 0.09]]) {
+        rc(r * x, r * y, r * w, r * h, '#a58a61');
+        rc(r * (x - 0.025), r * (y - 0.025), r * (w + 0.05), r * 0.035, '#b94f45');
+      }
+      // Cabeza, oreja, ojo y colmillos en el lado derecho del mapa.
+      el(r * 0.58, -r * 0.15, r * 0.29, r * 0.3, '#7f91a2');
+      el(r * 0.39, -r * 0.18, r * 0.22, r * 0.25, '#5f7488');
+      el(r * 0.67, -r * 0.2, r * 0.036, r * 0.036, '#f4eee0');
+      el(r * 0.68, -r * 0.2, r * 0.016, r * 0.02, '#1a202c');
+      g.fillStyle = '#e5dcc4';
+      g.beginPath(); g.moveTo(r * 0.52, r * 0.02); g.quadraticCurveTo(r * 0.42, r * 0.26, r * 0.34, r * 0.29); g.quadraticCurveTo(r * 0.43, r * 0.05, r * 0.52, r * 0.02); g.fill();
+      g.beginPath(); g.moveTo(r * 0.72, r * 0.03); g.quadraticCurveTo(r * 0.83, r * 0.24, r * 0.91, r * 0.25); g.quadraticCurveTo(r * 0.81, r * 0.05, r * 0.72, r * 0.03); g.fill();
+      g.strokeStyle = '#63798c'; g.lineWidth = r * 0.13; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(r * 0.78, -r * 0.04); g.quadraticCurveTo(r * 0.99, r * 0.12, r * 0.89, r * 0.47); g.quadraticCurveTo(r * 0.85, r * 0.58, r * 0.96, r * 0.62); g.stroke();
+      g.strokeStyle = 'rgba(220,232,235,0.35)'; g.lineWidth = r * 0.035;
+      g.beginPath(); g.moveTo(r * 0.79, 0); g.quadraticCurveTo(r * 0.95, r * 0.15, r * 0.86, r * 0.46); g.stroke();
+      // Cola y nubes de altura que anclan el animal al paisaje.
+      g.strokeStyle = '#65798d'; g.lineWidth = r * 0.055;
+      g.beginPath(); g.moveTo(-r * 0.65, r * 0.03); g.quadraticCurveTo(-r * 0.85, -r * 0.12, -r * 0.9, -r * 0.3); g.stroke();
+      el(-r * 0.66, r * 0.73, r * 0.2, r * 0.07, 'rgba(220,235,240,0.36)');
+      el(r * 0.18, r * 0.77, r * 0.28, r * 0.08, 'rgba(220,235,240,0.3)');
     }
     if (i.id === 'dressrosa') { // el Coliseo Corrida: anillo de piedra con arcos
       el(0, -r * 0.12, r * 0.44, r * 0.3, '#c8b48a');
@@ -1137,18 +1213,335 @@ import { crearProyectorGlobo } from './globo_textura.js';
       el(-r * 0.5, r * 0.1 - r * 0.3 + 1, r * 0.06, r * 0.03, '#d65a3a');
       el(-r * 0.5, r * 0.1 - r * 0.44, r * 0.1, r * 0.04, 'rgba(200,190,180,0.4)');
     }
+    // Hitos visuales de las islas que antes solo heredaban casas y vegetación
+    // genéricas. Son siluetas del lugar, no botones ni cambios de navegación.
+    const hitoLocal = () => {
+      const torre = (x, y, w, h, color, techo = '#d8c49b') => {
+        rc(x - w / 2, y - h, w, h, color);
+        rc(x - w * 0.62, y - h, w * 1.24, Math.max(1.2, h * 0.12), techo);
+        rc(x - w * 0.12, y - h * 0.58, w * 0.24, h * 0.18, 'rgba(27,39,48,0.68)');
+        rc(x - w * 0.12, y - h * 0.23, w * 0.24, h * 0.2, 'rgba(27,39,48,0.68)');
+      };
+      const techoJapon = (y, ancho, color) => {
+        rc(-ancho / 2, y, ancho, 2.2, color);
+        rc(-ancho * 0.38, y - 3.2, ancho * 0.76, 3.2, color);
+        rc(-ancho * 0.22, y - 5.2, ancho * 0.44, 2.1, color);
+      };
+      switch (i.id) {
+        case 'godvalley':
+          el(0, r * 0.19, r * 0.72, r * 0.32, '#68615b');
+          el(0, r * 0.16, r * 0.49, r * 0.2, '#92775e');
+          torre(-r * 0.16, r * 0.17, r * 0.24, r * 0.54, '#77716a', '#b9a17c');
+          rc(-r * 0.58, r * 0.36, r * 0.24, r * 0.04, '#b8a47f');
+          rc(r * 0.34, r * 0.36, r * 0.24, r * 0.04, '#b8a47f');
+          break;
+        case 'shells':
+          torre(0, r * 0.38, r * 0.62, r * 0.88, '#89959b', '#d2cbb7');
+          rc(-r * 0.46, r * 0.3, r * 0.92, r * 0.1, '#77838a');
+          for (const x of [-r * 0.38, 0, r * 0.32]) rc(x, r * 0.18, r * 0.08, r * 0.14, '#9ca7a9');
+          break;
+        case 'naranja':
+          rc(-r * 0.58, r * 0.18, r * 1.16, r * 0.45, '#a84736');
+          rc(-r * 0.42, -r * 0.14, r * 0.84, r * 0.34, '#d6a64c');
+          rc(-r * 0.25, -r * 0.39, r * 0.5, r * 0.28, '#a84736');
+          for (const x of [-r * 0.42, r * 0.28]) rc(x, r * 0.24, r * 0.1, r * 0.2, '#e1c99b');
+          break;
+        case 'syrup':
+          torre(-r * 0.18, r * 0.35, r * 0.86, r * 0.72, '#ded5bd', '#8e7050');
+          torre(r * 0.2, r * 0.35, r * 0.42, r * 0.46, '#e8dfc8', '#9c8060');
+          for (const x of [-r * 0.4, r * 0.34]) {
+            rc(x, r * 0.18, r * 0.05, r * 0.28, '#72513a');
+            el(x, r * 0.12, r * 0.17, r * 0.1, '#54864d');
+          }
+          break;
+        case 'arlong':
+          torre(0, r * 0.34, r * 0.52, r * 1.03, '#6d9394', '#b7493b');
+          rc(-r * 0.34, -r * 0.7, r * 0.68, r * 0.12, '#bd5b41');
+          rc(-r * 0.47, -r * 0.58, r * 0.94, r * 0.08, '#b7493b');
+          break;
+        case 'germa':
+          for (const x of [-r * 0.43, -r * 0.15, r * 0.15, r * 0.43]) {
+            torre(x, r * 0.4, r * 0.2, r * (0.65 + (x === 0 ? 0.32 : 0)), '#667987', '#c5b88e');
+          }
+          rc(-r * 0.62, r * 0.38, r * 1.24, r * 0.08, '#4b5964');
+          break;
+        case 'lvneel':
+          torre(0, r * 0.42, r * 0.56, r * 0.75, '#806947', '#b9a171');
+          techoJapon(-r * 0.26, r * 0.88, '#8b5a42');
+          el(r * 0.45, r * 0.29, r * 0.1, r * 0.06, '#dfc27e');
+          break;
+        case 'downs':
+        case 'quebrada':
+          for (const [x, y, w, h] of [[-0.48, 0.34, 0.42, 0.6], [-0.08, 0.34, 0.36, 0.86], [0.34, 0.34, 0.4, 0.55]]) {
+            rc(r * x, r * (y - h), r * w, r * h, '#74736c');
+            rc(r * (x + 0.1), r * (y - h), r * 0.07, r * h, '#a49a85');
+          }
+          break;
+        case 'flence':
+          for (const [x, y, w, h] of [[-0.48, 0.34, 0.42, 0.65], [-0.04, 0.34, 0.52, 0.88], [0.48, 0.34, 0.36, 0.58]]) {
+            torre(r * x, r * y, r * w, r * h, '#e5e9e5', '#f7f5e9');
+          }
+          rc(-r * 0.56, r * 0.4, r * 1.12, r * 0.06, '#8ba5ab');
+          break;
+        case 'basen':
+        case 'baseo':
+        case 'bases':
+        case 'g5':
+          rc(-r * 0.64, -r * 0.02, r * 1.28, r * 0.52, '#87949b');
+          for (const x of [-r * 0.54, -r * 0.28, 0, r * 0.28, r * 0.54]) {
+            rc(x, -r * 0.2, r * 0.15, r * 0.72, '#9aa5a9');
+            rc(x - r * 0.025, -r * 0.26, r * 0.2, r * 0.09, '#c6c2b2');
+          }
+          rc(-r * 0.38, -r * 0.04, r * 0.76, r * 0.13, '#526474');
+          break;
+        case 'minion':
+          for (const [x, y, w, h] of [[-0.5, 0.35, 0.42, 0.62], [-0.06, 0.35, 0.52, 0.9], [0.48, 0.35, 0.38, 0.68]]) {
+            rc(r * x, r * (y - h), r * w, r * h, '#8297a2');
+            rc(r * (x + 0.08), r * (y - h), r * (w * 0.78), r * 0.12, '#e2eded');
+            rc(r * (x + 0.12), r * (y - h * 0.55), r * (w * 0.16), r * h * 0.4, '#a9c5cc');
+          }
+          break;
+        case 'ilusia':
+          torre(0, r * 0.37, r * 0.8, r * 0.72, '#a79c83', '#ded3bb');
+          techoJapon(-r * 0.24, r * 1.05, '#857153');
+          for (const x of [-r * 0.5, r * 0.48]) el(x, r * 0.22, r * 0.16, r * 0.12, '#557b50');
+          break;
+        case 'kano':
+          torre(0, r * 0.38, r * 0.66, r * 0.75, '#8c604b', '#b94f3e');
+          for (const y of [-r * 0.78, -r * 0.52, -r * 0.26]) techoJapon(y, r * 0.94, '#a4493d');
+          break;
+        case 'torino':
+          for (const [x, y, w] of [[-0.48, -0.02, 0.48], [-0.12, -0.08, 0.56], [0.34, -0.02, 0.5]]) {
+            rc(r * x, r * y, r * 0.08, r * 0.56, '#75543a');
+            el(r * (x + 0.04), r * (y - 0.2), r * w, r * 0.2, '#4c814b');
+          }
+          torre(0, r * 0.38, r * 0.42, r * 0.4, '#916b48', '#bd9860');
+          break;
+        case 'baterilla':
+          for (const x of [-r * 0.48, r * 0.42]) {
+            rc(x, -r * 0.04, r * 0.06, r * 0.72, '#80583a');
+            el(x + r * 0.03, -r * 0.14, r * 0.3, r * 0.12, '#43814d');
+            el(x + r * 0.03, -r * 0.26, r * 0.2, r * 0.1, '#56955c');
+          }
+          torre(0, r * 0.38, r * 0.48, r * 0.52, '#d7bd8c', '#9d6242');
+          break;
+        case 'rusukaina':
+          for (const [x, y] of [[-0.5, 0.28], [-0.25, 0.36], [0.18, 0.3], [0.46, 0.35]]) {
+            rc(r * x, r * (y - 0.58), r * 0.08, r * 0.58, '#664a35');
+            el(r * (x + 0.04), r * (y - 0.55), r * 0.2, r * 0.22, '#355e3d');
+            el(r * (x + 0.12), r * (y - 0.72), r * 0.16, r * 0.18, '#477a48');
+          }
+          break;
+        case 'redport':
+          rc(-r * 0.62, r * 0.14, r * 1.24, r * 0.18, '#a79b83');
+          rc(-r * 0.52, r * 0.32, r * 1.04, r * 0.09, '#776753');
+          for (const x of [-r * 0.48, -r * 0.24, 0, r * 0.24, r * 0.48]) {
+            rc(x, -r * 0.58, r * 0.09, r * 0.72, '#968b78');
+            rc(x - r * 0.05, -r * 0.62, r * 0.2, r * 0.08, '#d2c7ae');
+          }
+          break;
+        case 'whisky':
+          for (const x of [-r * 0.52, -r * 0.28, 0, r * 0.28, r * 0.52]) {
+            const altura = r * (0.32 + rIsla(i, Math.round(x * 100)) * 0.36);
+            rc(x - r * 0.035, r * 0.3 - altura, r * 0.07, altura, '#478b4c');
+            rc(x - r * 0.13, r * 0.03 - altura * 0.62, r * 0.1, r * 0.055, '#478b4c');
+            rc(x + r * 0.03, r * 0.12 - altura * 0.8, r * 0.1, r * 0.055, '#478b4c');
+          }
+          torre(0, r * 0.34, r * 0.4, r * 0.43, '#d7c49b', '#a96e48');
+          break;
+        case 'karakuri':
+          rc(-r * 0.52, r * 0.29, r * 1.04, r * 0.12, '#5d6469');
+          torre(-r * 0.27, r * 0.28, r * 0.35, r * 0.6, '#758184', '#b18a4d');
+          torre(r * 0.19, r * 0.28, r * 0.46, r * 0.85, '#838b89', '#a9834e');
+          for (const [x, size] of [[-0.42, 0.24], [-0.08, 0.34], [0.35, 0.28]]) {
+            el(r * x, -r * 0.48, r * size, r * size, '#b18a4d');
+            el(r * x, -r * 0.48, r * size * 0.48, r * size * 0.48, '#536b72');
+            el(r * x, -r * 0.48, r * size * 0.12, r * size * 0.12, '#e1c98d');
+          }
+          break;
+        case 'jaya':
+          for (const [x, y, w, h] of [[-0.5, 0.34, 0.34, 0.58], [-0.12, 0.34, 0.4, 0.78], [0.34, 0.34, 0.34, 0.55]]) {
+            torre(r * x, r * y, r * w, r * h, '#a47652', '#8d5c3f');
+          }
+          rc(-r * 0.65, r * 0.38, r * 1.3, r * 0.06, '#72503a');
+          break;
+        case 'hachinosu':
+          el(0, -r * 0.1, r * 0.6, r * 0.48, '#5f5861');
+          rc(-r * 0.58, r * 0.14, r * 1.16, r * 0.25, '#544b55');
+          el(-r * 0.2, -r * 0.08, r * 0.1, r * 0.09, '#171b22');
+          el(r * 0.2, -r * 0.08, r * 0.1, r * 0.09, '#171b22');
+          rc(-r * 0.17, r * 0.09, r * 0.34, r * 0.08, '#171b22');
+          for (const x of [-r * 0.5, r * 0.42]) {
+            rc(x, -r * 0.72, 1.4, r * 0.68, '#5a4035');
+            rc(x + 1.4, -r * 0.69, r * 0.18, r * 0.12, '#252d38');
+          }
+          break;
+        case 'elbaf':
+          rc(-r * 0.1, -r * 0.55, r * 0.2, r * 0.94, '#78543a');
+          for (const [x, y, w, h] of [[-0.43, -0.5, 0.55, 0.36], [0.28, -0.58, 0.48, 0.32], [-0.5, -0.1, 0.54, 0.35], [0.32, -0.16, 0.55, 0.36]]) {
+            el(r * x, r * y, r * w, r * h, '#3f7745');
+          }
+          for (const x of [-r * 0.42, r * 0.42]) {
+            torre(x, r * 0.34, r * 0.3, r * 0.68, '#866447', '#a17d52');
+            rc(x - r * 0.18, r * 0.1, r * 0.36, r * 0.06, '#c2a66f');
+          }
+          break;
+        case 'tottoland':
+          for (const x of [-r * 0.5, -r * 0.25, r * 0.24, r * 0.5]) {
+            rc(x - r * 0.035, -r * 0.4, r * 0.07, r * 0.72, '#9d6857');
+            el(x, -r * 0.43, r * 0.16, r * 0.11, '#e0a4ba');
+            el(x - r * 0.07, -r * 0.47, r * 0.05, r * 0.04, '#fff0d6');
+          }
+          torre(0, r * 0.34, r * 0.5, r * 0.74, '#edc6d0', '#f4d985');
+          for (const y of [-r * 0.7, -r * 0.47]) techoJapon(y, r * 0.72, '#d47c9a');
+          break;
+        case 'egghead':
+          rc(-r * 0.48, r * 0.32, r * 0.96, r * 0.09, '#8496a7');
+          torre(-r * 0.24, r * 0.3, r * 0.27, r * 0.55, '#aeb8c2', '#d2e0e4');
+          torre(r * 0.22, r * 0.3, r * 0.3, r * 0.66, '#aeb8c2', '#d2e0e4');
+          el(0, -r * 0.18, r * 0.46, r * 0.34, 'rgba(147,204,217,0.82)');
+          g.strokeStyle = '#d7e7e8'; g.lineWidth = Math.max(1, r * 0.035);
+          g.beginPath(); g.ellipse(0, -r * 0.18, r * 0.46, r * 0.34, 0, Math.PI, Math.PI * 2); g.stroke();
+          rc(-r * 0.36, r * 0.02, r * 0.72, r * 0.06, '#667e91');
+          break;
+        case 'laugh':
+          rc(-r * 0.48, r * 0.32, r * 0.96, r * 0.08, '#796d5d');
+          rc(-r * 0.39, -r * 0.2, r * 0.12, r * 0.52, '#a79b83');
+          rc(r * 0.27, -r * 0.2, r * 0.12, r * 0.52, '#a79b83');
+          rc(-r * 0.45, -r * 0.3, r * 0.9, r * 0.12, '#b9aa89');
+          rc(-r * 0.3, -r * 0.45, r * 0.6, r * 0.1, '#c8b994');
+          el(0, -r * 0.12, r * 0.14, r * 0.14, '#d1b55c');
+          rc(-r * 0.06, -r * 0.12, r * 0.12, r * 0.2, '#d1b55c');
+          break;
+        case 'geoise':
+          // La Línea Roja sostiene la ciudad; terrazas y el castillo de Pangea
+          // se recortan contra el cielo para que Mary Geoise no parezca otra villa.
+          rc(-r * 0.72, r * 0.14, r * 1.44, r * 0.38, '#914540');
+          rc(-r * 0.66, r * 0.14, r * 1.32, r * 0.055, '#c27b68');
+          for (const x of [-r * 0.62, -r * 0.38, r * 0.38, r * 0.62]) {
+            rc(x, -r * 0.02, r * 0.1, r * 0.18, '#d2c4a8');
+            rc(x - r * 0.025, -r * 0.07, r * 0.15, r * 0.055, '#f0e5c9');
+          }
+          rc(-r * 0.42, -r * 0.12, r * 0.84, r * 0.36, '#e3d8bd');
+          rc(-r * 0.34, -r * 0.32, r * 0.68, r * 0.2, '#eee4cd');
+          rc(-r * 0.24, -r * 0.51, r * 0.48, r * 0.2, '#d7ccb2');
+          rc(-r * 0.15, -r * 0.7, r * 0.3, r * 0.2, '#e8dec5');
+          for (const [x, y, w] of [[-0.33, -0.34, 0.22], [-0.22, -0.53, 0.16], [0.12, -0.53, 0.16], [0.22, -0.34, 0.22]]) {
+            rc(r * x, r * y, r * w, r * 0.025, '#9e4541');
+          }
+          rc(-r * 0.09, -r * 0.91, r * 0.18, r * 0.2, '#d9ceb7');
+          el(0, -r * 0.91, r * 0.15, r * 0.09, '#e8dec5');
+          // Burbujas de los Tenryuubito flotan sobre la ciudad celestial.
+          for (const [x, y, size] of [[-0.5, -0.43, 0.09], [0.46, -0.56, 0.1], [0.42, -0.28, 0.06]]) {
+            el(r * x, r * y, r * size, r * size, 'rgba(211,235,240,0.3)');
+            g.strokeStyle = 'rgba(235,247,246,0.86)'; g.lineWidth = Math.max(0.7, r * 0.018);
+            g.beginPath(); g.arc(r * x, r * y, r * size, 0, 7); g.stroke();
+            el(r * (x - 0.025), r * (y - 0.03), r * 0.018, r * 0.014, '#f5f4e8');
+          }
+          break;
+        case 'fishman':
+          // La burbuja envolvente y la foresta marina encuadran el palacio Ryugu.
+          el(0, r * 0.02, r * 0.72, r * 0.58, 'rgba(45,133,158,0.24)');
+          g.strokeStyle = 'rgba(154,220,229,0.76)'; g.lineWidth = Math.max(1, r * 0.045);
+          g.beginPath(); g.ellipse(0, r * 0.02, r * 0.72, r * 0.58, 0, Math.PI, Math.PI * 2); g.stroke();
+          g.beginPath(); g.ellipse(0, r * 0.02, r * 0.72, r * 0.58, 0, 0, Math.PI); g.stroke();
+          el(0, r * 0.38, r * 0.65, r * 0.2, 'rgba(33,91,112,0.58)');
+          for (const [x, y, h, color] of [[-0.52, 0.28, 0.54, '#4ba1a1'], [-0.4, 0.3, 0.72, '#3c898f'], [0.43, 0.3, 0.68, '#3c898f'], [0.55, 0.28, 0.5, '#4ba1a1']]) {
+            rc(r * x, r * (y - h), r * 0.045, r * h, '#8c6748');
+            el(r * x, r * (y - h), r * 0.16, r * 0.12, color);
+            for (const dx of [-0.08, 0.08]) rc(r * (x + dx), r * (y - h * 0.65), r * 0.035, r * h * 0.35, color);
+          }
+          // Palacio con tejados coralinos, torres laterales y aguja central.
+          rc(-r * 0.38, r * 0.29, r * 0.76, r * 0.14, '#b98f6c');
+          rc(-r * 0.31, -r * 0.02, r * 0.62, r * 0.32, '#d8c398');
+          rc(-r * 0.24, -r * 0.15, r * 0.48, r * 0.14, '#c9ae83');
+          rc(-r * 0.17, -r * 0.32, r * 0.34, r * 0.18, '#e4d7b6');
+          for (const x of [-r * 0.31, r * 0.23]) {
+            rc(x, -r * 0.36, r * 0.08, r * 0.65, '#c7a978');
+            el(x + r * 0.04, -r * 0.38, r * 0.075, r * 0.075, '#e6d5aa');
+            rc(x + r * 0.025, r * 0.09, r * 0.03, r * 0.08, '#4f8290');
+          }
+          rc(-r * 0.055, -r * 0.57, r * 0.11, r * 0.26, '#d8c398');
+          el(0, -r * 0.58, r * 0.1, r * 0.07, '#edd9a5');
+          for (const [x, y, size] of [[-0.48, -0.4, 0.055], [0.5, -0.47, 0.07], [0.36, -0.18, 0.045]]) {
+            el(r * x, r * y, r * size, r * size, 'rgba(190,239,239,0.34)');
+            g.strokeStyle = 'rgba(220,249,245,0.84)'; g.lineWidth = 0.8;
+            g.beginPath(); g.arc(r * x, r * y, r * size, 0, 7); g.stroke();
+          }
+          for (const x of [-r * 0.44, r * 0.44]) {
+            rc(x, -r * 0.16, r * 0.04, r * 0.5, '#8e684d');
+            el(x, -r * 0.18, r * 0.13, r * 0.1, '#79a69c');
+          }
+          break;
+        case 'cactus':
+          for (const x of [-r * 0.5, -r * 0.25, r * 0.16, r * 0.46]) {
+            rc(x, r * 0.28, r * 0.08, -r * (0.42 + rIsla(i, Math.round(x * 100)) * 0.25), '#478b4c');
+            rc(x - r * 0.1, r * 0.05, r * 0.11, r * 0.07, '#478b4c');
+            rc(x + r * 0.07, -r * 0.02, r * 0.08, r * 0.1, '#478b4c');
+          }
+          break;
+        case 'momoiro':
+          torre(0, r * 0.34, r * 0.56, r * 0.68, '#d9c4a4', '#c26b8a');
+          for (const x of [-r * 0.42, r * 0.42]) {
+            rc(x, -r * 0.27, r * 0.06, r * 0.58, '#806047');
+            el(x, -r * 0.32, r * 0.2, r * 0.13, '#c4778f');
+          }
+          break;
+        case 'boin':
+          for (const [x, y, size] of [[-0.48, 0.25, 0.28], [-0.12, 0.34, 0.38], [0.34, 0.24, 0.3]]) {
+            el(r * x, r * y, r * size, r * size * 0.72, '#638f4b');
+            el(r * x, r * y, r * size * 0.62, r * size * 0.42, '#c18e55');
+            el(r * x, r * y, r * size * 0.34, r * size * 0.24, '#4b7042');
+          }
+          break;
+        case 'longring':
+          for (const x of [-r * 0.5, -r * 0.24, r * 0.04, r * 0.33, r * 0.52]) {
+            rc(x, r * 0.28, r * 0.055, -r * (0.42 + rIsla(i, Math.round(x * 100)) * 0.45), '#6f9c50');
+            el(x + r * 0.03, -r * 0.38, r * 0.11, r * 0.08, '#8fb962');
+          }
+          break;
+        case 'kuraigana':
+          rc(-r * 0.6, r * 0.37, r * 1.2, r * 0.08, '#544958');
+          for (const [x, h] of [[-0.48, 0.62], [-0.23, 0.84], [0.08, 0.72], [0.36, 0.96]]) {
+            torre(r * x, r * 0.38, r * 0.16, r * h, '#5b5363', '#77707c');
+          }
+          rc(-r * 0.2, -r * 0.18, r * 0.4, r * 0.07, '#9a7e83');
+          break;
+        case 'punk':
+          el(-r * 0.28, r * 0.08, r * 0.46, r * 0.62, '#a74f3c');
+          el(r * 0.3, r * 0.08, r * 0.44, r * 0.62, '#c5d8df');
+          for (const x of [-r * 0.42, -r * 0.12]) rc(x, -r * 0.4, r * 0.08, r * 0.35, '#ed8b48');
+          for (const x of [r * 0.14, r * 0.4]) rc(x, -r * 0.32, r * 0.07, r * 0.28, '#f4f4eb');
+          break;
+        case 'greenbit':
+          for (const [x, y] of [[-0.48, 0.22], [-0.18, 0.34], [0.18, 0.27], [0.48, 0.31]]) {
+            rc(r * x, r * (y - 0.6), r * 0.045, r * 0.58, '#73543d');
+            el(r * x, r * (y - 0.64), r * 0.18, r * 0.15, '#43824a');
+          }
+          for (const [x, y] of [[-0.27, 0.22], [0.12, 0.31], [0.35, 0.18]]) {
+            rc(r * x, r * y, r * 0.1, r * 0.11, '#b99763');
+            rc(r * (x + 0.03), r * (y - 0.08), r * 0.04, r * 0.08, '#856744');
+          }
+          break;
+        case 'sorbet':
+          torre(0, r * 0.36, r * 0.72, r * 0.7, '#c9bea3', '#b74b4a');
+          techoJapon(-r * 0.23, r * 0.96, '#9c3d3c');
+          el(-r * 0.43, r * 0.31, r * 0.16, r * 0.08, '#528150');
+          el(r * 0.44, r * 0.31, r * 0.16, r * 0.08, '#528150');
+          break;
+      }
+    };
+    hitoLocal();
     // Los árboles del primer plano quedan delante; los del fondo no tapan el hito.
     for (const a of lay.arboles) if (a.y >= 0) pintaArbol(a);
-    // adornos de interior: arbustos, matas de hierba, rocas y flores
+    // Detalle de terreno mínimo, sin confeti de flores sobre los hitos.
     for (const ad of lay.adornos) {
       const px = ad.x, py = ad.y;
-      if (ad.t < 0.38) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + tierra2 + ',0.95)'); el(px - 0.8, py - 0.4, 1.6, 1.2, 'rgba(255,255,255,0.14)'); }
-      else if (ad.t < 0.62) {
+      if (ad.t < 0.62) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + tierra2 + ',0.65)'); }
+      else {
         g.strokeStyle = rgb2(T.tree); g.lineWidth = 0.8; g.lineCap = 'round';
         for (const dx of [-1, 0, 1]) { g.beginPath(); g.moveTo(px + dx * 1.1, py + 1); g.lineTo(px + dx * 1.6, py - 2.4); g.stroke(); }
       }
-      else if (ad.t < 0.82) { el(px, py, 2.2, 1.7, '#8a95a1'); el(px - 0.7, py - 0.7, 1.1, 0.8, 'rgba(255,255,255,0.22)'); }
-      else { el(px, py, 0.9, 0.9, tema === 'dulce' ? '#fff0f5' : '#e8a0c0'); el(px + 1.8, py + 0.6, 0.7, 0.7, '#f6e05e'); }
     }
     if (tema === 'industrial') { // fábrica + chimeneas (humo vivo encima)
       rc(-r * 0.4, r * 0.06, r * 0.56, r * 0.3, '#9aa5b1');
@@ -1158,7 +1551,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       chimeneas.push([-r * 0.19, r * 0.06 - r * 0.22]);
     }
     // ── muelle con bote y farol ──
-    if (r >= 22 && tema !== 'nubes') {
+    if (r >= 22 && tema !== 'nubes' && i.id !== 'marineford' && !i.bajoMar && !i.elefante && !i.gobierno) {
       const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
       rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
       for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
@@ -1166,6 +1559,15 @@ import { crearProyectorGlobo } from './globo_textura.js';
       rc(boteX, my + r * 0.5 + 1, 12, 5, '#614536');
       rc(boteX + 4, my + r * 0.5 - 4, 1.6, 5, '#e6dec4');
       rc(-r * 0.62, my - 6, 2.4, 6, '#e8e2d2'); rc(-r * 0.62 + 0.4, my - 8.4, 1.6, 2.6, '#d33');
+    }
+    if (i.id === 'marineford') {
+      const my = r * 0.52;
+      rc(-r * 0.045, my, r * 0.09, r * 0.48, '#806044');
+      for (let q = 1; q < 5; q++) rc(-r * 0.045, my + q * r * 0.48 / 5, r * 0.09, 0.8, 'rgba(0,0,0,0.24)');
+      rc(r * 0.21, r * 0.91, 13, 5, '#614536');
+      rc(r * 0.26, r * 0.86, 1.6, 5, '#e6dec4');
+      rc(-r * 0.62, r * 0.7, 2.4, 6, '#e8e2d2');
+      rc(-r * 0.62 + 0.4, r * 0.675, 1.6, 2.6, '#d33');
     }
     i._chimeneas = chimeneas;
     // LRU generoso: al alejar el zoom la vista entra >40 islas y una cache chica
