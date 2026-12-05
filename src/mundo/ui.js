@@ -470,6 +470,20 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       grid.append(chip);
     }
     caja.append(grid);
+    const personaje = window.ONE_LATAM?.getCharacter?.();
+    const islaRaiz = i.juegoId && getMapIslands(personaje).find((isla) => isla.id === i.juegoId);
+    if (islaRaiz?.landmark) {
+      const contexto = document.createElement('div');
+      contexto.className = 'mil-encuentro';
+      const hito = document.createElement('b');
+      hito.textContent = islaRaiz.landmark;
+      const lore = document.createElement('p');
+      lore.textContent = islaRaiz.lore;
+      const zonas = document.createElement('small');
+      zonas.textContent = islaRaiz.districts.join(' · ');
+      contexto.append(hito, lore, zonas);
+      caja.append(contexto);
+    }
   };
 
   // el cuerpo de cada lugar, vivo con el tick (precios, gente, charlas)

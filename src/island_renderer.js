@@ -395,10 +395,14 @@ function drawIslandLandmark(ctx, id) {
       tree(ctx, 174, 178, "#578f50");
       break;
     case "baratie":
+      box(ctx, 207, 151, 221, 12, "#6b4935");
+      box(ctx, 229, 163, 177, 12, "#4a3931");
+      box(ctx, 248, 175, 140, 8, "#927047");
       box(ctx, 225, 80, 190, 77, "#78513b");
       box(ctx, 210, 111, 220, 28, "#b9844e");
       box(ctx, 191, 99, 25, 52, "#b9844e");
       building(ctx, 260, 64, 120, 55, "#527c84", "#e5ca8d");
+      for (let x = 263; x < 379; x += 22) box(ctx, x, 146, 8, 5, "#e4c67f");
       break;
     case "arlong":
       building(ctx, 244, 69, 152, 86, "#a54238", "#6b9da3");
