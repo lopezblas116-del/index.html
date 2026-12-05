@@ -629,7 +629,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
   // Coordinación con #14 (casas) y #5 (lugares con cuerpo): una sola fuente.
   const ZONAS_HITO = {
     arabasta: [{ x0: -0.34, y0: -0.82, x1: 0.34, y1: 0.26 }],
-    drum: [{ x0: -0.68, y0: -0.80, x1: 0.67, y1: 0.13 }]
+    drum: [{ x0: -0.34, y0: -0.82, x1: 0.34, y1: 0.13 }] // castillo y cumbre; los flancos de la montaña son ladera
   };
   const enZonaHito = (i, x, y, pad) => (ZONAS_HITO[i.id] || []).some(z =>
     x > z.x0 * i.r - pad && x < z.x1 * i.r + pad && y > z.y0 * i.r - pad && y < z.y1 * i.r + pad);
@@ -717,6 +717,29 @@ import { crearProyectorGlobo } from './globo_textura.js';
         }
         edificios.push({ x, y, s, t: tt });
       });
+      // EL INVARIANTE DE LA ALDEA (#14): última pasada determinista — dos casas
+      // jamás comparten vereda (distancia > 0.21r). Si algún intento, ceder o
+      // azar las dejó cerca, se apartan por su propio eje. El test de aldeas
+      // distribuidas es la ley: esto lo cumple SIEMPRE, pase lo que pase antes.
+      for (let v = 0; v < 8; v++) {
+        let quieto = true;
+        for (let a2 = 0; a2 < casas.length; a2++) for (let b2 = a2 + 1; b2 < casas.length; b2++) {
+          const A = casas[a2], B = casas[b2];
+          const dx = B.x - A.x, dy = B.y - A.y;
+          const d = Math.hypot(dx, dy), min = r * 0.21;
+          if (d < min) {
+            quieto = false;
+            const nd = Math.max(d, 0.001), emp = (min - d) / 2, ux = dx / nd, uy = dy / nd;
+            A.x -= ux * emp; A.y -= uy * emp;
+            B.x += ux * emp; B.y += uy * emp;
+            for (const C of [A, B]) { // dentro del anillo peatonal, nunca fuera de la isla
+              const rad = Math.hypot(C.x, C.y / 0.7);
+              if (rad > r * 0.62) { const k = (r * 0.62) / rad; C.x *= k; C.y *= k; }
+            }
+          }
+        }
+        if (quieto) break;
+      }
       // LA ALDEA CEDA: si tras la desesperación un edificio rozó una casa, la
       // casa se aparta unos pasos deterministas — el pueblo acomoda al puerto.
       // Los barrios a mano (arabasta, drum, water7) no se tocan: son composición.
@@ -756,7 +779,8 @@ import { crearProyectorGlobo } from './globo_textura.js';
           x + anchoArbol > -r * 0.14 && x - anchoArbol < r * 0.14 &&
           y + 2 * s > -r * 1.16 && y - altoArbol < -r * 0.56;
         const tapaHito = enZonaHito(i, x, y, 6); // ZONAS DE EXCLUSIÓN (#15): la palmera no trepa el palacio
-        const tapaEdificio = edificios.some(e => Math.hypot(e.x - x, (e.y - y) * 1.3) < 12 * e.s); // ni entra por la ventana de la taberna (#5)
+        const aireArbol = 9 * (0.45 + 0.55 * (intento / 35)); // la sombra del edificio cede, el techo jamás (#5)
+        const tapaEdificio = edificios.some(e => Math.hypot(e.x - x, (e.y - y) * 1.3) < aireArbol * e.s);
         const apilado = arboles.some(a => Math.hypot(a.x - x, a.y - y) < 4);
         if (!tapaCasa && !tapaCastillo && !tapaHito && !tapaEdificio && !apilado) { arboles.push({ x, y, s }); break; }
       }

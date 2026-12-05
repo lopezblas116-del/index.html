@@ -678,3 +678,15 @@ CINCO ISSUES DE OBRA GRUESA EN UN SOLO MOVIMIENTO (#12 #13 #14 #15 #5):
 
 328+ verdes (11 nuevos: 6 costura + 5 suelo). En vivo: tap al canal de Water 7
 se posa en borde seco; diorama con cuerpo legible.
+
+## Entrada del 2026-12-05 (XVIII) · Los contratos de la aldea
+
+La suite completa detectó 2 rojos tras el gran movimiento (continuidad_isla):
+los invariantes del arte tenían dueño. Reconciliación: (1) EL INVARIANTE DE LA
+ALDEA — pasada final determinista que separa casas a >0.21r pase lo que pase
+antes (semillas, ceder, azar): la ley del test es la ley del layout; (2) Drum
+recobra sus flancos — la zona de exclusión era un rectángulo que se comía la
+montaña entera y dejó la isla sin un solo árbol; ahora es castillo+cumbre y
+la ladera vuelve a tener pasto (5 árboles mínimo, contrato respetado);
+(3) los árboles respiran junto a los edificios con relajación progresiva
+(la sombra cede, el techo jamás). 328 verdes.
