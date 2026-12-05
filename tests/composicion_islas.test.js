@@ -4,12 +4,14 @@ import assert from "node:assert/strict";
 import "../src/mundo/util.js";
 import "../src/mundo/datos_mundo.js";
 import "../src/mundo/mapa.js";
+import { hasIslandVisualProfile } from "../src/mundo/perfiles_islas.js";
 
 const { MAPA, D } = globalThis;
 const especiales = ["baratie", "skypiea", "littlegarden", "zou"];
 
 test("cada isla del atlas tiene un perfil visual explícito, con terreno habitado o silvestre", () => {
   for (const isla of D.ISLAS) {
+    assert.ok(hasIslandVisualProfile(isla.id), isla.id + ": perfil visual explícito faltante");
     const perfil = MAPA.perfilVisualIsla(isla);
     assert.ok(perfil.motif, isla.id + ": falta motivo visual");
     assert.equal(typeof perfil.settlement, "boolean", isla.id + ": falta decisión de asentamiento");

@@ -41,6 +41,12 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
    de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.
+   El atlas ahora declara un perfil explícito para cada isla registrada en
+   `src/mundo/datos_mundo.js`: motivo, asentamiento y presencia de muelle. El
+   mapa usa esa decisión en la vista media y en el sprite de detalle; las
+   composiciones originales comparten luz, escala y formas, en vez de copiar
+   una aldea y un puerto a cada lugar. No es una ilustración individual de cada
+   edificio y aún falta revisar visualmente todas las islas y sus transiciones.
    Water 7 se reconoce por sus canales, barrios escalonados, fuente y astillero.
    El astillero es paisaje: sus acciones siguen disponibles en el menú de lugares,
    no al tocar el dibujo. No prometer acciones inexistentes.
