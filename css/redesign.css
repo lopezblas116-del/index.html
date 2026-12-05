@@ -102,6 +102,7 @@ body.game-active .one-hud-dialog {
   box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
   animation: rDialogEntra .24s cubic-bezier(.2, .8, .2, 1) both;
   display: flex; flex-direction: column; overflow: hidden;
+  max-height: min(86vh, 760px);
   max-height: min(86dvh, 760px);
 }
 body.game-active .one-hud-heading { flex-shrink: 0; }
@@ -130,7 +131,12 @@ body.game-active .one-hud-close:hover { color: var(--r-texto); background: var(-
     width: 100%; max-width: none;
     /* altura fija: la hoja abre SIEMPRE a la misma marca — antes crecía o se
        encogía según el panel y saltaba cuando el contenido entraba en caliente */
+    height: min(80vh, calc(100vh - env(safe-area-inset-top)));
     height: min(80dvh, calc(100dvh - env(safe-area-inset-top)));
+    /* LA MITAD INVISIBLE: el teclado del teléfono tapa la mitad de la hoja porque
+       dvh no se encoge con el teclado — la hoja mide contra el viewport VISIBLE
+       (--hud-vv, puesto por hud.js desde visualViewport). Sin teclado: dvh. */
+    height: min(80dvh, var(--hud-vv, calc(100dvh - env(safe-area-inset-top))));
     border-radius: 20px 20px 0 0;
     border-left: 0; border-right: 0; border-bottom: 0;
     padding-bottom: calc(18px + env(safe-area-inset-bottom));
@@ -149,7 +155,9 @@ body.game-active .one-hud-close:hover { color: var(--r-texto); background: var(-
   body.game-active #one-hud .one-hud-nav button > span:nth-child(2) { display: block; }
   body.game-active #one-hud .one-hud-nav button > .mil-badge { display: block; }
   body.game-active #one-hud .one-hud-nav button { min-width: 0; padding-inline: 2px; font-size: 10px; }
-  body.game-active #one-hud .one-hud-dialog { box-sizing: border-box; max-height: min(80dvh, calc(100dvh - env(safe-area-inset-top))); overflow-x: hidden; overscroll-behavior: contain; }
+  body.game-active #one-hud .one-hud-dialog { box-sizing: border-box; max-height: min(80vh, calc(100vh - env(safe-area-inset-top))); max-height: min(80dvh, var(--hud-vv, calc(100dvh - env(safe-area-inset-top)))); overflow-x: hidden; overscroll-behavior: contain; }
+  body.game-active #one-hud .one-hud-encargo { flex-wrap: wrap; }
+  body.game-active #one-hud .one-hud-encargo .one-hud-action { white-space: normal; overflow-wrap: anywhere; }
   body.game-active #one-hud .one-hud-contract-actions > button,
   body.game-active #one-hud .one-hud-climate-zones > button { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }

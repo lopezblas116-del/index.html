@@ -503,3 +503,36 @@ es la que manda — ahí quedaron los dos cortes.
 Verificado en vivo: décimo triunfo → «Mano de Piedra» cruza y brilla en la
 carta; cofre coloreado por rareza declarada. +4 tests (`vetas-encendidas`).
 307 verdes.
+
+## Entrada del 2026-12-04 (XI) · La hoja que mide y el grafo honesto
+
+El capitán volvió con tres órdenes: paneles que no aturdan, caza de errores
+invisibles y el bug de su teléfono (paneles cortados al pulsar). Resultado:
+
+**1. EL BUG MÓVIL, ASESINADO.** La hoja inferior del panel medía contra el
+viewport LÓGICO (`80dvh`) — y el teclado del teléfono no encoge el dvh: la
+mitad inferior de cualquier panel quedaba bajo el teclado («solo aparece la
+mitad»). Ahora hud.js escucha `visualViewport` (resize/scroll) y manda la
+altura REALMENTE visible (`--hud-vv`); la hoja mide contra eso. Fallbacks
+`vh` añadidos antes de cada `dvh` (navegadores viejos descartaban la regla
+entera → panel sin tope, cortado). Verificado: 375×667 → hoja 534px; teclado
+simulado a 400px visibles → `--hud-vv=400px`, hoja 320px, todo a la vista.
+
+**2. EL GRAFO HONESTO.** Censo de openers: el «Tablón de encargos» de la
+taberna abría NAVEGACIÓN y el de Navegación abría la TABERNA — círculo
+cerrado: el Puerto completo (reclutar, mercado, coliseo) era inalcanzable
+desde el hub. Consolidación: los encargos del día viven AHORA en su panel
+«Tablón de Puerto» (junto a los contratos por categoría, que antes se
+duplicaban en una tab de la taberna y en un panel huérfano); el Mercado es
+una tab de la taberna (antes: panel separado a dos saltos); el stub «Nexo de
+Conciencia» (3 stats que la tab del Nexo ya mostraba) redirige al chat; y el
+NAV gana «Puerto» como 7° botón mientras el hub Mundo→Vivo gana «Rumbo del
+Avatar» (Log Pose, preparación, Gobierno Mundial). Un contenido, un hogar.
+
+**3. ERRORES INVISIBLES.** El stash del arranque era solo chmod (nada
+perdido); un save de prueba sin alma mostró que loadGame cae limpio al
+asistente (comportamiento correcto); el tablón trasladado tenía su `const`
+fuera de scope («tablon is not defined», cazado con unhandledrejection y
+arreglado); los botones «Sugerir a {nombre}» desbordaban el borde derecho en
+móvil con nombres largos — ahora «Sugerir» + aria-label completo + wrap CSS.
+Sweep final: cero errores en los 6 paneles del nav. 307 verdes.

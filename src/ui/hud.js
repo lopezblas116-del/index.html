@@ -52,7 +52,7 @@ const STYLE = `
 `;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","Vista Mundial"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tripulación y barco"],more:["more","Ajustes del Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Rumbo / Isla"],tavern:["chat","Puerto · ronda, reclutas y mercado"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"],piedras:["scroll","Atlas de las Ocho Piedras"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion",piedras:"modal-piedras"};
-let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedMundoTab="vivo";let __abrirMundoEnHook=null;globalThis.__abrirMundoEn=(tab)=>{if(__abrirMundoEnHook)__abrirMundoEnHook(tab);else{selectedMundoTab=tab||"vivo";if(currentPanel!=="mundo")openPanel("mundo")}};let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";let focoPrevio=null;const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
+let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedTavernTab="reclutar";let selectedMundoTab="vivo";let __abrirMundoEnHook=null;globalThis.__abrirMundoEn=(tab)=>{if(__abrirMundoEnHook)__abrirMundoEnHook(tab);else{selectedMundoTab=tab||"vivo";if(currentPanel!=="mundo")openPanel("mundo")}};let toastTimer=null;let modalHistoryId=null;let gmAuthorized=false;let gmGatePending=false;let panelSig="";let focoPrevio=null;const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
 function emit(name,detail={}){document.dispatchEvent(new CustomEvent(`onepiece:hud-${name}`,{detail}))}
 // PATRÓN MODERNO DE MODAL: mientras el panel está abierto, el fondo (mapa, carta
 // de isla, dock, cabecera) queda INERT — nada detrás es clicable ni enfocable.
@@ -142,6 +142,41 @@ function renderContratos(container,c,traits){
     if(category.key==="bounty")renderFugitiveContracts(panelContent,c)
   }})),selectedBoardTab,key=>{selectedBoardTab=key});
   if(c.contractNotice){const p=document.createElement("p");p.className="one-hud-muted";p.textContent=c.contractNotice;container.append(p)}
+}
+// EL TABLÓN VIVE EN SU PANEL: los encargos del día (sugeribles) viven en el
+// panel Tablón de Puerto junto a los contratos — antes estaban enterrados en
+// Navegación y el panel Tablón era huérfano (nadie lo abría).
+function renderTablonDelDia(container,c){
+  if(c.location?.atSea||c.status==="dead")return;
+      const tablon=document.createElement("section");tablon.className="one-hud-tablon";
+      const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
+      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Encargos nuevos cada día en ${c.location?.island||"el puerto"}. Sugerí uno: tu avatar lo resuelve según su carácter.`;
+      tablon.append(tabIntro);
+      const ENCARGOS=tablonDelPuerto(c);
+      const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
+      for(const encargo of ENCARGOS){
+        const fila=document.createElement("div");fila.className="one-hud-encargo";
+        const info=document.createElement("div");info.className="one-hud-encargo-info";
+        const head=document.createElement("div");head.className="one-hud-encargo-head";
+        const badge=document.createElement("span");badge.className=`one-hud-riesgo ${nivelRiesgo[encargo.riesgo]?.[1]||"riesgo-bajo"}`;badge.textContent=nivelRiesgo[encargo.riesgo]?.[0]||"—";
+        const nombre=document.createElement("strong");nombre.textContent=encargo.nombre;
+        head.append(badge,nombre);
+        const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago\u00A0฿${encargo.pago}`;
+        info.append(head,texto);
+        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent="Sugerir";btn.setAttribute("aria-label",`Sugerir a ${c.name||"el avatar"}`);
+        btn.addEventListener("click",()=>emit("tablon-suggest",{encargoId:encargo.id}));
+        fila.append(info,btn);
+        tablon.append(fila);
+      }
+      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo en curso: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} va camino del tablón.`;tablon.append(pendiente)}
+  container.append(tablon);
+}
+
+// EL MERCADO VIVE EN LA TABERNA: era un panel separado al que solo se llegaba
+// con dos saltos (navegación → taberna → botón) — ahora es una tab del Puerto.
+function renderMercado(container,c,inventory){
+    const intro=document.createElement("p");intro.textContent=`${c.location?.island||"Puerto"} · ฿${fmt(c.berries)} · Agua: ${inventory.water||0}`;container.append(intro);
+    for(const [id,good] of Object.entries(marketPrices(c))){const card=document.createElement("article");card.className="one-hud-contract";const heading=document.createElement("h3");heading.textContent=good.label;const info=document.createElement("p");info.textContent=`Compra: ฿${good.buy} · Venta: ฿${good.sell}`;const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["buy","Comprar"],["sell","Vender"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=Boolean(c.location?.atSea)||c.status==="dead";button.addEventListener("click",()=>emit("trade",{id,action}));actions.append(button)}card.append(heading,info,actions);container.append(card)}
 }
 function renderColiseo(container,character){
   const dia=character.world?.day||1;
@@ -252,31 +287,6 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       chip(provisos>0?"Provisiones suficientes":"Sin provisiones: hambre en alta mar",provisos>0);
       if(Number(c.ship?.health)<50)chip(`Casco al ${c.ship.health}%`,false);
       content.append(chips);
-    }
-    // ── Tablón de Puerto: encargos por riesgo; el jugador sugiere, el avatar decide ──
-    if(!c.location?.atSea&&c.status!=="dead"){
-      const tablon=document.createElement("section");tablon.className="one-hud-tablon";
-      const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
-      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Encargos nuevos cada día en ${c.location?.island||"el puerto"}. Sugerí uno: tu avatar lo resuelve según su carácter.`;
-      tablon.append(tabIntro);
-      const ENCARGOS=tablonDelPuerto(c);
-      const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
-      for(const encargo of ENCARGOS){
-        const fila=document.createElement("div");fila.className="one-hud-encargo";
-        const info=document.createElement("div");info.className="one-hud-encargo-info";
-        const head=document.createElement("div");head.className="one-hud-encargo-head";
-        const badge=document.createElement("span");badge.className=`one-hud-riesgo ${nivelRiesgo[encargo.riesgo]?.[1]||"riesgo-bajo"}`;badge.textContent=nivelRiesgo[encargo.riesgo]?.[0]||"—";
-        const nombre=document.createElement("strong");nombre.textContent=encargo.nombre;
-        head.append(badge,nombre);
-        const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago\u00A0฿${encargo.pago}`;
-        info.append(head,texto);
-        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent=`Sugerir a ${c.name||"el avatar"}`;
-        btn.addEventListener("click",()=>emit("tablon-suggest",{encargoId:encargo.id}));
-        fila.append(info,btn);
-        tablon.append(fila);
-      }
-      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo en curso: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} va camino del tablón.`;tablon.append(pendiente)}
-      content.append(tablon);
     }
     // ── El Gobierno Mundial: decretos de los Cinco Ancianos, nobles, CP9 y la conspiración del Arquitecto ──
     if(!c.location?.atSea&&c.status!=="dead"){
@@ -401,22 +411,15 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       visitors.forEach(visitor=>{const card=document.createElement("article");card.className="one-hud-contract one-hud-tavern-card";const heading=document.createElement("h3");heading.textContent=visitor.name;const detail=document.createElement("p");detail.className="one-hud-card-meta";detail.innerHTML=`${visitor.role} · ${visitor.trait} · <span class="meta-ico" title="Fuerza">${svgIcon("sword")}</span>${visitor.attributes.strength} <span class="meta-ico" title="Agilidad">${svgIcon("walk")}</span>${visitor.attributes.agility} <span class="meta-ico" title="Ingenio">${svgIcon("compass")}</span>${visitor.attributes.ingenuity}`;const loyalty=document.createElement("div");loyalty.className="one-hud-loyalty";const loyaltyLabel=document.createElement("span");loyaltyLabel.textContent="Lealtad";const loyaltyNum=document.createElement("b");loyaltyNum.textContent=`${visitor.loyalty}%`;loyalty.append(loyaltyLabel,barViva(visitor.loyalty,"Lealtad",Number(visitor.loyalty)<40),loyaltyNum);const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["round","Invitar una Ronda · ฿25"],["recruit","Reclutar · ฿75"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=action==="recruit"&&visitor.loyalty<60;button.addEventListener("click",()=>emit("tavern-action",{visitorId:visitor.id,action}));actions.append(button)}card.append(heading,detail,loyalty,actions);roster.append(card)});
       if(!visitors.length){const empty=document.createElement("p");empty.className="one-hud-muted";empty.textContent="No quedan mercenarios disponibles en este puerto.";roster.append(empty)}panelContent.append(roster);
       // la lista de tripulación vive SOLO en Barco (única, con despedir)
-      const mercado=document.createElement("button");mercado.type="button";mercado.className="one-hud-action";mercado.textContent="Mercado del puerto";mercado.addEventListener("click",()=>openPanel("market"));panelContent.append(mercado);
-      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.innerHTML=svgIcon("boards")+"<span>Tablón de encargos</span>";tablonBtn.addEventListener("click",()=>openPanel("navigation"));panelContent.append(tablonBtn);
+      // EL TABLÓN REAL: antes este botón abría Navegación (círculo taverna→navegación→taberna)
+      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.innerHTML=svgIcon("boards")+"<span>Tablón de encargos</span>";tablonBtn.addEventListener("click",()=>openPanel("boards"));panelContent.append(tablonBtn);
     };
     renderTabs(content,[
       {key:"reclutar",label:"Reclutar",render:renderReclutar},
-      {key:"coliseo",label:"Coliseo",render:panelContent=>renderColiseo(panelContent,c)},
-      {key:"contratos",label:"Contratos del puerto",render:panelContent=>renderContratos(panelContent,c,traits)},
-      {key:"radio",label:"Radio del Mar",render:panelContent=>{
-        const chatSections=[{key:"global",label:"Chat Global",render:p=>renderGlobalChat(p,c,world.shared?.world?.global_events||[])},{key:"consciousness",label:"Nexo de Conciencia",render:p=>renderConsciousnessChat(p,c)}];
-        renderTabs(panelContent,chatSections,selectedChatTab==="coliseo"?"global":selectedChatTab,key=>{selectedChatTab=key})
-      }}
-    ],"reclutar",key=>{});
-  }else if(panel==="market"){
-    const intro=document.createElement("p");intro.textContent=`${c.location?.island||"Puerto"} · ฿${fmt(c.berries)} · Agua: ${inventory.water||0}`;content.append(intro);
-    for(const [id,good] of Object.entries(marketPrices(c))){const card=document.createElement("article");card.className="one-hud-contract";const heading=document.createElement("h3");heading.textContent=good.label;const info=document.createElement("p");info.textContent=`Compra: ฿${good.buy} · Venta: ฿${good.sell}`;const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["buy","Comprar"],["sell","Vender"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=Boolean(c.location?.atSea)||c.status==="dead";button.addEventListener("click",()=>emit("trade",{id,action}));actions.append(button)}card.append(heading,info,actions);content.append(card)}
-  }else if(panel==="news"){
+      {key:"mercado",label:"Mercado",render:panelContent=>renderMercado(panelContent,c,inventory)},
+      {key:"coliseo",label:"Coliseo",render:panelContent=>renderColiseo(panelContent,c)}
+    ],selectedTavernTab,key=>{selectedTavernTab=key});
+  }else if(panel==="market"){selectedTavernTab="mercado";return openPanel("tavern")}else if(panel==="news"){
     // UNA PUERTA, UN DESTINO (v2): la Bitácora reúne TODO lo narrativo en un solo
     // panel — Última hora del mar vivo, Hemeroteca y las crónicas de la raíz.
     // UN SOLO FEED: la Gaceta (tabs Mi mar / Importante / Lo mío + cartel SE
@@ -477,6 +480,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       {key:"vivo",label:"Vivo",render:p=>{p.append(intro("Lo que pasa AHORA en el mar"));
         p.append(fila("news","news","Bitácora del Mar","Lo que ocurrió en tu ausencia"));
         p.append(fila("boards","boards","Tablón de encargos","Trabajos que pagan en berries al toque"));
+        p.append(fila("navigation","compass","Rumbo del Avatar","Log Pose, preparación y gobierno del puerto"));
         p.append(fila("chat","chat","Chat Global","Todos hablan. Entra tú."));
         p.append(fila("whispers","radio","Nexo de Conciencia","Tu alma susurra. Escuchá."))}},
       {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
@@ -493,7 +497,11 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     __abrirMundoEnHook=(tab)=>{selectedMundoTab=tab||"vivo";openPanel("mundo")};
   }
   else if(panel==="codex"){renderCodex(content,c,(p)=>openPanel(p))}
-  else if(panel==="boards"){renderContratos(content,c,traits)}
+  else if(panel==="boards"){
+    if(c.location?.atSea&&c.status!=="dead"){const mar=document.createElement("p");mar.className="one-hud-muted";mar.textContent="El tablón espera en el próximo puerto: los encargos del día se cuelgan al amarrar.";content.append(mar)}
+    renderTablonDelDia(content,c);
+    renderContratos(content,c,traits)
+  }
   else if(panel==="more"){
     title.textContent="Ajustes del Sistema";
     const wrap=document.createElement("div");wrap.className="one-hud-settings-groups";
@@ -552,7 +560,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
   }else if(panel==="settings"){
     const back=document.createElement("button");back.type="button";back.className="one-hud-action";back.textContent="← Volver a Ajustes";back.addEventListener("click",()=>openPanel("more"));content.append(back);const settings=readJSON(STORAGE_KEYS.settings,{});const label=document.createElement("label");label.className="one-hud-setting";const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=Boolean(settings.reducedMotion);toggle.addEventListener("change",()=>{settings.reducedMotion=toggle.checked;if(!writeJSON(STORAGE_KEYS.settings,settings)){showToast("No se pudieron guardar los ajustes.");return}document.body.classList.toggle("reduced-motion",toggle.checked)});label.append(toggle,document.createTextNode(" Reducir movimiento y animaciones"));content.append(label)
   }
-  else if(panel==="whispers")stats(content,[["Sintonía",`${c.whisper?.affinity??55}%`],["Rebeldía",`${c.whisper?.rebellion??45}%`],["Estado",c.autonomy?.paused?"En pausa":"Activo"]]);
+  else if(panel==="whispers"){return openPanel("quick")} // el Nexo vive en el chat: el stub duplicaba 3 stats que la tab del Nexo ya muestra
   else if(panel==="world"){renderVistaMundial(content,c)} // la Vista Mundial vive como tab del panel Mundo
   // la Taberna y el Mercado se abren desde el nav (Taberna) — nada de botones duplicados aquí
   else if(panel==="chat"||panel==="quick"){const sections=[{key:"global",label:"Chat Global",render:panelContent=>renderGlobalChat(panelContent,c,world.shared?.world?.global_events||[])},{key:"consciousness",label:"Nexo de Conciencia",render:panelContent=>renderConsciousnessChat(panelContent,c)}];const initial=panel==="quick"?"consciousness":selectedChatTab;renderTabs(content,sections,initial==="coliseo"?"global":initial,key=>{selectedChatTab=key})}
@@ -616,6 +624,7 @@ export function initHud(){
     ["Mar","globe","map"],
     ["Yo","captain","profile"],
     ["Barco","chest","chest"],
+    ["Puerto","chat","tavern"],
     ["Piedras","scroll","piedras"],
     ["Mundo","shield","mundo"],
     ["Sistema","gear","more"]
@@ -624,6 +633,11 @@ export function initHud(){
     : `<button type="button" data-hud-panel="${panel}" aria-expanded="false" aria-label="${label}" title="${(ACTIONS[panel]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
   ).join("");
   document.body.append(root);
+  // LA MITAD INVISIBLE: en el teléfono el teclado tapa la mitad de la hoja —
+  // el viewport LÓGICO no cambia, el VISIBLE sí. El visualViewport manda la
+  // altura que de verdad se ve; la hoja mide contra eso (css/redesign.css).
+  const vv=window.visualViewport;
+  if(vv){const setVV=()=>{root.style.setProperty("--hud-vv",Math.round(vv.height)+"px")};vv.addEventListener("resize",setVV);vv.addEventListener("scroll",setVV);setVV()}
   // Navegación/zoom los maneja el puente del mundo vivo (fusion) en captura:
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
