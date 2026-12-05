@@ -8,6 +8,21 @@ import "../src/mundo/mapa.js";
 const { MAPA, D } = globalThis;
 const especiales = ["baratie", "skypiea", "littlegarden", "zou"];
 
+test("cada isla del atlas tiene un perfil visual explícito, con terreno habitado o silvestre", () => {
+  for (const isla of D.ISLAS) {
+    const perfil = MAPA.perfilVisualIsla(isla);
+    assert.ok(perfil.motif, isla.id + ": falta motivo visual");
+    assert.equal(typeof perfil.settlement, "boolean", isla.id + ": falta decisión de asentamiento");
+    assert.equal(typeof perfil.dock, "boolean", isla.id + ": falta decisión de puerto");
+  }
+  const silvestres = D.ISLAS.filter(isla => !MAPA.perfilVisualIsla(isla).settlement);
+  assert.ok(silvestres.length >= 15, "los lugares salvajes no deben llenarse de aldeas genéricas");
+  for (const isla of silvestres) assert.equal(MAPA.layoutIsla(isla).casas.length, 0, isla.id);
+  for (const isla of D.ISLAS.filter(isla => !MAPA.perfilVisualIsla(isla).dock)) {
+    assert.equal(MAPA.perfilVisualIsla(isla).dock, false, isla.id);
+  }
+});
+
 test("las composiciones especiales conservan un layout determinista sin aldeas genéricas", () => {
   for (const id of especiales) {
     const isla = D.ISLA[id];

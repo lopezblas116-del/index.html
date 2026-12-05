@@ -503,7 +503,7 @@ import { islandVisualProfile } from './perfiles_islas.js';
     // ── decoración determinista sin superposiciones: casas al centro, árboles al anillo ──
     let h = 7;
     for (const ch of i.id) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
-    const nCasas = 1 + (h % 3) + (i.r > 30 ? 1 : 0);
+    const nCasas = islandVisualProfile(i).settlement ? 1 + (h % 3) + (i.r > 30 ? 1 : 0) : 0;
     const casas = [];
     for (let k = 0; k < nCasas; k++) {
       h = (h * 1103515245 + 12345) >>> 0;
@@ -550,7 +550,7 @@ import { islandVisualProfile } from './perfiles_islas.js';
       }
     }
     // muelle en islas grandes: tablones hacia el mar con un bote
-    if (i.r > 26) {
+    if (i.r > 26 && islandVisualProfile(i).dock) {
       const mx = cx, my = cy + r * 0.72, saliente = r * 0.62;
       ctx.fillStyle = '#8a5a33';
       ctx.fillRect(mx - 4, my, 8, saliente);
@@ -1138,6 +1138,203 @@ import { islandVisualProfile } from './perfiles_islas.js';
       el(-r * 0.5, r * 0.1 - r * 0.3 + 1, r * 0.06, r * 0.03, '#d65a3a');
       el(-r * 0.5, r * 0.1 - r * 0.44, r * 0.1, r * 0.04, 'rgba(200,190,180,0.4)');
     }
+    const perfil = islandVisualProfile(i);
+    const torre = (x, y, w, h, muro, techo) => {
+      rc(x - w / 2 + 1, y + 1, w, 2, 'rgba(6,26,48,0.25)');
+      rc(x - w / 2, y - h, w, h, muro);
+      rc(x - w * 0.62, y - h - 3, w * 1.24, 4, techo);
+      rc(x - w * 0.3, y - h + 5, w * 0.16, h * 0.26, 'rgba(20,30,44,0.52)');
+      rc(x + w * 0.14, y - h + 5, w * 0.16, h * 0.26, 'rgba(20,30,44,0.52)');
+    };
+    const arbol = (x, y, w, h, tronco, copa) => {
+      rc(x - w * 0.08, y - h * 0.45, w * 0.16, h * 0.45, tronco);
+      el(x, y - h * 0.68, w * 0.58, h * 0.34, copa);
+      el(x - w * 0.19, y - h * 0.76, w * 0.33, h * 0.2, copa);
+      el(x + w * 0.2, y - h * 0.75, w * 0.33, h * 0.2, copa);
+      el(x - w * 0.15, y - h * 0.85, w * 0.12, h * 0.05, 'rgba(255,255,255,0.2)');
+    };
+    const cumbre = (x, y, w, h, roca, luz = '#c9c4ad') => {
+      tri(x, y, w, h, roca);
+      tri(x - w * 0.23, y - h * 0.16, w * 0.18, h * 0.72, luz);
+    };
+    const pagoda = (x, y, s, wall = '#8c4c3b') => {
+      for (let floor = 0; floor < 3; floor++) {
+        const w = s * (1 - floor * 0.22), yy = y - floor * s * 0.2;
+        rc(x - w * 0.37, yy - s * 0.2, w * 0.74, s * 0.2, wall);
+        tri(x, yy - s * 0.19, w * 0.55, s * 0.12, '#34343b');
+      }
+      rc(x - 0.7, y - s * 0.74, 1.4, s * 0.16, '#6e542f');
+    };
+    switch (perfil.motif) {
+      case 'circus':
+        tri(0, -r * 0.05, r * 0.34, r * 0.43, '#9f4338');
+        rc(-r * 0.3, -r * 0.05, r * 0.6, r * 0.07, '#d4b56f');
+        for (const x of [-r * 0.28, r * 0.22]) { rc(x, -r * 0.55, 1, r * 0.5, '#70503a'); tri(x, -r * 0.55, r * 0.07, r * 0.1, '#d6a64c'); }
+        break;
+      case 'mansion': case 'royal-city': case 'white-city': case 'holy-city':
+        torre(-r * 0.24, r * 0.22, r * 0.2, r * 0.5, '#b8a98c', '#62594e');
+        torre(r * 0.24, r * 0.22, r * 0.2, r * 0.5, '#b8a98c', '#62594e');
+        rc(-r * 0.35, -r * 0.28, r * 0.7, r * 0.5, '#d2c3a2');
+        tri(0, -r * 0.28, r * 0.43, r * 0.2, '#8e5748');
+        if (perfil.motif === 'holy-city') for (const x of [-r * 0.22, 0, r * 0.22]) el(x, -r * 0.38, r * 0.08, r * 0.1, '#d5c9a7');
+        break;
+      case 'mobile-kingdom':
+        torre(0, r * 0.32, r * 0.76, r * 0.55, '#78838b', '#a9afb0');
+        for (const x of [-r * 0.26, 0, r * 0.26]) el(x, r * 0.36, r * 0.08, r * 0.08, '#34343b');
+        break;
+      case 'cliffs': case 'mountain-pass': case 'long-grassland':
+        cumbre(-r * 0.32, r * 0.28, r * 0.42, r * 0.82, '#66736e');
+        cumbre(r * 0.24, r * 0.28, r * 0.52, r * 0.68, '#536169', '#b9c9c5');
+        if (perfil.motif === 'mountain-pass') {
+          g.strokeStyle = '#73b8d2'; g.lineWidth = r * 0.07;
+          for (const x of [-r * 0.42, -r * 0.14, r * 0.14, r * 0.42]) { g.beginPath(); g.moveTo(x, r * 0.32); g.quadraticCurveTo(x * 0.25, -r * 0.34, 0, -r * 0.62); g.stroke(); }
+        }
+        break;
+      case 'fishman-tower':
+        pagoda(0, r * 0.28, r * 0.76, '#8a594e');
+        for (const x of [-r * 0.4, r * 0.34]) el(x, r * 0.27, r * 0.14, r * 0.07, 'rgba(105,174,185,0.65)');
+        break;
+      case 'old-forest': case 'wild-jungle':
+        for (const x of [-r * 0.38, -r * 0.12, r * 0.18, r * 0.42]) {
+          arbol(x, r * 0.24, r * 0.4, r * (0.7 + rIsla(i, 840 + x) * 0.45), '#594735', '#315c3f');
+        }
+        break;
+      case 'frozen-cove':
+        cumbre(-r * 0.28, r * 0.15, r * 0.42, r * 0.7, '#76858b', '#e3ecec');
+        el(r * 0.26, r * 0.12, r * 0.28, r * 0.1, 'rgba(208,233,238,0.8)');
+        break;
+      case 'martial-pagoda': case 'dojo-island': case 'wano-castle':
+        pagoda(0, r * 0.24, r * 0.7, perfil.motif === 'dojo-island' ? '#b77b45' : '#9d4e40');
+        break;
+      case 'bird-forest': case 'knowledge-tree': case 'giant-forest':
+        arbol(0, r * 0.18, perfil.motif === 'knowledge-tree' ? r * 1.1 : r * 0.88, r * 1.22, '#634634', '#3e7650');
+        break;
+      case 'tropical-village': case 'coastal-kingdom':
+        torre(-r * 0.24, r * 0.23, r * 0.25, r * 0.36, '#c7b28b', '#a95743');
+        torre(r * 0.24, r * 0.23, r * 0.25, r * 0.28, '#d1bc96', '#8d6448');
+        break;
+      case 'red-port':
+        rc(-r * 0.7, -r * 0.28, r * 1.4, r * 0.18, '#9b443a');
+        for (const x of [-r * 0.58, -r * 0.3, 0, r * 0.3, r * 0.58]) rc(x, -r * 0.52, r * 0.1, r * 0.24, '#aa5042');
+        break;
+      case 'desert-outpost': case 'bounty-town':
+        for (const x of [-r * 0.4, 0, r * 0.38]) {
+          rc(x, r * 0.12, r * 0.1, 2, '#74513b');
+          rc(x - r * 0.09, r * 0.04, r * 0.28, r * 0.09, '#c69a5e');
+          if (perfil.motif === 'desert-outpost') cumbre(x + r * 0.15, -r * 0.03, r * 0.12, r * 0.3, '#3f8550', '#75a85e');
+        }
+        break;
+      case 'clockwork-factory':
+        rc(-r * 0.38, -r * 0.1, r * 0.76, r * 0.42, '#78838a');
+        for (const [x, h] of [[-r * 0.24, 0.65], [r * 0.02, 0.9], [r * 0.27, 0.55]]) {
+          rc(x, -r * h, r * 0.1, r * (h - 0.1), '#59666d');
+          el(x + r * 0.05, -r * h, r * 0.05, r * 0.05, '#b9844e');
+        }
+        break;
+      case 'flower-gardens': case 'carnivorous-garden': case 'hidden-jungle':
+        for (let q = 0; q < 5; q++) {
+          const x = (q - 2) * r * 0.23, h = r * (0.32 + rIsla(i, 800 + q) * 0.34);
+          rc(x, r * 0.18 - h, 1.4, h, '#566b43');
+          el(x, r * 0.18 - h, r * 0.11, r * 0.08, perfil.motif === 'carnivorous-garden' ? '#a84f4d' : '#b56e7c');
+        }
+        break;
+      case 'desert-palace':
+        torre(-r * 0.28, r * 0.18, r * 0.24, r * 0.48, '#d7c6a5', '#b79c72');
+        torre(r * 0.28, r * 0.18, r * 0.24, r * 0.48, '#d7c6a5', '#b79c72');
+        break;
+      case 'wreck-port': case 'shipwreck-coast':
+        rc(-r * 0.4, r * 0.18, r * 0.8, r * 0.08, '#5c493d');
+        for (const x of [-r * 0.28, r * 0.08, r * 0.32]) {
+          rc(x, -r * 0.38, 2, r * 0.58, '#594739');
+          g.strokeStyle = '#806849'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, -r * 0.2); g.lineTo(x + r * 0.2, r * 0.1); g.stroke();
+        }
+        break;
+      case 'ruined-castle': case 'ruined-settlement': case 'lost-ruins':
+        for (const [x, h] of [[-r * 0.35, 0.4], [-r * 0.1, 0.66], [r * 0.2, 0.5]]) {
+          rc(x, -r * h, r * 0.17, r * h + r * 0.16, '#706b67');
+          rc(x + r * 0.04, -r * h + r * 0.08, r * 0.05, r * 0.12, '#29313b');
+        }
+        break;
+      case 'naval-bay': case 'naval-fort': case 'pirate-stronghold': case 'oni-fortress':
+        torre(0, r * 0.34, r * 0.72, r * 0.7, perfil.motif === 'pirate-stronghold' ? '#55515c' : '#7b858b', '#464951');
+        for (const x of [-r * 0.4, r * 0.34]) torre(x, r * 0.3, r * 0.22, r * 0.42, '#889196', '#555a61');
+        break;
+      case 'coral-city':
+        for (let q = 0; q < 6; q++) {
+          const x = (q - 2.5) * r * 0.19, h = r * (0.34 + (q % 3) * 0.13);
+          rc(x, r * 0.3 - h, r * 0.07, h, '#a95861');
+          el(x + r * 0.035, r * 0.3 - h, r * 0.09, r * 0.11, '#d08d94');
+        }
+        break;
+      case 'candy-kingdom':
+        for (const x of [-r * 0.28, 0, r * 0.28]) {
+          torre(x, r * 0.16, r * 0.2, r * (x === 0 ? 0.75 : 0.5), '#b56e89', '#e4b7a9');
+          el(x, -r * (x === 0 ? 0.62 : 0.38), r * 0.12, r * 0.08, '#e8d2a4');
+        }
+        break;
+      case 'split-wasteland':
+        rc(-r * 0.72, -r * 0.25, r * 0.72, r * 0.55, '#b4513e');
+        rc(0, -r * 0.25, r * 0.72, r * 0.55, '#8caeb5');
+        cumbre(-r * 0.36, r * 0.3, r * 0.3, r * 0.72, '#683f3b', '#d37b57');
+        cumbre(r * 0.36, r * 0.3, r * 0.3, r * 0.72, '#596c7a', '#d9e8e8');
+        break;
+      case 'colosseum-city':
+        el(0, -r * 0.04, r * 0.43, r * 0.29, '#b9a17c');
+        el(0, -r * 0.06, r * 0.3, r * 0.18, '#846f5c');
+        g.strokeStyle = '#d1b78a'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, -r * 0.04, r * 0.43, r * 0.29, 0, 0, 7); g.stroke();
+        break;
+      case 'future-lab':
+        el(0, -r * 0.12, r * 0.42, r * 0.29, '#b6c3c4');
+        el(0, -r * 0.18, r * 0.3, r * 0.22, '#8bb8c0');
+        rc(-r * 0.38, r * 0.15, r * 0.76, r * 0.1, '#687e8b');
+        break;
+      case 'final-island':
+        cumbre(0, r * 0.25, r * 0.46, r * 0.76, '#766f67', '#a69a83');
+        el(0, -r * 0.02, r * 0.12, r * 0.07, '#bd9e52');
+        break;
+      case 'sky-observatory':
+        for (const x of [-r * 0.32, -r * 0.08, r * 0.18]) {
+          el(x, -r * (0.2 + rIsla(i, 820 + x) * 0.3), r * 0.15, r * 0.08, '#e2eee8');
+          rc(x - 1, -r * 0.25, 2, r * 0.3, '#b9c9bf');
+        }
+        break;
+      case 'grand-line':
+        for (const [x, y, s] of [[-0.42, 0.18, 0.16], [-0.12, -0.08, 0.2], [0.2, 0.12, 0.17], [0.44, -0.15, 0.13]]) {
+          el(r * x, r * y, r * s, r * s * 0.58, '#b9a77f');
+          el(r * x, r * (y - 0.025), r * s * 0.72, r * s * 0.38, '#66815c');
+        }
+        break;
+      case 'storm-sea':
+        for (const [x, y, w] of [[-0.3, -0.22, 0.32], [0.18, -0.4, 0.38], [0.38, -0.1, 0.28]]) {
+          el(r * x, r * y, r * w, r * 0.12, '#5e6876');
+          el(r * x - r * 0.08, r * (y - 0.06), r * w * 0.52, r * 0.1, '#697382');
+        }
+        g.strokeStyle = '#d7c58a'; g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(r * 0.22, -r * 0.2); g.lineTo(r * 0.1, r * 0.04); g.lineTo(r * 0.2, r * 0.02); g.lineTo(r * 0.08, r * 0.24); g.stroke();
+        break;
+      case 'ghost-ship':
+        rc(-r * 0.58, r * 0.24, r * 1.16, r * 0.16, '#343b48');
+        for (const x of [-r * 0.3, 0, r * 0.25]) {
+          rc(x, -r * 0.53, 1.4, r * 0.78, '#4b4d57');
+          tri(x + r * 0.12, -r * 0.18, r * 0.14, r * 0.32, '#9aa0a0');
+        }
+        break;
+      case 'mangrove-archipelago':
+        for (const x of [-r * 0.42, -r * 0.14, r * 0.16, r * 0.43]) {
+          rc(x, -r * 0.14, r * 0.07, r * 0.52, '#76563a');
+          el(x + r * 0.04, -r * 0.2, r * 0.18, r * 0.11, '#72926a');
+        }
+        break;
+      case 'desert-landscape': case 'snow-landscape': case 'jungle-landscape':
+      case 'dark-landscape': case 'rocky-landscape': case 'fortified-landscape':
+      case 'prison-landscape': case 'marine-landscape': case 'sky-landscape':
+      case 'canal-landscape': case 'mangrove-landscape': case 'industrial-landscape':
+      case 'future-landscape': case 'sweet-landscape': case 'japanese-landscape':
+      case 'split-landscape': case 'ruin-landscape': case 'temperate-landscape':
+        break;
+      default:
+        break;
+    }
     // Los árboles del primer plano quedan delante; los del fondo no tapan el hito.
     for (const a of lay.arboles) if (a.y >= 0) pintaArbol(a);
     // adornos de interior: arbustos, matas de hierba, rocas y flores
@@ -1595,6 +1792,7 @@ import { islandVisualProfile } from './perfiles_islas.js';
   MAPA.avatarMundo = avatarMundo;
   MAPA.edificiosIsla = edificiosIsla; // las casas del layout (la noche enciende sus ventanas)
   MAPA.layoutIsla = layoutIsla;       // el layout canónico compartido por todo el arte
+  MAPA.perfilVisualIsla = islandVisualProfile;
 
   function sombraIsla(i, ox) {
     ctx.beginPath();
