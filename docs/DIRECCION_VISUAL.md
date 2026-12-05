@@ -40,14 +40,16 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
    giran con sus posiciones geográficas, sin alterar la selección ni las rutas.
 2. **Islas con identidad:** las 29 localizaciones del juego tienen perfiles con
    hito, lore y distritos propios; cada diorama usa su silueta y paisaje
-   distintivos. El atlas muestra una memoria para cada una de sus islas y
-   distingue las escalas originales del juego de los sucesos establecidos por
-   la serie. Water 7 se reconoce por su canal, puentes, barrios, fuente y
-   astillero; Sabaody, por sus manglares, raíces y burbujas. Estos hitos son
-   paisaje, no agregan hotspots ni cambian la navegación: las acciones reales
-   siguen en el menú de lugares. Marineford se organiza alrededor de su bahía
-   en herradura y el cuartel central. Mantener el lore breve, parafraseado y
-   separado de contenido original del atlas; no presentar adornos como acciones.
+   distintivos. El mapa mundial también presenta siluetas reconocibles para los
+   hitos de sus islas, en vez de resolverlas solo con casas genéricas. El atlas
+   muestra una memoria para cada una de sus islas y distingue las escalas
+   originales del juego de los sucesos establecidos por la serie. Water 7 se
+   reconoce por su canal, puentes, barrios, fuente y astillero; Sabaody, por sus
+   manglares, raíces y burbujas. Estos hitos son paisaje, no agregan hotspots ni
+   cambian la navegación: las acciones reales siguen en el menú de lugares.
+   Marineford se organiza alrededor de su bahía en herradura y el cuartel
+   central. Mantener el lore breve, parafraseado y separado de contenido
+   original del atlas; no presentar adornos como acciones.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.
 4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin

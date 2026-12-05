@@ -168,14 +168,17 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
     createElement: (tag) => ({ width: 0, height: 0, getContext: () => contexto(tag) })
   };
   const esperados = {
+    godvalley: "#68615b",
     shells: "#89959b", naranja: "#a84736", syrup: "#ded5bd", arlong: "#6d9394",
     germa: "#667987", lvneel: "#806947", downs: "#74736c", flence: "#e5e9e5",
     basen: "#87949b", minion: "#8297a2", ilusia: "#a79c83", kano: "#8c604b",
     baseo: "#87949b", torino: "#4c814b", baterilla: "#80583a", bases: "#87949b",
     quebrada: "#74736c", rusukaina: "#355e3d", redport: "#a79b83",
-    cactus: "#478b4c", momoiro: "#d9c4a4", boin: "#638f4b", longring: "#6f9c50",
-    kuraigana: "#5b5363", g5: "#87949b", punk: "#a74f3c", greenbit: "#43824a",
-    sorbet: "#c9bea3"
+    whisky: "#d7c49b", karakuri: "#b18a4d", jaya: "#a47652", hachinosu: "#5f5861",
+    elbaf: "#3f7745", tottoland: "#edc6d0", egghead: "#aeb8c2", laugh: "#b9aa89",
+    geoise: "#e3d8bd", fishman: "#3d7381", cactus: "#478b4c", momoiro: "#d9c4a4",
+    boin: "#638f4b", longring: "#6f9c50", kuraigana: "#5b5363", g5: "#87949b",
+    punk: "#a74f3c", greenbit: "#43824a", sorbet: "#c9bea3"
   };
   try {
     MAPA.init(canvas, () => {});
