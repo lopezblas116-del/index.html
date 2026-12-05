@@ -536,3 +536,16 @@ fuera de scope («tablon is not defined», cazado con unhandledrejection y
 arreglado); los botones «Sugerir a {nombre}» desbordaban el borde derecho en
 móvil con nombres largos — ahora «Sugerir» + aria-label completo + wrap CSS.
 Sweep final: cero errores en los 6 paneles del nav. 307 verdes.
+
+## Entrada del 2026-12-04 (XII) · Cuatro botones y un menú que flota
+
+La orden fue tajante: máximo 4 botones en la barra. La barra quedó así:
+**Mar · Yo · Puerto · Más**. Barco, Mundo, Piedras y Sistema se mudaron a un
+menú flotante (grilla 2×2, título + subtítulo, mismo idioma visual de la
+barra) que vive encima del botón «Más»: abre con un toque, se cierra al
+elegir, con Escape o tocando afuera (pointerdown), y anuncia su estado por
+aria-expanded/aria-haspopup. Nada perdió acceso: Barco/Piedras/Sistema a un
+toque más que antes, y Mundo sigue abierto con «Mar» cuando no hay panel.
+Los contenidos de la entrada XI (Tablón con hogar, Mercado como tab, Nexo en
+el chat) quedan intactos. 307 verdes; verificado en vivo a 375px: la grilla
+entra completa en pantalla, cero errores de consola.

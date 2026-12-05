@@ -38,6 +38,13 @@ const STYLE = `
 .one-hud-nav button{position:relative;display:grid;place-items:center;align-content:center;flex:1 1 0;min-width:48px;min-height:44px;gap:2px;padding:3px 6px;border:0;border-radius:10px;color:#c3cddc;background:transparent;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.05;white-space:normal;transition:background .15s,color .15s}.one-hud-nav button span{max-width:100%;overflow-wrap:anywhere}.one-hud-nav button span:first-child{color:#d9b560;font-size:17px}
 .one-hud-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
 .one-hud-nav button[aria-expanded="true"]{background:#f4b41a;color:#0b1329}.one-hud-nav button[aria-expanded="true"] span:first-child{color:#0b1329}
+.one-hud-quickmenu{position:absolute;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);transform:translateX(-50%) translateY(8px);display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:8px;width:min(340px,calc(100vw - 28px));padding:10px;border:1px solid rgba(244,180,26,.45);border-radius:14px;background:rgba(18,29,54,.96);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.6);pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:1600}
+.one-hud-quickmenu.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.one-hud-quickmenu button{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#c3cddc;background:transparent;font-size:12px;font-weight:600;text-align:left;transition:background .15s,color .15s}
+.one-hud-quickmenu button:hover{background:rgba(255,255,255,.06);color:#fff}
+.one-hud-quickmenu button b{display:block;color:#f2f5fa;font-size:13px}
+.one-hud-quickmenu button small{display:block;color:#8fa0bd;font-weight:500;overflow-wrap:anywhere}
+.one-hud-quick-ico{display:grid;place-items:center;flex:0 0 auto;width:26px;height:26px;color:#d9b560}
 .one-hud-controls{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));display:grid;gap:8px;pointer-events:auto}
 .one-hud-zoom{display:grid;place-items:center;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;border-radius:12px;background:#f4b41a;color:#0b1329;font-size:26px;font-weight:800;box-shadow:0 4px 16px rgba(244,180,26,.38),0 10px 24px #0007;transition:transform .15s,filter .15s}
 .one-hud-zoom:hover{filter:brightness(1.08);transform:scale(1.05)}
@@ -619,17 +626,16 @@ export function initHud(){
   const style=document.createElement("style");style.textContent=STYLE;document.head.append(style);
   root=document.createElement("div");root.id="one-hud";
   root.style.setProperty("--color-ocean",PALETTE.ocean);root.style.setProperty("--color-panel",PALETTE.panel);root.style.setProperty("--color-gold",PALETTE.gold);
-  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
+  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div id="hud-quickmenu" class="one-hud-quickmenu" role="menu" aria-label="Más secciones"><button type="button" role="menuitem" data-hud-panel="chest" aria-label="Barco"><span class="one-hud-quick-ico">${svgIcon("chest")}</span><span><b>Barco</b><small>Tripulación y barco</small></span></button><button type="button" role="menuitem" data-hud-panel="mundo" aria-label="Mundo"><span class="one-hud-quick-ico">${svgIcon("shield")}</span><span><b>Mundo</b><small>El Mundo Vivo</small></span></button><button type="button" role="menuitem" data-hud-panel="piedras" aria-label="Piedras"><span class="one-hud-quick-ico">${svgIcon("scroll")}</span><span><b>Piedras</b><small>Atlas de las Ocho Piedras</small></span></button><button type="button" role="menuitem" data-hud-panel="more" aria-label="Sistema"><span class="one-hud-quick-ico">${svgIcon("gear")}</span><span><b>Sistema</b><small>Ajustes del Sistema</small></span></button></div><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
   root.querySelector("#bottom-nav").innerHTML=[
     ["Mar","globe","map"],
     ["Yo","captain","profile"],
-    ["Barco","chest","chest"],
     ["Puerto","chat","tavern"],
-    ["Piedras","scroll","piedras"],
-    ["Mundo","shield","mundo"],
-    ["Sistema","gear","more"]
+    ["Más","more","menu"]
   ].map(([label,icon,panel])=>panel==="map"
     ? `<button type="button" data-hud-map aria-current="page" aria-label="${label}" title="Volver al mapa"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
+    : panel==="menu"
+    ? `<button type="button" data-hud-menu aria-haspopup="menu" aria-expanded="false" aria-controls="hud-quickmenu" aria-label="${label}" title="Barco · Mundo · Piedras · Sistema"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
     : `<button type="button" data-hud-panel="${panel}" aria-expanded="false" aria-label="${label}" title="${(ACTIONS[panel]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
   ).join("");
   document.body.append(root);
@@ -642,6 +648,14 @@ export function initHud(){
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
   root.querySelector("[data-hud-map]").addEventListener("click",()=>{if(!currentPanel)openPanel("mundo");else closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
+  // EL MENÚ FLOTANTE: máximo 4 botones en la barra — el resto vive aquí, a un
+  // toque, sin aturdir. Se cierra al elegir, con Escape o tocando afuera.
+  const menuBtn=root.querySelector("[data-hud-menu]"),quickMenu=root.querySelector("#hud-quickmenu");
+  const setMenu=open=>{quickMenu.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",String(open))};
+  menuBtn.addEventListener("click",()=>setMenu(!quickMenu.classList.contains("open")));
+  quickMenu.addEventListener("click",e=>{if(e.target.closest("[data-hud-panel]"))setMenu(false)});
+  root.addEventListener("keydown",e=>{if(e.key==="Escape"&&quickMenu.classList.contains("open"))setMenu(false)});
+  document.addEventListener("pointerdown",e=>{if(quickMenu.classList.contains("open")&&!quickMenu.contains(e.target)&&!menuBtn.contains(e.target))setMenu(false)});
   // el hint del mundo: un click te lleva a donde está pasando la cosa
   const hint=root.querySelector("#hud-hint");
   if(hint){
