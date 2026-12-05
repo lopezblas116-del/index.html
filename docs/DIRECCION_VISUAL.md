@@ -46,6 +46,14 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
    no al tocar el dibujo. No prometer acciones inexistentes.
    Arabasta reserva espacio al palacio y Drum dispone su pueblo al pie del
    castillo; el arbolado delantero evita tapar casas y los árboles no se apilan.
+   En el mapa principal Baratie se presenta como restaurante flotante, sin costa
+   terrestre; Skypiea destaca su campana, Little Garden su paisaje prehistórico
+   y Zou se apoya sobre Zunesha. Estas cuatro vistas omiten la aldea, plaza y
+   muelle genéricos, no los lugares o acciones del juego; son composiciones
+   simplificadas, no una afirmación de que Skypiea o Zou carezcan de poblaciones.
+   En Ohara se despeja el primer plano del Árbol del Conocimiento. La Isla
+   Gyojin ya no recibe el casco de restaurante solo por compartir tema marítimo.
+   Se mantiene el sprite compartido entre zooms y cachés de día y noche.
    Otros hitos todavía necesitan su propia composición y conexión con los lugares.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.

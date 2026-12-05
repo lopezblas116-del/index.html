@@ -140,10 +140,10 @@ test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
   for (const isl of D.ISLAS.filter(x => !x.oculta)) {
     const lay = MAPA.layoutIsla(isl);
     const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
-    if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
+    if (isl.tema === 'prision' || isl.id === 'baratie') assert.equal(lay.arboles.length, 0);
     else if (tema.trees >= 0.3) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
-    if (isl.id !== 'water7') assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
-    if (isl.r >= 24 && isl.tema !== 'prision') assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
+    if (!['water7', 'baratie', 'ohara'].includes(isl.id)) assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
+    if (isl.r >= 24 && isl.tema !== 'prision' && !['baratie', 'skypiea', 'littlegarden', 'zou'].includes(isl.id)) assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
       assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.wy), isl.id);
       assert.ok(Math.hypot(c.x, c.y / 0.7) < isl.r, isl.id + ': casa fuera de la isla');

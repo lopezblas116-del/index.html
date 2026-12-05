@@ -593,6 +593,9 @@ import { crearProyectorGlobo } from './globo_textura.js';
     return (h ^ (h >>> 16)) >>> 0;
   }
   const rIsla = (i, k) => (hIsla(i, k) % 1000) / 1000;
+  // No sustituye los lugares ni la navegación: solo evita una aldea y un puerto
+  // genéricos en estas representaciones.
+  const sinAldeaGenerica = i => ['baratie', 'skypiea', 'littlegarden', 'zou'].includes(i.id);
   const ES_MOVIL = (typeof screen !== 'undefined' && Math.min(screen.width || 0, screen.height || 0) < 820) || (typeof navigator !== 'undefined' && /Mobi|Android/i.test(navigator.userAgent || ''));
   const SPR_S = ES_MOVIL ? 5 : 6;
   // px del sprite por unidad de mundo. Con las islas grandes 8px eran ~18MB por isla
@@ -608,7 +611,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     const r = i.r;
     const baseCasas = { ciudad: 6, puerto: 4, fortaleza: 3, prision: 0, japon: 5, dulce: 4, gobierno: 5 }[tema] ?? (3 + Math.floor(rIsla(i, 7) * 4));
     const dens = Math.max(1, Math.min(1.6, r / 27)); // islas más grandes: más pueblo, misma proporción
-    const nCasas = Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
+    const nCasas = sinAldeaGenerica(i) ? 0 : Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
       const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
@@ -628,7 +631,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       }
     }
     casas.sort((a, b) => a.y - b.y);
-    const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
+    const nArb = tema === 'prision' || i.id === 'baratie' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
       const s = 0.8 + rIsla(i, 260 + q) * 0.5;
@@ -644,8 +647,13 @@ import { crearProyectorGlobo } from './globo_textura.js';
         const tapaCastillo = i.id === 'drum' &&
           x + anchoArbol > -r * 0.14 && x - anchoArbol < r * 0.14 &&
           y + 2 * s > -r * 1.16 && y - altoArbol < -r * 0.56;
+        const tapaOhara = i.id === 'ohara' && y >= 0 &&
+          x + anchoArbol > -r * 0.31 && x - anchoArbol < r * 0.55 &&
+          y + 2 * s > -r * 0.86 && y - altoArbol < r * 0.22;
+        const tapaZunesha = i.id === 'zou' && y >= 0 &&
+          x + anchoArbol > r * 0.42 && y - altoArbol < r * 0.57;
         const apilado = arboles.some(a => Math.hypot(a.x - x, a.y - y) < 4);
-        if (!tapaCasa && !tapaCastillo && !apilado) { arboles.push({ x, y, s }); break; }
+        if (!tapaCasa && !tapaCastillo && !tapaOhara && !tapaZunesha && !apilado) { arboles.push({ x, y, s }); break; }
       }
     }
     // adornos de interior: arbustos, matas, rocas y flores (la vida de cerca)
@@ -654,7 +662,10 @@ import { crearProyectorGlobo } from './globo_textura.js';
     for (let q = 0; q < nAd; q++) {
       const a = rIsla(i, 400 + q) * 6.2832;
       const rr = r * (0.2 + rIsla(i, 430 + q) * 0.52);
-      adornos.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr * 0.66, t: rIsla(i, 460 + q) });
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.66;
+      if (i.id !== 'baratie' && !(i.id === 'ohara' && x > -r * 0.31 && x < r * 0.55 && y > -r * 0.86 && y < r * 0.22)) {
+        adornos.push({ x, y, t: rIsla(i, 460 + q) });
+      }
     }
     if (i.id === 'water7') {
       casas.length = 0;
@@ -720,42 +731,64 @@ import { crearProyectorGlobo } from './globo_textura.js';
     };
     const clipLand = () => { g.save(); g.beginPath(); pts.forEach(([dx, dy], k) => { const X = dx * 0.90, Y = dy * 0.90; if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); g.clip(); };
 
-    // Bajío translúcido y borde de roca: la costa tiene volumen sin aros concéntricos.
-    poly(1.16, 'rgba(97,168,158,0.14)');
-    g.save();
-    g.translate(0, r * 0.08);
-    poly(1.01, rgb2(T.sand.map(c => Math.round(c * 0.68))));
-    g.restore();
-    poly(1.04, rgb2(T.sand), 'rgba(222,229,205,0.38)', 0.7);
-    poly(0.92, 'rgba(171,133,81,0.30)');
-    poly(0.90, rgb2(T.land));
-    // textura dither del terreno: grano determinista en dos tonos
-    clipLand();
-    for (let yy = -r * 0.9; yy < r * 0.9; yy += 1.4) {
-      for (let xx = -r * 0.9; xx < r * 0.9; xx += 1.4) {
-        const n = rIsla(i, Math.floor(xx * 3.7 + yy * 91) % 9973);
-        if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + tierra2 + ',0.6)');
-        else if (n < 0.1) rc(xx, yy, 1.1, 1.1, 'rgba(255,255,255,0.08)');
+    // Zunesha sostiene el terreno, en vez de superponerse al pueblo de su espalda.
+    if (i.id === 'zou') {
+      const ey = r * 0.62;
+      for (const lx of [-r * 0.52, -r * 0.2, r * 0.18]) {
+        rc(lx, ey + r * 0.08, r * 0.14, r * 0.62, '#6f7d8c');
+        rc(lx + 1, ey + r * 0.08, r * 0.05, r * 0.62, 'rgba(255,255,255,0.12)');
       }
+      el(0, ey - r * 0.08, r * 0.75, r * 0.35, '#6f7d8c');
     }
-    for (let q = 0; q < 4; q++) {
-      const a = rIsla(i, 40 + q) * 6.2832, rr = r * (0.16 + rIsla(i, 60 + q) * 0.3);
-      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + tierra2 + ',0.75)');
+
+    // Bajío translúcido y borde de roca: Baratie es un restaurante flotante.
+    if (i.id !== 'baratie') {
+      poly(1.16, 'rgba(97,168,158,0.14)');
+      g.save();
+      g.translate(0, r * 0.08);
+      poly(1.01, rgb2(T.sand.map(c => Math.round(c * 0.68))));
+      g.restore();
+      poly(1.04, rgb2(T.sand), 'rgba(222,229,205,0.38)', 0.7);
+      poly(0.92, 'rgba(171,133,81,0.30)');
+      poly(0.90, rgb2(T.land));
+      // textura dither del terreno: grano determinista en dos tonos
+      clipLand();
+      for (let yy = -r * 0.9; yy < r * 0.9; yy += 1.4) {
+        for (let xx = -r * 0.9; xx < r * 0.9; xx += 1.4) {
+          const n = rIsla(i, Math.floor(xx * 3.7 + yy * 91) % 9973);
+          if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + tierra2 + ',0.6)');
+          else if (n < 0.1) rc(xx, yy, 1.1, 1.1, 'rgba(255,255,255,0.08)');
+        }
+      }
+      for (let q = 0; q < 4; q++) {
+        const a = rIsla(i, 40 + q) * 6.2832, rr = r * (0.16 + rIsla(i, 60 + q) * 0.3);
+        el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + tierra2 + ',0.75)');
+      }
+      // luz solar del noroeste: el terreno brilla hacia el sol, se apaga al sureste
+      const sol = g.createRadialGradient(-r * 0.45, -r * 0.5, r * 0.15, 0, 0, r * 1.35);
+      sol.addColorStop(0, 'rgba(255,246,214,0.12)');
+      sol.addColorStop(0.55, 'rgba(255,255,255,0)');
+      sol.addColorStop(1, 'rgba(8,20,40,0.16)');
+      g.fillStyle = sol; g.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
+      // hallazgos de playa: conchas y madera a la deriva en el anillo de arena
+      for (let q = 0; q < 4; q++) {
+        const a = rIsla(i, 500 + q) * 6.2832, rr = r * (0.9 + rIsla(i, 530 + q) * 0.1);
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.8;
+        if (q % 2) { el(px, py, 1.4, 1.1, 'rgba(255,252,240,0.85)'); el(px + 0.5, py - 0.4, 0.5, 0.4, '#e8a0c0'); }
+        else { g.strokeStyle = 'rgba(122,82,54,0.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 2.4, py + 0.8); g.lineTo(px + 2.2, py - 0.6); g.stroke(); }
+      }
+      g.restore();
     }
-    // luz solar del noroeste: el terreno brilla hacia el sol, se apaga al sureste
-    const sol = g.createRadialGradient(-r * 0.45, -r * 0.5, r * 0.15, 0, 0, r * 1.35);
-    sol.addColorStop(0, 'rgba(255,246,214,0.12)');
-    sol.addColorStop(0.55, 'rgba(255,255,255,0)');
-    sol.addColorStop(1, 'rgba(8,20,40,0.16)');
-    g.fillStyle = sol; g.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
-    // hallazgos de playa: conchas y madera a la deriva en el anillo de arena
-    for (let q = 0; q < 4; q++) {
-      const a = rIsla(i, 500 + q) * 6.2832, rr = r * (0.9 + rIsla(i, 530 + q) * 0.1);
-      const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.8;
-      if (q % 2) { el(px, py, 1.4, 1.1, 'rgba(255,252,240,0.85)'); el(px + 0.5, py - 0.4, 0.5, 0.4, '#e8a0c0'); }
-      else { g.strokeStyle = 'rgba(122,82,54,0.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 2.4, py + 0.8); g.lineTo(px + 2.2, py - 0.6); g.stroke(); }
+
+    if (i.id === 'zou') {
+      const ey = r * 0.62;
+      g.strokeStyle = '#6f7d8c'; g.lineWidth = r * 0.1; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(r * 0.72, ey - r * 0.3); g.quadraticCurveTo(r * 1.05, ey - r * 0.1, r, ey + r * 0.5); g.stroke();
+      el(r * 0.72, ey - r * 0.32, r * 0.3, r * 0.27, '#7f8ea0');
+      el(r * 0.58, ey - r * 0.36, r * 0.16, r * 0.24, '#5d6a78');
+      el(r * 0.82, ey - r * 0.36, r * 0.05, r * 0.05, '#f2eee2');
+      el(r * 0.82, ey - r * 0.36, r * 0.022, r * 0.022, '#1a202c');
     }
-    g.restore();
 
     if (i.id === 'water7') {
       // Ciudad de piedra escalonada, con el canal conectado al puerto.
@@ -933,14 +966,14 @@ import { crearProyectorGlobo } from './globo_textura.js';
     };
     const plazaY = r * (i.id === 'arabasta' ? 0.43 : i.id === 'drum' ? 0.27 : 0.04);
     const nexoY = i.id === 'arabasta' || i.id === 'drum' ? plazaY : r * 0.1;
-    if (i.id !== 'water7') {
+    if (i.id !== 'water7' && !sinAldeaGenerica(i)) {
       camino(0, r * 0.78, 0, nexoY, 2.6);
       for (const c of lay.casas) camino(0, nexoY, c.x, c.y, 1.7);
     }
     g.restore();
     pintaHitoFondo();
     // plaza central: pozo de piedra donde todo converge
-    if (i.id !== 'water7') {
+    if (i.id !== 'water7' && !sinAldeaGenerica(i)) {
       el(0, plazaY + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
       el(0, plazaY, 3.2, 2.4, '#9aa8b4'); el(0, plazaY, 1.5, 1.1, '#5d6a76');
     }
@@ -983,7 +1016,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       i._flag = [r * 0.1, -r * 1.05 - 6];
       rc(r * 0.1 - 0.7, -r * 1.05 - 8, 1.4, 8, '#5b3f28');
     }
-    if (i.restaurante || tema === 'mar') { // casco flotante estilo Baratie
+    if (i.restaurante) { // casco flotante estilo Baratie
       rc(-r * 0.62, r * 0.24, r * 1.24, r * 0.3, '#6b4a2f');
       casaP(0, r * 0.24, 1.5, '#c0392b');
       rc(0 - 0.8, r * 0.24 - r * 0.9, 1.6, r * 0.7, '#8a6d3b');
@@ -1027,13 +1060,13 @@ import { crearProyectorGlobo } from './globo_textura.js';
     // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
     // ── LANDMARKS CANÓNICOS: cada isla icónica con su hito propio de One Piece ──
     // (misma mano que el resto del arte: bloques planos, luz del norte, sombra del este)
-    if (i.id === 'skypiea') { // el arca con la campana dorada de Shandora
+    if (i.id === 'skypiea') { // la campana dorada de Shandora
       rc(-r * 0.44, -r * 0.06, r * 0.88, r * 0.12, '#d8cfa8');
       rc(-r * 0.36, -r * 0.12, r * 0.72, r * 0.07, '#c9bd92');
       for (const tx of [-r * 0.32, r * 0.2]) rc(tx, -r * 0.4, 2, r * 0.34, '#b8a878');
       rc(-r * 0.4, -r * 0.44, r * 0.8, r * 0.08, '#d8cfa8');
-      rc(0 - 0.8, -r * 0.36, 1.6, r * 0.22, '#8a6d3b');
-      const cy2 = -r * 0.14 + r * 0.22;
+      rc(0 - 0.8, -r * 0.36, 1.6, r * 0.07, '#8a6d3b');
+      const cy2 = -r * 0.19;
       g.fillStyle = '#d4af37'; g.beginPath(); g.arc(0, cy2, r * 0.13, Math.PI, 0); g.closePath(); g.fill();
       rc(-r * 0.13, cy2, r * 0.26, r * 0.12, '#d4af37');
       el(-r * 0.04, cy2 + r * 0.1, r * 0.05, r * 0.04, 'rgba(255,246,214,0.6)');
@@ -1051,18 +1084,6 @@ import { crearProyectorGlobo } from './globo_textura.js';
       rc(0 - 0.7, -r * 0.62 - 8, 1.4, 8, '#5b3f28'); i._flag = [0, -r * 0.62 - 6];
       rc(-r * 0.6, r * 0.4, r * 0.24, r * 0.34, 'rgba(150,205,238,0.6)'); // la cascada que cae al vacío
       for (let q = 0; q < 3; q++) el(-r * 0.48 + q * 2, r * 0.76 + q * 2, 3, 1.2, 'rgba(150,205,238,0.4)');
-    }
-    if (i.id === 'zou') { // ¡el gigante elefante Zunesha! la isla es su espalda
-      const ey = r * 0.62;
-      g.strokeStyle = '#6f7d8c'; g.lineWidth = r * 0.1; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(r * 0.72, ey - r * 0.3); g.quadraticCurveTo(r * 1.05, ey - r * 0.1, r * 1.0, ey + r * 0.5); g.stroke();
-      g.strokeStyle = '#5d6a78'; g.lineWidth = r * 0.055;
-      g.beginPath(); g.moveTo(r * 0.78, ey - r * 0.24); g.quadraticCurveTo(r * 1.02, ey - r * 0.05, r * 0.98, ey + r * 0.44); g.stroke();
-      el(r * 0.62, ey - r * 0.38, r * 0.34, r * 0.3, '#7f8ea0');
-      el(r * 0.44, ey - r * 0.44, r * 0.16, r * 0.24, '#5d6a78');
-      el(r * 0.72, ey - r * 0.42, r * 0.05, r * 0.05, '#f2eee2'); el(r * 0.72, ey - r * 0.42, r * 0.022, r * 0.022, '#1a202c');
-      el(r * 0.62, ey - r * 0.34, r * 0.1, r * 0.05, 'rgba(255,255,255,0.15)');
-      for (const lx of [-r * 0.52, -r * 0.2, r * 0.18]) { rc(lx, ey + r * 0.2, r * 0.14, r * 0.5, '#6f7d8c'); rc(lx + 1, ey + r * 0.2, r * 0.05, r * 0.5, 'rgba(255,255,255,0.12)'); }
     }
     if (i.id === 'dressrosa') { // el Coliseo Corrida: anillo de piedra con arcos
       el(0, -r * 0.12, r * 0.44, r * 0.3, '#c8b48a');
@@ -1137,7 +1158,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       chimeneas.push([-r * 0.19, r * 0.06 - r * 0.22]);
     }
     // ── muelle con bote y farol ──
-    if (r >= 22 && tema !== 'nubes') {
+    if (r >= 22 && tema !== 'nubes' && !sinAldeaGenerica(i)) {
       const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
       rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
       for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
@@ -1215,14 +1236,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
     ctx.save();
     ctx.strokeStyle = 'rgba(216,239,237,0.24)';
     ctx.lineWidth = 1;
-    const pulso = 1.05 + Math.sin(t / 1100 + i.x * 0.3) * 0.02;
-    const pts = suaviza(formaIsla(i), 2);
-    ctx.beginPath();
-    pts.forEach(([dx, dy], k) => {
-      const X = cx + dx * pulso, Y = cy + dy * pulso;
-      if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
-    });
-    ctx.closePath(); ctx.stroke();
+    if (i.id !== 'baratie') {
+      const pulso = 1.05 + Math.sin(t / 1100 + i.x * 0.3) * 0.02;
+      const pts = suaviza(formaIsla(i), 2);
+      ctx.beginPath();
+      pts.forEach(([dx, dy], k) => {
+        const X = cx + dx * pulso, Y = cy + dy * pulso;
+        if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+      });
+      ctx.closePath(); ctx.stroke();
+    }
     // crestas de ola alrededor (deterministas, derivan con el tiempo): solo al acercar
     if (cam.z >= 0.85) {
       ctx.lineWidth = 1;
