@@ -95,7 +95,11 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
       headers: { apikey: config.publishableKey, Authorization: `Bearer ${token || config.publishableKey}`, "Content-Type": "application/json", ...options.headers },
       signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) throw new Error(`Servicio compartido: HTTP ${response.status}`);
+    if (!response.ok) {
+      const error = new Error(`Servicio compartido: HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     return response.status === 204 ? null : response.json();
   }
   async function authenticate() {
@@ -106,9 +110,21 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
     }
     if (session?.expires_at > Date.now() / 1000 + 60) return;
     const refresh = session?.refresh_token;
-    session = await request(refresh ? "/auth/v1/token?grant_type=refresh_token" : "/auth/v1/signup", {
-      method: "POST", body: JSON.stringify(refresh ? { refresh_token: refresh } : { data: {} })
-    });
+    if (refresh) {
+      try {
+        session = await request("/auth/v1/token?grant_type=refresh_token", {
+          method: "POST", body: JSON.stringify({ refresh_token: refresh })
+        });
+      } catch (reason) {
+        if (![400, 401, 403].includes(reason?.status)) throw reason;
+        session = null;
+      }
+    }
+    if (!session) {
+      session = await request("/auth/v1/signup", {
+        method: "POST", body: JSON.stringify({ data: {} })
+      });
+    }
     if (!session?.access_token || !session?.refresh_token || !session?.user?.id) throw new Error("Supabase no devolvió una sesión anónima válida.");
     session.expires_at ??= Math.floor(Date.now() / 1000) + session.expires_in;
     try {

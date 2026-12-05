@@ -6,6 +6,7 @@ import { ensureAdvancedSystems } from "../src/systems.js";
 import { discoverAncient } from "../src/ancient_language.js";
 import { applyLocalAction, createLocalWorld } from "../src/geopolitics.js";
 import { createNetwork } from "../src/network.js";
+import { getGlobalChat } from "../src/chat_engine.js";
 
 function captain() {
   const c = createCharacter({ name: "Prueba", traits: ["Valiente", "Leal"] });
@@ -124,4 +125,32 @@ test("network retries queued actions after an outage without losing the event ID
   assert.equal(sent.length, 1);
   assert.equal(sent[0].type, "battle");
   assert.equal(await resumed.scout(500, 300), "Arlong");
+});
+
+test("network replaces a rejected anonymous session and retains local and shared chats", async () => {
+  const memory = new Map([
+    ["one-latam-supabase-session:https%3A%2F%2Fexample.test", JSON.stringify({ expires_at: 0, refresh_token: "expired" })],
+    ["one-latam-global-chat-v1", JSON.stringify([{ id: "local-chat", author: "Navegante", text: "Chat local", time: "2026-01-01T00:00:00.000Z" }])]
+  ]);
+  const storage = { getItem: (key) => memory.get(key), setItem: (key, value) => memory.set(key, value) };
+  const requested = [];
+  const fetcher = async (url, options) => {
+    requested.push(url);
+    if (url.includes("/auth/v1/token")) return { ok: false, status: 400 };
+    if (url.includes("/auth/v1/signup")) return { ok: true, status: 200, json: async () => ({ access_token: "new-token", refresh_token: "new-refresh", user: { id: "new-user" }, expires_in: 3600 }) };
+    if (url.includes("/rest/v1/global_events")) {
+      return { ok: true, status: 200, json: async () => [{ event_id: "remote-chat", type: "global_chat", text: "Tripulación: Chat compartido", created_at: "2026-01-02T00:00:00.000Z" }] };
+    }
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  const net = createNetwork({ config: { url: "https://example.test", publishableKey: "test" }, storage, fetcher });
+
+  await net.sync();
+
+  assert.equal(net.snapshot().status, "online");
+  assert.equal(JSON.parse(memory.get("one-latam-supabase-session:https%3A%2F%2Fexample.test")).user.id, "new-user");
+  assert.ok(requested.some((url) => url.includes("/auth/v1/token")));
+  assert.ok(requested.some((url) => url.includes("/auth/v1/signup")));
+  const chats = getGlobalChat(net.snapshot().world.global_events, storage);
+  assert.deepEqual(chats.map((message) => message.id), ["local-chat", "remote-chat"]);
 });
