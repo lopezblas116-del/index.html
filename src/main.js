@@ -24,6 +24,7 @@ import { SUPABASE_CONFIG } from "./network-config.js";
 import { attackWorldNoble, lootCelestialTribute, resolveCapture, sabotageTyrantPort } from "./politics.js";
 import { removeStorage } from "./storage_adapter.js";
 import { ensurePoliticalStance } from "./lore_engine.js";
+import { instalarEspejo } from "./espejo_capitan.js";
 import { EVENT_TYPES, onTypedEvent } from "./event_dispatcher.js";
 import { sendConsciousnessWhisper } from "./chat_engine.js";
 import { adjustLocalBounty, applyGMEvent, isLocalGMAvailable, scheduleGMEvent, transmitLocalGMMessage } from "./gm_engine.js";
@@ -61,7 +62,7 @@ function paint() {
   const starterAdventureStarted = beginStarterIslandAdventure(character, startingIsland);
   if (syncCodex(character)) saveGame(character);
   Object.defineProperty(character.world, "shared", { value: sharedState, writable: true, configurable: true, enumerable: false });
-  renderGame(character);
+  renderGame(character, instalarEspejo);
   renderHud(character);
   definirCartelPersonaje(character); // el cartel siempre sabe de quién es la cara (paint es el hub: restauración incluida)
   // banner de llegada: anuncia cada isla nueva que pisa el avatar (con su bioma)

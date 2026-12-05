@@ -319,3 +319,12 @@ El repo tiene dos arquitectos; la regla es **complementarse, no mezclarse**:
   JAMÁS (error sistémico invisible). Ruido simétrico (-4..5) + novatos más
   novatos (2-9): los frentes mueren cuando deben morir. Detectado por el
   test de guerras de abismo — la suite protegió el mundo.
+
+## Dirección de producto — aventura más madura
+
+Tareas abiertas en GitHub: [mapa móvil #18](https://github.com/lopezblas116-del/index.html/issues/18),
+[dirección visual #19](https://github.com/lopezblas116-del/index.html/issues/19),
+[tono narrativo #20](https://github.com/lopezblas116-del/index.html/issues/20) y
+[rendimiento móvil #21](https://github.com/lopezblas116-del/index.html/issues/21).
+La prioridad es dar protagonismo al diorama y a las consecuencias del mundo,
+conservar la legibilidad y evolucionar el arte actual sin cambiar la simulación.

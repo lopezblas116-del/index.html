@@ -21,9 +21,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const mismoOrigen = url.origin === location.origin;
+  const navegacion = req.mode === 'navigate';
   // solo assets propios (js/css/html/mapas): las fuentes de Google y demás pasan directas
-  if (!mismoOrigen) return;
-  if (!/\.(js|mjs|css|html|json|png|jpg|jpeg|svg|webp|ico)($|\?)/i.test(url.pathname)) return;
+  if (!mismoOrigen || (!navegacion && !/\.(js|mjs|css|html|json|png|jpg|jpeg|svg|webp|ico)($|\?)/i.test(url.pathname))) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
