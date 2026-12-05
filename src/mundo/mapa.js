@@ -1,5 +1,6 @@
 import { pintaRelieve } from './relieve.js';
 import { crearProyectorGlobo } from './globo_textura.js';
+import { islandVisualProfile } from './perfiles_islas.js';
 
 // Mapa del mundo: GLOBO 16-bit girable que baja al mar con el zoom, mares, Muralla Roja,
 // Franjas de Calma, islas pixel, barcos y tormentas. Zoom con pinza (dos dedos) y rueda.
@@ -595,7 +596,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
   const rIsla = (i, k) => (hIsla(i, k) % 1000) / 1000;
   // No sustituye los lugares ni la navegación: solo evita una aldea y un puerto
   // genéricos en estas representaciones.
-  const sinAldeaGenerica = i => ['baratie', 'skypiea', 'littlegarden', 'zou'].includes(i.id);
+  const sinAldeaGenerica = i => !islandVisualProfile(i).settlement;
   const ES_MOVIL = (typeof screen !== 'undefined' && Math.min(screen.width || 0, screen.height || 0) < 820) || (typeof navigator !== 'undefined' && /Mobi|Android/i.test(navigator.userAgent || ''));
   const SPR_S = ES_MOVIL ? 5 : 6;
   // px del sprite por unidad de mundo. Con las islas grandes 8px eran ~18MB por isla
@@ -1158,7 +1159,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       chimeneas.push([-r * 0.19, r * 0.06 - r * 0.22]);
     }
     // ── muelle con bote y farol ──
-    if (r >= 22 && tema !== 'nubes' && !sinAldeaGenerica(i)) {
+    if (r >= 22 && tema !== 'nubes' && islandVisualProfile(i).dock) {
       const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
       rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
       for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
