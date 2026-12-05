@@ -20,8 +20,11 @@ test("cada isla del atlas tiene un perfil visual explícito, con terreno habitad
   const silvestres = D.ISLAS.filter(isla => !MAPA.perfilVisualIsla(isla).settlement);
   assert.ok(silvestres.length >= 15, "los lugares salvajes no deben llenarse de aldeas genéricas");
   for (const isla of silvestres) assert.equal(MAPA.layoutIsla(isla).casas.length, 0, isla.id);
-  for (const isla of D.ISLAS.filter(isla => !MAPA.perfilVisualIsla(isla).dock)) {
-    assert.equal(MAPA.perfilVisualIsla(isla).dock, false, isla.id);
+  for (const id of ["baratie", "rusukaina", "boin", "littlegarden", "skypiea", "zou", "laugh"]) {
+    assert.equal(MAPA.perfilVisualIsla(D.ISLA[id]).dock, false, id + ": no debe inventar un muelle");
+  }
+  for (const id of ["foosha", "water7", "arabasta"]) {
+    assert.equal(MAPA.perfilVisualIsla(D.ISLA[id]).dock, true, id + ": conserva el puerto");
   }
 });
 

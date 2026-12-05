@@ -710,6 +710,7 @@ import { islandVisualProfile } from './perfiles_islas.js';
     const noche = esNoche(); // las ventanas del pueblo se encienden de noche dentro del sprite
     const T = D.TEMAS[i.tema] || D.TEMAS.verde;
     const r = i.r, tema = i.tema || 'verde';
+    const perfil = islandVisualProfile(i);
     const R = Math.ceil(r * 1.9 + 54);
     const c = document.createElement('canvas');
     c.width = c.height = R * 2 * SPR_S;
@@ -1023,7 +1024,7 @@ import { islandVisualProfile } from './perfiles_islas.js';
       rc(0 - 0.8, r * 0.24 - r * 0.9, 1.6, r * 0.7, '#8a6d3b');
       i._flag = [0, r * 0.24 - r * 0.9];
     }
-    if (tema === 'burbujas') { // manglares de Yarukiman: troncos gruesos + copa ancha
+    if (tema === 'burbujas' && perfil.motif !== 'mangrove-archipelago') { // manglares de Yarukiman: troncos gruesos + copa ancha
       for (const tx of [-r * 0.34, r * 0.1, r * 0.4]) {
         rc(tx - 1.6, -r * 0.2 - r * 0.5, 3.2, r * 0.6, '#7a5236');
         el(tx, -r * 0.2 - r * 0.62, r * 0.3, r * 0.16, rgb2(T.tree));
@@ -1138,7 +1139,6 @@ import { islandVisualProfile } from './perfiles_islas.js';
       el(-r * 0.5, r * 0.1 - r * 0.3 + 1, r * 0.06, r * 0.03, '#d65a3a');
       el(-r * 0.5, r * 0.1 - r * 0.44, r * 0.1, r * 0.04, 'rgba(200,190,180,0.4)');
     }
-    const perfil = islandVisualProfile(i);
     const torre = (x, y, w, h, muro, techo) => {
       rc(x - w / 2 + 1, y + 1, w, 2, 'rgba(6,26,48,0.25)');
       rc(x - w / 2, y - h, w, h, muro);
@@ -1331,6 +1331,11 @@ import { islandVisualProfile } from './perfiles_islas.js';
       case 'canal-landscape': case 'mangrove-landscape': case 'industrial-landscape':
       case 'future-landscape': case 'sweet-landscape': case 'japanese-landscape':
       case 'split-landscape': case 'ruin-landscape': case 'temperate-landscape':
+      case 'windmill': case 'naval-fort': case 'floating-restaurant':
+      case 'execution-square': case 'knowledge-tree': case 'snake-temple':
+      case 'prehistoric-wilds': case 'winter-castle': case 'sky-ruins':
+      case 'desert-palace': case 'canal-city': case 'judicial-fort':
+      case 'walking-elephant': case 'colosseum-city':
         break;
       default:
         break;
