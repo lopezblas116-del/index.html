@@ -124,6 +124,7 @@ function installWorldUi() {
   ui.id = "mil-almas-ui";
   ui.innerHTML = `
     <section id="pop-isla" class="mil-panel mil-island-pop oculto" role="dialog" aria-modal="false" aria-label="Carta de isla">
+      <button id="pop-plegar" type="button" class="mil-plegar" aria-expanded="true" aria-controls="pi-carta" aria-label="Plegar o desplegar la carta de isla"><span id="pop-plegar-titulo">Carta de isla</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
       <button id="pop-cerrar" type="button" class="mil-close" aria-label="Cerrar isla">×</button>
       <div id="pi-carta">
         <div id="pi-breve">

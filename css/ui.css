@@ -46,8 +46,13 @@ body.mil-cine #canvas-container .mil-chip {display: none; }
 #mil-almas-ui .mil-panel h2, #mil-almas-ui .mil-panel h3 {margin: 4px 28px 8px 0; color: var(--ma-gold); }
 #mil-almas-ui .mil-panel p {margin: 7px 0; }
 #mil-almas-ui .mil-close {float: right; min-width: 40px; font-size: 1.2rem; }
+/* SOLO ESCRITORIO: este top:104 cargaba DESPUÉS de main.css y pisaba la hoja
+   inferior móvil — la carta nacía clavada arriba cubriendo el diorama (#8).
+   En ≤600px manda la hoja inferior de main.css; aquí no se la pisa. */
+@media (min-width: 601px) {
 #mil-almas-ui .mil-island-pop {top: calc(max(10px, env(safe-area-inset-top)) + 104px); right: 16px; width: min(340px, calc(100% - 28px)); }
 #mil-almas-ui .mil-soul-card {top: calc(max(10px, env(safe-area-inset-top)) + 104px); right: 16px; width: min(380px, calc(100% - 28px)); }
+}
 #mil-almas-ui .mil-newspaper, #mil-almas-ui .mil-settings, #mil-almas-ui .mil-atlas {top: calc(max(10px, env(safe-area-inset-top)) + 104px); left: 50%; width: min(620px, calc(100% - 28px)); transform: translateX(-50%); }
 #mil-almas-ui .mil-atlas {max-height: calc(100% - 170px); overflow-y: auto; }
 #mil-almas-ui .mil-atlas h3 {margin: 14px 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #f6c445; }

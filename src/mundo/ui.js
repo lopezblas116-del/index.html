@@ -209,6 +209,16 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       pe.appendChild(card);
     });
   }
+  // LA HOJA QUE RESPETA EL DIORAMA (#8): en móvil la carta es una hoja inferior
+  // con manija — nace plegada (el mar primero), «Ver Isla» y el detalle de cada
+  // lugar la despliegan porque ahí la isla ES la escena. En escritorio la clase
+  // no pinta nada: la manija no existe ahí.
+  UI.plegarCarta = function (pl) {
+    const pop = $('pop-isla'), p = $('pop-plegar');
+    if (!pop || !p) return;
+    pop.classList.toggle('mil-plegada', pl);
+    p.setAttribute('aria-expanded', String(!pl));
+  };
   UI.abrirIsla = function (i) {
     const pop = $('pop-isla');
     if (!i) { pop.classList.add('oculto'); islaAbierta = null; document.body.classList.remove('mil-pop-open'); document.body.classList.remove('mil-isla-viva'); return; }
@@ -310,6 +320,9 @@ import { countUnreadWorldEvents } from './notificaciones.js';
         document.body.classList.remove('mil-isla-viva');
         $('pi-hook').textContent = UI.hookDe(i);
         UI.renderLugares(i);
+        UI.plegarCarta(true); // isla nueva: primero el diorama, la carta a pedido
+        const pt = $('pop-plegar-titulo');
+        if (pt) pt.textContent = i.n || 'Carta de isla';
       }
       const ver = $('pi-ver');
       if (ver && !ver._vivo) {
@@ -320,6 +333,11 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       if (volver && !volver._vivo) {
         volver._vivo = true;
         volver.addEventListener('click', UI.volverCartaBreve);
+      }
+      const plegar = $('pop-plegar');
+      if (plegar && !plegar._vivo) {
+        plegar._vivo = true;
+        plegar.addEventListener('click', () => UI.plegarCarta(!$('pop-isla').classList.contains('mil-plegada')));
       }
     } else {
       UI.renderLugares(i); // DOM viejo sin capas: la carta completa siempre
@@ -335,6 +353,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
   // con lugares/encuentros/gente toma la escena. Nada mueve al avatar: mirar es mirar.
   UI.verIsla = function (i) {
     if (!i) return;
+    UI.plegarCarta(false); // la isla viva ES la escena: hoja desplegada
     document.body.classList.add('mil-isla-viva');
     const breve = $('pi-breve'), llena = $('pi-llena');
     if (breve) breve.classList.add('oculto');
@@ -497,6 +516,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     caja.dataset.lugar = clave;
     const lugar = LUGARES.find((l) => l[0] === clave);
     $('pi-lugar-titulo').textContent = (lugar ? lugar[2] : clave);
+    UI.plegarCarta(false); // entraste a un lugar: la hoja se despliega
     caja.classList.remove('oculto');
     carta.classList.add('oculto');
     UI.pintaLugar(i);

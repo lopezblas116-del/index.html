@@ -939,6 +939,21 @@ body.reduced-motion #hud-hint{ animation: none; }
 #mil-almas-ui .mil-soul-card .mil-close{ position: sticky; top: 2px; float: right; z-index: 6; }
 #mil-almas-ui .mil-soul-card:not(.oculto){ animation: milPopEntra .26s ease-out; }
 body.reduced-motion #mil-almas-ui .mil-soul-card:not(.oculto){ animation: none; }
+/* LA HOJA QUE RESPETA EL DIORAMA (#8): en teléfono la carta ocupa hasta
+   calc(100dvh - 220px) — en un 375×667 son ~447px: dos tercios de la pantalla
+   tapados y las burbujas del mar bajo el papel. Tope duro a ~46% y la manija
+   que pliega: el mar primero, la carta a pedido. */
+@media (max-width:600px){
+  #mil-almas-ui .mil-island-pop, #mil-almas-ui .mil-panel.mil-island-pop, #mil-almas-ui .mil-panel.mil-soul-card{ max-height: min(46vh, calc(100vh - 220px)); max-height: min(46dvh, calc(100vh - 220px)); }
+  #mil-almas-ui .mil-plegar{ display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:40px; margin:0 0 8px; padding:4px 10px; border:0; border-radius:10px; background:rgba(255,255,255,.07); color:#c3cddc; font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; text-align:left; cursor:pointer; }
+  #mil-almas-ui .mil-plegar span{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #mil-almas-ui .mil-plegar svg{ flex:0 0 auto; width:18px; height:18px; color:#d9b560; transition:transform .2s ease; }
+  #mil-almas-ui .mil-plegada{ padding-top:10px; padding-bottom:10px; max-height:72px; }
+  #mil-almas-ui .mil-plegada .mil-plegar svg{ transform:rotate(180deg); }
+  #mil-almas-ui .mil-plegada #pi-carta, #mil-almas-ui .mil-plegada #pi-lugar{ display:none; }
+}
+@media (min-width:601px){ #mil-almas-ui .mil-plegar{ display:none; } }
+body.reduced-motion #mil-almas-ui .mil-plegar svg{ transition:none; }
 
 @media (max-width:600px){
   /* la ficha vuelve a ser hoja inferior en móvil (esta regla corre después de la desktop) */

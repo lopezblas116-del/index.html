@@ -568,3 +568,22 @@ el final de la animación y el dvh que cambia con la barra de direcciones; y
 en un Pixel 9 emulado (412×923, DPR 2.625) el flujo completo de entrada —
 splash → wizard 4 fases → «¡Zarpar!» → mapa — queda exacto y sin un solo
 error de consola. 307 verdes.
+
+## Entrada del 2026-12-05 (XIV) · La hoja que respeta el diorama y los Susurros del Siglo Vacío
+
+(1) ISSUE #8 — «la carta tapa el escenario»: DOS raíces. Primera: el
+posicionamiento `top:104px` de ui.css era global y cargaba DESPUÉS de
+main.css, pisando la hoja inferior móvil (top de escritorio + bottom de móvil
+= panel estirado cubriendo ~70%). Segunda: sin tope real de altura. Ahora: el
+posicionamiento de escritorio vive encapsulado en @media (min-width:601px);
+en ≤600px la carta es una HOJA COLAPSABLE — nace plegada a una manija fina
+(~14% de pantalla, el diorama entero respirando), «Ver Isla» y el detalle de
+cada lugar la despliegan (~38%), tope duro de 46dvh, manija con
+aria-expanded y chevron rotativo, reduced-motion respetado. (2) CONTENIDO —
+los Susurros del Siglo Vacío: las 8 páginas de piedra del códice decían
+«Relato pendiente de completar»; ahora cada monolito tiene su texto prohibido
+(Siglo Vacío, Plutón, Poseidón, Urano, Chronos, Aethelgard, la Voluntad de la
+D., los Manuscritos del Abismo) con la voz que el Gobierno quemó, y el
+desbloqueo por traducción está probado en vivo: traducir → nombre → lore en
+pantalla. 310 verdes (3 nuevos). Verificado en Pixel 9 emulado: hoja
+plegada/desplegada, códice, cero errores de consola.

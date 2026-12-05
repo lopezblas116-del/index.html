@@ -34,6 +34,21 @@ const PODER_CATALOGO = [
   { id: "jerarquia", name: "La Jerarquía del Mar", texto: "Hay un porque para todo: la Montaña Inversa y la Franja de Calma custodian la Gran Ruta, así que la gente común vive en los cuatro Blues. La Marina guarda el paso con sucursales en los Blues y fortalezas al otro lado (Marineford, G-5), donde sirven los vicealmirantes que años de caza endurecieron con Haki. Los piratas novatos zarpan de un Blue; solo los que cruzan la montaña —los embarcados— pueblan la Gran Ruta con nivel de superviviente." }
 ];
 
+// SUSURROS DEL SIGLO VACÍO: las ocho piedras se podían desbloquear en el
+// códice y las páginas decían "Relato pendiente de completar" — un códice que
+// no cuenta nada. Aquí está lo que dice cada monolito, con la voz que el
+// Gobierno quemó: historia prohibida, armas heredadas y una inicial que firma.
+const SUSURROS = Object.freeze({
+  "void-century": "Cien años que el Gobierno quemó de todos los libros. Lo que dice esta piedra es exactamente lo que nadie puede decir en voz alta: fechas, nombres, una promesa rota. Los que la leyeron —Ohara entera— ya no están; la piedra espera al próximo.",
+  "pluton": "Un arma que no se construye: se hereda escondida. La piedra no dice dónde duerme, dice QUIÉN sabe — y ese quién lleva siglos sin cobrar. El Gobierno quemó los planos una vez; no ha logrado quemar la piedra.",
+  "poseidon": "El arma no es metal: es alguien. Cada tantas eras nace una voz que el mar entero atiende, y cada vez el mundo hace lo posible por que no llegue a adulta. La piedra la llama con un título, no con un nombre.",
+  "uranus": "De las tres, la única que el mar no pudo nombrar. La piedra la menciona mirando hacia arriba; el Gobierno clausuró la pregunta. Hay tronos que temen al cielo más de lo que admiten.",
+  "chronos": "Una teoría prohibida: la historia no avanza, GIRA. Lo que subió baja; lo que fue borrado vuelve con otro nombre. La piedra apunta el ciclo como quien anota la hora de la próxima marea.",
+  "aethelgard": "Un nombre que no está en ningún archivo y está en esta piedra. Las leyendas con origen inventado se venden; esta no tiene origen: tiene herederos. El mar la pronuncia en tormentas y el Gobierno la niega en tinta.",
+  "will-of-d": "Una inicial que viaja por sangre y atraviesa ahorcas, celdas y ejecuciones. El mundo llama a esa gente 'enemigo natural de los dioses'. La piedra no explica la D: la firma.",
+  "abyss-manuscripts": "Cinco textos que los archivos públicos niegan tener. Los que los leyeron dicen que comparten una misma frase al pie. El Abismo no es un lugar: es donde el Gobierno archiva lo que ocurrió."
+});
+
 export const CODEX_CATALOG = Object.freeze({
   islands: Object.entries(islandData).map(([id, island]) => ({ id, name: island.name })),
   fruits: catalogData.fruits.map((fruit) => ({
@@ -41,7 +56,7 @@ export const CODEX_CATALOG = Object.freeze({
     name: DEVIL_FRUITS.find((entry) => entry.id === fruit.id)?.name || fruit.name
   })),
   races: Object.entries(RACES).map(([id, race]) => ({ id, name: race.name })),
-  poneglyphs: loreData.poneglyphTopics.map((topic) => ({ id: topic.id, name: topic.title, type: topic.type })),
+  poneglyphs: loreData.poneglyphTopics.map((topic) => ({ id: topic.id, name: topic.title, type: topic.type, texto: SUSURROS[topic.id] || topic.summary })),
   ships: catalogData.ships,
   gobierno: GOBIERNO_CATALOGO,
   poder: PODER_CATALOGO
