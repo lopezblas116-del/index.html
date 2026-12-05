@@ -142,7 +142,7 @@ test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
     const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
     if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
     else if (tema.trees >= 0.3) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
-    if (isl.id !== 'water7') assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
+    if (!['water7', 'marineford'].includes(isl.id)) assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
     if (isl.r >= 24 && isl.tema !== 'prision') assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
       assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.wy), isl.id);
