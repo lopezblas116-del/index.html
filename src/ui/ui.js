@@ -994,7 +994,7 @@ function configureWizardLayout(form) {
   };
   const dado = document.createElement("button");
   dado.type = "button"; dado.className = "button button-secondary dado-historia";
-  dado.innerHTML = `${svgIcon("dice")}<span>El mar te dio cara y pasado</span>`;
+  dado.innerHTML = `${svgIcon("dice")}<span>Generar apariencia y pasado</span>`;
   dado.addEventListener("click", () => {
     const ta = storyField?.querySelector("textarea");
     if (ta) { ta.value = HISTORIAS_DADO[Math.floor(Math.random() * HISTORIAS_DADO.length)]; ta.dispatchEvent(new Event("input", { bubbles: true })); }
@@ -1006,7 +1006,7 @@ function configureWizardLayout(form) {
   // decide TODO lo identitario; el gacha queda como único ritual en vivo.
   const sorprende = document.createElement("button");
   sorprende.type = "button"; sorprende.className = "button button-primary sorprende-btn";
-  sorprende.innerHTML = `${svgIcon("dice")}<span>Sorpréndeme: un toque y directo al destino</span>`;
+  sorprende.innerHTML = `${svgIcon("dice")}<span>Crear personaje al azar</span>`;
   sorprende.addEventListener("click", () => {
     const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
     const nombre = `${azar(NOMBRES_AZAR)} ${azar(EPITETOS_AZAR)}`;
@@ -1332,7 +1332,7 @@ function configureWizardLayout(form) {
   // LA REGLA DEL MUNDO cierra la creación: la deuda del espejo se anuncia
   // desde acá y se cobra en el mar.
   const reglaZarpe = document.createElement("p"); reglaZarpe.className = "wz-regla";
-  reglaZarpe.innerHTML = `${svgIcon("sword")}<span>El mundo no perdona: si te agarran, tu fuga será historia. Zarpa igual.</span>`;
+  reglaZarpe.innerHTML = `${svgIcon("sword")}<span>Las decisiones tienen consecuencias. Si te capturan, escapar exigirá algo más que suerte.</span>`;
   // orden de la ceremonia: la tela nace arriba → quién sos → el taller guardado → tu tarjeta
   fase4.append(secCeremonia, secBandera, secSueno, secGuia, taller, secTarjeta, reglaZarpe);
   bandera.append(fase4);
@@ -1568,7 +1568,7 @@ export function initWizard() {
   if (intro && !byId("quick-start")) {
     const launch = document.createElement("div");
     launch.className = "wz-quick-launch";
-    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Zarpar ahora</button><span class="wz-quick-nota">El mar crea tu alma y te deja frente a la primera aventura.</span>';
+    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Comenzar la travesía</button><span class="wz-quick-nota">El mundo asignará tu origen y te conducirá a tu primera decisión.</span>';
     intro.append(launch);
     launch.querySelector("button").addEventListener("click", () => {
       document.dispatchEvent(new CustomEvent("onepiece:quick-start"));

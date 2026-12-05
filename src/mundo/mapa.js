@@ -1711,8 +1711,8 @@ import { crearProyectorGlobo } from './globo_textura.js';
     if (!eventoIsl.has(i.id)) return;
     ctx.save();
     ctx.globalAlpha = Math.max(0.32, 1 - (cam.z - 1.1) / 1.1);
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.5;
-    ctx.setLineDash([3, 5]); ctx.lineDashOffset = -t / 80;
+    ctx.strokeStyle = 'rgba(222,226,217,0.52)'; ctx.lineWidth = 1 / cam.z;
+    ctx.setLineDash([2 / cam.z, 5 / cam.z]); ctx.lineDashOffset = -t / 140 / cam.z;
     ctx.beginPath(); ctx.arc(i.x + ox, i.y, i.r * 1.9, 0, 7); ctx.stroke();
     ctx.restore();
   }
@@ -1802,7 +1802,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     if (i.id !== 'reverse' || !G.MAR) pintaIslaDetalle(i, ox, t);
     anilloIsla(i, ox, t);
     if (selIsl === i) {
-      ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(215,190,126,0.72)'; ctx.lineWidth = 1.2 / cam.z;
       ctx.beginPath();
       if (i.id === 'reverse' && G.MAR) ctx.ellipse(i.x + ox, i.y, 85, 82, 0, 0, 7);
       else ctx.arc(i.x + ox, i.y, i.r + 7, 0, 7);
@@ -2023,20 +2023,20 @@ import { crearProyectorGlobo } from './globo_textura.js';
     }
     MAPA._superficieGlobo = superficieCtx.getImageData(0, 0, superficie.width, superficie.height);
     c.textAlign = 'center';
-    c.font = '600 26px Georgia, serif'; c.fillStyle = 'rgba(255,255,255,0.30)';
+    c.font = '600 18px Georgia, serif'; c.fillStyle = 'rgba(226,235,240,0.16)';
     c.fillText('M A R   D E L   N O R T E', 650, 250);
     c.fillText('M A R   D E L   E S T E', 1950, 250);
     c.fillText('M A R   D E L   O E S T E', 650, 1190);
     c.fillText('M A R   D E L   S U R', 1950, 1190);
-    c.font = '700 26px Georgia, serif'; c.fillStyle = 'rgba(255,244,214,0.34)';
+    c.font = '700 18px Georgia, serif'; c.fillStyle = 'rgba(231,222,198,0.18)';
     c.fillText('N U E V O   M U N D O', 650, D.GL_Y0 + 105);
     c.fillText('P A R A Í S O', 1950, D.GL_Y0 + 105);
-    c.font = '600 13px Georgia, serif'; c.fillStyle = 'rgba(238,246,242,0.55)';
+    c.font = '600 11px Georgia, serif'; c.fillStyle = 'rgba(210,225,222,0.32)';
     for (let x = 450; x < D.W; x += 900) {
       c.fillText('F R A N J A   D E   C A L M A', x, (D.CB_T + D.GL_Y0) / 2 + 4);
       c.fillText('F R A N J A   D E   C A L M A', x, (D.GL_Y1 + D.CB_B) / 2 + 4);
     }
-    c.font = '700 13px Georgia, serif'; c.fillStyle = 'rgba(255,238,226,0.85)';
+    c.font = '700 11px Georgia, serif'; c.fillStyle = 'rgba(236,211,198,0.56)';
     c.save(); c.translate(x0 - 8, D.H - 130); c.rotate(-Math.PI / 2); c.fillText('M U R A L L A   R O J A', 0, 0); c.restore();
     // Ruta canónica: Blues → Reverse Mountain → Paraíso → paso submarino → Nuevo Mundo.
     const isla = (id) => D.ISLA[id];

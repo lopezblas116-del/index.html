@@ -712,13 +712,13 @@
     const etiqueta = document.createElement('span');
     etiqueta.className = 'mil-minimapa-etiqueta';
     etiqueta.textContent = 'MUNDO';
-    etiqueta.style.cssText = 'position:absolute;left:16px;bottom:calc(' + (88 + MINI_H - 12) + 'px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:800 8px/1 system-ui,sans-serif;letter-spacing:.22em;color:rgba(242,245,250,.82);text-shadow:0 1px 3px rgba(0,0,0,.8);';
+    etiqueta.style.cssText = 'position:absolute;left:16px;bottom:calc(' + (88 + MINI_H - 12) + 'px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:700 8px/1 system-ui,sans-serif;letter-spacing:.16em;color:rgba(220,229,235,.62);text-shadow:0 1px 3px rgba(0,0,0,.8);';
     cvDe().parentElement.appendChild(etiqueta);
     mini._etiqueta = etiqueta;
     // el minimapa tiene CASA: flota sobre el dock, no pisándolo — el pulgar
     // siempre ve el mundo entero sin que la barra se lo tape
     mini.style.cssText = 'position:absolute;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));width:' + MINI_W + 'px;height:' + MINI_H +
-      'px;z-index:6;border-radius:10px;cursor:pointer;transition:opacity .4s ease;box-shadow:0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(150,185,255,0.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);';
+      'px;z-index:6;border-radius:10px;cursor:pointer;transition:opacity .4s ease;box-shadow:0 8px 20px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,.05);border:1px solid rgba(190,205,215,0.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);';
     mini.addEventListener('click', (e) => {
       const MAPA = G.MAPA, D = G.D, simAhora = G.JUEGO && G.JUEGO.sim;
       const r = mini.getBoundingClientRect();

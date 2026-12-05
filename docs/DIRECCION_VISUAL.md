@@ -9,6 +9,10 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 
 ## Lenguaje común
 
+- **Tono:** sobrio y aventurero, no infantil ni solemne por defecto. El humor
+  puede aparecer en personajes, pero los controles y mensajes del sistema
+  describen con claridad riesgos, decisiones y consecuencias; evitar el
+  lenguaje de premios, dados o juguetes cuando no sea una mecánica literal.
 - **Mar:** azul verdoso profundo y espuma clara, sin anillos decorativos repetidos
   alrededor de cada costa. Las olas acompañan al escenario sin competir con
   barcos o nombres.
