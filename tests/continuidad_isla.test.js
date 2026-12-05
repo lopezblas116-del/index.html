@@ -176,7 +176,8 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
     quebrada: "#74736c", rusukaina: "#355e3d", redport: "#a79b83",
     whisky: "#d7c49b", karakuri: "#b18a4d", jaya: "#a47652", hachinosu: "#5f5861",
     elbaf: "#3f7745", tottoland: "#edc6d0", egghead: "#aeb8c2", laugh: "#b9aa89",
-    geoise: "#e3d8bd", fishman: "#3d7381", cactus: "#478b4c", momoiro: "#d9c4a4",
+    geoise: "#914540", fishman: "#d8c398", skypiea: "#80a95f", zou: "#73869a",
+    cactus: "#478b4c", momoiro: "#d9c4a4",
     boin: "#638f4b", longring: "#6f9c50", kuraigana: "#5b5363", g5: "#87949b",
     punk: "#a74f3c", greenbit: "#43824a", sorbet: "#c9bea3"
   };
@@ -199,8 +200,8 @@ test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
     const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
     if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
     else if (tema.trees >= 0.3) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
-    if (!['water7', 'marineford'].includes(isl.id)) assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
-    if (isl.r >= 24 && isl.tema !== 'prision') assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
+    if (!['water7', 'marineford', 'fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
+    if (isl.r >= 24 && isl.tema !== 'prision' && !['fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
       assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.wy), isl.id);
       assert.ok(Math.hypot(c.x, c.y / 0.7) < isl.r, isl.id + ': casa fuera de la isla');
@@ -231,6 +232,15 @@ test("Marineford reserva una bahía y un eje despejado para su cuartel general",
   assert.equal(lay.adornos.length, 0);
   assert.ok(lay.casas.every(c => Math.abs(c.x) > cuartel.r * 0.3 && c.y > cuartel.r * 0.3));
   assert.ok(lay.casas.every(c => Math.hypot(c.x, c.y / 0.7) < cuartel.r));
+});
+
+test("las cuatro islas complejas reservan el primer plano para sus hitos", () => {
+  for (const id of ["fishman", "skypiea", "geoise", "zou"]) {
+    const layout = MAPA.layoutIsla(D.ISLA[id]);
+    assert.equal(layout.casas.length, 0, id + ": sin aldea genérica sobre el hito");
+    assert.equal(layout.arboles.length, 0, id + ": sin árboles delante del hito");
+    assert.equal(layout.adornos.length, 0, id + ": sin adornos genéricos");
+  }
 });
 
 test("solo las islas del cielo flotan; el resto permanece sobre el mar", () => {
