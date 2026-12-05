@@ -140,6 +140,7 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
   const anteriorWindow = globalThis.window, anteriorDocument = globalThis.document;
   const marcas = new Map();
   const marcasPorIsla = new Map();
+  const trazosPorIsla = new Map();
   let islaActual = null;
   const contexto = (id = null) => new Proxy({}, {
     get: (obj, key) => {
@@ -150,6 +151,8 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
           marcas.get(id).add(obj.fillStyle);
           if (!marcasPorIsla.has(islaActual)) marcasPorIsla.set(islaActual, new Set());
           marcasPorIsla.get(islaActual).add(obj.fillStyle);
+          if (!trazosPorIsla.has(islaActual)) trazosPorIsla.set(islaActual, []);
+          trazosPorIsla.get(islaActual).push([obj.fillStyle, ...rect]);
         }
       };
       if (key === "fill") return () => {
@@ -195,7 +198,25 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
       MAPA.pintaIslaConVida(D.ISLAS.find((island) => island.id === id), 0, 1000);
       assert.ok(marcas.get("canvas")?.has(color), `${id} must render its island-specific landmark`);
     }
-    assert.equal(marcasPorIsla.get("fishman")?.has("#c0392b"), false, "Fish-Man Island must not inherit Baratie's restaurant hull");
+    const fishmanProbe = { ...D.ISLA.fishman, id: "fishman-visual-probe" };
+    islaActual = fishmanProbe.id;
+    MAPA.pintaIslaConVida(fishmanProbe, 0, 1000);
+    const fishmanMarks = marcasPorIsla.get(fishmanProbe.id) || new Set();
+    const fishmanStrokes = trazosPorIsla.get(fishmanProbe.id) || [];
+    assert.equal(fishmanMarks.has("#c0392b"), false, "Fish-Man Island must not inherit Baratie's restaurant hull");
+    assert.equal(fishmanStrokes.some(([color, x, y, width, height]) =>
+      color === "#8a5a33" && x === -3.6 && y === D.ISLA.fishman.r * 0.82 &&
+      width === 7.2 && height === D.ISLA.fishman.r * 0.5), false, "Fish-Man Island must not have a surface dock");
+    const zouProbe = { ...D.ISLA.zou, id: "zou-visual-probe" };
+    islaActual = zouProbe.id;
+    MAPA.pintaIslaConVida(zouProbe, 0, 1000);
+    assert.equal((trazosPorIsla.get(zouProbe.id) || []).some(([color, , , width]) =>
+      color === "#8a5a33" && width === 7.2), false, "Zou must not have a generic sea dock on Zunesha");
+    const geoiseProbe = { ...D.ISLA.geoise, id: "geoise-visual-probe" };
+    islaActual = geoiseProbe.id;
+    MAPA.pintaIslaConVida(geoiseProbe, 0, 1000);
+    assert.equal((trazosPorIsla.get(geoiseProbe.id) || []).some(([color, , , width]) =>
+      color === "#8a5a33" && width === 7.2), false, "Mary Geoise must not have a generic sea dock");
   } finally {
     globalThis.window = anteriorWindow;
     globalThis.document = anteriorDocument;

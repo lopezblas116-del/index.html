@@ -1530,7 +1530,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       chimeneas.push([-r * 0.19, r * 0.06 - r * 0.22]);
     }
     // ── muelle con bote y farol ──
-    if (r >= 22 && tema !== 'nubes' && i.id !== 'marineford') {
+    if (r >= 22 && tema !== 'nubes' && i.id !== 'marineford' && !i.bajoMar && !i.elefante && !i.gobierno) {
       const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
       rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
       for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
