@@ -46,13 +46,25 @@ import { crearProyectorGlobo } from './globo_textura.js';
   MAPA.init = function (canvas, cbSel) {
     cv = canvas; ctx = cv.getContext('2d'); onSel = cbSel;
     cv.style.touchAction = 'none'; // el navegador no se queda con los gestos del mapa
+    // EL ZARPE QUE DEFORMABA EL MUNDO: #game-container entra con la animación
+    // zarpe-reveal (scale 1.045→1) y getBoundingClientRect MIDE EL TRANSFORM:
+    // el canvas nacía un 4.5% más grande que la pantalla y como los transforms
+    // no disparan ni ResizeObserver ni resize, quedaba mal para siempre en el
+    // teléfono («no está ajustado a mi pantalla»). clientWidth/Height miden el
+    // tamaño de LAYOUT — inmunes a transforms — y las re-midas al asentarse el
+    // arranque cubren el final de la animación y el dvh que cambia con la
+    // barra de direcciones del móvil.
     const fit = () => {
-      const r = cv.parentElement.getBoundingClientRect();
+      const p = cv.parentElement, rP = p.getBoundingClientRect();
+      // clientWidth/Height miden el LAYOUT — inmunes a transforms —; si el
+      // entorno no los da (stubs de tests sin DOM real), el rect manda.
+      const anchoP = p.clientWidth > 0 ? p.clientWidth : rP.width;
+      const altoP = p.clientHeight > 0 ? p.clientHeight : rP.height;
       // PERF: si el tamaño no cambió, no invalidar NADA. El ResizeObserver del padre
       // puede re-dispararse con nuestro propio ajuste del canvas: sin este guardia,
       // cada disparo tiraba la capa base horneada y el mundo se re-cocinaba por frame.
-      if (Math.round(r.width) === Math.round(ancho) && Math.round(r.height) === Math.round(alto) && base) return;
-      ancho = r.width; alto = r.height;
+      if (Math.round(anchoP) === Math.round(ancho) && Math.round(altoP) === Math.round(alto) && base) return;
+      ancho = anchoP; alto = altoP;
       const DPR = Math.min(window.devicePixelRatio || 1, 2); // tope 2: 3x en móviles cuadruplica el costo sin ganancia visible
       cv.width = Math.round(ancho * DPR); cv.height = Math.round(alto * DPR);
       cv.style.width = ancho + 'px'; cv.style.height = alto + 'px';
@@ -64,6 +76,15 @@ import { crearProyectorGlobo } from './globo_textura.js';
     fit();
     window.addEventListener('resize', fit);
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(cv.parentElement);
+    const vvMapa = window.visualViewport;
+    if (vvMapa) vvMapa.addEventListener('resize', fit); // el dvh cambia al esconderse la barra del navegador
+    // el asentamiento: zarpe-reveal dura .6s — re-medir DESPUÉS de que termine y
+    // cuando el viewport del móvil se estabiliza; el guardia hace estas llamadas
+    // casi gratis si nada cambió. Los ambientes sin DOM (tests) ya se desarmaron
+    // cuando estos timers despiertan: cada llamada va blindada.
+    const rafMapa = typeof requestAnimationFrame === "function" ? requestAnimationFrame : null;
+    if (rafMapa) rafMapa(() => rafMapa(fit));
+    for (const t of [120, 400, 700, 1200, 2000]) setTimeout(() => { try { fit(); } catch (e) { /* el entorno ya no existe */ } }, t);
     // NIVEL 1: el globo terráqueo vive en CSS (MAR.esfera) bajo este canvas; en órbita el canvas se vuelve transparente y dibuja encima la capa viva
     if (G.MAR && G.MAR.esfera) G.MAR.esfera.instalar(cv.parentElement, cv);
     // pista de interacción (como la referencia): visible con el globo, se apaga al bajar al mar

@@ -549,3 +549,22 @@ toque más que antes, y Mundo sigue abierto con «Mar» cuando no hay panel.
 Los contenidos de la entrada XI (Tablón con hogar, Mercado como tab, Nexo en
 el chat) quedan intactos. 307 verdes; verificado en vivo a 375px: la grilla
 entra completa en pantalla, cero errores de consola.
+
+## Entrada del 2026-12-05 (XIII) · El zarpe que deformaba el mundo
+
+«Cuando entro, no está ajustado a mi pantalla» — varias veces dicho, esta vez
+cazado de raíz. La cadena: `#game-container` entra con la animación
+`zarpe-reveal` (scale 1.045→1, .6s); `MAPA.init` corre en medio de ella;
+`fit()` medía con `getBoundingClientRect()`, que INCLUYE el transform; el
+canvas nacía 4.5% más grande que la pantalla y — como los transforms no
+disparan ni ResizeObserver ni `resize` — quedaba deformado para siempre en el
+teléfono. Corrección en `fit()` (src/mundo/mapa.js): medir
+`clientWidth/clientHeight` (tamaño de LAYOUT, inmune a transforms, con
+fallback al rect para stubs de tests); re-midas de asentamiento (doble rAF +
+timers 120-2000ms, blindadas con try/catch para entornos sin DOM) que cubren
+el final de la animación y el dvh que cambia con la barra de direcciones; y
+`visualViewport.resize` también re-mide. Verificado: canvas nace EXACTO en
+375×667, 390×844 y 667×375 (landscape) en carga fresca sin resize manual; y
+en un Pixel 9 emulado (412×923, DPR 2.625) el flujo completo de entrada —
+splash → wizard 4 fases → «¡Zarpar!» → mapa — queda exacto y sin un solo
+error de consola. 307 verdes.
