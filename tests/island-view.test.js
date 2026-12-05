@@ -67,6 +67,31 @@ test("scene renderer uses each island design without changing game state", () =>
   assert.ok(calls.length > islands.length * 20);
 });
 
+test("island scenes use an organic shoreline and a restrained color grade", () => {
+  const ellipses = [];
+  let coastlineCurves = 0;
+  const filters = [];
+  const ctx = {
+    fillStyle: "",
+    beginPath() {},
+    moveTo() {},
+    quadraticCurveTo() { coastlineCurves++; },
+    closePath() {},
+    ellipse(...shape) { ellipses.push(shape); },
+    fill() {},
+    stroke() {},
+    fillRect() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
+    set filter(value) { filters.push(value); }
+  };
+  const island = getMapIslands().find((item) => item.id === "dawn");
+  drawIslandScene({ getContext: () => ctx }, island, null);
+  assert.ok(coastlineCurves >= 32, "the coast must be irregular, not a repeated oval or rectangular tile");
+  assert.ok(ellipses.some(([, , rx]) => rx === 226), "the terrain keeps only a few contour marks");
+  assert.equal(filters[0], "saturate(.76) contrast(1.04)");
+  assert.equal(filters.at(-1), "none", "the grade must not desaturate UI or characters");
+});
+
 test("remote previews do not draw the avatar at the dock", () => {
   const calls = [];
   const canvas = { getContext: () => ({ fillRect: (...args) => calls.push(args), createLinearGradient: () => ({ addColorStop() {} }) }) };

@@ -27,6 +27,17 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 - **Movimiento:** olas, velas y vida ambiental discretas; respetar la
   preferencia de movimiento reducido. No simular sucesos que no ocurrieron.
 
+## Tratamiento de las islas
+
+- Cada escena parte de una costa orgánica continua, roca y arena contenidas;
+  ninguna isla debe parecer una placa rectangular de pavimento.
+- Usar una paleta náutica desaturada y luz moderada. Reservar los tonos vivos
+  para señales jugables y detalles canónicos, no para el terreno entero.
+- El hito es el foco: reducir caminos, casas, árboles y texturas repetidas
+  cuando compitan con él. Evitar flores, objetos de playa y adornos al azar.
+- Las islas del mapa y sus vistas cercanas comparten la misma lectura de
+  materiales y luz, aunque el nivel de detalle aumente al acercarse.
+
 ## Etapas
 
 1. **Base del mundo:** costa menos cargada, vegetación diferenciada por clima,
@@ -48,8 +59,10 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
    manglares, raíces y burbujas. Estos hitos son paisaje, no agregan hotspots ni
    cambian la navegación: las acciones reales siguen en el menú de lugares.
    Marineford se organiza alrededor de su bahía en herradura y el cuartel
-   central. Mantener el lore breve, parafraseado y separado de contenido
-   original del atlas; no presentar adornos como acciones.
+   central. Las miniaturas y escenas locales usan costas orgánicas, color
+   contenido y menos decoración genérica, sin borrar los hitos propios. Mantener
+   el lore breve, parafraseado y separado de contenido original del atlas; no
+   presentar adornos como acciones.
 3. **Personajes:** mejorar silueta, escala y animaciones de las actividades
    reales, conservando las elecciones de apariencia y la lectura en móvil.
 4. **Continuidad:** acercamiento globo-mar-isla y llegada a lugares, sin

@@ -28,6 +28,34 @@ function oval(ctx, x, y, rx, ry, color, stroke, lineWidth = 1) {
     ctx.stroke();
   }
 }
+function coastline(ctx, x, y, rx, ry, color, stroke, lineWidth, seed) {
+  if (!ctx.beginPath || !ctx.moveTo || !ctx.quadraticCurveTo || !ctx.closePath || !ctx.fill) {
+    oval(ctx, x, y, rx, ry, color, stroke, lineWidth);
+    return;
+  }
+  const points = Array.from({ length: 16 }, (_, index) => {
+    const angle = (index / 16) * Math.PI * 2;
+    const noise = Math.sin((index + 1) * 12.9898 + seed * 0.017) * 0.5 + 0.5;
+    const radius = 0.78 + noise * 0.42;
+    return [x + Math.cos(angle) * rx * radius, y + Math.sin(angle) * ry * radius];
+  });
+  const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const start = midpoint(points.at(-1), points[0]);
+  ctx.beginPath();
+  ctx.moveTo(start[0], start[1]);
+  points.forEach((point, index) => {
+    const next = midpoint(point, points[(index + 1) % points.length]);
+    ctx.quadraticCurveTo(point[0], point[1], next[0], next[1]);
+  });
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  if (stroke && ctx.stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+}
 // Degradado radial tolerante: los entornos de prueba usan un ctx sin createRadialGradient
 function radialSuave(ctx, px, py, r0, r1, c0, c1) {
   if (!ctx.createRadialGradient) return null;
@@ -651,15 +679,14 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   // Una costa continua reemplaza la cuadrícula de pavimento repetida en todas
   // las escenas; cada hito se asienta sobre tierra y roca, no sobre un rectángulo.
   oval(ctx, 322, 158, 296, 132, "rgba(4,13,20,.48)");
-  oval(ctx, 320, 145, 292, 130, palette.earth, "#172c35", 2);
-  oval(ctx, 320, 138, 285, 124, "#9b8060", "rgba(213,196,157,.38)", 7);
-  oval(ctx, 320, 133, 276, 116, palette.land, "rgba(31,53,48,.65)", 2);
+  coastline(ctx, 320, 145, 292, 130, palette.earth, "#172c35", 2, seed);
+  coastline(ctx, 320, 138, 284, 121, palette.land, "#9b8060", 8, seed + 13);
   oval(ctx, 320, 120, 236, 82, "rgba(204,207,177,.08)");
   oval(ctx, 204, 174, 76, 35, "rgba(35,61,49,.16)");
   oval(ctx, 435, 151, 84, 40, "rgba(199,195,159,.09)");
   // Marcas topográficas sobrias, espaciadas y sin tapizar el terreno.
   if (ctx.beginPath && ctx.ellipse && ctx.stroke) {
-    for (const [rx, ry, y] of [[226, 85, 130], [171, 62, 132], [102, 36, 132]]) {
+    for (const [rx, ry, y] of [[226, 85, 130], [155, 55, 132]]) {
       ctx.beginPath();
       ctx.ellipse(320, y, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.91);
       ctx.strokeStyle = "rgba(223,216,185,.16)";
