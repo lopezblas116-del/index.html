@@ -674,6 +674,11 @@ import { crearProyectorGlobo } from './globo_textura.js';
       arboles.length = 0;
       adornos.length = 0;
     }
+    if (['fishman', 'skypiea', 'geoise', 'zou'].includes(i.id)) {
+      casas.length = 0;
+      arboles.length = 0;
+      adornos.length = 0;
+    }
     i._lay = { casas, arboles, adornos };
     return i._lay;
   }
@@ -1068,7 +1073,26 @@ import { crearProyectorGlobo } from './globo_textura.js';
     // GRANDE en el cruce, con sus cuatro corrientes ascendentes y el derrame al Paraíso
     // ── LANDMARKS CANÓNICOS: cada isla icónica con su hito propio de One Piece ──
     // (misma mano que el resto del arte: bloques planos, luz del norte, sombra del este)
-    if (i.id === 'skypiea') { // el arca con la campana dorada de Shandora
+    if (i.id === 'skypiea') { // Shandora, la campana dorada y el tallo que une cielo y tierra
+      // Ruinas escalonadas de Shandora a un lado de la campana para que ambos
+      // hitos sigan legibles incluso en el zoom de mapa.
+      rc(r * 0.27, -r * 0.12, r * 0.42, r * 0.12, '#8f805c');
+      rc(r * 0.32, -r * 0.24, r * 0.32, r * 0.12, '#a99869');
+      rc(r * 0.38, -r * 0.34, r * 0.2, r * 0.1, '#c2ae79');
+      for (const x of [r * 0.34, r * 0.52, r * 0.66]) {
+        rc(x, -r * 0.27, r * 0.035, r * 0.15, '#75684e');
+      }
+      g.strokeStyle = '#6e9a55'; g.lineWidth = r * 0.09; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-r * 0.7, r * 0.52);
+      g.bezierCurveTo(-r * 0.52, r * 0.08, -r * 0.56, -r * 0.34, -r * 0.31, -r * 0.77);
+      g.stroke();
+      g.strokeStyle = 'rgba(177,211,137,0.8)'; g.lineWidth = r * 0.025;
+      g.beginPath(); g.moveTo(-r * 0.68, r * 0.44);
+      g.bezierCurveTo(-r * 0.5, r * 0.08, -r * 0.53, -r * 0.32, -r * 0.3, -r * 0.73);
+      g.stroke();
+      for (const [x, y] of [[-r * 0.51, r * 0.04], [-r * 0.46, -r * 0.2], [-r * 0.38, -r * 0.47]]) {
+        rc(x, y, r * 0.18, r * 0.045, '#80a95f');
+      }
       rc(-r * 0.44, -r * 0.06, r * 0.88, r * 0.12, '#d8cfa8');
       rc(-r * 0.36, -r * 0.12, r * 0.72, r * 0.07, '#c9bd92');
       for (const tx of [-r * 0.32, r * 0.2]) rc(tx, -r * 0.4, 2, r * 0.34, '#b8a878');
@@ -1093,17 +1117,41 @@ import { crearProyectorGlobo } from './globo_textura.js';
       rc(-r * 0.6, r * 0.4, r * 0.24, r * 0.34, 'rgba(150,205,238,0.6)'); // la cascada que cae al vacío
       for (let q = 0; q < 3; q++) el(-r * 0.48 + q * 2, r * 0.76 + q * 2, 3, 1.2, 'rgba(150,205,238,0.4)');
     }
-    if (i.id === 'zou') { // ¡el gigante elefante Zunesha! la isla es su espalda
-      const ey = r * 0.62;
-      g.strokeStyle = '#6f7d8c'; g.lineWidth = r * 0.1; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(r * 0.72, ey - r * 0.3); g.quadraticCurveTo(r * 1.05, ey - r * 0.1, r * 1.0, ey + r * 0.5); g.stroke();
-      g.strokeStyle = '#5d6a78'; g.lineWidth = r * 0.055;
-      g.beginPath(); g.moveTo(r * 0.78, ey - r * 0.24); g.quadraticCurveTo(r * 1.02, ey - r * 0.05, r * 0.98, ey + r * 0.44); g.stroke();
-      el(r * 0.62, ey - r * 0.38, r * 0.34, r * 0.3, '#7f8ea0');
-      el(r * 0.44, ey - r * 0.44, r * 0.16, r * 0.24, '#5d6a78');
-      el(r * 0.72, ey - r * 0.42, r * 0.05, r * 0.05, '#f2eee2'); el(r * 0.72, ey - r * 0.42, r * 0.022, r * 0.022, '#1a202c');
-      el(r * 0.62, ey - r * 0.34, r * 0.1, r * 0.05, 'rgba(255,255,255,0.15)');
-      for (const lx of [-r * 0.52, -r * 0.2, r * 0.18]) { rc(lx, ey + r * 0.2, r * 0.14, r * 0.5, '#6f7d8c'); rc(lx + 1, ey + r * 0.2, r * 0.05, r * 0.5, 'rgba(255,255,255,0.12)'); }
+    if (i.id === 'zou') { // Zunesha se lee como elefante; Mokomo ocupa la espalda
+      // Patas primero para que el lomo-isla se apoye claramente sobre ellas.
+      for (const [x, ancho] of [[-r * 0.48, r * 0.14], [-r * 0.16, r * 0.13], [r * 0.18, r * 0.13], [r * 0.46, r * 0.14]]) {
+        rc(x, r * 0.27, ancho, r * 0.65, '#65798d');
+        rc(x + ancho * 0.12, r * 0.82, ancho * 1.08, r * 0.1, '#4d6173');
+        rc(x + ancho * 0.18, r * 0.34, ancho * 0.2, r * 0.48, 'rgba(210,223,227,0.18)');
+      }
+      el(-r * 0.02, r * 0.1, r * 0.69, r * 0.43, '#73869a');
+      el(-r * 0.02, r * 0.02, r * 0.57, r * 0.32, '#62864d');
+      // Arboleda y casas diminutas identifican la ciudad sobre la espalda.
+      for (const [x, y, size] of [[-0.43, -0.07, 0.1], [-0.27, -0.2, 0.12], [0.06, -0.21, 0.1], [0.35, -0.11, 0.12]]) {
+        el(r * x, r * y, r * size, r * size * 0.75, '#3e7046');
+        rc(r * (x - 0.035), r * (y + 0.02), r * 0.07, r * 0.08, '#75543a');
+      }
+      for (const [x, y, w, h] of [[-0.28, 0.02, 0.16, 0.11], [0.08, -0.08, 0.18, 0.12], [0.28, 0.05, 0.13, 0.09]]) {
+        rc(r * x, r * y, r * w, r * h, '#a58a61');
+        rc(r * (x - 0.025), r * (y - 0.025), r * (w + 0.05), r * 0.035, '#b94f45');
+      }
+      // Cabeza, oreja, ojo y colmillos en el lado derecho del mapa.
+      el(r * 0.58, -r * 0.15, r * 0.29, r * 0.3, '#7f91a2');
+      el(r * 0.39, -r * 0.18, r * 0.22, r * 0.25, '#5f7488');
+      el(r * 0.67, -r * 0.2, r * 0.036, r * 0.036, '#f4eee0');
+      el(r * 0.68, -r * 0.2, r * 0.016, r * 0.02, '#1a202c');
+      g.fillStyle = '#e5dcc4';
+      g.beginPath(); g.moveTo(r * 0.52, r * 0.02); g.quadraticCurveTo(r * 0.42, r * 0.26, r * 0.34, r * 0.29); g.quadraticCurveTo(r * 0.43, r * 0.05, r * 0.52, r * 0.02); g.fill();
+      g.beginPath(); g.moveTo(r * 0.72, r * 0.03); g.quadraticCurveTo(r * 0.83, r * 0.24, r * 0.91, r * 0.25); g.quadraticCurveTo(r * 0.81, r * 0.05, r * 0.72, r * 0.03); g.fill();
+      g.strokeStyle = '#63798c'; g.lineWidth = r * 0.13; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(r * 0.78, -r * 0.04); g.quadraticCurveTo(r * 0.99, r * 0.12, r * 0.89, r * 0.47); g.quadraticCurveTo(r * 0.85, r * 0.58, r * 0.96, r * 0.62); g.stroke();
+      g.strokeStyle = 'rgba(220,232,235,0.35)'; g.lineWidth = r * 0.035;
+      g.beginPath(); g.moveTo(r * 0.79, 0); g.quadraticCurveTo(r * 0.95, r * 0.15, r * 0.86, r * 0.46); g.stroke();
+      // Cola y nubes de altura que anclan el animal al paisaje.
+      g.strokeStyle = '#65798d'; g.lineWidth = r * 0.055;
+      g.beginPath(); g.moveTo(-r * 0.65, r * 0.03); g.quadraticCurveTo(-r * 0.85, -r * 0.12, -r * 0.9, -r * 0.3); g.stroke();
+      el(-r * 0.66, r * 0.73, r * 0.2, r * 0.07, 'rgba(220,235,240,0.36)');
+      el(r * 0.18, r * 0.77, r * 0.28, r * 0.08, 'rgba(220,235,240,0.3)');
     }
     if (i.id === 'dressrosa') { // el Coliseo Corrida: anillo de piedra con arcos
       el(0, -r * 0.12, r * 0.44, r * 0.3, '#c8b48a');
@@ -1358,18 +1406,60 @@ import { crearProyectorGlobo } from './globo_textura.js';
           rc(-r * 0.06, -r * 0.12, r * 0.12, r * 0.2, '#d1b55c');
           break;
         case 'geoise':
-          rc(-r * 0.62, r * 0.28, r * 1.24, r * 0.12, '#a79b83');
-          for (const x of [-r * 0.45, -r * 0.22, 0, r * 0.22, r * 0.45]) {
-            rc(x, -r * 0.22, r * 0.09, r * 0.5, '#d7ccb2');
-            el(x + r * 0.045, -r * 0.22, r * 0.09, r * 0.07, '#e5d7b8');
+          // La Línea Roja sostiene la ciudad; terrazas y el castillo de Pangea
+          // se recortan contra el cielo para que Mary Geoise no parezca otra villa.
+          rc(-r * 0.72, r * 0.14, r * 1.44, r * 0.38, '#914540');
+          rc(-r * 0.66, r * 0.14, r * 1.32, r * 0.055, '#c27b68');
+          for (const x of [-r * 0.62, -r * 0.38, r * 0.38, r * 0.62]) {
+            rc(x, -r * 0.02, r * 0.1, r * 0.18, '#d2c4a8');
+            rc(x - r * 0.025, -r * 0.07, r * 0.15, r * 0.055, '#f0e5c9');
           }
-          torre(0, r * 0.24, r * 0.64, r * 0.85, '#e3d8bd', '#f0e5c9');
-          el(0, -r * 0.76, r * 0.2, r * 0.12, '#d7c8a9');
+          rc(-r * 0.42, -r * 0.12, r * 0.84, r * 0.36, '#e3d8bd');
+          rc(-r * 0.34, -r * 0.32, r * 0.68, r * 0.2, '#eee4cd');
+          rc(-r * 0.24, -r * 0.51, r * 0.48, r * 0.2, '#d7ccb2');
+          rc(-r * 0.15, -r * 0.7, r * 0.3, r * 0.2, '#e8dec5');
+          for (const [x, y, w] of [[-0.33, -0.34, 0.22], [-0.22, -0.53, 0.16], [0.12, -0.53, 0.16], [0.22, -0.34, 0.22]]) {
+            rc(r * x, r * y, r * w, r * 0.025, '#9e4541');
+          }
+          rc(-r * 0.09, -r * 0.91, r * 0.18, r * 0.2, '#d9ceb7');
+          el(0, -r * 0.91, r * 0.15, r * 0.09, '#e8dec5');
+          // Burbujas de los Tenryuubito flotan sobre la ciudad celestial.
+          for (const [x, y, size] of [[-0.5, -0.43, 0.09], [0.46, -0.56, 0.1], [0.42, -0.28, 0.06]]) {
+            el(r * x, r * y, r * size, r * size, 'rgba(211,235,240,0.3)');
+            g.strokeStyle = 'rgba(235,247,246,0.86)'; g.lineWidth = Math.max(0.7, r * 0.018);
+            g.beginPath(); g.arc(r * x, r * y, r * size, 0, 7); g.stroke();
+            el(r * (x - 0.025), r * (y - 0.03), r * 0.018, r * 0.014, '#f5f4e8');
+          }
           break;
         case 'fishman':
-          el(0, r * 0.1, r * 0.66, r * 0.42, '#3d7381');
-          el(0, r * 0.08, r * 0.5, r * 0.3, 'rgba(125,190,195,0.45)');
-          torre(0, r * 0.32, r * 0.4, r * 0.58, '#b98f6c', '#d4c398');
+          // La burbuja envolvente y la foresta marina encuadran el palacio Ryugu.
+          el(0, r * 0.02, r * 0.72, r * 0.58, 'rgba(45,133,158,0.24)');
+          g.strokeStyle = 'rgba(154,220,229,0.76)'; g.lineWidth = Math.max(1, r * 0.045);
+          g.beginPath(); g.ellipse(0, r * 0.02, r * 0.72, r * 0.58, 0, Math.PI, Math.PI * 2); g.stroke();
+          g.beginPath(); g.ellipse(0, r * 0.02, r * 0.72, r * 0.58, 0, 0, Math.PI); g.stroke();
+          el(0, r * 0.38, r * 0.65, r * 0.2, 'rgba(33,91,112,0.58)');
+          for (const [x, y, h, color] of [[-0.52, 0.28, 0.54, '#4ba1a1'], [-0.4, 0.3, 0.72, '#3c898f'], [0.43, 0.3, 0.68, '#3c898f'], [0.55, 0.28, 0.5, '#4ba1a1']]) {
+            rc(r * x, r * (y - h), r * 0.045, r * h, '#8c6748');
+            el(r * x, r * (y - h), r * 0.16, r * 0.12, color);
+            for (const dx of [-0.08, 0.08]) rc(r * (x + dx), r * (y - h * 0.65), r * 0.035, r * h * 0.35, color);
+          }
+          // Palacio con tejados coralinos, torres laterales y aguja central.
+          rc(-r * 0.38, r * 0.29, r * 0.76, r * 0.14, '#b98f6c');
+          rc(-r * 0.31, -r * 0.02, r * 0.62, r * 0.32, '#d8c398');
+          rc(-r * 0.24, -r * 0.15, r * 0.48, r * 0.14, '#c9ae83');
+          rc(-r * 0.17, -r * 0.32, r * 0.34, r * 0.18, '#e4d7b6');
+          for (const x of [-r * 0.31, r * 0.23]) {
+            rc(x, -r * 0.36, r * 0.08, r * 0.65, '#c7a978');
+            el(x + r * 0.04, -r * 0.38, r * 0.075, r * 0.075, '#e6d5aa');
+            rc(x + r * 0.025, r * 0.09, r * 0.03, r * 0.08, '#4f8290');
+          }
+          rc(-r * 0.055, -r * 0.57, r * 0.11, r * 0.26, '#d8c398');
+          el(0, -r * 0.58, r * 0.1, r * 0.07, '#edd9a5');
+          for (const [x, y, size] of [[-0.48, -0.4, 0.055], [0.5, -0.47, 0.07], [0.36, -0.18, 0.045]]) {
+            el(r * x, r * y, r * size, r * size, 'rgba(190,239,239,0.34)');
+            g.strokeStyle = 'rgba(220,249,245,0.84)'; g.lineWidth = 0.8;
+            g.beginPath(); g.arc(r * x, r * y, r * size, 0, 7); g.stroke();
+          }
           for (const x of [-r * 0.44, r * 0.44]) {
             rc(x, -r * 0.16, r * 0.04, r * 0.5, '#8e684d');
             el(x, -r * 0.18, r * 0.13, r * 0.1, '#79a69c');
