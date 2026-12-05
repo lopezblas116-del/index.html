@@ -70,5 +70,6 @@ if (hasSavedGame()) {
   loadRuntime().catch(reportRuntimeError);
 } else {
   showSetup();
-  setTimeout(() => { loadRuntime().catch(reportRuntimeError); }, 1800);
+  const idle = window.requestIdleCallback || ((callback) => setTimeout(callback, 0));
+  idle(() => { loadRuntime().catch(reportRuntimeError); }, { timeout: 1800 });
 }
