@@ -166,6 +166,16 @@ test("Water 7 distribuye sus edificios alrededor del canal sin el bosque genéri
   assert.deepEqual(MAPA.edificiosIsla(ciudad), lay.casas);
 });
 
+test("Marineford reserva una bahía y un eje despejado para su cuartel general", () => {
+  const cuartel = D.ISLA.marineford;
+  const lay = MAPA.layoutIsla(cuartel);
+  assert.equal(lay.casas.length, 4);
+  assert.equal(lay.arboles.length, 0);
+  assert.equal(lay.adornos.length, 0);
+  assert.ok(lay.casas.every(c => Math.abs(c.x) > cuartel.r * 0.3 && c.y > cuartel.r * 0.3));
+  assert.ok(lay.casas.every(c => Math.hypot(c.x, c.y / 0.7) < cuartel.r));
+});
+
 test("solo las islas del cielo flotan; el resto permanece sobre el mar", () => {
   for (const t of [0, 1000, 5000]) assert.equal(MAPA.bobIsla(D.ISLA.ohara, t), 0);
   assert.notEqual(MAPA.bobIsla(D.ISLA.skypiea, 0), MAPA.bobIsla(D.ISLA.skypiea, 1000));

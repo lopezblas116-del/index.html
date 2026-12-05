@@ -665,6 +665,15 @@ import { crearProyectorGlobo } from './globo_textura.js';
       arboles.length = 0;
       adornos.length = 0;
     }
+    if (i.id === 'marineford') {
+      casas.length = 0;
+      for (const [q, [x, y]] of [[-0.49, 0.39], [0.49, 0.39], [-0.34, 0.53], [0.34, 0.53]].entries()) {
+        const s = 0.7 + rIsla(i, 720 + q) * 0.1;
+        casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
+      }
+      arboles.length = 0;
+      adornos.length = 0;
+    }
     i._lay = { casas, arboles, adornos };
     return i._lay;
   }
@@ -963,7 +972,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       g.beginPath(); g.moveTo(-r * 0.75, r * 0.32); g.lineTo(-r * 0.75, r * 0.03);
       g.lineTo(-r * 0.53, r * 0.03); g.lineTo(-r * 0.53, r * 0.16); g.stroke();
     }
-    if (i.base || tema === 'fortaleza') { // bastión de la Marina: muralla + torres + asta
+    if ((i.base || tema === 'fortaleza') && i.id !== 'marineford') { // bastión de la Marina: muralla + torres + asta
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.5, '#9aa8b4');
       rc(-r * 0.62, r * 0.1, r * 1.24, r * 0.1, 'rgba(255,255,255,0.25)');
       for (const tx of [-r * 0.62, 0, r * 0.5]) {
@@ -975,7 +984,39 @@ import { crearProyectorGlobo } from './globo_textura.js';
       i._flag = [0, r * 0.1 - r * 0.62 - 6];
       rc(-0.7, r * 0.1 - r * 0.62 - 8, 1.4, 8, '#5b3f28');
     }
-    if (i.tribunal && i.id !== 'enies') { rc(-r * 0.4, -r * 0.62, r * 0.8, r * 0.4, '#e8e2d2'); rc(-r * 0.44, -r * 0.68, r * 0.88, r * 0.1, '#d69e2e'); el(0, -r * 0.48, r * 0.12, r * 0.12, '#d69e2e'); }
+    if (i.id === 'marineford') {
+      // La bahía en herradura y el cuartel central distinguen el cuartel general
+      // de la Marina de una fortaleza genérica, sin alterar su zona navegable.
+      el(0, r * 0.43 + 2, r * 0.4, r * 0.19, 'rgba(6,26,48,0.28)');
+      el(0, r * 0.4, r * 0.36, r * 0.16, '#315f69');
+      g.strokeStyle = '#b7a982'; g.lineWidth = r * 0.065;
+      g.beginPath(); g.ellipse(0, r * 0.4, r * 0.41, r * 0.2, 0, Math.PI, Math.PI * 2); g.stroke();
+      g.strokeStyle = 'rgba(227,211,169,0.72)'; g.lineWidth = r * 0.025; g.stroke();
+      rc(-r * 0.59, r * 0.05, r * 1.18, r * 0.13, '#8a969b');
+      rc(-r * 0.59, r * 0.05, r * 1.18, r * 0.035, 'rgba(255,255,255,0.3)');
+      for (const tx of [-r * 0.57, -r * 0.39, r * 0.39, r * 0.57]) {
+        rc(tx, -r * 0.11, r * 0.12, r * 0.2, '#78878e');
+        rc(tx - r * 0.025, -r * 0.15, r * 0.17, r * 0.055, '#9ba6a8');
+        rc(tx + r * 0.025, -r * 0.06, r * 0.025, r * 0.07, '#303e49');
+      }
+      // La sede sobresale sobre la muralla: alas escalonadas y torre del mando.
+      rc(-r * 0.36, -r * 0.31, r * 0.72, r * 0.36, '#b7b6aa');
+      rc(-r * 0.3, -r * 0.43, r * 0.6, r * 0.16, '#d0cbbb');
+      rc(-r * 0.22, -r * 0.59, r * 0.44, r * 0.2, '#e0dccd');
+      rc(-r * 0.39, -r * 0.33, r * 0.78, r * 0.055, '#6d7a80');
+      rc(-r * 0.26, -r * 0.48, r * 0.52, r * 0.04, '#78858a');
+      for (const x of [-r * 0.25, -r * 0.12, r * 0.02, r * 0.15]) {
+        rc(x, -r * 0.27, r * 0.055, r * 0.12, '#324955');
+        rc(x, -r * 0.4, r * 0.045, r * 0.09, '#324955');
+      }
+      rc(-r * 0.09, -r * 0.77, r * 0.18, r * 0.2, '#b7b6aa');
+      rc(-r * 0.14, -r * 0.8, r * 0.28, r * 0.055, '#d0cbbb');
+      tri(0, -r * 0.8, r * 0.13, r * 0.14, '#6f7d83');
+      g.strokeStyle = '#66533b'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(0, -r * 0.8); g.lineTo(0, -r * 0.99); g.stroke();
+      i._flag = [0, -r * 0.99];
+    }
+    if (i.tribunal && i.id !== 'enies' && i.id !== 'marineford') { rc(-r * 0.4, -r * 0.62, r * 0.8, r * 0.4, '#e8e2d2'); rc(-r * 0.44, -r * 0.68, r * 0.88, r * 0.1, '#d69e2e'); el(0, -r * 0.48, r * 0.12, r * 0.12, '#d69e2e'); }
     if (tema === 'prision') {
       rc(-r * 0.66, -r * 0.5, r * 1.32, r * 0.8, '#3a4658');
       for (let m = 0; m < 8; m++) rc(-r * 0.6 + m * r * 0.16, -r * 0.7, r * 0.05, r * 1.1, '#4a5568');
@@ -1137,7 +1178,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       chimeneas.push([-r * 0.19, r * 0.06 - r * 0.22]);
     }
     // ── muelle con bote y farol ──
-    if (r >= 22 && tema !== 'nubes') {
+    if (r >= 22 && tema !== 'nubes' && i.id !== 'marineford') {
       const my = r * 0.82, mx = i.id === 'water7' ? r * 0.25 : 0;
       rc(mx - 3.6, my, 7.2, r * 0.5, '#8a5a33');
       for (let q = 1; q < 5; q++) rc(mx - 3.6, my + q * r * 0.5 / 5, 7.2, 0.7, 'rgba(0,0,0,0.2)');
@@ -1145,6 +1186,15 @@ import { crearProyectorGlobo } from './globo_textura.js';
       rc(boteX, my + r * 0.5 + 1, 12, 5, '#614536');
       rc(boteX + 4, my + r * 0.5 - 4, 1.6, 5, '#e6dec4');
       rc(-r * 0.62, my - 6, 2.4, 6, '#e8e2d2'); rc(-r * 0.62 + 0.4, my - 8.4, 1.6, 2.6, '#d33');
+    }
+    if (i.id === 'marineford') {
+      const my = r * 0.52;
+      rc(-r * 0.045, my, r * 0.09, r * 0.48, '#806044');
+      for (let q = 1; q < 5; q++) rc(-r * 0.045, my + q * r * 0.48 / 5, r * 0.09, 0.8, 'rgba(0,0,0,0.24)');
+      rc(r * 0.21, r * 0.91, 13, 5, '#614536');
+      rc(r * 0.26, r * 0.86, 1.6, 5, '#e6dec4');
+      rc(-r * 0.62, r * 0.7, 2.4, 6, '#e8e2d2');
+      rc(-r * 0.62 + 0.4, r * 0.675, 1.6, 2.6, '#d33');
     }
     i._chimeneas = chimeneas;
     // LRU generoso: al alejar el zoom la vista entra >40 islas y una cache chica
