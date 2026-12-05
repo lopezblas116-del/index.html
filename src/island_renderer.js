@@ -290,8 +290,50 @@ function ship(ctx, x, y, flag) {
   box(ctx, x + 13, y + 22, 48, 4, "#c29a6b");
 }
 
+function drawWater7Landmarks(ctx) {
+  box(ctx, 281, 26, 68, 244, "#765b42");
+  box(ctx, 287, 26, 56, 244, "#527d82");
+  box(ctx, 294, 26, 42, 244, "#397d8d");
+  for (let y = 38; y < 263; y += 27) {
+    box(ctx, 299 + (y % 2 ? 0 : 7), y, 27, 2, "#71afaf");
+  }
+  for (const y of [101, 190]) {
+    box(ctx, 272, y - 11, 96, 5, "#4f453b");
+    box(ctx, 268, y - 6, 104, 9, "#a7835a");
+    box(ctx, 271, y + 3, 98, 3, "#6a503b");
+    for (let x = 278; x < 368; x += 18) box(ctx, x, y - 9, 8, 3, "#d0b27d");
+    box(ctx, 275, y - 14, 90, 3, "#76593e");
+  }
+
+  building(ctx, 64, 46, 112, 58, "#687e82", "#c2bda5");
+  building(ctx, 78, 124, 86, 51, "#80664e", "#d0c3a0");
+  building(ctx, 177, 64, 91, 48, "#9a7957", "#c7b995");
+  building(ctx, 425, 48, 143, 67, "#61777c", "#b8bca9");
+  building(ctx, 458, 132, 105, 54, "#8c6b50", "#d2c2a0");
+  building(ctx, 378, 199, 101, 45, "#9c7951", "#c9bea0");
+
+  // Astillero en la ribera: casco en construcción y bastidores de madera.
+  box(ctx, 492, 198, 71, 8, "#684936");
+  box(ctx, 500, 190, 56, 8, "#79563a");
+  box(ctx, 510, 182, 38, 8, "#906744");
+  box(ctx, 496, 170, 4, 29, "#684936");
+  box(ctx, 554, 170, 4, 29, "#684936");
+  box(ctx, 492, 168, 70, 4, "#a47b50");
+  box(ctx, 508, 174, 4, 18, "#a47b50");
+  box(ctx, 538, 174, 4, 18, "#a47b50");
+
+  // La fuente marca la plaza donde el canal se abre al puerto.
+  box(ctx, 302, 252, 36, 8, "#776044");
+  box(ctx, 308, 245, 24, 7, "#b8aa8a");
+  box(ctx, 316, 237, 8, 8, "#c6bea5");
+  box(ctx, 319, 230, 2, 8, "#8dc1bf");
+  box(ctx, 313, 234, 3, 2, "#8dc1bf");
+  box(ctx, 324, 234, 3, 2, "#8dc1bf");
+}
+
 export function drawIslandSceneContext(ctx, island, character, now = 0) {
   const scene = island.localScene;
+  const isWater7 = island.id === "water7";
   const palette = PALETTES[scene.theme] || PALETTES.green;
   const seed = scene.seed;
   ctx.imageSmoothingEnabled = false;
@@ -331,37 +373,47 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     const fo = Math.sin(now / 640 + x * .12) * 3;
     box(ctx, x + fo, 280, 8, 2, "#eef7ff");
   }
-  box(ctx, 27, 21, 15, 217, "#656b65");
-  box(ctx, 598, 21, 15, 217, "#656b65");
-  box(ctx, 30, 10, 580, 17, "#6c7774");
-  for (let x = 33; x < 610; x += 24) box(ctx, x, 5, 14, 10, "#85918c");
-  box(ctx, 170, 272, 300, 21, "#74523a");
-  for (let x = 172; x < 466; x += 14) box(ctx, x, 275, 11, 15, "#aa7e52");
-  for (const x of [190, 450]) {
-    box(ctx, x, 290, 40, 62, "#694732");
-    for (let y = 292; y < 350; y += 9) box(ctx, x + 3, y, 34, 7, "#b08354");
+  if (isWater7) {
+    drawWater7Landmarks(ctx);
+  } else {
+    box(ctx, 27, 21, 15, 217, "#656b65");
+    box(ctx, 598, 21, 15, 217, "#656b65");
+    box(ctx, 30, 10, 580, 17, "#6c7774");
+    for (let x = 33; x < 610; x += 24) box(ctx, x, 5, 14, 10, "#85918c");
+    box(ctx, 170, 272, 300, 21, "#74523a");
+    for (let x = 172; x < 466; x += 14) box(ctx, x, 275, 11, 15, "#aa7e52");
+    for (const x of [190, 450]) {
+      box(ctx, x, 290, 40, 62, "#694732");
+      for (let y = 292; y < 350; y += 9) box(ctx, x + 3, y, 34, 7, "#b08354");
+    }
+    ship(ctx, 92, 317, "#f4b41a");
+    ship(ctx, 495, 322, "#e6ded2");
   }
-  ship(ctx, 92, 317, "#f4b41a");
-  ship(ctx, 495, 322, "#e6ded2");
-  for (const [from, to] of [[{ x: 150, y: 145 }, { x: 320, y: 272 }], [{ x: 320, y: 272 }, { x: 490, y: 145 }], [{ x: 320, y: 272 }, { x: 320, y: 215 }]]) {
-    const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 8);
-    for (let step = 0; step <= steps; step++) {
-      const progress = step / Math.max(1, steps);
-      box(ctx, from.x + (to.x - from.x) * progress - 3, from.y + (to.y - from.y) * progress - 2, 6, 5, "#a98b63");
+  if (!isWater7) {
+    for (const [from, to] of [[{ x: 150, y: 145 }, { x: 320, y: 272 }], [{ x: 320, y: 272 }, { x: 490, y: 145 }], [{ x: 320, y: 272 }, { x: 320, y: 215 }]]) {
+      const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 8);
+      for (let step = 0; step <= steps; step++) {
+        const progress = step / Math.max(1, steps);
+        box(ctx, from.x + (to.x - from.x) * progress - 3, from.y + (to.y - from.y) * progress - 2, 6, 5, "#a98b63");
+      }
     }
   }
 
   const arch = scene.architecture;
-  building(ctx, 65, 65, 96, 68, "#a9503b", "#e7d19f");
-  building(ctx, 473, 65, 96, 68, "#82624a", "#d9c5a1");
-  building(ctx, 56, 179, 78, 51, "#9e5e47", "#ddc59a");
-  building(ctx, 506, 179, 78, 51, "#997850", "#d4c2a1");
-  box(ctx, 99, 52, 29, 11, "#704c32");
-  box(ctx, 102, 54, 23, 6, "#e1b95f");
-  box(ctx, 507, 52, 28, 11, "#704c32");
-  box(ctx, 510, 54, 22, 6, "#82b99a");
+  if (!isWater7) {
+    building(ctx, 65, 65, 96, 68, "#a9503b", "#e7d19f");
+    building(ctx, 473, 65, 96, 68, "#82624a", "#d9c5a1");
+    building(ctx, 56, 179, 78, 51, "#9e5e47", "#ddc59a");
+    building(ctx, 506, 179, 78, 51, "#997850", "#d4c2a1");
+    box(ctx, 99, 52, 29, 11, "#704c32");
+    box(ctx, 102, 54, 23, 6, "#e1b95f");
+    box(ctx, 507, 52, 28, 11, "#704c32");
+    box(ctx, 510, 54, 22, 6, "#82b99a");
+  }
 
-  if (arch === "fortress" || island.id === "ennies") {
+  if (isWater7) {
+    // Los hitos propios ya forman el skyline y el puerto de esta ciudad.
+  } else if (arch === "fortress" || island.id === "ennies") {
     building(ctx, 225, 59, 190, 101, "#667a83", "#adb7ae");
     box(ctx, 270, 38, 100, 32, "#889897");
     box(ctx, 305, 13, 28, 49, "#aab7b2");
@@ -395,9 +447,11 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
       box(ctx, 416, 59, 5, 45, "#e6d3a6");
     } else tree(ctx, 410, 155, "#4c8d60", true);
   }
-  box(ctx, 388, 232, 26, 17, "#6c3e2d");
-  box(ctx, 390, 226, 22, 8, "#bc8641");
-  box(ctx, 399, 235, 5, 6, "#f4b41a");
+  if (!isWater7) {
+    box(ctx, 388, 232, 26, 17, "#6c3e2d");
+    box(ctx, 390, 226, 22, 8, "#bc8641");
+    box(ctx, 399, 235, 5, 6, "#f4b41a");
+  }
   (island.npcs || []).forEach((npc, index) => {
     const position = localWaypointPosition(island, index, now);
     const x = position.x - 12;
