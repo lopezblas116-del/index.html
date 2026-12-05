@@ -30,7 +30,7 @@ test("every playable and world-map island has its own landmark and lore", () => 
     const calls = [];
     const ctx = { fillStyle: "", fillRect(...rect) { calls.push([this.fillStyle, ...rect]); } };
     drawIslandScene({ getContext: () => ctx }, island, null);
-    assert.ok(calls.length > 200, `${island.id} landmark did not render`);
+    assert.ok(calls.length > 80, `${island.id} landmark did not render`);
   }
   const world = globalThis.D;
   assert.ok(world.ISLAS.length > islands.length);

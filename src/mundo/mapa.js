@@ -608,7 +608,8 @@ import { crearProyectorGlobo } from './globo_textura.js';
     const r = i.r;
     const baseCasas = { ciudad: 6, puerto: 4, fortaleza: 3, prision: 0, japon: 5, dulce: 4, gobierno: 5 }[tema] ?? (3 + Math.floor(rIsla(i, 7) * 4));
     const dens = Math.max(1, Math.min(1.6, r / 27)); // islas más grandes: más pueblo, misma proporción
-    const nCasas = Math.min(Math.max(2, Math.round(baseCasas * dens * 0.62)), Math.max(4, Math.floor(r * 0.17)));
+    const nCasas = tema === 'prision' ? 0
+      : Math.min(Math.max(2, Math.round(baseCasas * dens * 0.62)), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
       const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
