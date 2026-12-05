@@ -1,4 +1,5 @@
 import { pintaRelieve } from './relieve.js';
+import './suelo.js'; // EL SUELO COMPARTIDO (#13): agua y casas deciden quién camina
 import { crearProyectorGlobo } from './globo_textura.js';
 
 // Mapa del mundo: GLOBO 16-bit girable que baja al mar con el zoom, mares, Muralla Roja,
@@ -279,10 +280,13 @@ import { crearProyectorGlobo } from './globo_textura.js';
       const propia = D.ISLA[u.isl];
       if (propia && dist(wx, wy, propia.x, propia.y) < propia.r * 1.15) {
         if (MAPA._modoCaminar) {
-          MAPA._caminar = {
-            x: clamp((wx - propia.x) / (propia.r * 0.7), -1, 1),
-            y: clamp((wy - propia.y) / (propia.r * 0.5), -1, 1)
-          };
+          // EL SUELO MANDA (#13): el destino se valida contra el terreno real —
+          // canales, casas. Si cae en agua o dentro de un edificio se camina al
+          // BORDE pisable más cercano: el capitán se moja jamás.
+          const nx = clamp((wx - propia.x) / (propia.r * 0.7), -1, 1);
+          const ny = clamp((wy - propia.y) / (propia.r * 0.5), -1, 1);
+          const layCaminar = layoutIsla(propia);
+          MAPA._caminar = G.SUELO.sueloCerca(propia, nx, ny, layCaminar.casas.concat(layCaminar.edificios || []));
           // UN SOLO PASO POR ARMAZO: caminar es una ORDEN, no un modo que queda
           // pegado — después de caminar, el mundo vuelve a «mirar» y el tap
           // siguiente abre tu carta. Así «quiero ver» es el estado de reposo.
@@ -619,6 +623,17 @@ import { crearProyectorGlobo } from './globo_textura.js';
   // px del sprite por unidad de mundo. Con las islas grandes 8px eran ~18MB por isla
   // (×16 en caché ≈ 280MB: la GPU del teléfono se ahogaba). 5-6 mantiene el pixel art nítido.
 
+  // ── ZONAS DE EXCLUSIÓN (#15): donde un HITO ya vive, el layout no planta nada.
+  // Huellas reutilizables por isla (el arte pinta el hito; el suelo lo respeta):
+  // el palacio de Arabasta con su cúpula y las torres, la montaña-castillo de Drum.
+  // Coordinación con #14 (casas) y #5 (lugares con cuerpo): una sola fuente.
+  const ZONAS_HITO = {
+    arabasta: [{ x0: -0.34, y0: -0.82, x1: 0.34, y1: 0.26 }],
+    drum: [{ x0: -0.68, y0: -0.80, x1: 0.67, y1: 0.13 }]
+  };
+  const enZonaHito = (i, x, y, pad) => (ZONAS_HITO[i.id] || []).some(z =>
+    x > z.x0 * i.r - pad && x < z.x1 * i.r + pad && y > z.y0 * i.r - pad && y < z.y1 * i.r + pad);
+
   // ── EL LAYOUT canónico de cada isla: UNA lista determinista de casas, árboles
   //    y adornos compartida por TODO el arte. El zoom ya no cambia de artista:
   //    la misma aldea gana resolución. La noche enciende ESTAS ventanas. ──
@@ -632,9 +647,24 @@ import { crearProyectorGlobo } from './globo_textura.js';
     const nCasas = Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
-      const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
-      const rr = r * (0.48 + rIsla(i, 130 + q) * 0.06);
-      const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7 + 2, s = 0.72 + rIsla(i, 160 + q) * 0.18;
+      // SEMILLAS REVUELTAS (#14): el slot entra por la licuadora — los hashes
+      // consecutivos (100,101,102…) se correlacionaban y la aldea se apilaba en
+      // un montón. Cada intento usa otra sal, y hay RECHAZO de solapamientos:
+      // dos casas no comparten vereda ni techo dentro de un hito (#15).
+      let x = 0, y = 0, s = 0.72;
+      for (let t = 0; t < 24; t++) {
+        const sq = q * 31 + t * 7 + 1;
+        const a = (q + (rIsla(i, 100 + sq) - 0.5) * 0.9) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
+        const rr = r * (0.44 + rIsla(i, 130 + sq) * 0.14);
+        x = Math.cos(a) * rr; y = Math.sin(a) * rr * 0.7 + 2;
+        s = 0.72 + rIsla(i, 160 + sq) * 0.18;
+        // relajación progresiva: si el anillo es chico para tanto pueblo, la
+        // distancia mínima cede un poco antes que apilarse (nunca por debajo
+        // del 55%: una puerta sigue siendo transitable)
+        const holgura = 0.55 + 0.45 * (t / 23); // relajación progresiva del intento
+        const chocan = casas.some(c => Math.hypot(c.x - x, (c.y - y) * 1.5) < 13 * Math.max(c.s, s) * holgura);
+        if (!chocan && !enZonaHito(i, x, y, 6)) break;
+      }
       casas.push({ x, y, wy: y - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
     }
     const barrios = {
@@ -646,6 +676,66 @@ import { crearProyectorGlobo } from './globo_textura.js';
       for (const [q, [x, y]] of barrios.entries()) {
         const s = 0.72 + rIsla(i, 160 + q) * 0.12;
         casas.push({ x: x * r, y: y * r, wy: y * r - 4.4 * s, s, roof: T.roof[q % T.roof.length] });
+      }
+    }
+    // ── LUGARES CON CUERPO (#5): cada lugar que la isla REALMENTE tiene pinta
+    // un edificio reconocible en el diorama — la misma lógica que el menú de
+    // UI.lugaresDeIsla (prisión sin muelle, coliseo solo donde hay multitud).
+    // El mundo se ve como es: la taberna se reconoce antes de abrir su tarjeta.
+    const edificios = [];
+    {
+      const esPrision = tema === 'prision' || Boolean(i.prision);
+      const aislada = Boolean(i.noNav) || esPrision;
+      const urbana = ['ciudad', 'fortaleza', 'agua', 'burbujas'].includes(tema);
+      const quiere = [];
+      if (!aislada) quiere.push('taberna', 'mercado', 'astillero');
+      if (urbana && !aislada) quiere.push('coliseo');
+      if (i.base) quiere.push('base');
+      if (i.tribunal) quiere.push('tribunal');
+      quiere.forEach((tt, q) => {
+        // LA BANDA FRONTAL: y∈[0.42r,0.58r], junto al puerto y la plaza — el
+        // anillo de casas se termina antes (y máx ≈0.45r) y el hito nunca baja
+        // ahí: los edificios respiran sin competir por el anillo.
+        let x = 0, y = 0, s = 0.9;
+        for (let t2 = 0; t2 < 60; t2++) {
+          const sq = q * 17 + t2 * 5 + 3;
+          // desesperación progresiva: 12 intentos finos cerca del slot; después
+          // el jitter barre TODA la banda frontal buscando el hueco que quede
+          const desespera = t2 > 12 ? (rIsla(i, 700 + sq) - 0.5) * 1.7 : (rIsla(i, 500 + sq) - 0.5) * (1.3 / Math.max(1, quiere.length));
+          const fx = (((q + 0.5) / Math.max(1, quiere.length)) * 1.7 - 0.85) + desespera;
+          x = fx * r;
+          y = r * (0.42 + rIsla(i, 530 + sq) * 0.16);
+          // LA ESCALA DEL SUELO: una isla chica no aguanta un coliseo gigante —
+          // el edificio mide lo que la tierra da (proporción, no apilamiento)
+          s = (0.85 + rIsla(i, 560 + sq) * 0.2) * Math.max(0.55, Math.min(1.05, i.r / 39));
+          // relajación progresiva: mejor rozarse que apilarse
+          const holg = 0.5 + 0.5 * (t2 / 59);
+          const chocan = casas.some(c => Math.hypot(c.x - x, (c.y - y) * 1.5) < 15 * Math.max(c.s, s) * holg)
+            || edificios.some(c => Math.hypot(c.x - x, (c.y - y) * 1.5) < 15 * s * holg)
+            || (G.SUELO && G.SUELO.aguaIsla(i, x, y));
+          if (!chocan && !enZonaHito(i, x, y, 8)) break;
+        }
+        edificios.push({ x, y, s, t: tt });
+      });
+      // LA ALDEA CEDA: si tras la desesperación un edificio rozó una casa, la
+      // casa se aparta unos pasos deterministas — el pueblo acomoda al puerto.
+      // Los barrios a mano (arabasta, drum, water7) no se tocan: son composición.
+      if (!['arabasta', 'drum', 'water7'].includes(i.id)) {
+        for (const e of edificios) {
+          for (const c of casas) {
+            const d = Math.hypot(c.x - e.x, (c.y - e.y) * 1.5);
+            const min = 15 * Math.max(c.s, e.s) * 0.55;
+            if (d < min) {
+              const dx = c.x - e.x, dy = (c.y - e.y) * 1.5, nd = Math.max(d, 0.001);
+              for (let m = 0; m < 14; m++) {
+                const nx2 = c.x + (dx / nd) * 1.2, ny2 = c.y + (dy / nd) * 1.2 / 1.5;
+                if (casas.some(o => o !== c && Math.hypot(o.x - nx2, (o.y - ny2) * 1.5) < 10 * Math.max(o.s, c.s))) continue;
+                c.x = nx2; c.y = ny2;
+                if (Math.hypot(c.x - e.x, (c.y - e.y) * 1.5) >= min) break;
+              }
+            }
+          }
+        }
       }
     }
     casas.sort((a, b) => a.y - b.y);
@@ -665,8 +755,10 @@ import { crearProyectorGlobo } from './globo_textura.js';
         const tapaCastillo = i.id === 'drum' &&
           x + anchoArbol > -r * 0.14 && x - anchoArbol < r * 0.14 &&
           y + 2 * s > -r * 1.16 && y - altoArbol < -r * 0.56;
+        const tapaHito = enZonaHito(i, x, y, 6); // ZONAS DE EXCLUSIÓN (#15): la palmera no trepa el palacio
+        const tapaEdificio = edificios.some(e => Math.hypot(e.x - x, (e.y - y) * 1.3) < 12 * e.s); // ni entra por la ventana de la taberna (#5)
         const apilado = arboles.some(a => Math.hypot(a.x - x, a.y - y) < 4);
-        if (!tapaCasa && !tapaCastillo && !apilado) { arboles.push({ x, y, s }); break; }
+        if (!tapaCasa && !tapaCastillo && !tapaHito && !tapaEdificio && !apilado) { arboles.push({ x, y, s }); break; }
       }
     }
     // adornos de interior: arbustos, matas, rocas y flores (la vida de cerca)
@@ -686,7 +778,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       arboles.length = 0;
       adornos.length = 0;
     }
-    i._lay = { casas, arboles, adornos };
+    i._lay = { casas, arboles, adornos, edificios };
     return i._lay;
   }
 
@@ -966,6 +1058,52 @@ import { crearProyectorGlobo } from './globo_textura.js';
       el(0, plazaY, 3.2, 2.4, '#9aa8b4'); el(0, plazaY, 1.5, 1.1, '#5d6a76');
     }
     for (const c of lay.casas) casaP(c.x, c.y, c.s, c.roof);
+    // ── LUGARES CON CUERPO (#5): el cuerpo de cada lugar, legible a la vista ──
+    const edificioP = (e) => {
+      const x = e.x, y = e.y, s = e.s;
+      if (e.t === 'coliseo') { // la arena: anillo de gradas que no se confunde
+        el(x, y + 1.4, 13.4 * s, 8.6 * s, 'rgba(6,26,48,0.25)');
+        el(x, y - 1.2, 12.4 * s, 7.4 * s, '#d8cbb0');
+        el(x, y - 1.6, 7.2 * s, 3.9 * s, '#b3a68a');
+        el(x, y - 1.6, 4.6 * s, 2.2 * s, '#e6d7b8');
+        return;
+      }
+      if (e.t === 'astillero') { // la grúa y la quilla en grada
+        rc(x + 4.2 * s, y - 14 * s, 2 * s, 12.4 * s, '#5b4632');
+        rc(x + 1.2 * s, y - 14.6 * s, 7.4 * s, 2 * s, '#5b4632');
+        rc(x - 8.4 * s, y - 3.2 * s, 14.6 * s, 5 * s, '#7a6a55');
+        rc(x - 5.2 * s, y - 7.4 * s, 8.4 * s, 4.4 * s, '#6b7f8f');
+        rc(x - 3.6 * s, y - 10.6 * s, 5.2 * s, 3.4 * s, '#8fa3b0');
+        return;
+      }
+      if (e.t === 'base') { // torre de vigía de la Marina, bandera al viento
+        rc(x - 3 * s, y - 16 * s, 6 * s, 14.6 * s, '#4a6fa5');
+        rc(x - 4.6 * s, y - 17.6 * s, 9.2 * s, 3 * s, '#3a5a8c');
+        rc(x + 4.2 * s, y - 22 * s, 0.9, 5.4 * s, '#5b3f28');
+        rc(x + 5.1 * s, y - 22 * s, 4.6 * s, 2.7 * s, '#e8e4d4');
+        return;
+      }
+      if (e.t === 'tribunal') { // columnas y frontón: la ley tiene casa
+        rc(x - 8 * s, y - 9.6 * s, 16 * s, 8.8 * s, '#e8e4d4');
+        tri(x, y - 13.6 * s, 10.4 * s, 4.4 * s, '#c9bfa5');
+        for (const cx of [-6 * s, -2 * s, 2 * s, 6 * s]) rc(x + cx, y - 6.8 * s, 1.7 * s, 6 * s, '#f6f2e6');
+        return;
+      }
+      if (e.t === 'mercado') { // el toldo a rayas y las cajas del día
+        rc(x - 7 * s, y - 6.4 * s, 14 * s, 5.4 * s, '#a3813f');
+        for (const k2 of [-6.4 * s, -2.4 * s, 1.6 * s, 5.6 * s]) rc(x + k2, y - 9.2 * s, 4 * s, 2.8 * s, k2 % 2 ? '#e8e4d4' : '#c9552e');
+        rc(x - 4.4 * s, y - 2.4 * s, 3.6 * s, 2.6 * s, '#8a5a33');
+        rc(x + 1.2 * s, y - 2.8 * s, 3 * s, 2.4 * s, '#6f5230');
+        return;
+      }
+      // taberna: la casa que recibe — jarrón colgado y luz tibia al caer la noche
+      rc(x - 6.2 * s, y - 9.4 * s, 12.4 * s, 8.4 * s, '#8a5a33');
+      tri(x, y - 12.8 * s, 8.4 * s, 3.8 * s, '#5b4632');
+      rc(x - 1.7 * s, y - 5.4 * s, 3.4 * s, 4.4 * s, '#3c2e1f');
+      el(x + 5.4 * s, y - 7.2 * s, 2.3 * s, 2.3 * s, noche ? '#f6d88c' : '#e8e4d4');
+      rc(x + 5.4 * s - 1, y - 10.6 * s, 2, 3.4 * s, '#5b4632');
+    };
+    for (const e of [...lay.edificios].sort((a2, b2) => a2.y - b2.y)) edificioP(e);
     if (i.id === 'water7') {
       // La fuente alta domina los barrios; el cobertizo es el astillero existente.
       el(0, -r * 0.32, r * 0.23, r * 0.13, '#365d69');
@@ -1374,8 +1512,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
     if (MAPA._caminar) {
       const dx = MAPA._caminar.x - u.pos.x, dy = MAPA._caminar.y - u.pos.y;
       const d = Math.hypot(dx, dy);
-      if (d > 0.015) { const paso = Math.min(d, 0.006); u.pos.x += (dx / d) * paso; u.pos.y += (dy / d) * paso; caminando = true; }
-      else MAPA._caminar = null;
+      if (d > 0.015) {
+        const paso = Math.min(d, 0.006);
+        const sx = u.pos.x + (dx / d) * paso, sy = u.pos.y + (dy / d) * paso;
+        // ni un paso sobre agua o paredes: si el próximo paso no es pisable,
+        // el capitán SE DETIENE en el borde del obstáculo (#13)
+        const layPaso = layoutIsla(isl);
+        if (G.SUELO.pisableIsla(isl, sx, sy, layPaso.casas.concat(layPaso.edificios || []))) {
+          u.pos.x = sx; u.pos.y = sy; caminando = true;
+        } else MAPA._caminar = null;
+      } else MAPA._caminar = null;
     }
     const pasoX = caminando && Math.floor(t / 150) % 2 ? 1 : -1;
     const px = isl.x + u.pos.x * isl.r * 0.7, py = isl.y + u.pos.y * isl.r * 0.5 + bobIsla(isl, t);

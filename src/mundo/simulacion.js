@@ -1,6 +1,7 @@
 // Simulación: personajes autónomos, tripulaciones, barcos, ley y director de sucesos.
 // Unidad de tiempo: 1 minuto de juego por paso. Rutas por vecinos más cercanos + especiales.
 import { rollLineageRace } from '../races.js';
+import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el terreno
 (function (G) {
   const { rng, clamp, dist, fill, cap, cifraBonita, fmtBelis, hhmm, esNoche } = G.U;
   const D = G.D;
@@ -207,7 +208,10 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.mover = function (a, islId) {
     this.leaveIsland(a);
     a.isl = islId;
-    a.pos = { x: this.rng.rango(-0.6, 0.6), y: this.rng.rango(-0.6, 0.6) };
+    // el suelo consulta el paisaje: nunca se aparece en un canal (#13)
+    const islMover = D.ISLA[islId];
+    const nxM = this.rng.rango(-0.6, 0.6), nyM = this.rng.rango(-0.6, 0.6);
+    a.pos = islMover && G.SUELO ? G.SUELO.posSeca(islMover, nxM, nyM) : { x: nxM, y: nyM };
     this.pushPop(a);
   };
   // ÍNDICE DE ALMAS: byId se consulta cientos de veces por tick (popOf, charlas,
@@ -596,14 +600,42 @@ import { rollLineageRace } from '../races.js';
   // entre los Blues y la Gran Ruta, o el buceo por Isla Gyojin al Nuevo Mundo).
   // El plan guarda los pasos y la duración suma los tramos.
   Sim.prototype.rutaConPasos = function (orig, dest) {
-    const cruzanMuro = (orig.x - D.RL_X) * (dest.x - D.RL_X) < 0;
+    // RUTA CILÍNDRICA (#12): el mapa es un anillo (x=0 ≡ x=D.W) con DOS muros —
+    // el de siempre en RL_X y el segundo en la costura, cuyo portal es el buceo
+    // por Isla Gyojin (o Geoise en superficie). Antes solo se miraba el muro
+    // plano en coordenadas planas: Sabaody (x=2485) cruzaba todo el mapa para
+    // llegar a Gyojin (x=0), que por la costura está a 115 unidades — y el
+    // portal se añadía DOS veces (portal y destino eran la misma isla).
+    // Cada punto se coloca en espacio SIN envolver, elegiendo la réplica
+    // x±k*D.W más cercana al punto anterior: así la distancia es la real del
+    // anillo y la interpolación del barco DESLIZA por la costura en vez de
+    // barrer el mapa hacia atrás (el render ya envuelve: es un anillo).
+    const cerca = (x, ref) => {
+      let best = x, d = Math.abs(x - ref);
+      for (const k of [-1, 1]) { const c = x + k * D.W; if (Math.abs(c - ref) < d) { best = c; d = Math.abs(c - ref); } }
+      return best;
+    };
+    const dx = dest.x - orig.x;
+    const dxw = dx > D.W / 2 ? dx - D.W : dx < -D.W / 2 ? dx + D.W : dx; // camino más corto por el anillo
+    const bx = orig.x + dxw;
+    const esPortal = (r) => r === D.ISLA.fishman || r === D.ISLA.geoise;
+    const cruzaCostura = bx < 0 || bx > D.W;
+    const cruzaMuro = !cruzaCostura && (orig.x - D.RL_X) * (bx - D.RL_X) < 0;
     const pts = [{ x: orig.x, y: orig.y }];
-    if (cruzanMuro) {
+    if (cruzaCostura) {
+      // el segundo cruce vive en la costura: se bucea por Gyojin (Geoise en la
+      // regla de superficie). Si el destino u origen YA es el portal, la isla
+      // misma es el paso: no se añade dos veces.
+      if (!esPortal(orig) && !esPortal(dest)) {
+        const portal = orig === D.ISLA.geoise || dest === D.ISLA.geoise ? D.ISLA.geoise : D.ISLA.fishman;
+        if (portal && portal.x != null) pts.push({ x: cerca(portal.x, orig.x), y: portal.y });
+      }
+    } else if (cruzaMuro) {
       const enGranRuta = (r) => r && r.y > D.GL_Y0 && r.y < D.GL_Y1;
       const portal = enGranRuta(orig) || enGranRuta(dest) ? D.ISLA.fishman : D.ISLA.reverse;
-      if (portal && portal.x != null) pts.push({ x: portal.x, y: portal.y });
+      if (portal && portal.x != null) pts.push({ x: cerca(portal.x, orig.x), y: portal.y });
     }
-    pts.push({ x: dest.x, y: dest.y });
+    pts.push({ x: cerca(dest.x, pts[pts.length - 1].x), y: dest.y });
     let d = 0;
     for (let i = 0; i < pts.length - 1; i++) d += dist(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y);
     return { pts, durMin: Math.max(30, Math.round(d / 5.2)) };
@@ -899,7 +931,10 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.llegarIsla = function (a, islId) {
     const regPrevio = a.isl && D.ISLA[a.isl] ? D.ISLA[a.isl].reg : null;
     this.leaveIsland(a);
-    a.isl = islId; a.state = 'libre'; a.plan = null; a.pos = { x: this.rng.rango(-0.6, 0.6), y: this.rng.rango(-0.6, 0.6) };
+    a.isl = islId; a.state = 'libre'; a.plan = null;
+    const nxL = this.rng.rango(-0.6, 0.6), nyL = this.rng.rango(-0.6, 0.6);
+    const islLleg = D.ISLA[islId];
+    a.pos = G.SUELO && islLleg ? G.SUELO.posSeca(islLleg, nxL, nyL) : { x: nxL, y: nyL }; // aterrizaje seco (#13)
     this.pushPop(a);
     const isl = D.ISLA[islId];
     if (!this.descubiertas[islId] && !isl.oculta) {
@@ -1231,7 +1266,12 @@ import { rollLineageRace } from '../races.js';
   Sim.prototype.hacer = function (a, k) {
     const isl = this.isl(a);
     switch (k) {
-      case 'pasear': a.act = 'Da un paseo'; a.pos = { x: this.rng.rango(-0.8, 0.8), y: this.rng.rango(-0.8, 0.8) }; break;
+      case 'pasear': {
+        a.act = 'Da un paseo';
+        const nxP = this.rng.rango(-0.8, 0.8), nyP = this.rng.rango(-0.8, 0.8);
+        a.pos = isl && G.SUELO ? G.SUELO.posSeca(isl, nxP, nyP) : { x: nxP, y: nyP }; // paseo en tierra firme
+        break;
+      }
       case 'descansar': a.act = 'Descansa'; a.hp = Math.min(100, a.hp + 12); break;
       case 'taberna': {
         a.act = 'En la taberna';

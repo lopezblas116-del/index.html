@@ -643,3 +643,38 @@ dev; sin el bump los jugadores conservarían los estilos un año.
 317 verdes (4 nuevos del triángulo). Verificado en vivo: Estudiar abre la
 página, texto colapsado/expandido al toque, taberna narrando «Siglo Vacío»,
 botones limpios de una línea.
+
+## Entrada del 2026-12-05 (XVII) · La sinfonía del mundo: costura, suelo, aldea y lugares con cuerpo
+
+CINCO ISSUES DE OBRA GRUESA EN UN SOLO MOVIMIENTO (#12 #13 #14 #15 #5):
+
+1. COSTURA CILÍNDRICA (#12): el mapa es un anillo — Sabaody (x=2485) está a
+   115 unidades de Gyojin (x=0≡2600), no a 2485. rutaConPasos ahora envuelve:
+   distancia real del anillo, portal de la costura (Gyojin buceo / Geoise
+   superficie) sin duplicar cuando el destino ES el portal, puntos en espacio
+   sin envolver para que el barco DESLICE por la costura en vez de barrer el
+   mapa. El viaje al paso submarino pasó de cruzar el mundo a ~30 min.
+2. EL SUELO COMPARTIDO (#13): módulo puro src/mundo/suelo.js — agua (canales
+   de Water 7: recto al puerto + anillo elíptico, puente seco), cajas de casas
+   y snap al borde pisable. El tap-to-walk valida el destino (el capitán llega
+   al BORDE del canal, se moja jamás); cada paso se valida (se detiene ante
+   una pared); las llegadas de la simulación aterrizan en seco (60 llegadas
+   seguidas a Water 7: cero en el agua).
+3. ALDEA SIN MONTONES (#14): semillas revueltas por slot (el hash consecutivo
+   se correlacionaba), rechazo de solapamientos con relajación progresiva.
+   325 casas en 67 islas: cero superposición de interiores.
+4. HITOS RESPETADOS (#15): ZONAS_HITO reutilizables (palacio de Arabasta con
+   cúpula, montaña-castillo de Drum) — casas, árboles y edificios nuevos no
+   pisan un hito; una sola fuente para #14/#5.
+5. LUGARES CON CUERPO (#5): cada lugar que la isla REALMENTE tiene (misma
+   lógica que el menú: prisión sin muelle, coliseo solo con multitud) pinta
+   un edificio reconocible en el diorama — taberna con jarrón y luz nocturna,
+   mercado de toldo a rayas, astillero con grúa y quilla, coliseo elíptico,
+   torre de la Marina, tribunal con columnas. Banda frontal propia (el anillo
+   de casas termina antes), escala proporcional al tamaño de isla, árboles
+   que ceden, y si el puerto aprieta, la aldea se aparta unos pasos. Los
+   edificios son paredes reales para el caminar (mismo modelo de suelo).
+   Verificado en vivo: Torino se lee como pueblo — arena, cívico, taberna.
+
+328+ verdes (11 nuevos: 6 costura + 5 suelo). En vivo: tap al canal de Water 7
+se posa en borde seco; diorama con cuerpo legible.
