@@ -154,3 +154,87 @@ test("network replaces a rejected anonymous session and retains local and shared
   const chats = getGlobalChat(net.snapshot().world.global_events, storage);
   assert.deepEqual(chats.map((message) => message.id), ["local-chat", "remote-chat"]);
 });
+
+test("account linking preserves the anonymous identity and uses its bearer token", async () => {
+  const memory = new Map();
+  const storage = { getItem: (key) => memory.get(key), setItem: (key, value) => memory.set(key, value) };
+  const calls = [];
+  const fetcher = async (url, options) => {
+    calls.push({ url, options });
+    if (url.includes("/auth/v1/signup")) return { ok: true, status: 200, json: async () => ({ access_token: "anon-token", refresh_token: "anon-refresh", user: { id: "same-user", is_anonymous: true }, expires_in: 3600 }) };
+    if (url.includes("/auth/v1/user")) return { ok: true, status: 200, json: async () => ({ id: "same-user", email: "captain@example.test", is_anonymous: false }) };
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  const net = createNetwork({ config: { url: "https://example.test", publishableKey: "test" }, storage, fetcher });
+
+  const result = await net.linkAccount(" Captain@Example.test ", "safe-password-123");
+
+  assert.equal(result.ok, true);
+  const update = calls.find((call) => call.url.includes("/auth/v1/user"));
+  assert.equal(update.options.method, "PUT");
+  assert.equal(update.options.headers.Authorization, ["Bearer", "anon-token"].join(" "));
+  assert.deepEqual(JSON.parse(update.options.body), { email: "captain@example.test", password: "safe-password-123" });
+  const saved = JSON.parse(memory.get("one-latam-supabase-session:https%3A%2F%2Fexample.test"));
+  assert.equal(saved.user.id, "same-user");
+  assert.equal(saved.user.is_anonymous, false);
+  assert.equal(JSON.stringify(saved).includes("safe-password-123"), false);
+});
+
+test("password sign-in restores the saved shared identity and authorizes world reads", async () => {
+  const key = "one-latam-supabase-session:https%3A%2F%2Fexample.test";
+  const memory = new Map([[key, JSON.stringify({ access_token: "old-token", refresh_token: "old-refresh", expires_at: 0, user: { id: "captain-id", is_anonymous: true } })]]);
+  const storage = { getItem: (name) => memory.get(name), setItem: (name, value) => memory.set(name, value) };
+  const calls = [];
+  const fetcher = async (url, options) => {
+    calls.push({ url, options });
+    if (url.includes("grant_type=password")) return { ok: true, status: 200, json: async () => ({ access_token: "recovered-token", refresh_token: "recovered-refresh", user: { id: "captain-id", is_anonymous: false }, expires_in: 3600 }) };
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  const net = createNetwork({ config: { url: "https://example.test", publishableKey: "test" }, storage, fetcher });
+
+  const result = await net.signIn("captain@example.test", "safe-password-123");
+
+  assert.equal(result.ok, true);
+  assert.equal(net.snapshot().status, "online");
+  assert.ok(calls.filter((call) => call.url.includes("/rest/v1/")).every((call) => call.options.headers.Authorization === ["Bearer", "recovered-token"].join(" ")));
+  assert.equal(JSON.parse(memory.get(key)).user.id, "captain-id");
+});
+
+test("sign-in cannot transfer queued actions to another account", async () => {
+  const sessionKey = "one-latam-supabase-session:https%3A%2F%2Fexample.test";
+  const queueKey = "one-latam-world-outbox:https%3A%2F%2Fexample.test";
+  const queued = [{ event_id: "queued-event", type: "battle", data: {}, actor: { id: "captain", name: "Prueba" } }];
+  const memory = new Map([
+    [sessionKey, JSON.stringify({ access_token: "old-token", refresh_token: "old-refresh", expires_at: 0, user: { id: "old-user", is_anonymous: true } })],
+    [queueKey, JSON.stringify(queued)]
+  ]);
+  const storage = { getItem: (key) => memory.get(key), setItem: (key, value) => memory.set(key, value) };
+  const fetcher = async () => ({ ok: true, status: 200, json: async () => ({ access_token: "other-token", refresh_token: "other-refresh", user: { id: "other-user", is_anonymous: false }, expires_in: 3600 }) });
+  const net = createNetwork({ config: { url: "https://example.test", publishableKey: "test" }, storage, fetcher });
+
+  const result = await net.signIn("other@example.test", "safe-password-123");
+
+  assert.equal(result.ok, false);
+  assert.match(result.message, /acciones pendientes/);
+  assert.equal(net.snapshot().pending, 1);
+  assert.equal(JSON.parse(memory.get(sessionKey)).user.id, "old-user");
+});
+
+test("an expired registered session asks for sign-in instead of creating a new identity", async () => {
+  const key = "one-latam-supabase-session:https%3A%2F%2Fexample.test";
+  const memory = new Map([[key, JSON.stringify({ access_token: "old-token", refresh_token: "revoked", expires_at: 0, user: { id: "captain-id", is_anonymous: false } })]]);
+  const storage = { getItem: (name) => memory.get(name), setItem: (name, value) => memory.set(name, value) };
+  const requested = [];
+  const fetcher = async (url) => {
+    requested.push(url);
+    if (url.includes("grant_type=refresh_token")) return { ok: false, status: 400 };
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  const net = createNetwork({ config: { url: "https://example.test", publishableKey: "test" }, storage, fetcher });
+
+  await net.sync();
+
+  assert.equal(net.snapshot().status, "offline");
+  assert.match(net.snapshot().error, /Inicia sesión/);
+  assert.equal(requested.some((url) => url.includes("/auth/v1/signup")), false);
+});
