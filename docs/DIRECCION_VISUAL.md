@@ -41,9 +41,10 @@ es original y se construye con el motor 2D actual; no se presenta como 3D real.
 2. **Islas con identidad:** dar más presencia al acercarse sin cambiar radios
    de navegación; rediseñar progresivamente siluetas y puertos
    emblemáticos; conectar los edificios interactivos con lugares existentes.
-   Water 7 se reconoce por sus canales, barrios escalonados, fuente y astillero.
-   El astillero es paisaje: sus acciones siguen disponibles en el menú de lugares,
-   no al tocar el dibujo. No prometer acciones inexistentes.
+   Water 7 se reconoce por su canal principal, dos puentes, barrios escalonados,
+   fuente y astillero. Estos elementos son paisaje, no cambian la navegación ni
+   agregan hotspots; las acciones siguen disponibles en el menú de lugares.
+   No prometer acciones inexistentes.
    Arabasta reserva espacio al palacio y Drum dispone su pueblo al pie del
    castillo; el arbolado delantero evita tapar casas y los árboles no se apilan.
    Marineford ahora se compone alrededor de una bahía en herradura y un cuartel

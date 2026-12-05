@@ -72,6 +72,26 @@ test("fortified Shells Town and Loguetown have distinct city landmarks", () => {
   assert.notDeepEqual(shells, loguetown);
 });
 
+test("Water 7 has a canal, two bridges, stepped districts, and a fountain", () => {
+  const islands = getMapIslands();
+  const render = (id) => {
+    const calls = [];
+    const ctx = { fillRect: (...args) => calls.push([ctx.fillStyle, ...args]) };
+    drawIslandScene({ getContext: () => ctx }, islands.find((island) => island.id === id), null);
+    return calls;
+  };
+  const water7 = render("water7");
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#397d8d" && x === 294 && y === 26 && width === 42 && height === 244));
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#a7835a" && x === 268 && y === 95 && width === 104 && height === 9));
+  assert.ok(water7.some(([color, x, y, width, height]) =>
+    color === "#a7835a" && x === 268 && y === 184 && width === 104 && height === 9));
+  assert.ok(water7.some(([color, x, y]) => color === "#c6bea5" && x === 316 && y === 237));
+  assert.ok(!water7.some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
+  assert.ok(render("dawn").some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
+});
+
 test("32-pixel full-body sprite adds legs without drawing outside the portrait canvas", () => {
   const calls = [];
   const ctx = { fillRect: (...args) => calls.push(args) };
