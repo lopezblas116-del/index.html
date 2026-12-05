@@ -139,6 +139,8 @@ test("los sprites lejanos respetan día y noche y se dibujan todos los temas", (
 test("the world-map diorama renders distinct landmark silhouettes across island groups", () => {
   const anteriorWindow = globalThis.window, anteriorDocument = globalThis.document;
   const marcas = new Map();
+  const marcasPorIsla = new Map();
+  let islaActual = null;
   const contexto = (id = null) => new Proxy({}, {
     get: (obj, key) => {
       if (key in obj) return obj[key];
@@ -146,12 +148,16 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
         if (id) {
           if (!marcas.has(id)) marcas.set(id, new Set());
           marcas.get(id).add(obj.fillStyle);
+          if (!marcasPorIsla.has(islaActual)) marcasPorIsla.set(islaActual, new Set());
+          marcasPorIsla.get(islaActual).add(obj.fillStyle);
         }
       };
       if (key === "fill") return () => {
         if (id) {
           if (!marcas.has(id)) marcas.set(id, new Set());
           marcas.get(id).add(obj.fillStyle);
+          if (!marcasPorIsla.has(islaActual)) marcasPorIsla.set(islaActual, new Set());
+          marcasPorIsla.get(islaActual).add(obj.fillStyle);
         }
       };
       if (key === "createLinearGradient" || key === "createRadialGradient") return () => ({ addColorStop() {} });
@@ -185,9 +191,11 @@ test("the world-map diorama renders distinct landmark silhouettes across island 
     MAPA.init(canvas, () => {});
     MAPA.cam.z = 2;
     for (const [id, color] of Object.entries(esperados)) {
+      islaActual = id;
       MAPA.pintaIslaConVida(D.ISLAS.find((island) => island.id === id), 0, 1000);
       assert.ok(marcas.get("canvas")?.has(color), `${id} must render its island-specific landmark`);
     }
+    assert.equal(marcasPorIsla.get("fishman")?.has("#c0392b"), false, "Fish-Man Island must not inherit Baratie's restaurant hull");
   } finally {
     globalThis.window = anteriorWindow;
     globalThis.document = anteriorDocument;

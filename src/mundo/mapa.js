@@ -1029,7 +1029,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       i._flag = [r * 0.1, -r * 1.05 - 6];
       rc(r * 0.1 - 0.7, -r * 1.05 - 8, 1.4, 8, '#5b3f28');
     }
-    if (i.restaurante || tema === 'mar') { // casco flotante estilo Baratie
+    if (i.restaurante) { // casco flotante estilo Baratie
       rc(-r * 0.62, r * 0.24, r * 1.24, r * 0.3, '#6b4a2f');
       casaP(0, r * 0.24, 1.5, '#c0392b');
       rc(0 - 0.8, r * 0.24 - r * 0.9, 1.6, r * 0.7, '#8a6d3b');
