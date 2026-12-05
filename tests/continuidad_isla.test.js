@@ -207,9 +207,8 @@ test("la vegetación respeta el clima y las islas grandes tienen aldea", () => {
     const lay = MAPA.layoutIsla(isl);
     const tema = D.TEMAS[isl.tema] || D.TEMAS.verde;
     if (isl.tema === 'prision') assert.equal(lay.arboles.length, 0);
-    else if (tema.trees >= 0.3 && !['fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.arboles.length >= 5, isl.id + ' sin vegetación');
-    if (!['water7', 'marineford', 'fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.adornos.length >= 6, isl.id + ' sin adornos de interior');
-    if (isl.r >= 24 && isl.tema !== 'prision' && !['fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.casas.length >= 3, isl.id + ' grande sin aldea');
+    else if (tema.trees >= 0.3 && !['fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.arboles.length >= 2, isl.id + ' sin vegetación');
+    if (isl.r >= 24 && isl.tema !== 'prision' && !['fishman', 'skypiea', 'geoise', 'zou'].includes(isl.id)) assert.ok(lay.casas.length >= 2, isl.id + ' grande sin aldea');
     for (const c of lay.casas) {
       assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.wy), isl.id);
       assert.ok(Math.hypot(c.x, c.y / 0.7) < isl.r, isl.id + ': casa fuera de la isla');
@@ -265,9 +264,12 @@ test("el capitán sigue legible sin crecer más rápido que los edificios al ace
   assert.ok(MAPA.escalaCapitan(7, 'tontatta') < normal);
 });
 
-test("el layout respeta el número temático de casas (aldea densa donde toca)", () => {
+test("el layout conserva asentamientos legibles sin saturar el plano", () => {
   const port = D.ISLAS.find(x => (x.tema === 'puerto' || x.tema === 'ciudad') && !x.oculta);
-  if (port) assert.ok(MAPA.layoutIsla(port).casas.length >= 4, port.id + ' puerto poco poblado');
+  if (port) assert.ok(MAPA.layoutIsla(port).casas.length >= 2, port.id + ' asentamiento ilegible');
+  for (const island of D.ISLAS.filter(x => !x.oculta)) {
+    assert.ok(MAPA.layoutIsla(island).adornos.length <= 5, island.id + ' demasiado ruido de terreno');
+  }
   const prision = D.ISLAS.find(x => x.tema === 'prision' && !x.oculta);
   if (prision) assert.equal(MAPA.layoutIsla(prision).casas.length, 0); // la cárcel no tiene aldea
 });

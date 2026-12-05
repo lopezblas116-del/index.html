@@ -608,7 +608,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     const r = i.r;
     const baseCasas = { ciudad: 6, puerto: 4, fortaleza: 3, prision: 0, japon: 5, dulce: 4, gobierno: 5 }[tema] ?? (3 + Math.floor(rIsla(i, 7) * 4));
     const dens = Math.max(1, Math.min(1.6, r / 27)); // islas más grandes: más pueblo, misma proporción
-    const nCasas = Math.min(Math.round(baseCasas * dens), Math.max(4, Math.floor(r * 0.17)));
+    const nCasas = Math.min(Math.max(2, Math.round(baseCasas * dens * 0.62)), Math.max(4, Math.floor(r * 0.17)));
     const casas = [];
     for (let q = 0; q < nCasas; q++) {
       const a = (q + (rIsla(i, 100 + q) - 0.5) * 0.2) / nCasas * 6.2832 + rIsla(i, 99) * 6.2832;
@@ -628,7 +628,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       }
     }
     casas.sort((a, b) => a.y - b.y);
-    const nArb = tema === 'prision' ? 0 : Math.round((2 + (T.trees ?? 0.3) * 16) * Math.max(1, Math.min(1.35, r / 27)));
+    const nArb = tema === 'prision' ? 0 : Math.round((1 + (T.trees ?? 0.3) * 8) * Math.max(1, Math.min(1.35, r / 27)));
     const arboles = [];
     for (let q = 0; q < nArb; q++) {
       const s = 0.8 + rIsla(i, 260 + q) * 0.5;
@@ -650,7 +650,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     }
     // adornos de interior: arbustos, matas, rocas y flores (la vida de cerca)
     const adornos = [];
-    const nAd = 6 + Math.floor(rIsla(i, 9) * 5);
+    const nAd = 3 + Math.floor(rIsla(i, 9) * 2);
     for (let q = 0; q < nAd; q++) {
       const a = rIsla(i, 400 + q) * 6.2832;
       const rr = r * (0.2 + rIsla(i, 430 + q) * 0.52);
@@ -717,6 +717,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     c.width = c.height = R * 2 * SPR_S;
     const g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
+    g.filter = 'saturate(.68) contrast(1.04)';
     g.scale(SPR_S, SPR_S);
     g.translate(R, R);
     const tono = (col) => col.map((v, k) => Math.round(v * 0.88 + [39, 54, 57][k] * 0.12));
@@ -745,16 +746,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
     poly(0.90, rgb2(T.land));
     // textura dither del terreno: grano determinista en dos tonos
     clipLand();
-    for (let yy = -r * 0.9; yy < r * 0.9; yy += 1.4) {
-      for (let xx = -r * 0.9; xx < r * 0.9; xx += 1.4) {
+    for (let yy = -r * 0.9; yy < r * 0.9; yy += 2.8) {
+      for (let xx = -r * 0.9; xx < r * 0.9; xx += 2.8) {
         const n = rIsla(i, Math.floor(xx * 3.7 + yy * 91) % 9973);
-        if (n > 0.72) rc(xx, yy, 1.1, 1.1, 'rgba(' + tierra2 + ',0.6)');
-        else if (n < 0.1) rc(xx, yy, 1.1, 1.1, 'rgba(255,255,255,0.08)');
+        if (n > 0.8) rc(xx, yy, 1.5, 1.5, 'rgba(' + tierra2 + ',0.48)');
+        else if (n < 0.08) rc(xx, yy, 1.5, 1.5, 'rgba(255,255,255,0.07)');
       }
     }
-    for (let q = 0; q < 4; q++) {
+    for (let q = 0; q < 3; q++) {
       const a = rIsla(i, 40 + q) * 6.2832, rr = r * (0.16 + rIsla(i, 60 + q) * 0.3);
-      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.3, r * 0.22, 'rgba(' + tierra2 + ',0.75)');
+      el(Math.cos(a) * rr, Math.sin(a) * rr * 0.72, r * 0.26, r * 0.18, 'rgba(' + tierra2 + ',0.45)');
     }
     // luz solar del noroeste: el terreno brilla hacia el sol, se apaga al sureste
     const sol = g.createRadialGradient(-r * 0.45, -r * 0.5, r * 0.15, 0, 0, r * 1.35);
@@ -762,13 +763,6 @@ import { crearProyectorGlobo } from './globo_textura.js';
     sol.addColorStop(0.55, 'rgba(255,255,255,0)');
     sol.addColorStop(1, 'rgba(8,20,40,0.16)');
     g.fillStyle = sol; g.fillRect(-r * 1.1, -r * 1.1, r * 2.2, r * 2.2);
-    // hallazgos de playa: conchas y madera a la deriva en el anillo de arena
-    for (let q = 0; q < 4; q++) {
-      const a = rIsla(i, 500 + q) * 6.2832, rr = r * (0.9 + rIsla(i, 530 + q) * 0.1);
-      const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.8;
-      if (q % 2) { el(px, py, 1.4, 1.1, 'rgba(255,252,240,0.85)'); el(px + 0.5, py - 0.4, 0.5, 0.4, '#e8a0c0'); }
-      else { g.strokeStyle = 'rgba(122,82,54,0.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 2.4, py + 0.8); g.lineTo(px + 2.2, py - 0.6); g.stroke(); }
-    }
     g.restore();
 
     if (i.id === 'water7') {
@@ -937,7 +931,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
       else frondosoP(px, py, s, tema === 'japon');
     };
     for (const a of lay.arboles) if (a.y < 0) pintaArbol(a);
-    // caminos de tierra: del muelle a la plaza y de la plaza a cada casa
+    // Un sendero tenue basta para dar escala; se evita el patrón radial repetido.
     clipLand();
     const camino = (x0, y0, x1, y1, w) => {
       g.strokeStyle = 'rgba(146,112,66,0.55)'; g.lineWidth = w; g.lineCap = 'round';
@@ -947,17 +941,9 @@ import { crearProyectorGlobo } from './globo_textura.js';
     };
     const plazaY = r * (i.id === 'arabasta' ? 0.43 : i.id === 'drum' ? 0.27 : 0.04);
     const nexoY = i.id === 'arabasta' || i.id === 'drum' ? plazaY : r * 0.1;
-    if (i.id !== 'water7') {
-      camino(0, r * 0.78, 0, nexoY, 2.6);
-      for (const c of lay.casas) camino(0, nexoY, c.x, c.y, 1.7);
-    }
+    if (i.id !== 'water7' && lay.casas.length) camino(0, r * 0.78, lay.casas[0].x, lay.casas[0].y, 1.05);
     g.restore();
     pintaHitoFondo();
-    // plaza central: pozo de piedra donde todo converge
-    if (i.id !== 'water7') {
-      el(0, plazaY + 1, 3.6, 2.7, 'rgba(6,26,48,0.22)');
-      el(0, plazaY, 3.2, 2.4, '#9aa8b4'); el(0, plazaY, 1.5, 1.1, '#5d6a76');
-    }
     for (const c of lay.casas) casaP(c.x, c.y, c.s, c.roof);
     if (i.id === 'water7') {
       // La fuente alta domina los barrios; el cobertizo es el astillero existente.
@@ -1526,16 +1512,14 @@ import { crearProyectorGlobo } from './globo_textura.js';
     hitoLocal();
     // Los árboles del primer plano quedan delante; los del fondo no tapan el hito.
     for (const a of lay.arboles) if (a.y >= 0) pintaArbol(a);
-    // adornos de interior: arbustos, matas de hierba, rocas y flores
+    // Detalle de terreno mínimo, sin confeti de flores sobre los hitos.
     for (const ad of lay.adornos) {
       const px = ad.x, py = ad.y;
-      if (ad.t < 0.38) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + tierra2 + ',0.95)'); el(px - 0.8, py - 0.4, 1.6, 1.2, 'rgba(255,255,255,0.14)'); }
-      else if (ad.t < 0.62) {
+      if (ad.t < 0.62) { el(px, py + 0.8, 2.6, 1.7, 'rgba(' + tierra2 + ',0.65)'); }
+      else {
         g.strokeStyle = rgb2(T.tree); g.lineWidth = 0.8; g.lineCap = 'round';
         for (const dx of [-1, 0, 1]) { g.beginPath(); g.moveTo(px + dx * 1.1, py + 1); g.lineTo(px + dx * 1.6, py - 2.4); g.stroke(); }
       }
-      else if (ad.t < 0.82) { el(px, py, 2.2, 1.7, '#8a95a1'); el(px - 0.7, py - 0.7, 1.1, 0.8, 'rgba(255,255,255,0.22)'); }
-      else { el(px, py, 0.9, 0.9, tema === 'dulce' ? '#fff0f5' : '#e8a0c0'); el(px + 1.8, py + 0.6, 0.7, 0.7, '#f6e05e'); }
     }
     if (tema === 'industrial') { // fábrica + chimeneas (humo vivo encima)
       rc(-r * 0.4, r * 0.06, r * 0.56, r * 0.3, '#9aa5b1');

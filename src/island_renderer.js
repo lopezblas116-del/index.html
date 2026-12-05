@@ -1,17 +1,32 @@
 import { avatarScenePosition, localWaypointPosition } from "./map.js";
 
 const PALETTES = {
-  green: { sky: ["#8cc7d1", "#659fae"], mountain: "#577e74", land: "#6d9d5a", light: "#add17c", earth: "#77523d" },
-  sky: { sky: ["#b6e3ed", "#6aa8ca"], mountain: "#c5e1e3", land: "#91bd72", light: "#d0e7aa", earth: "#b1d3d4" },
-  snow: { sky: ["#b8d5dc", "#688da4"], mountain: "#a7bdc8", land: "#d9e8e4", light: "#f4f4dd", earth: "#879ca7" },
-  desert: { sky: ["#e3b58a", "#b88b68"], mountain: "#ad7750", land: "#d7b87b", light: "#f0d99c", earth: "#986749" },
-  volcanic: { sky: ["#9da6ac", "#6c7888"], mountain: "#574b54", land: "#74645a", light: "#aa8060", earth: "#473c3d" },
-  stone: { sky: ["#a9c5c8", "#7297a1"], mountain: "#869a9d", land: "#9dad9d", light: "#c7cfba", earth: "#6e7670" }
+  green: { sky: ["#71878c", "#405a64"], mountain: "#536765", land: "#65765b", light: "#89937a", earth: "#615143" },
+  sky: { sky: ["#91a7ad", "#536e7b"], mountain: "#9aa9a5", land: "#76876b", light: "#a5ad8f", earth: "#728784" },
+  snow: { sky: ["#899ca3", "#4f6878"], mountain: "#87999e", land: "#b4c0b9", light: "#d0d2c3", earth: "#77858a" },
+  desert: { sky: ["#a48b72", "#6c5a50"], mountain: "#8b6a51", land: "#b39a70", light: "#c7b185", earth: "#795b48" },
+  volcanic: { sky: ["#79848a", "#4b545d"], mountain: "#504b4c", land: "#685f55", light: "#8b7560", earth: "#473f3c" },
+  stone: { sky: ["#829697", "#536c71"], mountain: "#788682", land: "#879184", light: "#a6aa98", earth: "#626a64" }
 };
 
 function box(ctx, x, y, w, h, color) {
   ctx.fillStyle = color;
   ctx.fillRect(x, y, w, h);
+}
+function oval(ctx, x, y, rx, ry, color, stroke, lineWidth = 1) {
+  if (!ctx.beginPath || !ctx.ellipse || !ctx.fill) {
+    box(ctx, x - rx, y - ry, rx * 2, ry * 2, color);
+    return;
+  }
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  if (stroke && ctx.stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
 }
 // Degradado radial tolerante: los entornos de prueba usan un ctx sin createRadialGradient
 function radialSuave(ctx, px, py, r0, r1, c0, c1) {
@@ -623,41 +638,34 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   const palette = PALETTES[scene.theme] || PALETTES.green;
   const seed = scene.seed;
   ctx.imageSmoothingEnabled = false;
-  const mar = linearSuave(ctx, 0, 0, 0, 400, [[0, "#3f8aa4"], [.55, "#397d8d"], [1, "#2b6276"]]); // mar con profundidad (32-bit)
-  ctx.fillStyle = mar || "#397d8d";
+  ctx.filter = "saturate(.76) contrast(1.04)";
+  const mar = linearSuave(ctx, 0, 0, 0, 400, [[0, "#334f58"], [.55, "#263e48"], [1, "#192e38"]]);
+  ctx.fillStyle = mar || "#263e48";
   ctx.fillRect(0, 0, 640, 400);
-  for (let y = 8; y < 400; y += 16) for (let x = (y % 32 ? 7 : 20); x < 640; x += 43)
-    box(ctx, x, y, 22, 2, (x + y + seed) % 3 ? "#518f9b" : "#71afaf");
-
-  box(ctx, 24, 12, 592, 272, palette.earth);
-  box(ctx, 30, 12, 580, 252, palette.land);
-  box(ctx, 40, 20, 560, 230, "#9d9c8b");
-  for (let y = 22; y < 248; y += 12) {
-    for (let x = 42 + (y % 24 ? 0 : 9); x < 594; x += 18) {
-      box(ctx, x, y, 16, 10, (x + y + seed) % 5 ? "#bcb7a1" : "#a8a994");
-      box(ctx, x + 2, y + 1, 8, 1, "#d0c8b0");
+  for (let y = 28; y < 400; y += 43) {
+    for (let x = 18 + ((y + seed) % 4) * 17; x < 640; x += 91) {
+      box(ctx, x, y, 17, 1, (x + y + seed) % 3 ? "rgba(151,177,177,.15)" : "rgba(192,202,190,.18)");
     }
   }
-  // ── Capa de luz 32-bit: luz de tarde cruzando el terreno y parches de sol ──
-  const luz = linearSuave(ctx, 0, 12, 640, 388, [[0, "rgba(255,244,214,.12)"], [.5, "rgba(255,255,255,0)"], [1, "rgba(4,14,28,.18)"]]);
-  if (luz) {
-    ctx.fillStyle = luz;
-    ctx.fillRect(24, 12, 592, 272);
-  }
-  for (const [px, py, pr] of [[150, 92, 92], [436, 118, 112], [298, 198, 84]]) {
-    const g = radialSuave(ctx, px, py, 6, pr, "rgba(255,240,190,.12)", "rgba(255,240,190,0)");
-    if (!g) continue;
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(px, py, pr, 0, 7);
-    ctx.fill();
-  }
-  // playa: arena clara en el borde sur y espuma viva contra el mar
-  ctx.fillStyle = "rgba(233,208,150,.5)";
-  ctx.fillRect(24, 262, 592, 10);
-  for (let x = 26; x < 614; x += 13) {
-    const fo = Math.sin(now / 640 + x * .12) * 3;
-    box(ctx, x + fo, 280, 8, 2, "#eef7ff");
+
+  // Una costa continua reemplaza la cuadrícula de pavimento repetida en todas
+  // las escenas; cada hito se asienta sobre tierra y roca, no sobre un rectángulo.
+  oval(ctx, 322, 158, 296, 132, "rgba(4,13,20,.48)");
+  oval(ctx, 320, 145, 292, 130, palette.earth, "#172c35", 2);
+  oval(ctx, 320, 138, 285, 124, "#9b8060", "rgba(213,196,157,.38)", 7);
+  oval(ctx, 320, 133, 276, 116, palette.land, "rgba(31,53,48,.65)", 2);
+  oval(ctx, 320, 120, 236, 82, "rgba(204,207,177,.08)");
+  oval(ctx, 204, 174, 76, 35, "rgba(35,61,49,.16)");
+  oval(ctx, 435, 151, 84, 40, "rgba(199,195,159,.09)");
+  // Marcas topográficas sobrias, espaciadas y sin tapizar el terreno.
+  if (ctx.beginPath && ctx.ellipse && ctx.stroke) {
+    for (const [rx, ry, y] of [[226, 85, 130], [171, 62, 132], [102, 36, 132]]) {
+      ctx.beginPath();
+      ctx.ellipse(320, y, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.91);
+      ctx.strokeStyle = "rgba(223,216,185,.16)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
   }
   if (isWater7) {
     drawWater7Landmarks(ctx);
@@ -740,6 +748,8 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     box(ctx, 390, 226, 22, 8, "#bc8641");
     box(ctx, 399, 235, 5, 6, "#f4b41a");
   }
+  // Characters and points of interest retain their intentional UI colors.
+  ctx.filter = "none";
   (island.npcs || []).forEach((npc, index) => {
     const position = localWaypointPosition(island, index, now);
     const x = position.x - 12;
