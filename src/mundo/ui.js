@@ -266,7 +266,9 @@ import { countUnreadWorldEvents } from './notificaciones.js';
           if (!res) {
             document.dispatchEvent(new CustomEvent('onepiece:systems-toast', { detail: { message: 'El monolito ya dio lo que tenía.' } }));
           } else if (res.inaccessible) {
-            document.dispatchEvent(new CustomEvent('onepiece:systems-toast', { detail: { message: 'Glifos indescifrables por ahora: se necesita la Tribu del Tres Ojos, oficio arqueólogo o un tomo de glifos. De todos modos, va camino a la piedra.' } }));
+            document.dispatchEvent(new CustomEvent('onepiece:systems-toast', { detail: { message: res.reconocido
+              ? 'Glifos que no dominás… pero tu códice te susurra el título: «' + res.reconocido + '».'
+              : 'Glifos que no dominás: oficio arqueólogo, Tribu del Tres Ojos o un tomo de glifos.' } }));
           } else {
             document.dispatchEvent(new CustomEvent('onepiece:systems-toast', { detail: { message: 'Calco tomado: «' + res.title + '». Va directo a tu Tarjeta del Alma.' } }));
           }
@@ -541,7 +543,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
           '<span class="ab-p ' + (f.dir > 0 ? 'sube' : f.dir < 0 ? 'baja' : '') + '">' + belis(f.p) + (f.dir > 0 ? ' ▲' : f.dir < 0 ? ' ▼' : '') + '</span>' +
           '<button type="button" class="ab-btn" data-ab="comprar:' + f.k + '" aria-label="Comprar ' + esc(f.n) + '" title="Comprar 1">＋</button>' +
           '<button type="button" class="ab-btn" data-ab="vender:' + f.k + '" aria-label="Vender ' + esc(f.n) + '" title="Vender 1">－</button></div>').join('') +
-        '<p class="mil-muted ab-carga">Carga del barco: ' + AB.cargaDe(sim) + '/' + AB.cargaCap(sim) + ' unidades · el precio respira con el stock y la demanda</p>' +
+        '<p class="mil-muted ab-carga">Carga ' + AB.cargaDe(sim) + '/' + AB.cargaCap(sim) + ' · el precio respira con el stock</p>' +
         '<p class="mil-muted">Comprá barato en la isla que sobra, vendé caro en la que falta: la ganancia es tu mapa.</p>'
       : '<p class="mil-muted">Sin mercado abierto en esta isla.</p>';
   };
@@ -580,6 +582,15 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       const rival = ABt.buscados[0];
       if (rival && (rival.bounty || 0) < yo.bounty) lineas.push('Tu cartel (' + belis(yo.bounty) + ') ya cubre al de ' + rival.n + ' — en este puerto hay quien cobra dos cabezas con una sola bala.');
     }
+    // TU HUELLA NARRA (códice → taberna): lo que descifraste ya no muere en una
+    // tarjeta — corre por el puerto como corre el ron, y la lectura profunda da
+    // de qué hablar a los entendidos
+    const pj = window.ONE_LATAM && window.ONE_LATAM.getCharacter ? window.ONE_LATAM.getCharacter() : window.JUEGO?.character;
+    const misTraducciones = pj?.archaeology?.translations || []; // el personaje real, no el alma del sim
+    const ultima = misTraducciones[misTraducciones.length - 1];
+    if (ultima) lineas.push(ultima.deep
+      ? 'Los entendidos te rodean: «' + ultima.title + '», leída de memoria. Quieren ver tu traducción.'
+      : 'Alguien paga ron por saber qué dice la piedra que leíste: «' + ultima.title + '».');
     // y cuando las historias ya están sobre la mesa, el dinero habla bajito
     const filas = AB ? AB.precioFila(sim, i.id) : [];
     if (filas.length) {
@@ -672,7 +683,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     const peleoHoy = car?.coliseo?.fightDay === hoy;
     const res = car?.coliseo?.lastResult;
     const resHoy = res && res.day === hoy ? res : null;
-    cuerpo.innerHTML = '<p class="mil-rumor">El coliseo abre al alba: ฿15 la entrada. Los rasgos de tu avatar deciden el temple en la arena — la multitud lo recuerda si gana con estilo.</p>' +
+    cuerpo.innerHTML = '<p class="mil-rumor">Abre al alba · ฿15. La arena recuerda al que gana con estilo.</p>' +
       (resHoy ? '<p class="mil-encuentro ' + (resHoy.won ? 'mil-victoria' : 'mil-derrota') + '">Función de hoy: ' + esc(resHoy.texto) + '</p>' : '') +
       '<p class="mil-muted">Récord de hoy: ' + (peleoHoy ? 'ya peleó hoy — la arena da una función por día.' : 'aún no bajó hoy.') + '</p>';
     const btn = document.createElement('button');
@@ -689,7 +700,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
   // ── ASTILLERO: el muelle paga, el casco se cuida — acciones reales del raíz ──
   UI.lugarAstillero = function (cuerpo, i) {
     const car = window.ONE_LATAM && window.ONE_LATAM.getCharacter && window.ONE_LATAM.getCharacter();
-    const casco = car?.ship?.acquired ? 'Casco de tu barco: ' + Math.round(car.ship.health) + '%' : 'Sin barco propio: trabaja en el muelle o reúne materiales para tu primer zarpe.';
+    const casco = car?.ship?.acquired ? 'Casco de tu barco: ' + Math.round(car.ship.health) + '%' : 'Sin barco: el muelle paga y los tablones se reúnen.';
     cuerpo.innerHTML = '<p class="mil-rumor">' + casco + '</p>';
     const acciones = document.createElement('div');
     acciones.className = 'mil-lugares';

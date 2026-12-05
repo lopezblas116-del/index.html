@@ -64,15 +64,41 @@ export const CODEX_CATALOG = Object.freeze({
 
 export function codexProgress(character) {
   const discoveries = new Set(character?.codex?.discoveries || []);
+  const mano2 = new Set(Array.isArray(character?.codex?.mano2) ? character.codex.mano2 : []);
+  const piedra = new Set(Array.isArray(character?.codex?.piedra) ? character.codex.piedra : []);
   const entries = categories.flatMap(([key, label]) => CODEX_CATALOG[key].map((entry) => ({
     ...entry,
     key,
     category: label,
-    unlocked: discoveries.has(`${key}:${entry.id}`)
+    unlocked: discoveries.has(`${key}:${entry.id}`),
+    mano2: mano2.has(`${key}:${entry.id}`), // estudiada sin pisar la piedra
+    piedra: piedra.has(`${key}:${entry.id}`) // confirmada: la piedra la corroboró
   })));
   const total = entries.length;
   const unlocked = entries.filter((entry) => entry.unlocked).length;
   return { entries, total, unlocked, percent: total ? Math.round(unlocked / total * 100) : 0 };
+}
+
+// EL CÓDICE QUE SIRVE: la historia prohibida no puede ser solo una sala de
+// lectura. Quien estudia una página conoce el mundo antes de pisar la piedra,
+// y la piedra premia a quien llega sabiendo — arco completo: leer → reconocer
+// en el monolito → traducir en profundidad → el puerto lo rumorea.
+export function sabePagina(character, key, id) {
+  const token = `${key}:${id}`;
+  return (character?.codex?.discoveries || []).includes(token);
+}
+
+export function estudiarPagina(character, key, id) {
+  if (!character) return { ok: false, message: "Nadie estudia aquí." };
+  if (!CODEX_CATALOG[key]?.some((entry) => entry.id === id)) return { ok: false, message: "Esa página no existe en el códice." };
+  character.codex ??= { discoveries: [] };
+  if (!Array.isArray(character.codex.discoveries)) character.codex.discoveries = [];
+  const token = `${key}:${id}`;
+  if (character.codex.discoveries.includes(token)) return { ok: false, message: "Ya conocés esta página." };
+  character.codex.discoveries.push(token);
+  character.codex.mano2 ??= [];
+  if (!character.codex.mano2.includes(token)) character.codex.mano2.push(token); // segunda mano: leída, no pisada
+  return { ok: true, message: "Página estudiada: historia prohibida, de segunda mano." };
 }
 
 export function syncCodex(character) {
@@ -110,10 +136,12 @@ export function syncCodex(character) {
   } else {
     unlock("ships", "caravel");
   }
+  const piedras = new Set(Array.isArray(character.codex.piedra) ? character.codex.piedra : []);
   for (const translation of Array.isArray(character.archaeology?.translations) ? character.archaeology.translations : []) {
     const topicId = Object.values(loreData.sites).find((site) => site.poi.id === translation.siteId)?.poi.lore;
-    if (topicId) unlock("poneglyphs", topicId);
+    if (topicId) { unlock("poneglyphs", topicId); piedras.add(`poneglyphs:${topicId}`); } // ✓ tocada y traducida: la piedra confirma la página
   }
+  character.codex.piedra = [...piedras];
 
   const next = [...discoveries];
   const changed = next.length !== character.codex.discoveries.length;
@@ -165,17 +193,41 @@ export function renderCodex(container, character, abrirPanel) {
         const name = document.createElement("span");
         name.textContent = entry.unlocked ? entry.name : "Sin descubrir";
         if (!entry.unlocked) item.setAttribute("aria-label", `${label}: elemento aún no descubierto`);
-        else item.setAttribute("aria-label", `${label}: ${entry.name}, descubierto`);
+        else item.setAttribute("aria-label", `${label}: ${entry.name}${entry.piedra ? ", confirmado en piedra" : entry.mano2 ? ", de segunda mano" : ", descubierto"}`);
         const lock = document.createElement("span");
         lock.className = "one-hud-codex-lock";
         lock.setAttribute("aria-hidden", "true");
-        lock.textContent = entry.unlocked ? "✦" : "◇";
+        lock.textContent = entry.unlocked ? (entry.piedra ? "✓" : "✦") : "◇";
+        if (entry.unlocked && entry.piedra) lock.title = "Confirmado en la piedra: lo tradujiste";
         item.append(silhouette, name, lock);
-        // el lore que el Gobierno no pone en libros: se lee al descubrir
+        // EL CÓDICE SE ESTUDIA: las páginas prohibidas sin descubrir se pueden
+        // estudiar aquí mismo — conocer antes de pisar el monolito también vale
+        if (!entry.unlocked && key === "poneglyphs") {
+          const est = document.createElement("button");
+          est.type = "button";
+          est.className = "one-hud-codex-estudiar";
+          est.textContent = "Estudiar";
+          est.setAttribute("aria-label", `Estudiar la página ${entry.name} del códice`);
+          est.addEventListener("click", () => {
+            const res = estudiarPagina(character, key, entry.id);
+            if (typeof document !== "undefined") document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: res.message } }));
+            buildEnciclopedia(); // repinta con la página abierta
+          });
+          item.append(est);
+        }
+        // LECTURA TIKTOK: el susurro entra por los ojos — dos líneas y un toque
+        // abre el relato completo (antes el párrafo entero se colgaba a la vista)
         if (entry.unlocked && entry.texto) {
           const lore = document.createElement("small");
-          lore.className = "one-hud-codex-lore";
+          lore.className = "one-hud-codex-lore colapsado";
           lore.textContent = entry.texto;
+          lore.setAttribute("role", "button");
+          lore.setAttribute("aria-expanded", "false");
+          lore.title = "Tocar para leer completo";
+          lore.addEventListener("click", () => {
+            const abierta = !lore.classList.toggle("colapsado");
+            lore.setAttribute("aria-expanded", String(abierta));
+          });
           item.append(lore);
         }
         list.append(item);

@@ -520,7 +520,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       const shared=world.shared||{};
       const estadoRed=document.createElement("p");estadoRed.className="one-hud-muted estado-mundo";
       const puntoRed=document.createElement("i");puntoRed.className="dot-estado "+(shared.status==="online"?"dot-on":shared.status==="connecting"?"dot-wait":"dot-off");
-      estadoRed.append(puntoRed,document.createTextNode(shared.status==="online"?"Conectado al mundo compartido: tus actos se publican y otros capitanes existen.":shared.status==="connecting"?"Conectando al mundo compartido…":"Simulación local: tu mundo vive en este navegador."));
+      estadoRed.append(puntoRed,document.createTextNode(shared.status==="online"?"Conectado al mundo compartido: otros capitanes existen.":shared.status==="connecting"?"Conectando al mundo compartido…":"Mundo local: vive en este navegador."));
       statusGroup.append(estadoRed);
       const pendientes=Number(shared.pending)||0;
       if(pendientes>0){const pend=document.createElement("p");pend.className="one-hud-muted";pend.textContent=`${pendientes} eventos esperando sincronización.`;statusGroup.append(pend)}

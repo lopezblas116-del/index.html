@@ -609,3 +609,37 @@ Instalada: pantalla completa, sin barra del navegador, con ancla en el
 teléfono. 313 verdes (3 nuevos del pago). Verificado en teléfono emulado:
 manifest 200, íconos 200, wizard→mapa, jornada→pago flotante→tarjeta+toast,
 Ajustes con la fila, cero errores de consola.
+
+## Entrada del 2026-12-05 (XVI) · El triángulo profundo + escritura TikTok
+
+DIRECTRIZ: conectar todo como arquitecto serio con conexiones PROFUNDAS, y
+compactar las escrituras visuales — la gente es de TikTok.
+
+DIAGNÓSTICO: la guerra ya mordía los precios (abismo.js), pero el códice era
+una SALA DE LECTURA SIN CONSECUENCIAS: la arqueología no lo leía, la taberna
+no rumoreaba tus hallazgos. Saber el Siglo Vacío no cambiaba ni una piedra.
+
+EL TRIÁNGULO CABLEADO (códice ↔ piedra ↔ taberna):
+1. CÓDICE→PIEDRA: las páginas prohibidas ahora SE ESTUDIAN desde la propia
+   Enciclopedia (botón Estudiar, de segunda mano). Y quien llega al monolito
+   sin saber glifos pero CON la página estudiada RECONOCE el título — la
+   historia leída se vuelve ojos (examinePoneglyph → res.reconocido).
+2. PIEDRA→CÓDICE (✓): traducir CONFIRMA la página en piedra (codex.piedra,
+   insignia ✓ en la grilla) y si ya la conocías es LECTURA PROFUNDA
+   (translation.deep + fragmento de códice propio: knowledge = fragmentos×25
+   ahora cuenta lo leído).
+3. CÓDICE→TABERNA: lo que descifraste corre por el puerto — la taberna
+   rumorea tu última traducción, y si fue profunda, «leída de memoria».
+   (Fuente corregida: el personaje real ONE_LATAM, no el alma del sim.)
+
+ESCRITURA TIKTOK: los relatos del códice colapsan a 2 líneas y se abren al
+toque — medido en vivo: 2462px → 32px (99% del espacio recuperado). Intros
+compactas: coliseo, astillero, carga del mercado, estado de red del HUD.
+Toasts cortos (el del monolito inaccesible se partió en dos casos).
+
+GUARDIÁN DEL CSS: main.css?v=5→v=6 — el sw servía el CSS viejo cacheado en
+dev; sin el bump los jugadores conservarían los estilos un año.
+
+317 verdes (4 nuevos del triángulo). Verificado en vivo: Estudiar abre la
+página, texto colapsado/expandido al toque, taberna narrando «Siglo Vacío»,
+botones limpios de una línea.

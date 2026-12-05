@@ -4,6 +4,7 @@ import { ensureAncientLanguage } from "./ancient_language.js";
 import { assessPortTax, isPortBlockaded } from "./geopolitics.js";
 import { awardBerries } from "./gm_engine.js";
 import { dispatchTypedEvent, EVENT_TYPES } from "./event_dispatcher.js";
+import { sabePagina } from "./codex_engine.js";
 
 export const RUBBING_PRICE = 300;
 const normalizeText = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -55,7 +56,12 @@ export function examinePoneglyph(character, island, poi) {
   const topic = lore?.poneglyphTopics?.find((entry) => entry.id === poi.lore);
   if (!topic) return null;
   if (!canReadAncient(character)) {
-    return { inaccessible: true, siteId: poi.id, type: topic.type, glyphs: encodeGlyphs(topic.title, poi.id) };
+    // EL CABLE PROFUNDO (códice → piedra): sin oficio no se leen glifos, pero si
+    // la página del códice está estudiada, RECONOCES el monolito — sabés qué hay
+    // delante aunque no puedas descifrarlo. La historia leída se vuelve ojos.
+    const reconoce = sabePagina(character, "poneglyphs", topic.id);
+    return { inaccessible: true, siteId: poi.id, type: topic.type,
+      glyphs: encodeGlyphs(topic.title, poi.id), ...(reconoce ? { reconocido: topic.title } : {}) };
   }
   const rubbing = {
     id: `rubbing-${poi.id}`,
@@ -102,9 +108,20 @@ export function translateRubbing(character, rubbingId) {
     text: summary,
     translatedAt: new Date().toISOString()
   };
+  // EL CABLE PROFUNDO (códice → traducción): quien llega a la piedra sabiendo
+  // (página estudiada o vivida) hace una LECTURA PROFUNDA — queda marcada en la
+  // traducción y el conocimiento antiguo sube extra: lo leído guía la mano.
+  const topicIdDeep = Object.values(getExtension("lore")?.sites || {}).find((site) => site.poi.id === rubbing.siteId)?.poi.lore;
+  const sabia = topicIdDeep ? sabePagina(character, "poneglyphs", topicIdDeep) : false;
+  if (sabia) { translation.deep = true; translation.mano2 = (character.codex?.mano2 || []).includes(`poneglyphs:${topicIdDeep}`); }
   state.translations.push(translation);
   rubbing.translated = true;
   const ancient = ensureAncientLanguage(character);
+  // el conocimiento se recalcula como fragments×25: la lectura profunda entra
+  // como FRAGMENTO propio (lo leído en el códice cuenta como sabiduría vivida)
+  if (sabia && !ancient.fragments.some((fragment) => fragment.id === `codice:${topicIdDeep}`)) {
+    ancient.fragments.push({ id: `codice:${topicIdDeep}`, clue: rubbing.title + " (códice)", translatedAt: translation.translatedAt });
+  }
   if (!ancient.fragments.some((fragment) => fragment.id === `rubbing:${rubbing.siteId}`)) {
     ancient.fragments.push({ id: `rubbing:${rubbing.siteId}`, clue: rubbing.title, translatedAt: translation.translatedAt });
     ancient.knowledge = Math.min(100, ancient.fragments.length * 25);
@@ -133,7 +150,7 @@ export function translateRubbing(character, rubbingId) {
     }
   }
   if (character.systems?.testament) character.systems.testament.ancientLanguage = structuredClone(ancient);
-  const message = `[PONEGLYPH / DESCIFRADO] ${rubbing.title}: ${summary}`;
+  const message = `[PONEGLYPH / DESCIFRADO] ${rubbing.title}: ${summary}${sabia ? " — lectura profunda: ya la conocías del códice." : ""}`;
   log(character, message);
   dispatchTypedEvent(EVENT_TYPES.poneglyphTranslated, {
     siteId: rubbing.siteId,

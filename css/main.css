@@ -786,7 +786,13 @@ body.wizard-active #wizard-container>.wizard-card {animation:panel-in .34s ease-
 .one-hud-planos {margin-top:8px;padding:8px 10px;border:1px solid rgba(126,200,255,.3);border-radius:10px;background:rgba(126,200,255,.07);display:flex;flex-direction:column;gap:3px }
 .one-hud-planos strong {color:#9fd0ee;font-size:12.5px }
 .one-hud-planos small {color:#b8cbe0;font-size:11.5px;line-height:1.35 }
+/* LECTURA TIKTOK: dos líneas al ojo, un toque abre el relato completo */
 .one-hud-codex-lore {display:block;color:#9fb0cc;font-size:11.5px;line-height:1.4;margin-top:4px;max-width:52ch }
+.one-hud-codex-lore.colapsado {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none }
+.one-hud-codex-item > .one-hud-codex-lore,
+.one-hud-codex-item > .one-hud-codex-estudiar {grid-column:1 / -1 }
+.one-hud-codex-estudiar {margin-top:5px;padding:5px 11px;border:1px solid #d5ad5d;border-radius:10px;background:#102239;color:#f6d88c;font:700 11px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;width:max-content }
+.one-hud-codex-estudiar:active {transform:scale(.96)}
 /* ═══ EL ABISMO: mercado vivo, frente de guerra y evento de mundo en el pop ═══ */
 .ab-fila{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
 .ab-bien{flex:1;font-size:.92em}
