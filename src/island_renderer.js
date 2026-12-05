@@ -359,10 +359,263 @@ function drawSabaodyLandmarks(ctx) {
   building(ctx, 306, 171, 82, 45, "#9a7550", "#d3c09a");
 }
 
+function drawIslandLandmark(ctx, id) {
+  switch (id) {
+    case "dawn":
+      building(ctx, 239, 112, 108, 73, "#a9503b", "#e7d19f");
+      box(ctx, 424, 63, 8, 63, "#ad8058");
+      box(ctx, 406, 78, 45, 5, "#e6d3a6");
+      box(ctx, 426, 58, 5, 48, "#e6d3a6");
+      tree(ctx, 127, 170, "#4c8d60");
+      break;
+    case "shells":
+      building(ctx, 224, 59, 190, 101, "#667a83", "#adb7ae");
+      box(ctx, 270, 38, 100, 32, "#889897");
+      box(ctx, 305, 13, 28, 49, "#aab7b2");
+      box(ctx, 318, 0, 3, 19, "#4a3b2b");
+      for (let x = 228; x < 415; x += 21) box(ctx, x, 50, 13, 12, "#778b8d");
+      break;
+    case "orange":
+      box(ctx, 231, 125, 176, 63, "#b74736");
+      box(ctx, 244, 98, 150, 30, "#e3b24e");
+      box(ctx, 276, 73, 85, 28, "#b74736");
+      box(ctx, 304, 57, 29, 18, "#e3b24e");
+      for (let x = 245; x < 395; x += 30) box(ctx, x, 129, 10, 58, "#e7d19f");
+      box(ctx, 272, 184, 96, 7, "#654735");
+      box(ctx, 408, 185, 26, 13, "#58463a");
+      box(ctx, 414, 178, 14, 8, "#78604b");
+      break;
+    case "syrup":
+      building(ctx, 215, 83, 182, 98, "#82624a", "#e4d7b6");
+      for (const x of [239, 291, 347]) {
+        box(ctx, x, 69, 34, 20, "#9a7659");
+        box(ctx, x + 7, 59, 20, 12, "#d5c6a4");
+      }
+      tree(ctx, 442, 159, "#4a8654");
+      tree(ctx, 174, 178, "#578f50");
+      break;
+    case "baratie":
+      box(ctx, 225, 80, 190, 77, "#78513b");
+      box(ctx, 210, 111, 220, 28, "#b9844e");
+      box(ctx, 191, 99, 25, 52, "#b9844e");
+      building(ctx, 260, 64, 120, 55, "#527c84", "#e5ca8d");
+      break;
+    case "arlong":
+      building(ctx, 244, 69, 152, 86, "#a54238", "#6b9da3");
+      box(ctx, 232, 60, 176, 12, "#b7493b");
+      box(ctx, 254, 44, 132, 16, "#bd5b41");
+      tree(ctx, 430, 171, "#508e55", true);
+      break;
+    case "loguetown":
+      building(ctx, 216, 43, 208, 75, "#a86e58", "#e3d4b8");
+      box(ctx, 253, 139, 134, 57, "#989b94");
+      for (let x = 261; x < 385; x += 16) box(ctx, x, 146, 12, 45, "#c3c0ac");
+      box(ctx, 297, 151, 46, 27, "#73533d");
+      box(ctx, 304, 126, 4, 30, "#4f392e");
+      box(ctx, 332, 126, 4, 30, "#4f392e");
+      box(ctx, 304, 126, 32, 4, "#4f392e");
+      break;
+    case "ohara":
+      box(ctx, 302, 70, 38, 153, "#694a35");
+      for (const [x, y, w, h] of [[225, 87, 190, 25], [250, 62, 142, 25], [270, 41, 98, 22], [210, 114, 75, 20], [355, 117, 78, 18]]) {
+        box(ctx, x, y, w, h, "#527a4c");
+        box(ctx, x + 14, y + 5, w - 28, h - 9, "#6e9557");
+      }
+      building(ctx, 76, 158, 118, 63, "#80664e", "#d0c3a0");
+      box(ctx, 91, 145, 88, 14, "#665541");
+      break;
+    case "kano":
+      building(ctx, 244, 103, 152, 92, "#75483a", "#d5bd8d");
+      for (const [x, y, w, h] of [[265, 85, 110, 17], [282, 66, 76, 18], [299, 47, 42, 19]]) {
+        box(ctx, x, y, w, h, "#9b493c");
+        box(ctx, x - 8, y + h - 3, w + 16, 5, "#d8bd83");
+      }
+      box(ctx, 229, 205, 182, 7, "#a27d54");
+      break;
+    case "flevance":
+      for (const [x, y, w, h] of [[167, 132, 88, 74], [259, 105, 117, 101], [380, 126, 94, 80]]) {
+        building(ctx, x, y, w, h, "#e6eceb", "#f7f5e9");
+        box(ctx, x + 8, y - 10, w - 16, 12, "#f5f5ec");
+      }
+      box(ctx, 244, 87, 22, 17, "#e0e9e9");
+      box(ctx, 360, 77, 18, 26, "#e5ecea");
+      break;
+    case "minion":
+      for (const [x, y, w, h] of [[152, 151, 135, 71], [251, 107, 130, 115], [355, 153, 126, 69]]) {
+        box(ctx, x, y, w, h, "#7792a1");
+        box(ctx, x + 15, y - 12, w - 30, 15, "#dce9e9");
+        box(ctx, x + 24, y + 13, w - 48, 9, "#b5d0d6");
+      }
+      box(ctx, 270, 179, 115, 11, "#5e4637");
+      box(ctx, 286, 165, 79, 14, "#745440");
+      break;
+    case "swallow":
+      box(ctx, 160, 173, 104, 51, "#69635c");
+      box(ctx, 186, 139, 76, 43, "#777168");
+      box(ctx, 377, 154, 102, 70, "#655e56");
+      box(ctx, 404, 116, 69, 47, "#797268");
+      box(ctx, 305, 103, 31, 108, "#777468");
+      box(ctx, 296, 94, 49, 13, "#e4d9b8");
+      box(ctx, 315, 80, 11, 16, "#c49b58");
+      box(ctx, 311, 76, 19, 5, "#e4d9b8");
+      break;
+    case "torino":
+      for (const [x, y, w] of [[118, 103, 83], [433, 113, 90], [496, 158, 72]]) {
+        box(ctx, x + w / 2 - 7, y + 31, 15, 104, "#715238");
+        box(ctx, x, y, w, 42, "#477b48");
+        box(ctx, x + 12, y - 15, w - 24, 20, "#659553");
+      }
+      box(ctx, 258, 124, 120, 18, "#8d6948");
+      box(ctx, 270, 113, 94, 12, "#b38a58");
+      box(ctx, 292, 92, 48, 22, "#754b35");
+      box(ctx, 214, 209, 195, 8, "#72523a");
+      break;
+    case "baterilla":
+      building(ctx, 258, 131, 117, 76, "#a86d45", "#dfc18d");
+      for (const x of [151, 454]) {
+        box(ctx, x + 18, 104, 9, 108, "#80583a");
+        box(ctx, x - 4, 97, 51, 13, "#3f8050");
+        box(ctx, x + 1, 84, 40, 13, "#4c925a");
+        box(ctx, x + 6, 74, 29, 10, "#66a564");
+      }
+      box(ctx, 295, 119, 43, 12, "#77553a");
+      break;
+    case "karate":
+      building(ctx, 232, 108, 176, 94, "#81563b", "#d8c49b");
+      box(ctx, 218, 96, 205, 15, "#b2473b");
+      box(ctx, 247, 75, 144, 20, "#9a4438");
+      box(ctx, 279, 147, 84, 55, "#513c2f");
+      box(ctx, 290, 153, 62, 49, "#bea979");
+      box(ctx, 181, 208, 278, 7, "#805b3a");
+      break;
+    case "reverse":
+      box(ctx, 277, 59, 88, 164, "#777b78");
+      box(ctx, 253, 103, 136, 120, "#8d9189");
+      box(ctx, 293, 34, 56, 49, "#a8aaa0");
+      box(ctx, 310, 18, 25, 29, "#c1c1b2");
+      for (const [x, y, color, direction] of [[127, 207, "#4b8fb4", 1], [472, 206, "#5a9db7", -1], [180, 238, "#629eb0", 1], [417, 238, "#5188a5", -1]]) {
+        for (let step = 0; step < 15; step++) box(ctx, x + step * 6 * direction, y - step * 7, 7, 4, color);
+      }
+      box(ctx, 294, 219, 54, 7, "#ddd2b0");
+      break;
+    case "impel":
+      box(ctx, 219, 55, 202, 158, "#6b3031");
+      box(ctx, 246, 36, 149, 27, "#8a3c36");
+      box(ctx, 285, 14, 73, 27, "#633032");
+      for (let x = 230; x < 414; x += 23) {
+        box(ctx, x, 82, 9, 112, "#4b282c");
+        box(ctx, x + 11, 91, 5, 104, "#b9956c");
+      }
+      box(ctx, 288, 165, 63, 48, "#3b2525");
+      box(ctx, 307, 151, 25, 16, "#c19d70");
+      break;
+    case "whiskey":
+      for (const [x, y] of [[126, 122], [187, 162], [439, 123], [496, 167], [365, 72]]) {
+        box(ctx, x + 11, y, 14, 62, "#52884a");
+        box(ctx, x, y + 17, 12, 23, "#619857");
+        box(ctx, x + 23, y + 27, 11, 24, "#619857");
+        box(ctx, x + 4, y - 7, 26, 9, "#7ca55e");
+      }
+      for (const [x, y] of [[249, 146], [328, 132], [283, 179]]) building(ctx, x, y, 45, 42, "#b57849", "#dbc298");
+      break;
+    case "water7":
+      drawWater7Landmarks(ctx);
+      break;
+    case "ennies":
+      box(ctx, 226, 104, 188, 106, "#d7d1b8");
+      box(ctx, 249, 76, 142, 37, "#ece5cb");
+      box(ctx, 276, 49, 88, 31, "#c9c1a8");
+      box(ctx, 304, 17, 31, 37, "#e6dfc7");
+      for (let x = 238; x < 411; x += 25) box(ctx, x, 119, 13, 20, "#a8a38e");
+      box(ctx, 299, 144, 42, 66, "#71533b");
+      box(ctx, 446, 53, 6, 63, "#d9b45e");
+      box(ctx, 430, 49, 38, 6, "#d9b45e");
+      break;
+    case "sabaody":
+      drawSabaodyLandmarks(ctx);
+      break;
+    case "wano":
+      building(ctx, 242, 109, 156, 100, "#71513e", "#d1b982");
+      for (const [x, y, w] of [[255, 88, 130], [276, 67, 87], [295, 46, 49]]) {
+        box(ctx, x, y, w, 17, "#913d37");
+        box(ctx, x - 10, y + 14, w + 20, 5, "#d8bf82");
+      }
+      box(ctx, 269, 192, 102, 18, "#5d3c2b");
+      break;
+    case "onyigashima":
+      box(ctx, 223, 121, 194, 91, "#62534b");
+      box(ctx, 250, 83, 141, 72, "#776158");
+      box(ctx, 204, 65, 38, 83, "#807069");
+      box(ctx, 398, 65, 38, 83, "#807069");
+      box(ctx, 206, 54, 11, 34, "#ddd2b8");
+      box(ctx, 427, 54, 11, 34, "#ddd2b8");
+      box(ctx, 265, 164, 112, 13, "#342b2a");
+      for (let x = 273; x < 369; x += 16) box(ctx, x, 164, 6, 8, "#d5c7aa");
+      break;
+    case "paradise":
+      box(ctx, 210, 201, 220, 5, "#7e9c9b");
+      box(ctx, 275, 113, 91, 89, "#8c8063");
+      box(ctx, 292, 91, 56, 26, "#bda977");
+      box(ctx, 307, 72, 26, 22, "#e1c98b");
+      box(ctx, 234, 224, 172, 5, "#c3a46b");
+      break;
+    case "new-world":
+      box(ctx, 164, 185, 116, 39, "#666c76");
+      box(ctx, 193, 159, 74, 29, "#848992");
+      box(ctx, 370, 175, 112, 48, "#535d69");
+      box(ctx, 397, 140, 63, 39, "#767f8b");
+      box(ctx, 284, 147, 74, 76, "#815b40");
+      box(ctx, 309, 131, 25, 18, "#d7b96a");
+      box(ctx, 267, 229, 108, 5, "#91afb4");
+      break;
+    case "weatheria":
+      for (const [x, y, w, h] of [[148, 117, 126, 34], [225, 88, 161, 41], [345, 122, 147, 34]]) {
+        box(ctx, x, y, w, h, "#edf3e6");
+        box(ctx, x + 18, y - 12, w - 36, 20, "#fffdf1");
+      }
+      building(ctx, 266, 136, 102, 69, "#d9cba4", "#e9e5d3");
+      box(ctx, 312, 103, 8, 35, "#6e8f9a");
+      box(ctx, 294, 108, 46, 5, "#8ab7c6");
+      box(ctx, 303, 92, 26, 5, "#8ab7c6");
+      break;
+    case "karakuri":
+      building(ctx, 230, 114, 179, 91, "#555d66", "#9aa4a6");
+      for (const [x, y, size] of [[259, 85, 36], [343, 78, 46], [409, 130, 30]]) {
+        box(ctx, x, y, size, size, "#b18a4d");
+        box(ctx, x + 8, y + 8, size - 16, size - 16, "#60787b");
+        box(ctx, x + size / 2 - 2, y + size / 2 - 2, 4, 4, "#d7c58d");
+      }
+      box(ctx, 283, 92, 7, 23, "#82918e");
+      box(ctx, 371, 102, 7, 13, "#82918e");
+      break;
+    case "namakura":
+      box(ctx, 236, 144, 170, 68, "#78766e");
+      box(ctx, 256, 113, 130, 35, "#8c897e");
+      box(ctx, 277, 93, 88, 25, "#9e9989");
+      box(ctx, 218, 133, 34, 79, "#615e56");
+      box(ctx, 388, 121, 33, 91, "#656259");
+      box(ctx, 287, 157, 69, 55, "#443c34");
+      box(ctx, 300, 170, 42, 42, "#a59270");
+      break;
+    case "rusty":
+      for (const [x, y, w] of [[116, 164, 145], [386, 175, 132], [248, 125, 160]]) {
+        box(ctx, x, y, w, 17, "#614737");
+        box(ctx, x + 17, y + 17, w - 34, 8, "#403b38");
+        box(ctx, x + w / 2 - 3, y - 54, 6, 55, "#684936");
+        box(ctx, x + w / 2 + 3, y - 45, 39, 36, "#c9c1ad");
+        box(ctx, x + w / 2 + 3, y - 45, 4, 36, "#6d5943");
+      }
+      box(ctx, 175, 124, 28, 40, "#574338");
+      box(ctx, 437, 146, 26, 29, "#594438");
+      break;
+  }
+}
+
 export function drawIslandSceneContext(ctx, island, character, now = 0) {
   const scene = island.localScene;
   const isWater7 = island.id === "water7";
   const isSabaody = island.id === "sabaody";
+  const hasLandmark = Boolean(scene.landmark);
   const palette = PALETTES[scene.theme] || PALETTES.green;
   const seed = scene.seed;
   ctx.imageSmoothingEnabled = false;
@@ -406,7 +659,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     drawWater7Landmarks(ctx);
   } else if (isSabaody) {
     drawSabaodyLandmarks(ctx);
-  } else {
+  } else if (!hasLandmark) {
     box(ctx, 27, 21, 15, 217, "#656b65");
     box(ctx, 598, 21, 15, 217, "#656b65");
     box(ctx, 30, 10, 580, 17, "#6c7774");
@@ -420,7 +673,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     ship(ctx, 92, 317, "#f4b41a");
     ship(ctx, 495, 322, "#e6ded2");
   }
-  if (!isWater7 && !isSabaody) {
+  if (!hasLandmark) {
     for (const [from, to] of [[{ x: 150, y: 145 }, { x: 320, y: 272 }], [{ x: 320, y: 272 }, { x: 490, y: 145 }], [{ x: 320, y: 272 }, { x: 320, y: 215 }]]) {
       const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 8);
       for (let step = 0; step <= steps; step++) {
@@ -431,7 +684,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   }
 
   const arch = scene.architecture;
-  if (!isWater7 && !isSabaody) {
+  if (!hasLandmark) {
     building(ctx, 65, 65, 96, 68, "#a9503b", "#e7d19f");
     building(ctx, 473, 65, 96, 68, "#82624a", "#d9c5a1");
     building(ctx, 56, 179, 78, 51, "#9e5e47", "#ddc59a");
@@ -442,8 +695,8 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     box(ctx, 510, 54, 22, 6, "#82b99a");
   }
 
-  if (isWater7 || isSabaody) {
-    // Los hitos propios ya forman el skyline y el puerto de esta ciudad.
+  if (hasLandmark) {
+    if (!isWater7 && !isSabaody) drawIslandLandmark(ctx, island.id);
   } else if (arch === "fortress" || island.id === "ennies") {
     building(ctx, 225, 59, 190, 101, "#667a83", "#adb7ae");
     box(ctx, 270, 38, 100, 32, "#889897");
@@ -478,7 +731,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
       box(ctx, 416, 59, 5, 45, "#e6d3a6");
     } else tree(ctx, 410, 155, "#4c8d60", true);
   }
-  if (!isWater7 && !isSabaody) {
+  if (!hasLandmark) {
     box(ctx, 388, 232, 26, 17, "#6c3e2d");
     box(ctx, 390, 226, 22, 8, "#bc8641");
     box(ctx, 399, 235, 5, 6, "#f4b41a");

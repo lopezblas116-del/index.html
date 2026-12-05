@@ -83,6 +83,153 @@
       "summary": "Cinco referencias a textos que no aparecen en los archivos públicos."
     }
   ],
+  "islandProfiles": {
+    "dawn": {
+      "landmark": "Villa Foosha y su molino",
+      "lore": "Villa Foosha es el hogar de infancia de Luffy y el lugar donde comenzó su sueño de convertirse en Rey de los Piratas.",
+      "districts": ["Villa Foosha", "Colinas del molino", "Costa de partida"]
+    },
+    "shells": {
+      "landmark": "Base de la Marina y patio de ejecución",
+      "lore": "Shells Town está marcada por el dominio del capitán Morgan y por el patio donde Zoro esperaba su ejecución.",
+      "districts": ["Base de la Marina", "Patio de ejecución", "Mercado de Shells"]
+    },
+    "orange": {
+      "landmark": "Plaza del circo de Buggy",
+      "lore": "Buggy y su tripulación ocuparon Orange Town; el encuentro con Chouchou convirtió la defensa del pueblo en algo personal.",
+      "districts": ["Plaza del circo", "Barrio de Chouchou", "Muelle de Orange"]
+    },
+    "syrup": {
+      "landmark": "Mansión de Kaya y colinas del pueblo",
+      "lore": "En Villa Syrup, Usopp inventaba historias para sus amigos mientras el plan de Kuro amenazaba la mansión de Kaya.",
+      "districts": ["Mansión de Kaya", "Aldea Syrup", "Colinas del acantilado"]
+    },
+    "baratie": {
+      "landmark": "Restaurante flotante de Zeff",
+      "lore": "Baratie es el restaurante marítimo de Zeff, donde Sanji aprendió que alimentar a una persona hambrienta importa más que su pasado.",
+      "districts": ["Cubierta principal", "Cocina de Zeff", "Comedor flotante"]
+    },
+    "arlong": {
+      "landmark": "Parque de Arlong y torre gyojin",
+      "lore": "Arlong convirtió el Parque Arlong en símbolo de la ocupación de Nami y de las aldeas de Cocoyasi.",
+      "districts": ["Parque de Arlong", "Plaza Conomi", "Aldea Cocoyasi"]
+    },
+    "loguetown": {
+      "landmark": "Plataforma de ejecución de Roger",
+      "lore": "En Loguetown ejecutaron a Gol D. Roger; sus últimas palabras inspiraron la Gran Era de la Piratería.",
+      "districts": ["Plataforma de ejecución", "Distrito comercial", "Puerto oriental"]
+    },
+    "ohara": {
+      "landmark": "Árbol del Conocimiento y biblioteca",
+      "lore": "Los eruditos de Ohara investigaron los poneglyphs y el Siglo Vacío. El Buster Call destruyó la isla, pero no borró todo su legado.",
+      "districts": ["Árbol del Conocimiento", "Biblioteca", "Costa del Buster Call"]
+    },
+    "kano": {
+      "landmark": "Palacio y pabellón de artes marciales",
+      "lore": "El País Kano es conocido por sus artes marciales y por los combatientes de la familia Chinjao.",
+      "districts": ["Palacio de Kano", "Pabellón de combate", "Jardines de montaña"]
+    },
+    "flevance": {
+      "landmark": "Ciudad blanca de Flevance",
+      "lore": "El comercio del plomo ámbar hizo rica a Flevance y envenenó lentamente a sus habitantes; la tragedia marcó la infancia de Law.",
+      "districts": ["Ciudad blanca", "Distrito minero", "Puerto nevado"]
+    },
+    "minion": {
+      "landmark": "Puerto helado y refugio de invierno",
+      "lore": "En Minion, Law y Corazón buscaron una cura para la enfermedad del plomo ámbar y la fruta Ope Ope.",
+      "districts": ["Puerto helado", "Refugio de invierno", "Cresta nevada"]
+    },
+    "swallow": {
+      "landmark": "Acantilado y faro de costa",
+      "lore": "La costa rocosa de Swallow es una escala de suministros en el atlas; su escena no atribuye sucesos canónicos que la serie no establece.",
+      "districts": ["Acantilado norte", "Faro costero", "Muelle de suministros"]
+    },
+    "torino": {
+      "landmark": "Nido de aves gigantes y bosque medicinal",
+      "lore": "En el Reino Torino, Chopper pasó dos años estudiando medicina entre aves gigantes y habitantes que primero lo tomaron por una amenaza.",
+      "districts": ["Bosque medicinal", "Nidos de aves gigantes", "Aldea Torino"]
+    },
+    "baterilla": {
+      "landmark": "Aldea tropical y muelle",
+      "lore": "Baterilla está ligada al nacimiento de Ace y al sacrificio de Portgas D. Rouge para proteger a su hijo.",
+      "districts": ["Aldea tropical", "Muelle de Baterilla", "Costa de Rouge"]
+    },
+    "karate": {
+      "landmark": "Dojo costero",
+      "lore": "La Isla Karate funciona en este atlas como escala de entrenamiento; el dojo representa su desafío jugable, no un episodio canónico añadido.",
+      "districts": ["Dojo costero", "Patio de entrenamiento", "Puerto de desafío"]
+    },
+    "reverse": {
+      "landmark": "Cuatro corrientes de Reverse Mountain",
+      "lore": "Las corrientes de los cuatro Blues ascienden por Reverse Mountain y se encuentran en la entrada de la Grand Line.",
+      "districts": ["Corriente del Este", "Cumbre de la montaña", "Canal hacia Paradise"]
+    },
+    "impel": {
+      "landmark": "Fortaleza-prisión de seis niveles",
+      "lore": "Impel Down es la prisión submarina del Gobierno Mundial. Sus niveles profundizan en condiciones cada vez más extremas.",
+      "districts": ["Puerta de la prisión", "Torre de vigilancia", "Niveles inferiores"]
+    },
+    "whiskey": {
+      "landmark": "Pueblo de cactus y plaza de bienvenida",
+      "lore": "Whiskey Peak recibió a los Sombrero de Paja con una fiesta; sus habitantes eran agentes de Baroque Works y cazadores de recompensas.",
+      "districts": ["Plaza de bienvenida", "Barrio de cactus", "Muelle de Baroque Works"]
+    },
+    "water7": {
+      "landmark": "Canales, puentes y Galley-La",
+      "lore": "Water 7 vive con las mareas y su gremio Galley-La construye barcos. Aquí la tripulación descubrió el destino del Going Merry.",
+      "districts": ["Canal principal", "Galley-La", "Plaza de la fuente"]
+    },
+    "ennies": {
+      "landmark": "Torre de la Justicia y Puerta de la Justicia",
+      "lore": "Enies Lobby es el tribunal del Gobierno Mundial. El asalto de los Sombrero de Paja declaró la guerra al Gobierno para rescatar a Robin.",
+      "districts": ["Torre de la Justicia", "Tribunal", "Puerta de la Justicia"]
+    },
+    "sabaody": {
+      "landmark": "Manglares de Yarukiman y burbujas",
+      "lore": "Las burbujas de resina de Sabaody nacen de sus manglares; el archipiélago también expone la violencia de la esclavitud bajo los Tenryuubito.",
+      "districts": ["Arboleda de manglares", "Casas de subastas", "Grove de burbujas"]
+    },
+    "wano": {
+      "landmark": "Castillo de la Capital de las Flores",
+      "lore": "Wano es un país cerrado, gobernado durante años por Orochi y Kaido. La rebelión buscó devolver el shogunato a la familia Kozuki.",
+      "districts": ["Capital de las Flores", "Castillo del shogun", "Frontera de Wano"]
+    },
+    "onyigashima": {
+      "landmark": "Fortaleza del cráneo de Onigashima",
+      "lore": "Onigashima fue la fortaleza de Kaido y escenario de la incursión que decidió el destino de Wano.",
+      "districts": ["Cráneo de Onigashima", "Salón del banquete", "Costa de la incursión"]
+    },
+    "paradise": {
+      "landmark": "Carta de navegación de Paradise",
+      "lore": "Paradise es el nombre de la primera mitad de la Grand Line: corrientes impredecibles obligan a navegar con Log Pose.",
+      "districts": ["Ruta de entrada", "Corrientes cambiantes", "Carta de navegación"]
+    },
+    "new-world": {
+      "landmark": "Carta de navegación del Nuevo Mundo",
+      "lore": "El Nuevo Mundo es la segunda mitad de la Grand Line, donde las rutas de los emperadores y sus territorios dominan la navegación.",
+      "districts": ["Ruta de los emperadores", "Mar tempestuoso", "Carta de navegación"]
+    },
+    "weatheria": {
+      "landmark": "Isla de nubes y laboratorio meteorológico",
+      "lore": "Weatheria es una isla del cielo habitada por científicos que estudian el clima; Nami aprendió allí a leer y combatir sus fenómenos.",
+      "districts": ["Laboratorio meteorológico", "Nubes habitadas", "Observatorio del clima"]
+    },
+    "karakuri": {
+      "landmark": "Taller mecánico de la isla invernal",
+      "lore": "Karakuri es una isla invernal de tecnología mecánica y el lugar de nacimiento de Vegapunk.",
+      "districts": ["Taller mecánico", "Fábrica de invierno", "Pico de Vegapunk"]
+    },
+    "namakura": {
+      "landmark": "Ruinas del reino de Harahettania",
+      "lore": "En Harahettania, Brook encontró a una población empobrecida que esperaba la llegada de un salvador; su leyenda nació de un malentendido.",
+      "districts": ["Ruinas de Harahettania", "Templo derruido", "Aldea de los supervivientes"]
+    },
+    "rusty": {
+      "landmark": "Cementerio de barcos",
+      "lore": "La Isla del Naufragio es una localización de aventura propia de este atlas; sus restos cuentan historias de barcos perdidos sin adjudicarlas al canon.",
+      "districts": ["Cementerio de barcos", "Casco varado", "Muelle de restos"]
+    }
+  },
   "sites": {
     "ohara": {
       "poi": {

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { getMapIslands } from "../src/map.js";
 import { ISLAND_DATA } from "../src/islands_data.js";
 import { drawIslandScene, drawIslandSceneContext, drawPixelAvatar, npcAppearanceFor } from "../src/island_renderer.js";
+import "../src/mundo/datos_mundo.js";
 
 test("each mapped island has its own stable scene and island-specific options", () => {
   const islands = getMapIslands({ id: "captain" });
@@ -17,6 +18,25 @@ test("each mapped island has its own stable scene and island-specific options", 
   assert.ok(islands.find((item) => item.id === "sabaody").localScene.options.includes("blackmarket"));
   assert.ok(islands.find((item) => item.id === "ohara").localScene.options.includes("poneglyph"));
   assert.ok(!islands.find((item) => item.id === "dawn").localScene.options.includes("blackmarket"));
+});
+
+test("every playable and world-map island has its own landmark and lore", () => {
+  const islands = getMapIslands();
+  for (const island of islands) {
+    assert.ok(island.landmark, `${island.id} is missing its landmark`);
+    assert.ok(island.lore, `${island.id} is missing its lore`);
+    assert.ok(island.districts.length >= 3, `${island.id} is missing local districts`);
+    assert.equal(island.localScene.landmark, island.landmark);
+    const calls = [];
+    const ctx = { fillStyle: "", fillRect(...rect) { calls.push([this.fillStyle, ...rect]); } };
+    drawIslandScene({ getContext: () => ctx }, island, null);
+    assert.ok(calls.length > 200, `${island.id} landmark did not render`);
+  }
+  const world = globalThis.D;
+  assert.ok(world.ISLAS.length > islands.length);
+  for (const island of world.ISLAS) {
+    assert.ok(world.LORE[island.id]?.trim(), `${island.id} is missing world-map lore`);
+  }
 });
 
 test("requested island venues are loaded from island data with medium-map coordinates", () => {
@@ -89,7 +109,8 @@ test("Water 7 has a canal, two bridges, stepped districts, and a fountain", () =
     color === "#a7835a" && x === 268 && y === 184 && width === 104 && height === 9));
   assert.ok(water7.some(([color, x, y]) => color === "#c6bea5" && x === 316 && y === 237));
   assert.ok(!water7.some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
-  assert.ok(render("dawn").some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
+  assert.ok(render("dawn").some(([color, x, y, width, height]) =>
+    color === "#ad8058" && x === 424 && y === 63 && width === 8 && height === 63));
 });
 
 test("Sabaody has giant mangroves and bubbles instead of the generic harbor", () => {
