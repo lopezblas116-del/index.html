@@ -129,7 +129,7 @@ test("network retries queued actions after an outage without losing the event ID
 
 test("network replaces a rejected anonymous session and retains local and shared chats", async () => {
   const memory = new Map([
-    ["one-latam-supabase-session:https%3A%2F%2Fexample.test", JSON.stringify({ expires_at: 0, refresh_token: "expired" })],
+    ["one-latam-supabase-session:https%3A%2F%2Fexample.test", JSON.stringify({ expires_at: 0, refresh_token: "expired", user: { id: "anonymous-user", is_anonymous: true } })],
     ["one-latam-global-chat-v1", JSON.stringify([{ id: "local-chat", author: "Navegante", text: "Chat local", time: "2026-01-01T00:00:00.000Z" }])]
   ]);
   const storage = { getItem: (key) => memory.get(key), setItem: (key, value) => memory.set(key, value) };

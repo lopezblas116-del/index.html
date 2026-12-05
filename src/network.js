@@ -235,7 +235,7 @@ export function createNetwork({ config = SUPABASE_CONFIG, fetcher = globalThis.f
   }
   return {
     subscribe(listener) { listeners.add(listener); listener({ status, error, world, pending: pending.length }); return () => listeners.delete(listener); },
-    sync: scheduleSync, publish, snapshot: () => ({ status, error, world, pending: pending.length }),
+    sync: scheduleSync, publish, linkAccount, signIn, snapshot: () => ({ status, error, world, pending: pending.length }),
     batch(callback) {
       batchDepth += 1;
       try { return callback(); }

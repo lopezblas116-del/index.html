@@ -217,9 +217,9 @@ function renderAccountRecovery(container){
   const makeForm=(eventName,buttonText,passwordLabel,passwordAutocomplete)=>{
     const form=document.createElement("form");form.className="one-hud-form";
     const email=document.createElement("input");email.type="email";email.required=true;email.maxLength=254;email.autocomplete="email";email.placeholder="Correo electrónico";email.setAttribute("aria-label",`Correo electrónico para ${buttonText.toLowerCase()}`);
-    const ******"input");password.type="password";password.required=true;password.minLength=8;password.autocomplete=passwordAutocomplete;password.placeholder=passwordLabel;password.setAttribute("aria-label",passwordLabel);
+    const secretField=document.createElement("input");secretField.type="password";secretField.required=true;secretField.minLength=8;secretField.autocomplete=passwordAutocomplete;secretField.placeholder=passwordLabel;secretField.setAttribute("aria-label",passwordLabel);
     const submit=document.createElement("button");submit.type="submit";submit.className="one-hud-action";submit.textContent=buttonText;
-    form.append(email,password,submit);form.addEventListener("submit",event=>{event.preventDefault();emit(eventName,{email:email.value,password:password.value});password.value=""});return form
+    form.append(email,secretField,submit);form.addEventListener("submit",event=>{event.preventDefault();emit(eventName,{email:email.value,password:secretField.value});secretField.value=""});return form
   };
   section.append(
     makeForm("account-link","Vincular esta cuenta","Contraseña nueva (8 caracteres mínimo)","new-password"),
