@@ -693,16 +693,17 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     cuerpo.innerHTML = '<p class="mil-rumor">' + casco + '</p>';
     const acciones = document.createElement('div');
     acciones.className = 'mil-lugares';
-    const actuar = (action) => {
-      document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action } }));
+    const actuar = (action, e) => {
+      // el toque acompaña SUS coordenadas: el pago flotará desde el punto exacto
+      document.dispatchEvent(new CustomEvent('onepiece:hud-shipyard-action', { detail: { action, x: e?.clientX, y: e?.clientY } }));
       UI.pintaPopDinamico(i);
     };
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mil-lugar tono-mar abierto';
     btn.innerHTML = '<span class="mil-lugar-nombre">Jornada portuaria</span><small>braza y cajas · +฿' + (car?.ship?.acquired ? 45 : 90) + '</small>';
-    btn.addEventListener('click', () => {
-      actuar('work');
+    btn.addEventListener('click', (e) => {
+      actuar('work', e);
     });
     acciones.append(btn);
     if (car && !car.ship?.acquired) {
@@ -710,8 +711,8 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       b2.type = 'button';
       b2.className = 'mil-lugar tono-mar abierto';
       b2.innerHTML = '<span class="mil-lugar-icono">' + svgIcon('coin') + '</span><span class="mil-lugar-nombre">Comprar la carabela</span><small>฿' + CARAVEL_COST.toLocaleString('es') + ' · tu primer zarpe</small>';
-      b2.addEventListener('click', () => {
-        actuar('purchase');
+      b2.addEventListener('click', (e) => {
+        actuar('purchase', e);
       });
       acciones.append(b2);
       const timber = Number(car.inventory?.timber) || 0;
@@ -721,8 +722,8 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       craft.className = 'mil-lugar tono-mar abierto';
       craft.disabled = timber < 3 || berries < CHALUPA_COST;
       craft.innerHTML = '<span class="mil-lugar-nombre">Construir chalupa</span><small>3 tablones + ฿' + CHALUPA_COST.toLocaleString('es') + ' · tu primer zarpe</small>';
-      craft.addEventListener('click', () => {
-        actuar('craft');
+      craft.addEventListener('click', (e) => {
+        actuar('craft', e);
       });
       acciones.append(craft);
     }

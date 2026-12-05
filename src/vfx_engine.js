@@ -159,6 +159,44 @@ function instalarEco() {
 export function initVfx() {
   ensureLayer();
   instalarEco();
+  instalarRecompensa();
+}
+
+// TEXTO DE RECOMPENSA: extrae "+฿90" o "+2 tablón(es)" del mensaje del motor —
+// puro y testeable; si la acción no paga, no hay nada que hacer flotar.
+export function textoRecompensaDe(mensaje = "") {
+  const match = String(mensaje).match(/\+\s*฿\s*[.,]?[\d.,]*\d|\+\s*\d+\s+tablón(?:\(es\))?/);
+  return match ? match[0].replace(/\s+/g, " ").trim() : null;
+}
+
+let recompensaInstalada = false;
+// EL PAGO QUE SE VE (#6): la recompensa sube DESDE EL PUNTO EXACTO del toque y
+// se disuelve — antes la acción pagaba y el +฿ solo existía en un número lejano
+// del HUD: el jugador trabajaba y el mar se tragaba el pago sin mostrarlo.
+export function instalarRecompensa() {
+  if (recompensaInstalada || typeof document === "undefined") return;
+  recompensaInstalada = true;
+  document.addEventListener("onepiece:reward-float", (event) => {
+    const detail = event.detail || {};
+    if (detail.texto) recompensaFlotante(detail.texto, detail.x, detail.y);
+  });
+}
+
+export function recompensaFlotante(texto, x = null, y = null) {
+  if (typeof document === "undefined" || !texto) return;
+  const layer = ensureLayer();
+  const flot = document.createElement("div");
+  flot.className = "vfx-recompensa";
+  flot.setAttribute("aria-hidden", "true");
+  flot.textContent = texto;
+  const px = Number.isFinite(x) ? x : (globalThis.innerWidth || 360) / 2;
+  const py = Number.isFinite(y) ? y : (globalThis.innerHeight || 640) - Math.max(140, (globalThis.innerHeight || 640) * 0.22);
+  flot.style.left = Math.min(Math.max(8, px - 60), Math.max(8, (globalThis.innerWidth || 360) - 128)) + "px";
+  flot.style.top = Math.min(Math.max(8, py - 20), Math.max(8, (globalThis.innerHeight || 640) - 56)) + "px";
+  layer.append(flot);
+  const quitar = () => flot.remove();
+  flot.addEventListener("animationend", quitar, { once: true });
+  removeLater(flot, 1900); // blindaje: sin animación (reduced-motion), no se acumula
 }
 
 export function showDockyardWork(character, message) {

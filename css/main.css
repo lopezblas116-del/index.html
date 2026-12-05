@@ -312,6 +312,10 @@ body.wizard-active .masthead {display:none }
 .vfx-dock-work {position:absolute;top:max(76px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(300px,calc(100vw - 32px));padding:8px 12px;border:1px solid #d5ad5d;border-radius:12px;background:#102239f5;box-shadow:0 8px 28px #0009;color:#fff;font:600 13px/1.35 system-ui,sans-serif}
 .vfx-dock-work strong,.vfx-dock-work div>span:not(.vfx-dock-crate) {display:block}
 .vfx-dock-work strong {color:#f6d88c}
+/* EL PAGO QUE SE VE (#6): sube desde donde tocaste, brilla un latido y se disuelve */
+.vfx-recompensa {position:absolute;width:120px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:#0e1f38e8;border:1px solid #d5ad5d;color:#f6d88c;font:800 15px/1 system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 1px 2px #000;box-shadow:0 4px 18px #0009;animation:vfxRecompensaSube 1.4s ease-out forwards }
+@keyframes vfxRecompensaSube {0%{opacity:0;transform:translateY(8px) scale(.85)}14%{opacity:1;transform:translateY(0) scale(1.06)}26%{transform:translateY(-5px) scale(1)}72%{opacity:1}100%{opacity:0;transform:translateY(-48px) scale(.94)} }
+body.reduced-motion .vfx-recompensa {animation:none;opacity:.95}
 .vfx-dock-scene {position:relative;flex:0 0 74px;height:68px;overflow:hidden;border-radius:6px;background:linear-gradient(to bottom,#4b8197 0 65%,#745039 65% 100%)}
 .vfx-dock-scene canvas {position:absolute;left:1px;bottom:2px;width:64px;height:64px;image-rendering:pixelated;transform-origin:50% 90%;animation:muelle-esfuerzo 1.4s ease-in-out infinite}
 .vfx-dock-crate {position:absolute;right:4px;bottom:7px;width:19px;height:18px;border:2px solid #523720;background:linear-gradient(45deg,transparent 42%,#6b472b 44% 56%,transparent 58%),#b78248;animation:muelle-caja 1.4s ease-in-out infinite}

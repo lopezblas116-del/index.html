@@ -7,6 +7,13 @@
   <meta name="description" content="Aventura marítima con un mundo vivo simulado: cientos de almas, mercados, guerras y leyendas propias.">
   <title>Un Millón de Piratas — Bitácora del Mar</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4b41a' d='M11 3h2v12h4l-1 2h-3v2c3-.3 5-2 6-5l2 1c-1.5 4-4.5 6-9 6s-7.5-2-9-6l2-1c1 3 3 4.7 6 5v-2H8l-1-2h4z'/%3E%3C/svg%3E">
+  <!-- LA BITÁCORA EN TU BOLSILLO: instalable a pantalla completa, con ancla dorada propia -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bitácora del Mar">
   <link rel="stylesheet" href="./css/main.css?v=5">
   <link rel="stylesheet" href="./css/ui.css?v=2">
   <link rel="stylesheet" href="./css/world.css">
@@ -20,6 +27,14 @@
     // EL MUNDO NUNCA SE QUEDA VIEJO: GitHub Pages cachea los assets por un año —
     // sin este guardián, el jugador navega builds viejas mezcladas con HTML nuevo.
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // EL GESTO DE INSTALAR: el navegador solo lo ofrece una vez — si se deja
+    // caer, el botón de Ajustes nunca aparece. Lo capturamos y lo guardamos vivo.
+    addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.__instalador = e;
+      document.dispatchEvent(new CustomEvent('onepiece:puede-instalar'));
+    });
+    addEventListener('appinstalled', () => { window.__instalador = null; });
   </script>
   <script type="module" src="./src/systems.js"></script>
   <script type="module" src="./src/main.js"></script>

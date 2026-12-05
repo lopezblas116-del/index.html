@@ -34,7 +34,7 @@ import { CHALUPA_COST } from "./config.js";
 import { anunciarLlegada, initUIBinding } from "../js/ui.js";
 import { canReadAncient, examinePoneglyph, sellPoneglyphRubbing, translateRubbing } from "./archaeology_system.js";
 import { syncCodex } from "./codex_engine.js";
-import { emitVfx, initVfx, showDockyardWork, trackVisualChanges } from "./vfx_engine.js";
+import { emitVfx, initVfx, recompensaFlotante, showDockyardWork, textoRecompensaDe, trackVisualChanges } from "./vfx_engine.js";
 import { celebrateAvatar } from "./island_renderer.js";
 import { registerCharacter, retirarUser, susurrar, syncCharacter } from "./mundo/fusion.js";
 import "./mundo/index.js";
@@ -373,6 +373,8 @@ listen(document, "onepiece:hud-shipyard-action", (event) => {
   const result = performDockyardAction(character, event.detail?.action);
   persistRender();
   if (result.ok && event.detail?.action === "work") showDockyardWork(character, result.message);
+  const pago = result.ok ? textoRecompensaDe(result.message) : null;
+  if (pago) recompensaFlotante(pago, event.detail?.x, event.detail?.y); // #6: el pago se VE desde el toque
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
 });
 listen(document, "onepiece:hud-sail-suggest", (event) => {

@@ -587,3 +587,25 @@ D., los Manuscritos del Abismo) con la voz que el Gobierno quemó, y el
 desbloqueo por traducción está probado en vivo: traducir → nombre → lore en
 pantalla. 310 verdes (3 nuevos). Verificado en Pixel 9 emulado: hoja
 plegada/desplegada, códice, cero errores de consola.
+
+## Entrada del 2026-12-05 (XV) · El pago que se ve y la Bitácora en tu bolsillo
+
+(1) ISSUE #6 — «acción→recompensa invisible»: el muelle pagaba y el +฿ solo
+existía en un número lejano del HUD. Ahora la recompensa SUBE DESDE EL PUNTO
+EXACTO DEL TOQUE: cápsula dorada "+฿90" que nace donde tocaste, brilla un
+latido y se disuelve (vfx_engine: textoRecompensaDe puro + recompensaFlotante
++ instalarRecompensa en initVfx; el toque reporta sus coordenadas, main.js
+parsea el pago y dispara). Caja de golpe: 100→190 verificado en vivo, el
+float nace pegado al toque. reduced-motion sin animación, sin acumulación.
+(2) MODERNIZACIÓN — PWA COMPLETA: la Bitácora ahora SE INSTALA en el
+teléfono. manifest.webmanifest (standalone, display_override, tema y fondo
+del juego), tres íconos propios generados por render (ancla dorada del
+favicon sobre azul noche con anillos de rosa de los vientos; 192, 512 y
+512-maskable con zona segura), apple-touch-icon y metas iOS, captura del
+gesto beforeinstallprompt en el head, y la fila «Instalar la Bitácora
+(pantalla completa)» en Ajustes del Sistema — con estado instalado ✓ y el
+camino enseñado para iPhone (Compartir → Agregar a pantalla de inicio).
+Instalada: pantalla completa, sin barra del navegador, con ancla en el
+teléfono. 313 verdes (3 nuevos del pago). Verificado en teléfono emulado:
+manifest 200, íconos 200, wizard→mapa, jornada→pago flotante→tarjeta+toast,
+Ajustes con la fila, cero errores de consola.

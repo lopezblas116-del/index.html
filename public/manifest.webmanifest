@@ -1,0 +1,21 @@
+{
+  "name": "Un Millón de Piratas — Bitácora del Mar",
+  "short_name": "Bitácora del Mar",
+  "description": "Aventura marítima con un mundo vivo simulado: cientos de almas, mercados, guerras y leyendas propias.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1329",
+  "theme_color": "#0b1329",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["games", "entertainment", "role playing"],
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -524,7 +524,22 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
       statusGroup.append(estadoRed);
       const pendientes=Number(shared.pending)||0;
       if(pendientes>0){const pend=document.createElement("p");pend.className="one-hud-muted";pend.textContent=`${pendientes} eventos esperando sincronización.`;statusGroup.append(pend)}
-      const pantalla=document.createElement("button");pantalla.type="button";pantalla.className="one-hud-setting-link";pantalla.textContent="Ajustes de pantalla";pantalla.addEventListener("click",()=>openPanel("settings"));statusGroup.append(pantalla);
+      const pantalla=document.createElement("button");pantalla.type="button";pantalla.className="one-hud-setting-link";pantalla.textContent="Ajustes de pantalla";pantalla.addEventListener("click",()=>openPanel("settings"));
+      // LA BITÁCORA EN TU BOLSILLO: instalada = a pantalla completa, sin barra del
+      // navegador, con ancla en la pantalla de inicio. En iPhone no hay gesto del
+      // navegador: se enseña el camino (Compartir → Agregar a pantalla de inicio).
+      const yaInstalada=globalThis.matchMedia?.("(display-mode: standalone)")?.matches||globalThis.navigator?.standalone===true;
+      const instalar=document.createElement("button");instalar.type="button";instalar.className="one-hud-setting-link";
+      instalar.textContent=yaInstalada?"Bitácora instalada ✓ · corre a pantalla completa":"Instalar la Bitácora (pantalla completa)";
+      instalar.addEventListener("click",()=>{
+        const gesto=window.__instalador;
+        if(yaInstalada){showToast("Ya corrés instalado: la Bitácora vive en tu pantalla de inicio.");return}
+        if(gesto?.prompt){gesto.prompt();gesto.userChoice?.then?.(()=>{window.__instalador=null})}
+        else if(/iphone|ipad|ipod/i.test(globalThis.navigator?.userAgent||"")){showToast("En iPhone: botón Compartir → «Agregar a pantalla de inicio», y la Bitácora abre a pantalla completa.")}
+        else showToast("Tu navegador no ofrece instalación ahora — probá Chrome o Edge en el teléfono.");
+      });
+      document.addEventListener("onepiece:puede-instalar",()=>{if(window.__instalador)instalar.textContent="Instalar la Bitácora (pantalla completa)"},{once:false});
+      statusGroup.append(pantalla,instalar);
       // guardar/exportar/importar viven SOLO en el panel Mundo → tab Sistema
       wrap.append(statusGroup);
       // el sonido es una decisión de una vez y se olvida: vive en Ajustes, no en
