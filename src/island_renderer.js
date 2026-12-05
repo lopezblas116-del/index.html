@@ -331,9 +331,38 @@ function drawWater7Landmarks(ctx) {
   box(ctx, 324, 234, 3, 2, "#8dc1bf");
 }
 
+function drawSabaodyLandmarks(ctx) {
+  const groves = [
+    { x: 92, crown: "#789c61" },
+    { x: 218, crown: "#8da968" },
+    { x: 426, crown: "#76985b" },
+    { x: 548, crown: "#8ba36a" }
+  ];
+  for (const { x, crown } of groves) {
+    box(ctx, x - 30, 43, 62, 18, crown);
+    box(ctx, x - 22, 31, 47, 17, crown);
+    box(ctx, x - 13, 23, 29, 13, "#a6b779");
+    box(ctx, x - 10, 57, 21, 154, "#866047");
+    box(ctx, x - 6, 62, 7, 139, "#a27a55");
+    box(ctx, x - 31, 191, 24, 8, "#75543f");
+    box(ctx, x + 7, 191, 25, 8, "#75543f");
+    box(ctx, x - 42, 199, 25, 7, "#75543f");
+    box(ctx, x + 17, 199, 25, 7, "#75543f");
+  }
+  for (const [x, y, size] of [[134, 54, 12], [273, 43, 10], [352, 61, 13], [485, 38, 11], [162, 108, 9], [383, 117, 10]]) {
+    box(ctx, x, y, size, size, "rgba(227,245,237,.75)");
+    box(ctx, x + 2, y + 2, size - 4, size - 4, "rgba(118,185,188,.42)");
+    box(ctx, x + 3, y + 2, 3, 2, "#eff9e9");
+  }
+
+  building(ctx, 274, 104, 91, 52, "#7b6952", "#d0bd93");
+  building(ctx, 306, 171, 82, 45, "#9a7550", "#d3c09a");
+}
+
 export function drawIslandSceneContext(ctx, island, character, now = 0) {
   const scene = island.localScene;
   const isWater7 = island.id === "water7";
+  const isSabaody = island.id === "sabaody";
   const palette = PALETTES[scene.theme] || PALETTES.green;
   const seed = scene.seed;
   ctx.imageSmoothingEnabled = false;
@@ -375,6 +404,8 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   }
   if (isWater7) {
     drawWater7Landmarks(ctx);
+  } else if (isSabaody) {
+    drawSabaodyLandmarks(ctx);
   } else {
     box(ctx, 27, 21, 15, 217, "#656b65");
     box(ctx, 598, 21, 15, 217, "#656b65");
@@ -389,7 +420,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     ship(ctx, 92, 317, "#f4b41a");
     ship(ctx, 495, 322, "#e6ded2");
   }
-  if (!isWater7) {
+  if (!isWater7 && !isSabaody) {
     for (const [from, to] of [[{ x: 150, y: 145 }, { x: 320, y: 272 }], [{ x: 320, y: 272 }, { x: 490, y: 145 }], [{ x: 320, y: 272 }, { x: 320, y: 215 }]]) {
       const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 8);
       for (let step = 0; step <= steps; step++) {
@@ -400,7 +431,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
   }
 
   const arch = scene.architecture;
-  if (!isWater7) {
+  if (!isWater7 && !isSabaody) {
     building(ctx, 65, 65, 96, 68, "#a9503b", "#e7d19f");
     building(ctx, 473, 65, 96, 68, "#82624a", "#d9c5a1");
     building(ctx, 56, 179, 78, 51, "#9e5e47", "#ddc59a");
@@ -411,7 +442,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     box(ctx, 510, 54, 22, 6, "#82b99a");
   }
 
-  if (isWater7) {
+  if (isWater7 || isSabaody) {
     // Los hitos propios ya forman el skyline y el puerto de esta ciudad.
   } else if (arch === "fortress" || island.id === "ennies") {
     building(ctx, 225, 59, 190, 101, "#667a83", "#adb7ae");
@@ -447,7 +478,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
       box(ctx, 416, 59, 5, 45, "#e6d3a6");
     } else tree(ctx, 410, 155, "#4c8d60", true);
   }
-  if (!isWater7) {
+  if (!isWater7 && !isSabaody) {
     box(ctx, 388, 232, 26, 17, "#6c3e2d");
     box(ctx, 390, 226, 22, 8, "#bc8641");
     box(ctx, 399, 235, 5, 6, "#f4b41a");

@@ -92,6 +92,19 @@ test("Water 7 has a canal, two bridges, stepped districts, and a fountain", () =
   assert.ok(render("dawn").some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
 });
 
+test("Sabaody has giant mangroves and bubbles instead of the generic harbor", () => {
+  const islands = getMapIslands();
+  const calls = [];
+  const ctx = { fillRect: (...args) => calls.push([ctx.fillStyle, ...args]) };
+  drawIslandScene({ getContext: () => ctx }, islands.find((island) => island.id === "sabaody"), null);
+  assert.ok(calls.some(([color, x, y, width, height]) =>
+    color === "#866047" && x === 82 && y === 57 && width === 21 && height === 154));
+  assert.ok(calls.some(([color, x, y, width, height]) =>
+    color === "rgba(227,245,237,.75)" && x === 352 && y === 61 && width === 13 && height === 13));
+  assert.ok(calls.some(([color, x, y]) => color === "#75543f" && x === 61 && y === 191));
+  assert.ok(!calls.some(([color, x, y]) => color === "#74523a" && x === 170 && y === 272));
+});
+
 test("32-pixel full-body sprite adds legs without drawing outside the portrait canvas", () => {
   const calls = [];
   const ctx = { fillRect: (...args) => calls.push(args) };
