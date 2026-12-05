@@ -1,7 +1,6 @@
 import catalogData from "./data/codex_data.json" with { type: "json" };
 import islandData from "./data/islands_data.json" with { type: "json" };
 import loreData from "./data/lore_data.json" with { type: "json" };
-import { renderCatalogo } from "./catalogo_engine.js";
 import { DEVIL_FRUITS } from "./devil_fruits.js";
 import { RACES } from "./races.js";
 
@@ -237,9 +236,33 @@ export function renderCodex(container, character, abrirPanel) {
     }
     body.replaceChildren(grid);
   };
-  const buildCatalogo = () => {
+  const buildCatalogo = async () => {
     body.replaceChildren();
-    renderCatalogo(body);
+    const loading = document.createElement("p");
+    loading.className = "one-hud-muted";
+    loading.setAttribute("role", "status");
+    loading.textContent = "Cargando los registros del mundo…";
+    body.append(loading);
+    try {
+      const { renderCatalogo } = await import("./catalogo_engine.js");
+      if (loading.isConnected) {
+        loading.remove();
+        renderCatalogo(body);
+      }
+    } catch (error) {
+      console.error("[códice] No se pudo cargar el catálogo del mundo:", error);
+      if (!loading.isConnected) return;
+      const message = document.createElement("p");
+      message.className = "one-hud-muted";
+      message.setAttribute("role", "alert");
+      message.textContent = "No se pudo cargar el catálogo. Comprueba tu conexión e inténtalo de nuevo.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "one-hud-action";
+      retry.textContent = "Reintentar";
+      retry.addEventListener("click", buildCatalogo);
+      body.replaceChildren(message, retry);
+    }
   };
 
   // ═══ EL MUNDO VIVO: el universo sentado y latiendo — facciones, control,

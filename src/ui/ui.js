@@ -2,7 +2,6 @@ import { newsLocation } from "../map.js";
 import { ensureAdvancedSystems } from "../systems.js";
 import { avatarEmotion, drawPixelAvatar, npcAppearanceFor } from "../island_renderer.js";
 import { aggregateSmartFeed, entradasDelSim, formatMaritimeTimestamp, maritimeHeadline } from "../event_dispatcher.js";
-import { instalarEspejo } from "../espejo_capitan.js";
 import { animateCount } from "../vfx_engine.js";
 import { isBiographyValid } from "../character_creation.js";
 import { getLoreByKey } from "../world_lore.js";
@@ -448,7 +447,7 @@ function lanzaEraSplash() {
   splash._t = setTimeout(cerrar, 5200); // quien lee despacio alcanza; quien quiere jugar, toca
 }
 
-export function renderGame(character) {
+export function renderGame(character, instalarEspejo) {
   if (!character) return;
   const recienZarpado = document.body.classList.contains("wizard-active"); // solo el PRIMER zarpe, no reanudar
   instalarEspejo(character); // EL ESPEJO DEL CAPITÁN: el mundo y tu partida se espejan
