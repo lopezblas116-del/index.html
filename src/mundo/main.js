@@ -249,5 +249,11 @@
     UI.abrirIsla = function (i) { if (i) $('pop-isla').dataset.isl = i.id; origAbrir(i); };
   }
 
-  window.addEventListener('DOMContentLoaded', J.iniciar);
+  // ARRANQUE DIFERIDO: el bootstrap del PR #22 importa este módulo DINÁMICAMENTE
+  // después de que DOMContentLoaded ya disparó — un listener registrado tarde
+  // nunca corre y el mundo queda en "Sin zarpar" para siempre (wire sin llamar,
+  // animaMapa sin encender). El guard de readyState es la ley: si el documento
+  // ya está listo, se arranca AHORA.
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', J.iniciar);
+  else J.iniciar();
 })(typeof window !== 'undefined' ? window : globalThis);
