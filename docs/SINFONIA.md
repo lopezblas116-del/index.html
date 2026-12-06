@@ -793,3 +793,25 @@ Lecciones: (1) un elemento puede PINTARSE encima y seguir muerto para el dedo
 con capturas; (2) sin bump de ?v=, arreglar CSS es escribir en el mar; (3) los
 "tapas el dock" son el pecado capital del móvil. 336 verdes; dockGana:true en
 vivo; el wiring del nombre quedó validado con tipeo real (falsa alarma retirada).
+
+## Entrada del 2026-12-06 (XXIII) · Barrido de copy: una palabra por pantalla
+
+EL USUARIO PIDIÓ LIMPIAR ETIQUETAS REDUNDANTES, MAL PUESTAS Y MAL DICHAS, CON
+REGLA TIKTOK (corto, directo) Y OJOS DE FAN DE ONE PIECE. 32 rewrites en
+hud.js / ui.js / index.html / vfx_engine.js.
+
+Los pecados cazados: títulos con tres sustantivos ('Puerto · ronda, reclutas
+y mercado'); el título repetido por el subtítulo (Barco/'Tripulación y
+barco', Sistema/'Ajustes del Sistema'); una palabra clave ×4 por pantalla
+('destino' en la fase del gacha; 'travesía' en el intro; 'tela' ×3 y
+'solo/sola' ×2 en la ceremonia); LA REGLA DICHA DOS VECES ('El destino no
+cambia tres veces' en el botón Y en el pie; la regla de raza/mar en fase 1 Y
+en fase 3); vocabulario ajeno al mar ('Avatar' por capitán); gramática rota
+('Entra tú' en un juego voseante, 'te bordé una', 'Toca' sin acento voseo);
+datos repetidos ('Berries: ฿100' bajo el chip que ya dice ฿100).
+
+Regla de casa que queda escrita: el título no repite al subtítulo; una
+palabra clave por pantalla; una regla se dice una vez; el voseo es ley
+(Tocá/Entra vos/Creá); 'Avatar' jamás — acá hay capitanes. 336 verdes;
+verificado en vivo por pantalla: intro, fase 3, fase 4, El Puerto, Mundo
+Vivo, Tu Barco y las teselas.
