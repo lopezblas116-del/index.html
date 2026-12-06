@@ -40,9 +40,25 @@ export function getMapIslands(character) {
       const ancla = (merged.pois || []).find((poi) => poi.type === "dock") || merged.pois?.[0];
       merged.pois = [...(merged.pois || []), { id: "puerto-tablon", name: "Tablón de Puerto", type: "tablon", x: (ancla?.x || 320) + 34, y: (ancla?.y || 240) + 18 }];
     }
+    for (const tb of TUMBAS) {
+      if (tb.isla !== merged.name || (merged.pois || []).some((poi) => poi.id === tb.id)) continue;
+      const anclaTumba = (merged.pois || []).find((poi) => poi.type === "dock") || merged.pois?.[0];
+      merged.pois = [...(merged.pois || []), { id: tb.id, name: tb.name, type: "tumba", x: (anclaTumba?.x || 320) - 28, y: (anclaTumba?.y || 240) + 24 }];
+    }
     return merged;
   });
 }
+// LAS TUMBAS DEL MAR: donde cayó un capitán queda una tumba visitable (refs #24)
+const TUMBAS = [];
+export function registrarTumba(islaNombre, tumba) {
+  if (!islaNombre || !tumba?.name) return null;
+  const yaCaida = TUMBAS.find((tb) => tb.isla === String(islaNombre) && tb.name === String(tumba.name));
+  if (yaCaida) return yaCaida; // el doble rito no planta dos tumbas
+  const registro = { isla: String(islaNombre), id: `tumba-${TUMBAS.length + 1}`, name: String(tumba.name), causa: String(tumba.causa || "el mar decidió") };
+  TUMBAS.push(registro);
+  return registro;
+}
+
 export function createScenePosition(islandId, avatarId) {
   let seed = 0;
   for (const char of `${islandId}:${avatarId}`) seed = (seed * 31 + char.charCodeAt(0)) >>> 0;

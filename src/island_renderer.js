@@ -424,7 +424,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     const colors = {
       tavern: "#d27d47", restaurant: "#da9c48", market: "#e5bd63",
       weapon_shop: "#c7a2c2", base: "#849aa3", plaza: "#d2c49d",
-      dock: "#c18e55", shipyard: "#9db4a0", kitchen: "#c77b5d"
+      dock: "#c18e55", shipyard: "#9db4a0", kitchen: "#c77b5d", tumba: "#8b8b83"
     };
     const x = Number(poi.x);
     const y = Number(poi.y);
@@ -443,7 +443,7 @@ export function drawIslandSceneContext(ctx, island, character, now = 0) {
     box(ctx, x - 5, y - 5, 12, 12, "#18263a");
     box(ctx, x - 3, y - 3, 8, 8, color);
     if (ctx.fillText) {
-      const labels = { tavern: "TABERNA", inn: "POSADA", market: "MERCADO", restaurant: "COMEDOR", base: "BASE", boss_lair: "GUARIDA", dock: "MUELLE", weapon_shop: "ARMAS", kitchen: "COCINA", shipyard: "ASTILLERO", plaza: "PLAZA" };
+      const labels = { tavern: "TABERNA", inn: "POSADA", market: "MERCADO", restaurant: "COMEDOR", base: "BASE", boss_lair: "GUARIDA", dock: "MUELLE", weapon_shop: "ARMAS", kitchen: "COCINA", shipyard: "ASTILLERO", plaza: "PLAZA", tumba: "TUMBA" };
       const label = labels[poi.type];
       if (label) {
         const signX = x - 18, signY = y - 17;

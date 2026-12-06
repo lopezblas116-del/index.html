@@ -108,6 +108,8 @@
     hito: { t: 'El pozo del Oro Rosa llega a {n} metros. Algo brilla en el fondo.', imp: 4 },
     pozoFin: { t: '¡El pozo del Oro Rosa toca fondo! Se reparte el cofre entre los que cavaron.', imp: 7 },
     heredero: { t: '{a} se fue en {isla}. Su heredero {b} recoge su bandera.', imp: 7 },
+    tumba: { t: 'La tumba de {a} queda en {isla}: {causa}.', imp: 6 },
+    tumba: { t: 'La tumba de {a} queda en {isla}: {causa}.', imp: 6 },
     susurroNo: { t: '{a} sonríe al consejo de su dueño y hace otra cosa.', imp: 1 },
     reinterpret: { t: 'A {a} le sugieren «{corta}». Hace su propia versión.', imp: 2 }
   };

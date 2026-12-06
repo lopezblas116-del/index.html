@@ -44,7 +44,7 @@
   J.guardar = function (silencioso) {
     if (!J.sim) return;
     try {
-      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: G.SERIAL.encodeAlmas(J.sim.agents), crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null, ...(window.AB ? AB.serializar(J.sim) : {}) };
+      const datos = { v: 1, seed: J.sim.seed, t: J.sim.t, agents: G.SERIAL.encodeAlmas(J.sim.agents), crews: J.sim.crews, ships: J.sim.ships, storms: J.sim.storms, feed: (J.sim.feed || []).slice(-150), archive: (J.sim.archive || []).slice(-60), pop: J.sim.pop, charlasActivas: (J.sim.charlasActivas || []).filter(c => J.sim.t < c.t1).slice(-14), charlaMem: J.sim.charlaMem, frutasLibres: J.sim.frutasLibres, descubiertas: J.sim.descubiertas, cofres: J.sim.cofres, secretos: J.sim.secretos, cubos: J.sim.cubos, cubosFin: J.sim.cubosFin, cubosAzules: J.sim.cubosAzules, cuboDorado: J.sim.cuboDorado, control: J.sim.control, pozo: J.sim.pozo, emperadores: J.sim.emperadores, tumbas: J.sim.tumbas || [], user: J.sim.user ? J.sim.user.id : null, evId: J.sim.evId, rutas: null, vecinos: null, ...(window.AB ? AB.serializar(J.sim) : {}) };
       localStorage.setItem(CLAVE, JSON.stringify(datos));
       // PERSISTENCIA CONCEDIDA: un mundo de semanas no merece que el navegador
       // lo desaloje por presión de cuota; se pide una vez por sesión, sin ruido.
@@ -71,6 +71,7 @@
       if (window.AB) AB.restaurar(sim, d); // el Abismo sobrevive al reload: frentes, mercados, convoys, evento y citas (issue #9)
       sim.frutasLibres = d.frutasLibres || []; sim.descubiertas = d.descubiertas || {};
       sim.cofres = d.cofres || {}; sim.pozo = d.pozo; sim.emperadores = d.emperadores || [];
+      sim.tumbas = d.tumbas || []; // LAS TUMBAS DEL MAR sobreviven al reload (refs #24)
       if (d.secretos) sim.secretos = d.secretos;
       if (d.cubos) { sim.cubos = d.cubos; sim.cubosFin = !!d.cubosFin; }
       if (d.cubosAzules) sim.cubosAzules = d.cubosAzules;
@@ -141,6 +142,7 @@
     // (anillo expansivo, icono, humo de pelea) — lo que leés en la bitácora lo VES pasar.
     J.sim.onEvento = function (rec, vars) {
       try {
+        if (rec.key === 'tumba' && vars?.isla && UI.plantaTumba) UI.plantaTumba(vars.isla, { name: 'Tumba de ' + String(vars.a || ''), causa: vars.causa }); // refs #24
         if (!rec.imp || rec.imp < 4) return;
         // VOZ SONORA DEL MUNDO: los momentos grandes suenan (mayores o TUYOS)
         try {

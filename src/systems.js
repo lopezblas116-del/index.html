@@ -1,4 +1,4 @@
-import { getMapIslands } from "./map.js";
+import { getMapIslands, registrarTumba } from "./map.js";
 import { ensureAncientLanguage } from "./ancient_language.js";
 import { proceduralLore } from "./world_lore.js";
 import { raceTreatmentAtPort } from "./race_system.js";
@@ -436,6 +436,7 @@ export function tavernAction(character, visitorId, action, random = Math.random)
       if (!desercion.sobrevive) {
         character.status = "dead";
         character.deathCause = "Deserción en la Grand Line: la severidad del capitán cobró su precio";
+        registrarTumba(character.location?.island, { name: `Tumba de ${character.name}`, causa: character.deathCause });
         return { ok: false, message: "La deserción en la Grand Line fue tu fin. El linaje continúa la historia." };
       }
       character.stats.health = Math.max(1, character.stats.health - desercion.danio);

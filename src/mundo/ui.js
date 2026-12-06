@@ -21,8 +21,12 @@ import { countUnreadWorldEvents } from './notificaciones.js';
         -1
       );
     }
+    // LAS TUMBAS VUELVEN: un mundo cargado re-planta sus caídos en el mapa (refs #24)
+    (sim?.tumbas || []).forEach((tb) => { const islN = D.ISLA[tb.isl]?.n; if (islN) registrarTumba(islN, { name: 'Tumba de ' + tb.n, causa: tb.causa }); });
     pintaBadges();
   };
+  // EL PUENTE DEL ADIÓS: la muerte del sim planta la tumba sin importar módulos
+  UI.plantaTumba = (islaNombre, tumba) => registrarTumba(islaNombre, tumba);
   const $ = (id) => document.getElementById(id);
 
   // ── Utilidades DOM ──
@@ -1153,6 +1157,15 @@ import { countUnreadWorldEvents } from './notificaciones.js';
         fila(caja, isl.n, estado + (c.pista && !c.hallado ? ' · «' + esc(c.pista) + '»' : ''));
       });
       fila(caja, sim.cubosFin ? 'La ruta final está abierta.' : 'Las tabernas susurran pistas; quien reúna los cuatro escribe la próxima era.');
+    }
+    // LAS TUMBAS DEL MAR: los caídos no se borran con el día (refs #24)
+    const tumbas = sim.tumbas || [];
+    if (tumbas.length) {
+      caja.insertAdjacentHTML('beforeend', '<h4 style="margin:10px 0 4px">Las tumbas del mar</h4>');
+      tumbas.slice(-8).reverse().forEach((tb) => {
+        const islT = D.ISLA[tb.isl];
+        caja.insertAdjacentHTML('beforeend', '<p class="one-hud-muted" style="margin:2px 0"><small>Día ' + Math.ceil(tb.t / 1440) + '</small> &dagger; ' + esc(tb.n) + ' — ' + (islT ? esc(islT.n) : 'mar desconocido') + ' <small>' + esc(tb.causa) + '</small></p>');
+      });
     }
   };
 

@@ -1541,6 +1541,8 @@ import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el ter
     });
     heredero.epi = 'Heredero de ' + a.name.split(' ')[0];
     heredero.bounty = Math.round(a.bounty * 0.25);
+    heredero.hp = Math.min(Number(heredero.hp) || 50, 35); // LA GRAVEDAD: despierta herido, la muerte del anterior pesa en el cuerpo (refs #24)
+    heredero.hp = Math.min(Number(heredero.hp) || 50, 35); // LA GRAVEDAD: despierta herido, la muerte del anterior pesa en el cuerpo (refs #24)
     heredero.user = true; heredero.nacidoT = this.t; heredero.state = 'libre';
     heredero.insignias['heredero'] = 'heredero';
     heredero.ocultos = Object.assign({}, a.ocultos);
@@ -1558,6 +1560,11 @@ import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el ter
     this.ev('despierta', { a: this.nm(heredero), isla: playa.n }, { ids: [heredero.id] });
     this.leaveIsland(a);
     a.state = 'muerto';
+    // LA GRAVEDAD DE LA MUERTE: donde cayó un capitán queda su tumba (refs #24)
+    const causaTxt = String(causa || 'el mar decidió');
+    const islaCaida = this.isl(a)?.n || 'un mar sin nombre'; // el limbo no tumba el rito
+    (this.tumbas = this.tumbas || []).push({ isl: a.isl, n: a.name, causa: causaTxt, t: Math.floor(this.t) });
+    this.ev('tumba', { a: this.nm(a), isla: islaCaida, causa: causaTxt, esJugador: true }, { ids: [heredero.id] });
     this.ev('heredero', { a: this.nm(a), b: this.nm(heredero), isla: this.isl(a).n, esJugador: true }, { ids: [heredero.id] });
     this.user = heredero;
     this.onMuerte && this.onMuerte(a, heredero, causa);

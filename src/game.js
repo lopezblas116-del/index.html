@@ -2,7 +2,7 @@ import { advanceAdvancedSystems, discoverAtSea, draftTestament, generateTreasure
 import { governmentPulse } from "./world_government.js";
 import { resolvePortContracts, resolvePortSuggestions } from "./block1.js";
 import { seaEncounter } from "./combat_economy.js";
-import { createScenePosition, getMapIslands } from "./map.js";
+import { createScenePosition, getMapIslands, registrarTumba } from "./map.js";
 import { discoverAncient, ensureAncientLanguage } from "./ancient_language.js";
 import { inferLatentTrait } from "./character_creation.js";
 import { ensureArchaeologyData, exploreLocalArchaeology } from "./archaeology_system.js";
@@ -273,6 +273,7 @@ function checkDeath(character, cause) {
   if ((character.systems.discoveries?.length || character.ancientLanguage?.fragments?.length) && !character.systems.testament) draftTestament(character);
   character.world.pantheon.unshift({ id: character.id, name: character.name, username: character.username, family: character.lineage.family, generation: character.lineage.generation, faction: character.faction, level: character.level, bounty: character.bounty, reputation: character.reputation, dream: character.soulCard.dream, cause, location: character.location.atSea ? undefined : character.location.island, achievements: [`Nivel ${character.level}`, character.location.island, ...(character.fruit ? [`Portador de ${character.fruit.name}`] : [])], time: new Date().toISOString() });
   character.world.pantheon = character.world.pantheon.slice(0, 30);
+  registrarTumba(character.location?.island, { name: `Tumba de ${character.name}`, causa: cause });
   addLog(character, `${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
   return true;
 }
@@ -961,6 +962,9 @@ export function createHeir(predecessor, { name, username } = {}) {
   const heirRace = rollLineageRace(predecessor.race);
   const heir = createCharacter({ name: name || `Heredero de ${family}`, username: username || `@linaje${predecessor.lineage.generation + 1}`, faction: predecessor.faction, race: heirRace, profession: predecessor.profession, allowRareRace: true, starterChallenge: Boolean(predecessor.starterChallenge), dream: predecessor.soulCard.dream, alignment: predecessor.soulCard.alignment, traits: [first, second], appearance: predecessor.appearance });
   heir.lineage = { family, generation: predecessor.lineage.generation + 1, inheritedFrom: predecessor.id, legacyChest: [...predecessor.lineage.legacyChest], inheritedReputation: Math.floor((predecessor.reputation || predecessor.bounty || 0) * 0.3) };
+  // LA GRAVEDAD: el Gobierno cobra el impuesto a la herencia — morir no es gratis (refs #24)
+  const impuestoLinaje = Math.floor((predecessor.berries || 0) * 0.3);
+  heir.berries = Math.max(0, (predecessor.berries || 0) - impuestoLinaje);
   const ancestralTraits = [...predecessor.soulCard.traits.pros, ...predecessor.soulCard.traits.cons, predecessor.soulCard.latentTrait].filter((trait) => trait && !heir.soulCard.traits.pros.includes(trait));
   if (ancestralTraits.length && Math.random() < 0.15) heir.soulCard.latentTrait = pick(ancestralTraits);
   if (Math.random() < 0.15) {
@@ -978,6 +982,6 @@ export function createHeir(predecessor, { name, username } = {}) {
   heir.crew = [...(predecessor.crew ?? [])];
   heir.log = [...predecessor.log.slice(0, 25)];
   if (heir.psyche.inheritedMemory) addLog(heir, heir.psyche.inheritedMemory);
-  addLog(heir, `El linaje ${family} continúa: ${heir.name} hereda ${heir.lineage.legacyChest.length} reliquias; los puertos recuerdan a sus antepasados.`);
+  addLog(heir, `El linaje ${family} continúa: ${heir.name} hereda ${heir.lineage.legacyChest.length} reliquias; los puertos recuerdan a sus antepasados. El Gobierno cobró su impuesto a la herencia.`);
   return heir;
 }
