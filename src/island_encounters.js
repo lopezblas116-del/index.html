@@ -53,6 +53,35 @@ export function islandEncountersFor(island, character) {
       actions: [{ choice: "accept", label: `Aceptar ${island.name}` }]
     });
   }
+  // EL JEFE EN SU GUARIDA: ahora sí se le puede enfrentar (refs #34)
+  const jefe = world?.bosses?.find((entry) => entry.island_id === island.id && entry.status === "active");
+  if (jefe) {
+    encounters.push({
+      action: "boss",
+      title: `La guarida de ${jefe.name}`,
+      description: `El tirano sigue en pie: ${Math.max(0, Number(jefe.troops) || 0)} tropas defienden su guarida. La recompensa pende de su cabeza: ฿${Number(jefe.reward || 0).toLocaleString("es")}.`,
+      warning: "Las tropas cobran peaje antes del duelo; la muerte no negocia.",
+      investigation: null,
+      actions: [{ choice: "fight", label: `Desafiar a ${jefe.name}` }]
+    });
+  }
+  // LA FLOTA DEL GOBIERNO: el Buster Call se lee en la isla (refs #35)
+  const buster = control?.buster;
+  if (buster && (buster.fase === "aviso" || buster.fase === "flota" || buster.fase === "bombardeo")) {
+    const textosBuster = {
+      aviso: `Den Den Mushi en todos los muelles: cinco cruceros del Gobierno llegan en ${Math.max(0, (Number(buster.llegadaDay) || 0) - day)} días. Causa: ${buster.causa}.`,
+      flota: "Los cinco cruceros bloquean la costa. Nadie zarpa; el fuego espera orden.",
+      bombardeo: "El puerto arde. La ley marcial es la única ley."
+    };
+    encounters.push({
+      action: "buster",
+      title: `BUSTER CALL · ${buster.fase.toUpperCase()}`,
+      description: textosBuster[buster.fase],
+      warning: "Zarpar puede ser la única decisión que cuente.",
+      investigation: null,
+      actions: []
+    });
+  }
   const canonTributo = lineaCanon({ tipo: "tribute", maxChars: 200 });
   const lastTributeDay = Number(character.world?.lastTributeDay);
   const tributeAvailable = !Number.isFinite(lastTributeDay) || day - lastTributeDay >= 7;

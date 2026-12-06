@@ -106,7 +106,7 @@ test("political actions expose tribute, revolutionary support and global respons
   assert.equal(world.islands_control.find((entry) => entry.island_id === "orange").chaos, 70);
   assert.equal(c.revolutionarySupport.hideout, true);
   const noble = attackWorldNoble(c, world);
-  assert.match(noble.message, /Almirante/);
+  assert.match(noble.message, /Buster Call/); // la flota ya no es un texto: zarpa de verdad (refs #35)
   assert.equal(c.world.nobleAlert, true);
 });
 

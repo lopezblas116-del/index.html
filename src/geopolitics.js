@@ -92,6 +92,26 @@ export function claimLocalSovereignty(world, captain, islandId, taxRate = 5) {
   return { ok: true, island, message: text };
 }
 
+// ── BUSTER CALL REAL (refs #35): la flota que hoy era solo texto llega de verdad ──
+// Una orden, cinco cruceros y una isla que deja de existir. El Gobierno no avisa dos veces.
+export function movilizarBusterCall(world, islandId, day, causa = "amenaza para el orden mundial") {
+  const island = controlledIsland(world, islandId);
+  const flotaEnMarcha = (world.islands_control || []).some((entry) => entry.buster && entry.buster.fase !== "ceniza");
+  if (!island || flotaEnMarcha) return null; // una sola flota en todo el mar a la vez
+  island.buster = {
+    fase: "aviso", avisoDay: Math.max(0, Number(day) || 0),
+    llegadaDay: Math.max(0, Number(day) || 0) + 3,
+    bombardeoDay: Math.max(0, Number(day) || 0) + 5,
+    quemadaHastaDay: Math.max(0, Number(day) || 0) + 22,
+    causa: String(causa).slice(0, 140)
+  };
+  island.blockade_until_day = Math.max(Number(island.blockade_until_day) || 0, island.buster.bombardeoDay + 2); // el mar queda cerrado
+  const text = `ALERTA ROJA · BUSTER CALL: cinco cruceros del Gobierno navegan hacia ${island.name}. El Den Den Mushi ordena evacuar el puerto: tres días. Causa: ${island.buster.causa}.`;
+  recordWorldEvent(world, { event_id: `buster-aviso-${island.island_id}-${day}`, type: "buster_call", text, location: island.name, created_at: new Date().toISOString() });
+  dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name, fase: "aviso", llegadaDay: island.buster.llegadaDay, bombardeoDay: island.buster.bombardeoDay });
+  return island.buster;
+}
+
 export function startNavalBlockade(world, captain, islandId, { durationDays = 1, day = 0 } = {}) {
   const island = controlledIsland(world, islandId);
   const mapIsland = getMapIslands(captain).find((entry) => entry.id === islandId);
@@ -153,6 +173,41 @@ export function advanceLocalWorld(world, day, random = Math.random) {
         }
       } else if ((Number(island.chaos) || 0) > 0) {
         island.chaos = Math.max(0, island.chaos - 2);
+      }
+    }
+    // ── EL CICLO DEL BUSTER (refs #35): aviso → flota → bombardeo → ceniza ──
+    const flotaActiva = (world.islands_control || []).some((entry) => entry.buster && entry.buster.fase !== "ceniza");
+    for (const island of world.islands_control || []) {
+      const buster = island.buster;
+      if (buster && buster.fase === "aviso" && cycle >= buster.llegadaDay) {
+        buster.fase = "flota";
+        island.besieged_by = "Buster Call";
+        island.defense_level = 0;
+        recordWorldEvent(world, { event_id: `buster-flota-${island.island_id}-${cycle}`, type: "buster_call", text: `Cinco cruceros emergen del horizonte sobre ${island.name}. El puerto cierra: nadie zarpa. La evacuación terminó; los que quedan, quedan para siempre.`, location: island.name, created_at: new Date().toISOString() });
+        dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name, fase: "flota", bombardeoDay: buster.bombardeoDay });
+      } else if (buster && buster.fase === "flota" && cycle >= buster.bombardeoDay) {
+        buster.fase = "bombardeo";
+        const formerOwner = island.owner_name || "el pueblo";
+        island.owner_id = null;
+        island.owner_name = "Gobierno Mundial";
+        island.faction = "Marina";
+        island.tax_rate = 0;
+        island.chaos = 100;
+        island.defense_level = 0;
+        island.treasury = 0;
+        recordWorldEvent(world, { event_id: `buster-fuego-${island.island_id}-${cycle}`, type: "buster_call", text: `${island.name} arde. Cinco cruceros borraron el puerto de ${formerOwner} del mapa; no quedan ruinas que valgan la pena contar. La ley marcial empieza hoy.`, location: island.name, created_at: new Date().toISOString() });
+        dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name, fase: "bombardeo" });
+      } else if (buster && buster.fase === "bombardeo" && cycle >= buster.quemadaHastaDay) {
+        buster.fase = "ceniza";
+        delete island.besieged_by;
+        island.chaos = 40; // la ceniza también se asienta
+        recordWorldEvent(world, { event_id: `buster-ceniza-${island.island_id}-${cycle}`, type: "buster_call", text: `La ceniza de ${island.name} se asienta. El Gobierno reconstruye el puerto a su imagen; lo que fue, no volverá a ser.`, location: island.name, created_at: new Date().toISOString() });
+        dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name, fase: "ceniza" });
+      } else if (!flotaActiva && (!buster || buster.fase === "ceniza") &&
+          (island.faction === "Marina" || island.faction === "Tirano" || island.faction === "Tiranos locales") &&
+          (Number(island.chaos) || 0) >= 90 && random() < 0.04) {
+        // EL GOBIERNO NO NEGOCIA LA ANARQUÍA: caos sostenido y la flota responde
+        movilizarBusterCall(world, island.island_id, cycle, "una anarquía que el Gobierno no negocia");
       }
     }
     for (const boss of world.bosses) {
@@ -233,10 +288,8 @@ export function applyLocalAction(world, action, actor) {
       island.defense_level = data.faction === "Marine" ? 0 :
         Math.min(90, 20 + (Number(data.level) || 1) * 4 + (Number(data.crewSize) || 0) * 8);
       island.chaos = data.faction === "Marine" ? 0 : Math.min(100, island.chaos + 35);
-      if (island.chaos >= 70) {
-        island.faction = "Marina"; island.owner_id = null; island.owner_name = null; island.tax_rate = 0; island.defense_level = 0; island.chaos = 0;
-        text = `Buster Call: la Marina recupera ${island.name}.`;
-        dispatchTypedEvent(EVENT_TYPES.busterCallStarted, { islandId: island.island_id, islandName: island.name });
+      if (island.chaos >= 70 && movilizarBusterCall(world, island.island_id, world.last_cycle_day || 0, "una anarquía que el Gobierno no negocia")) {
+        text = `La anarquía en ${island.name} cruzó el límite: el Gobierno movilizó un Buster Call.`;
       }
     }
     if (island) {

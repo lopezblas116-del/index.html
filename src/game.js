@@ -262,7 +262,7 @@ function addReputation(character, base, reason = "acción destacada") {
   }
   return amount;
 }
-function checkDeath(character, cause) {
+export function checkDeath(character, cause) { // exportada para el puente del Buster (refs #35)
   if (character.status === "dead" || character.stats.health > 0) return false;
   character.stats.health = 0;
   character.status = "dead";
@@ -388,6 +388,46 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   recordActionOutcome(character, "combat", { wins });
   return { wins, damage, rivalLevel, dead: character.status === "dead", technique: style };
 }
+// ── EL JEFE DE LA GUARIDA (refs #34): en su isla, con sus tropas, cara a cara ──
+// La guarida no se enfrenta limpio: las tropas cobran su peaje antes del duelo.
+export function desafiarJefeDeIsla(character, world) {
+  const island = getMapIslands(character).find((entry) => entry.name === character.location?.island);
+  const boss = world?.bosses?.find((entry) => entry.island_id === island?.id && entry.status === "active");
+  if (character.status === "dead" || character.captured || character.location?.atSea || !boss) {
+    return { ok: false, message: "Sin jefe en pie en esta isla." };
+  }
+  const troops = Math.max(0, Number(boss.troops) || 0);
+  if (troops > 0) {
+    const peaje = Math.min(Math.max(0, (Number(character.stats.health) || 0) - 1), troops * 4);
+    if (peaje > 0) {
+      character.stats.health -= peaje;
+      addLog(character, `Las tropas de ${boss.name} (${troops}) cobran su peaje antes del duelo: -${peaje} HP.`);
+    }
+  }
+  const result = resolveCombat(character, boss.name, true, false);
+  if (result.wins) {
+    const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
+    boss.status = "imprisoned";
+    boss.troops = 0;
+    delete boss.secret_location;
+    delete boss.travel;
+    const control = world?.islands_control?.find((entry) => entry.island_id === island.id);
+    if (control && (control.faction === "Tirano" || control.faction === "Tiranos locales" || (!control.owner_id && (Number(control.chaos) || 0) >= 60))) {
+      control.owner_id = null;
+      control.owner_name = null;
+      control.faction = "Libre";
+      control.chaos = Math.max(0, (Number(control.chaos) || 0) - 40);
+    }
+    const estado = character.world.story?.islands?.[island.id];
+    if (estado) estado.trust = Math.min(100, (Number(estado.trust) || 50) + 15); // el pueblo recuerda quién vino
+    character.captures = (Number(character.captures) || 0) + 1;
+    character.world.news ??= [];
+    character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });
+    addLog(character, `${boss.name} cayó en su guarida. Recompensa: ฿${formatNum(earned)}.`);
+  }
+  return { ok: true, ...result, boss: boss.name, message: result.wins ? `${boss.name} cayó en su guarida.` : `La guarida de ${boss.name} te expulsó.` };
+}
+
 export function confrontFugitive(character, name) {
   const boss = character.world?.shared?.world?.bosses?.find((entry) => entry.name === name && entry.status === "fugitive");
   if (character.status === "dead" || !character.location?.atSea || !boss) return null;

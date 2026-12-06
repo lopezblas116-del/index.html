@@ -1,4 +1,5 @@
 import { getMapIslands } from "./map.js";
+import { movilizarBusterCall } from "./geopolitics.js"; // la flota ya no es un texto: llega (refs #35)
 import { awardBerries } from "./gm_engine.js";
 import { recordPoliticalEcho } from "./lore_engine.js";
 import { raceTreatmentAtPort } from "./race_system.js";
@@ -64,8 +65,9 @@ export function attackWorldNoble(character, world) {
   character.bounty = Math.max(0, Number(character.bounty) || 0) + 10_000_000;
   recordPoliticalEcho(character, "noble", island.name);
   character.world.news.unshift({ type: "world-noble", text: `ALERTA ROJA GLOBAL: ${character.name} atacó a la comitiva noble en ${island.name}. Un Almirante y una flota Buster Call han sido movilizados.`, day: character.world.day, location: island.name });
+  movilizarBusterCall(world, island.id, Math.max(0, Number(character.world.day) || 0), `${character.name} atacó a la comitiva noble`); // la recompensa tiene precio: la flota viene (refs #35)
   log(character, `Ataque a la comitiva noble: alerta global, +฿10.000.000 de recompensa y respuesta inmediata de la Marina.`);
-  return { ok: true, type: "noble_attack", island: island.name, message: "Alerta roja global: un Almirante y un Buster Call responden al ataque." };
+  return { ok: true, type: "noble_attack", island: island.name, message: "Alerta roja global: la flota del Buster Call zarpa hacia esta isla. Tienes tres días para desaparecer." };
 }
 
 export function maybeCaptureAtAuction(character, random = Math.random) {

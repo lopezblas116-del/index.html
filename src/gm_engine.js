@@ -1,6 +1,7 @@
 import { GM_CONFIG, STORAGE_KEYS } from "./config.js";
 import { dispatchTypedEvent, EVENT_TYPES } from "./event_dispatcher.js";
 import { readJSON, writeJSON } from "./storage_adapter.js";
+import { movilizarBusterCall } from "./geopolitics.js"; // el GM deja de avisar fantasmas: la flota llega (refs #35)
 
 const MAX_NEWS = 60;
 const MAX_LOG = 80;
@@ -36,12 +37,22 @@ export function applyGMEvent(character, type, source = "manual") {
   character.log ??= [];
   character.world.gm ??= { lastCheckedHour: -1, lastEventMinute: 0, events: [] };
   if (!Array.isArray(character.world.gm.events)) character.world.gm.events = [];
-  const text = GM_EVENTS[type];
+  let text = GM_EVENTS[type]; // el Buster reescribe el aviso con la flota real (refs #35)
   if (type === "rogue_wave") {
     const now = gameMinute(character);
     character.world.gm.stormUntil = now + 240;
     character.travel ??= {};
     character.travel.weather = "storm";
+  } else if (type === "buster_call") {
+    // EL BUSTER CALL YA NO ES UN AVISO VACÍO: la flota apunta a una isla real (refs #35)
+    const worldLocal = character.world?.shared?.world || null;
+    const controladas = worldLocal?.islands_control || [];
+    const objetivo = !character.location?.atSea && controladas.find((entry) => entry.name === character.location?.island)
+      || controladas[Math.floor(random() * Math.max(1, controladas.length))]
+      || null;
+    if (objetivo && movilizarBusterCall(worldLocal, objetivo.island_id, Math.max(0, Number(character.world.day) || 0), "una orden del Gobierno Mundial")) {
+      text = `ALERTA ROJA: el Gobierno movilizó un Buster Call contra ${objetivo.name}. Tres días de gracia; después, ceniza.`;
+    }
   } else if (type === "berry_boon") {
     character.berries = Math.max(0, Number(character.berries) || 0) + 500;
   } else if (type === "berry_multiplier") {

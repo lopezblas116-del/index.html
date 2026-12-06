@@ -1,0 +1,186 @@
+/* GRIM (refs #33): capa sombría — viñeta del mar, ceniza, humo, temblor,
+   letterbox y pulso rojo. Animación abundante y oscura: nada de juguete. */
+
+:root {
+  --grim-rojo: #8e2f24;
+  --grim-hueso: #c8b89a;
+  --grim-ceniza: #9a8f80;
+}
+
+/* ── el mar es oscuro siempre: viñeta + grano sutil ── */
+body.grim-on::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 950;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(6, 4, 10, 0.52) 100%),
+    repeating-radial-gradient(circle at 17% 63%, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px);
+  mix-blend-mode: multiply;
+}
+
+/* ── la ceniza cae mientras el mundo arde ── */
+@keyframes ash-caer {
+  0% { background-position: 0 -12vh, 0 -8vh; }
+  100% { background-position: -14vw 112vh, 9vw 108vh; }
+}
+body.ash-on::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 951;
+  opacity: 0.34;
+  background-image:
+    radial-gradient(2px 2px at 20% 10%, rgba(210, 200, 185, 0.5) 40%, transparent 41%),
+    radial-gradient(1.5px 1.5px at 70% 22%, rgba(160, 150, 140, 0.42) 40%, transparent 41%);
+  background-size: 340px 340px, 520px 520px;
+  animation: ash-caer 13s linear infinite;
+}
+
+/* ── cinemática del Buster Call: letterbox + anuncio ── */
+.grim-cine {
+  position: fixed;
+  inset: 0;
+  z-index: 3000; /* la cinemática pasa por encima de todo: el Buster no comparte pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, rgba(24, 10, 8, 0.88), rgba(6, 4, 9, 0.94) 75%);
+  transition: opacity 0.7s ease;
+}
+.grim-cine.grim-cierre { opacity: 0; }
+.grim-capa { position: absolute; inset: 0; pointer-events: none; }
+
+.grim-barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11vh;
+  background: #020204;
+  transform-origin: top;
+  animation: grim-barra-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.grim-barra-top { top: 0; }
+.grim-barra-bot { bottom: 0; transform-origin: bottom; }
+@keyframes grim-barra-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.grim-nucleo { position: relative; text-align: center; padding: 0 clamp(16px, 6vw, 72px); max-width: 640px; }
+.grim-titulo {
+  font-size: clamp(1.5rem, 5.2vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--grim-hueso);
+  text-shadow: 0 0 22px rgba(142, 47, 36, 0.55);
+  animation: grim-titulo 2.6s ease-out both;
+  letter-spacing: 0.5em;
+}
+@keyframes grim-titulo {
+  from { opacity: 0; letter-spacing: 0.24em; filter: brightness(0.6); }
+  40% { opacity: 1; }
+  to { opacity: 1; letter-spacing: 0.52em; }
+}
+.grim-sub {
+  margin-top: 14px;
+  color: var(--grim-ceniza);
+  font-size: clamp(0.86rem, 2.4vw, 1.05rem);
+  letter-spacing: 0.06em;
+  animation: grim-sub-in 1.4s 0.9s ease both;
+}
+@keyframes grim-sub-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Den Den Mushi: el anillo del aviso */
+.grim-den {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(142, 47, 36, 0.72);
+  position: relative;
+  animation: den-deni 2.6s ease-out infinite;
+}
+.grim-den::before, .grim-den::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(142, 47, 36, 0.5);
+  animation: den-deni 2.6s ease-out infinite;
+}
+.grim-den::after { animation-delay: 0.9s; }
+.grim-den::before { animation-delay: 1.8s; }
+@keyframes den-deni {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.grim-cine.grim-flota .grim-den, .grim-cine.grim-fuego .grim-den, .grim-cine.grim-ceniza .grim-den { display: none; }
+
+/* la flota: cinco siluetas que salen del horizonte */
+.grim-flota-mar {
+  position: absolute;
+  bottom: 16vh;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+}
+.grim-crucero {
+  width: clamp(44px, 7vw, 88px);
+  height: clamp(26px, 4.4vw, 52px);
+  background: linear-gradient(#0b0b10 55%, #05050a);
+  clip-path: polygon(0 62%, 12% 62%, 22% 30%, 30% 30%, 34% 12%, 40% 30%, 78% 30%, 88% 52%, 100% 62%, 100% 78%, 86% 92%, 14% 92%, 0 78%);
+  opacity: 0;
+  animation: crucero-horizonte 5.2s ease-out both;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
+}
+@keyframes crucero-horizonte {
+  0% { opacity: 0; transform: translateX(-9vw) translateY(9px); }
+  22% { opacity: 0.95; }
+  60% { transform: translateX(2vw) translateY(-2px); }
+  82% { opacity: 0.95; }
+  100% { opacity: 0.25; transform: translateX(5vw) translateY(0); }
+}
+
+/* el fuego: pulso rojo + humo que sube */
+.grim-cine.grim-fuego { animation: fuego-pulso 2.2s ease-in-out infinite; }
+@keyframes fuego-pulso {
+  0%, 100% { background: radial-gradient(ellipse at 50% 60%, rgba(94, 22, 12, 0.85), rgba(6, 4, 9, 0.94) 78%); }
+  50% { background: radial-gradient(ellipse at 50% 55%, rgba(150, 44, 22, 0.9), rgba(8, 4, 8, 0.95) 74%); }
+}
+.smoke-capa {
+  background:
+    radial-gradient(ellipse 26vw 12vh at 18% 108%, rgba(20, 16, 14, 0.85), transparent 70%),
+    radial-gradient(ellipse 30vw 14vh at 55% 112%, rgba(16, 12, 12, 0.9), transparent 70%),
+    radial-gradient(ellipse 24vw 11vh at 84% 106%, rgba(24, 18, 14, 0.8), transparent 70%);
+  animation: humo-sube 7s ease-in-out infinite alternate;
+}
+@keyframes humo-sube {
+  from { transform: translateY(3vh) scale(1); opacity: 0.8; }
+  to { transform: translateY(-4vh) scale(1.12); opacity: 0.95; }
+}
+.ash-capa { opacity: 0.5; background-image:
+  radial-gradient(2px 2px at 30% 15%, rgba(214, 202, 186, 0.6) 40%, transparent 41%),
+  radial-gradient(1.6px 1.6px at 62% 30%, rgba(150, 140, 130, 0.5) 40%, transparent 41%),
+  radial-gradient(2.2px 2.2px at 82% 8%, rgba(230, 220, 205, 0.42) 40%, transparent 41%);
+  background-size: 280px 280px, 420px 420px, 560px 560px;
+  animation: ash-caer 9s linear infinite; }
+
+/* el temblor: el puerto suena a golpe de cañón */
+@keyframes grim-temblor {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-7px, 3px) rotate(-0.25deg); }
+  50% { transform: translate(5px, -4px) rotate(0.2deg); }
+  75% { transform: translate(-4px, -2px) rotate(-0.15deg); }
+}
+body.grim-temblor { animation: grim-temblor 0.34s steps(2, end) infinite; }
+
+/* la ceniza: nada queda por decir */
+.grim-cine.grim-ceniza { background: radial-gradient(ellipse at 50% 60%, rgba(30, 26, 24, 0.9), rgba(5, 5, 7, 0.96) 80%); }
+.grim-cine.grim-ceniza .ash-capa { opacity: 0.25; animation-duration: 16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.grim-temblor, .grim-crucero, .ash-capa, .smoke-capa, body.ash-on::after, .grim-den { animation: none !important; }
+  body.ash-on::after, .ash-capa { opacity: 0.18; }
+}

@@ -1,7 +1,7 @@
 import "./mundo/sonido.js"; // el mundo suena: síntesis propia, cero assets
 import {
-  SAVE_KEY, PULSE_MS, coliseoFight, confrontFugitive, createCharacter, createHeir,
-  loadGame, resolveAutonomousBranch, resolveBranch, saveGame, setAutonomyPaused, simulateOffline, suggestSail
+  SAVE_KEY, PULSE_MS, checkDeath, coliseoFight, confrontFugitive, createCharacter, createHeir,
+  desafiarJefeDeIsla, loadGame, resolveAutonomousBranch, resolveBranch, saveGame, setAutonomyPaused, simulateOffline, suggestSail
 } from "./game.js";
 import {
   closeLegacyModal, closePantheon, HISTORIAS_DADO, initWizard, openPantheon,
@@ -27,11 +27,12 @@ import { ensurePoliticalStance } from "./lore_engine.js";
 import { instalarEspejo } from "./espejo_capitan.js";
 import { claveCofre, marcarCavado, pistaDeOtraIsla } from "./mundo/cofres.js";
 import { EVENT_TYPES, onTypedEvent } from "./event_dispatcher.js";
+import { grimAsh, grimShow, grimVignette } from "./grim.js"; // la capa sombría: el mar es oscuro, no infantil (refs #33)
 import { sendConsciousnessWhisper } from "./chat_engine.js";
 import { adjustLocalBounty, applyGMEvent, isLocalGMAvailable, scheduleGMEvent, transmitLocalGMMessage } from "./gm_engine.js";
 import { getMapIslands } from "./map.js";
 import { claimLocalSovereignty, startNavalBlockade } from "./geopolitics.js";
-import { aceptarSoberania, beginStarterIslandAdventure, resolveIslandCrisis } from "./narrative_engine.js";
+import { aceptarSoberania, aplicarBusterLocal, beginStarterIslandAdventure, resolveIslandCrisis } from "./narrative_engine.js";
 import { CHALUPA_COST } from "./config.js";
 import { anunciarLlegada, initUIBinding } from "../js/ui.js";
 import { canReadAncient, examinePoneglyph, sellPoneglyphRubbing, translateRubbing } from "./archaeology_system.js";
@@ -655,11 +656,25 @@ listen(document, "mil-encuentro", (event) => {
   else if (action === "sabotage") result = sabotageTyrantPort(character, world);
   else if (action === "noble") result = attackWorldNoble(character, world);
   else if (action === "sovereignty") result = aceptarSoberania(character, world); // la bandera que la isla ofrece (refs #28)
+  else if (action === "boss") result = desafiarJefeDeIsla(character, world); // la guarida existe y se enfrenta (refs #34)
   if (result) {
     persistRender();
     document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
   }
 });
+
+// EL MUNDO OSCURECE (refs #33/#35): el Buster Call tiene cara, peso y ceniza —
+// y el que estaba en el puerto paga con el cuerpo.
+onTypedEvent(EVENT_TYPES.busterCallStarted, (event) => {
+  if (!character) return;
+  const fase = event.detail?.fase;
+  grimShow(event.detail);
+  grimAsh(fase === "aviso" || fase === "flota" || fase === "bombardeo"); // la ceniza cae mientras el mundo arde
+  const local = aplicarBusterLocal(character, event.detail);
+  if (local?.muerte) checkDeath(character, local.muerte);
+  persistRender();
+});
+grimVignette(true); // viñeta + grano: el tono sombrío es permanente (refs #33)
 
 // puente para el pop de isla del mundo vivo: el monolito se examina con la voz del juego
 window.__ARQUEOLOGIA__ = { examinePoneglyph, canReadAncient };

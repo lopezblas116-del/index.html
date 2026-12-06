@@ -399,6 +399,54 @@ function cerrarArco(character, story, islandId, arco, desenlace, controlLocal) {
   return `${arco.islandName || "La isla"} cierra su historia con la bandera en alto${ofertado ? " y busca capitán para su bandera" : ""}.`;
 }
 
+// ── EL PRECIO LOCAL DEL BUSTER (refs #35): los arcos mueren sin final y el que no zarpó, arde ──
+export function aplicarBusterLocal(character, detail) {
+  const story = ensureNarrativeState(character);
+  if (!story) return null;
+  const { islandId, islandName, fase } = detail || {};
+  if (!islandId || !islandName) return null;
+  const day = Math.max(0, Number(character.world?.day) || 0);
+  const arco = story.arcs?.[islandId];
+  if (arco && arco.estado === "abierta" && (fase === "flota" || fase === "bombardeo")) {
+    arco.estado = "caída";
+    arco.closedDay = day;
+    story.coolDown[islandId] = day + 30; // la ceniza tarda en volver a tener historia
+    const cast = arco.cast || [];
+    recordStoryEvent(character, {
+      id: `buster-arco:${islandId}:${day}`,
+      type: "arc-fallen",
+      title: `El Buster Call borró ${islandName}`,
+      text: `La historia de ${islandName} terminó sin final: los cruceros llegaron y ${cast[0] || "los vecinos"} ya no están. Nadie contará cómo terminaba.`,
+      actor: "Buster Call",
+      participants: [...cast],
+      location: islandName,
+      day,
+      minuteOfDay: Number(character.world.minuteOfDay) || 0,
+      source: "mundo"
+    });
+  }
+  if (fase === "bombardeo" && character.status !== "dead" && character.location?.island === islandName) {
+    // EL QUE NO ZARPÓ, SE QUEMÓ: el fuego cobra con el cuerpo
+    const precio = Math.max(8, Math.round((Number(character.stats?.health) || 0) * 0.65));
+    character.stats ??= { health: 10, maxHealth: 10 };
+    character.stats.health = Math.max(0, (Number(character.stats.health) || 0) - precio);
+    recordStoryEvent(character, {
+      id: `buster-huida:${islandId}:${day}`,
+      type: "buster-escape",
+      title: `Escapada de ${islandName}`,
+      text: `${character.name} zarpó de ${islandName} con los cruceros ya sobre el puerto: la espalda ardía. -${precio} HP.`,
+      actor: character.name,
+      participants: [],
+      location: "Mar abierto",
+      day,
+      minuteOfDay: Number(character.world.minuteOfDay) || 0,
+      source: "mundo"
+    });
+    if (character.stats.health <= 0) return { ok: true, muerte: "El Buster Call" };
+  }
+  return { ok: true };
+}
+
 // ── ACEPTAR LA BANDERA (refs #28): dos historias forjadas y la isla se adueña de su capitán ──
 export function aceptarSoberania(character, world) {
   const story = ensureNarrativeState(character);

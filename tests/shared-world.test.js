@@ -60,9 +60,12 @@ test("local conquest, Yonkou threshold and Buster Call have distinct outcomes", 
   action("bounty", { captain_id: actor.id, bounty: 1_000_000_001 });
   assert.equal(world.bounties_leaderboard[0].yonkou, true);
   assert.match(world.global_events[0].text, /YONKOU/);
-  action("mission", { island: "Orange Town", faction: "Pirata" });
-  assert.equal(world.islands_control.find((entry) => entry.name === "Orange Town").faction, "Marina");
+  action("mission", { island: "Orange Town", faction: "Pirata" }); // caos 70: LA FLOTA VIENE
+  const orange = world.islands_control.find((entry) => entry.name === "Orange Town");
+  assert.equal(orange.buster.fase, "aviso"); // el Buster ya no borra la isla en un parpadeo: aviso → flota → fuego (refs #35)
   assert.match(world.global_events[0].text, /Buster Call/);
+  action("mission", { island: "Orange Town", faction: "Pirata" }); // con la flota en marcha, no hay doble aviso
+  assert.equal(orange.buster.fase, "aviso");
 });
 
 test("accepted port contracts finish only on arrival at another port", () => {
