@@ -144,11 +144,11 @@ function renderContratos(container,c,traits){
     for(const contract of items){
       const card=document.createElement("article");card.className="one-hud-contract";
       const h=document.createElement("h3");h.textContent=contract.title;
-      const detail=document.createElement("p");detail.textContent=`Riesgo: ${contract.risk} · Pago: ฿${fmt(contract.reward)} Berries`;
+      const detail=document.createElement("p");detail.textContent=`Riesgo: ${contract.risk} · Pago: ฿${fmt(contract.reward)}`;
       const actions=document.createElement("div");actions.className="one-hud-contract-actions";
       const active=(c.activeContracts||[]).some(x=>x.id===contract.id&&x.status==="accepted");
       if(active){const badge=document.createElement("strong");badge.className="one-hud-badge";badge.textContent="EN CURSO";actions.append(badge)}
-      else for(const decision of ["accept","reject"]){const button=document.createElement("button");button.className="one-hud-action";button.type="button";button.textContent=decision==="accept"?"Aceptar Contrato":"Rechazar";button.addEventListener("click",()=>emit("contract-decision",{contract,decision,traits}));actions.append(button)}
+      else for(const decision of ["accept","reject"]){const button=document.createElement("button");button.className="one-hud-action";button.type="button";button.textContent=decision==="accept"?"Aceptar":"Rechazar";button.addEventListener("click",()=>emit("contract-decision",{contract,decision,traits}));actions.append(button)}
       card.append(h,detail,actions);panelContent.append(card)
     }
     if(category.key==="bounty")renderFugitiveContracts(panelContent,c)
@@ -162,7 +162,7 @@ function renderTablonDelDia(container,c){
   if(c.location?.atSea||c.status==="dead")return;
       const tablon=document.createElement("section");tablon.className="one-hud-tablon";
       const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
-      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Encargos nuevos cada día en ${c.location?.island||"el puerto"}. Sugerí uno: tu avatar lo resuelve según su carácter.`;
+      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Elegí uno: tu avatar lo resuelve según su carácter — y cada encargo cambia la isla.`;
       tablon.append(tabIntro);
       const ENCARGOS=tablonDelPuerto(c);
       const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
@@ -495,7 +495,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
         p.append(fila("navigation","compass","Tu Rumbo","Log Pose y preparación para zarpar"));
         p.append(fila("chat","chat","Chat Global","Todos hablan. Entra vos."));
         p.append(fila("whispers","radio","Nexo de Conciencia","Tu alma susurra. Escuchá."))}},
-      {key:"atlas",label:"Atlas del Alma",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
+      {key:"atlas",label:"Atlas del Mar",render:p=>{if(window.UI?.pintaAtlasEn)window.UI.pintaAtlasEn(p);else p.append("Atlas no disponible")}},
       {key:"reinos",label:"Reinos",render:p=>{if(window.UI?.pintaReinosEn)window.UI.pintaReinosEn(p);else p.append("Reinos no disponible")}},
       {key:"alma",label:"Mi Alma",render:p=>{if(window.UI?.pintaFichaEn)window.UI.pintaFichaEn(p);else p.append("Mi alma no disponible")}},
       {key:"world",label:"Soberanía",render:p=>{renderVistaMundial(p,c)}},

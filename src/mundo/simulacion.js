@@ -953,7 +953,7 @@ import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el ter
       const blues = { EB: 1, NB: 1, WB: 1, SB: 1 }; let b4 = true;
       for (const b of Object.keys(blues)) if (!Object.keys(a.islasPisadas).some(id => D.ISLA[id] && D.ISLA[id].reg === b)) b4 = false;
       if (b4) a.insignias['cuatromares'] = 'cuatromares';
-      // Atlas del Alma: cada pisa queda registrada en su propio viaje
+      // Atlas del Mar: cada pisa queda registrada en su propio viaje
       a.atlas = a.atlas || {};
       const reg = a.atlas[islId] || (a.atlas[islId] = { n: 0, t0: Math.floor(this.t) });
       reg.n++;

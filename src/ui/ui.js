@@ -1164,7 +1164,7 @@ function configureWizardLayout(form) {
   if (factionList && !factionList.querySelector('[value="Revolucionario"]')) {
     const opcion = document.createElement("label"); opcion.className = "option-card";
     const radio = document.createElement("input"); radio.type = "radio"; radio.name = "faction"; radio.value = "Revolucionario";
-    opcion.append(radio, Object.assign(document.createElement("span"), { innerHTML: `${svgIcon("fire")}<span>Revolucionario</span>` }), Object.assign(document.createElement("small"), { textContent: "Derriba tiranos; el mundo teme tu bandera." }));
+    opcion.append(radio, Object.assign(document.createElement("span"), { innerHTML: `${svgIcon("fire")}<span>Revolucionario</span>` }), Object.assign(document.createElement("small"), { textContent: "Derriba tiranos." }));
     factionList.append(opcion);
   }
   const motivationDescription = document.createElement("p"); motivationDescription.id = "dream-description"; motivationDescription.className = "muted";
@@ -1178,7 +1178,7 @@ function configureWizardLayout(form) {
   const hGuia = document.createElement("h4"); hGuia.textContent = "La estrella que guía";
   if (aligFieldset) secGuia.append(aligFieldset);
   const secTarjeta = document.createElement("section"); secTarjeta.className = "wizard-choice-section";
-  const hTarjeta = document.createElement("h4"); hTarjeta.textContent = "Tu Tarjeta del Alma";
+  const hTarjeta = document.createElement("h4"); hTarjeta.textContent = "Así te ve el mar";
   secTarjeta.append(hTarjeta, ...[...summary.children]);
   // ── LA CEREMONIA: la tela nace de tus elecciones y ondea arriba de todo ──
   const secCeremonia = document.createElement("section"); secCeremonia.className = "wizard-choice-section bandera-ceremonia";
@@ -1358,7 +1358,7 @@ function updateWizardSummary() {
   if (!form) return;
   const factionElegida = form.querySelector('[name="faction"]:checked')?.value || "Autonomo";
   const resultado = byId("resultado-destino");
-  let traitsResumen = selectedTraits.join(" + ") || "Elige dos rasgos";
+  let traitsResumen = selectedTraits.join(" + ") || "Elegí dos rasgos";
   if (selectedTraits.length === 2) {
     const buscar = (a, b) => CONSTELACIONES[`${a}|${b}`] || CONSTELACIONES[`${b}|${a}`];
     const hit = buscar(selectedTraits[0], selectedTraits[1]);
@@ -1367,7 +1367,7 @@ function updateWizardSummary() {
   const values = {
     "summary-name": form.elements.namedItem("name")?.value.trim() || "Aventurero",
     "summary-handle": form.elements.namedItem("handle")?.value.trim() || "@usuario",
-    "summary-faction": factionElegida === "Autonomo" ? "La revelan sus actos" : factionElegida,
+    "summary-faction": factionElegida === "Autonomo" ? "Sus actos lo eligen" : factionElegida,
     "summary-race": resultado?.dataset.raceNombre || "Azar al zarpar",
     "summary-profession": "Lo revelará el mar",
     "summary-sea": resultado?.dataset.seaNombre || "Azar al zarpar",
@@ -1416,11 +1416,11 @@ function updateWizardSummary() {
   if (byId("story-character-count")) byId("story-character-count").textContent = `${story.length} / 280`;
   const dream = form.querySelector('[name="dream"]:checked')?.value || "Libertad";
   const motivationText = {
-    Libertad: "Abrir rutas nuevas y proteger la autonomía de la tripulación.",
-    Poder: "Entrenar, superar rivales y buscar una posición de mando.",
-    Riqueza: "Buscar oportunidades, tesoros y mercados rentables.",
+    Libertad: "Nadie manda sobre vos: el mar entero es tu rumbo.",
+    Poder: "Ser el puño más fuerte del mar.",
+    Riqueza: "El tesoro que haga temblar la Gran Ruta.",
     Fama: "Convertir cada hazaña en una historia que recorra los mares.",
-    Lazos: "Zarpar con gente que vuelva a casa contigo: la tripulación es familia.",
+    Lazos: "Zarpar con gente que vuelva a casa con vos: la tripulación es familia.",
     Conocimiento: "Descifrar el mundo: ruinas, calcos y la verdad del siglo perdido.",
     Destrucción: "Hundir lo que te encadenó; que el mar recuerde tu nombre por el estruendo.",
     Justicia: "Defender a quienes no pueden protegerse."

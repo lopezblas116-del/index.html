@@ -899,7 +899,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
   };
   UI.cerrarFicha = function () { $('ficha').classList.add('oculto'); };
 
-  // ── Atlas del Alma: islas pisadas, momentos y los Cuatro Cubos Rojos ──
+  // ── Atlas del Mar: islas pisadas, momentos y los Cuatro Cubos Rojos ──
   
 
   // cada susurro lleva su intención en la mano: un glifo del set propio que se
@@ -1117,9 +1117,9 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     caja.append(sus);
   };
 
-  // ── Atlas del Alma: progreso, momentos, Cubos ──
+  // ── Atlas del Mar: progreso, momentos, Cubos ──
   UI.pintaAtlasEn = function (caja) {
-    seccion(caja, 'Atlas del Alma', 'compass');
+    seccion(caja, 'Atlas del Mar', 'compass');
     const a = sim && sim.user;
     if (!a) { fila(caja, 'Tu alma aún no existe.'); return; }
     const total = D.ISLAS.filter(i => !i.oculta && !i.noNav && i.reg !== 'RL' && i.reg !== 'BM').length;
@@ -1177,7 +1177,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       const dup = c.name === o.name; // dos banderas, mismo animal: se distinguen por su base
       fila(caja, '⚔ ' + nomDe(c, dup) + ' contra ' + nomDe(o, dup), 'guerra abierta: sus peleas duelen más');
     }));
-    if (!nGuerras) fila(caja, 'El mar está en paz… por ahora.', 'las derrotas de hoy siembran las guerras de mañana');
+    if (!nGuerras) fila(caja, 'El mar está en paz… por ahora.', 'Las derrotas de hoy siembran las guerras de mañana.');
     // el pozo del Oro Rosa: la meta comunitaria, antes invisible
     const pozo = sim.pozo || {};
     const prof = Number(pozo.prof) || 0;
