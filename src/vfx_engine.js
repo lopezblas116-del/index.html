@@ -108,7 +108,7 @@ function showLoot(item) {
   title.id = "vfx-loot-title";
   title.textContent = String(item.name || "Botín desconocido");
   const detail = document.createElement("p");
-  detail.textContent = "El hallazgo queda registrado en el cofre del linaje.";
+  detail.textContent = "Ya descansa en el cofre del linaje.";
   const close = document.createElement("button");
   close.type = "button";
   close.className = "vfx-loot-close";

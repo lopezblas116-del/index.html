@@ -1120,7 +1120,7 @@ function configureWizardLayout(form) {
   const monedas = document.createElement("div"); monedas.className = "monedas-destino"; monedas.id = "monedas-destino";
   for (let i = 0; i < 3; i++) { const m = document.createElement("span"); m.className = "moneda"; m.setAttribute("aria-hidden", "true"); monedas.append(m); }
   const rueda = document.createElement("div"); rueda.className = "rueda-destino"; rueda.id = "rueda-destino";
-  const ruedaTexto = document.createElement("span"); ruedaTexto.className = "rueda-texto"; ruedaTexto.textContent = "El destino está por girar…";
+  const ruedaTexto = document.createElement("span"); ruedaTexto.className = "rueda-texto"; ruedaTexto.textContent = "El azar no se ha pronunciado.";
   rueda.append(ruedaTexto);
   const invocar = document.createElement("button"); invocar.type = "button"; invocar.id = "invocar-destino"; invocar.className = "button button-primary"; invocar.textContent = "Invocar el destino";
   const resultado = document.createElement("div"); resultado.className = "resultado-destino"; resultado.id = "resultado-destino"; resultado.hidden = true;
@@ -1143,7 +1143,7 @@ function configureWizardLayout(form) {
     return `<tr><td><b>${nombre}</b></td><td>${ficha.prob}</td><td class="pos-fuerte">${ficha.fuerte}</td><td class="pos-debil">${ficha.debil}</td></tr>`;
   };
   const posibilidades = document.createElement("details"); posibilidades.className = "gacha-posibilidades";
-  posibilidades.innerHTML = `<summary>${svgIcon("dice")} Ver las posibilidades del destino</summary><p class="muted small-text">8 linajes, 4 mares. El humano llega lejos; las demás sangres traen dones. Lo que salga, se siente en el juego.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
+  posibilidades.innerHTML = `<summary>${svgIcon("dice")} Ver las posibilidades</summary><p class="muted small-text">8 linajes, 4 mares. El humano llega lejos; las demás sangres traen dones. Lo que salga, se siente en el juego.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
   const notaGacha = document.createElement("p"); notaGacha.className = "muted"; notaGacha.textContent = "Raza y mar se sortean: tenés 3 monedas.";
   gacha.append(notaGacha, monedas, rueda, invocar, resultado, posibilidades);
   destino.append(gacha);
@@ -1184,7 +1184,7 @@ function configureWizardLayout(form) {
   const secCeremonia = document.createElement("section"); secCeremonia.className = "wizard-choice-section bandera-ceremonia";
   const hCeremonia = document.createElement("h4"); hCeremonia.textContent = "La tela ya sabe quién sos";
   const notaCeremonia = document.createElement("p"); notaCeremonia.className = "muted ceremonia-nota";
-  notaCeremonia.textContent = "Tu constelación, tu bando y la firma de tu ropa la bordaron solos. Si volvés atrás y cambiás algo, la tela se re-borda sola.";
+  notaCeremonia.textContent = "Tu constelación, tu bando y tu ropa la bordaron solos. Volvés atrás y la tela se re-borda.";
   const ceremoniaLinea = document.createElement("p"); ceremoniaLinea.className = "ceremonia-linea";
   const lienzoBandera = document.createElement("canvas");
   lienzoBandera.id = "bandera-lienzo"; lienzoBandera.width = 336; lienzoBandera.height = 210;
@@ -1203,7 +1203,7 @@ function configureWizardLayout(form) {
   const secTela = document.createElement("section"); secTela.className = "wizard-choice-section bandera-seccion";
   const hTela = document.createElement("h4"); hTela.textContent = "Cinco capas y un dado";
   const notaTela = document.createElement("p"); notaTela.className = "muted";
-  notaTela.textContent = "Nada de esto es obligatorio: la bandera ya está izada. Tocá para cambiarla, o dejá que el mar te bordé una.";
+  notaTela.textContent = "Nada de esto es obligatorio: la bandera ya está izada. Tocá para cambiarla, o dejá que el mar la borden.";
   const dadoBordar = document.createElement("button"); dadoBordar.type = "button"; dadoBordar.className = "button button-secondary";
   dadoBordar.innerHTML = `${svgIcon("dice")}<span>El mar te bordó una</span>`;
   secTela.append(hTela, notaTela, dadoBordar);
@@ -1483,7 +1483,7 @@ function actualizarMonedas() {
   const monedas = [...(byId("monedas-destino")?.children || [])];
   monedas.forEach((m, i) => m.classList.toggle("gastada", i >= monedasRestantes));
   if (invocarBtn) {
-    invocarBtn.textContent = monedasRestantes > 1 ? `Invocar el destino · ${monedasRestantes} monedas` : monedasRestantes === 1 ? "Última moneda del destino" : "El destino no cambia tres veces";
+    invocarBtn.textContent = monedasRestantes > 1 ? `Invocar el destino · ${monedasRestantes} monedas` : monedasRestantes === 1 ? "Última moneda" : "El azar ya habló.";
     invocarBtn.disabled = monedasRestantes <= 0;
   }
 }
@@ -1567,7 +1567,7 @@ export function initWizard() {
   if (intro && !byId("quick-start")) {
     const launch = document.createElement("div");
     launch.className = "wz-quick-launch";
-    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Comenzar la travesía</button><span class="wz-quick-nota">El mundo asignará tu origen y te conducirá a tu primera decisión.</span>';
+    launch.innerHTML = '<button id="quick-start" class="button button-primary" type="button">Al mar al azar</button><span class="wz-quick-nota">El mundo asigna tu origen y te lleva a tu primera decisión.</span>';
     intro.append(launch);
     launch.querySelector("button").addEventListener("click", () => {
       document.dispatchEvent(new CustomEvent("onepiece:quick-start"));
@@ -1658,7 +1658,7 @@ export function initWizard() {
     if (i === 0) return validarFaseUno();
     if (i === 1 && selectedTraits.length !== 2) {
       const card = byId("constelacion-card");
-      if (card) { card.hidden = false; card.classList.add("revelada"); card.innerHTML = `<strong>El anillo espera dos rasgos</strong><p>Tocá dos orbes del anillo: la brújula gira con cada uno.</p>`; }
+      if (card) { card.hidden = false; card.classList.add("revelada"); card.innerHTML = `<strong>El anillo espera dos rasgos</strong><p>La brújula gira con cada uno.</p>`; }
       return false;
     }
     if (i === 2 && !form.elements.namedItem("race")?.value) {
