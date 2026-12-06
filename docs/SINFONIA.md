@@ -690,3 +690,37 @@ montaña entera y dejó la isla sin un solo árbol; ahora es castillo+cumbre y
 la ladera vuelve a tener pasto (5 árboles mínimo, contrato respetado);
 (3) los árboles respiran junto a los edificios con relajación progresiva
 (la sombra cede, el techo jamás). 328 verdes.
+
+## Entrada del 2026-12-06 (XIX) · La revisión del Copilot y el mundo que no despertaba
+
+Dos PRs de otro agente (Copilot) tocaron la sinfonía. El trabajo de esta jornada
+fue REVISIÓN DE ARQUITECTO: diff, suite, verificación en vivo y fusión.
+
+PR #22 «Madurar el mapa y la experiencia de inicio» → FUSIONADO (b43cf44):
+- #21: Google Fonts fuera (los stacks de CSS ya caían en system-ui); el códice
+  carga el catálogo con lazy + reintento; bootstrap.js con WIZARD PRIMERO y el
+  runtime en requestIdleCallback (el documento interactivo cayó a 195 ms y el
+  wizard pinta antes de que el mundo de 1,4 MB se mueva); vite con chunks.
+- #19: anillos de evento y selección sobrios, rótulos de mares y minimapa
+  apagados — el mapa respira y la isla es el foco.
+- #20: tono maduro del arranque («LA TRAVESÍA COMIENZA»), con el voseo
+  rioplatense restaurado en los textos nuevos (puedes→podés, comprueba→comprobá).
+
+Y EL ERROR DE LA JORNADA, cazado en verificación E2E en vivo: el PR arrancaba
+el mundo en un listener de DOMContentLoaded, pero el boot diferido importa el
+módulo dinámicamente DESPUÉS de que el evento ya disparó. Resultado: wizard
+completo, capitán creado y guardado… y el mundo en «Sin zarpar» eterno — wire
+sin llamar, animaMapa sin encender, el mapa sin render ni un solo frame. El
+guard de readyState (si el documento ya está listo, arrancar AHORA) lo resuelve.
+E2E 390×844 verificado de punta a punta: capitán «Atlas Manos de Viento» vivo
+en Ohara, sim atada al mapa. Producción verificada: wizard primero, runtime en
+idle, sin Google Fonts, capitán restaurado desde el save.
+
+PR #17 «reconexión de sesión» → REVISIÓN PUBLICADA, requiere rebase: la mitad
+de red está bien resuelta (persistencia de sesión, refresh vencido por código
+de estado, vinculación anónima→permanente) pero la mitad de arte (+496 en
+mapa.js) parte de un main anterior a la sinfonía y debe integrarse sobre el
+suelo nuevo: invariante de aldea, ZONAS_HITO y edificios con cuerpo.
+
+328 verdes en main (la suite del PR + la sinfonía, sin conflicto). CI y Deploy
+verdes; producción verificada.
