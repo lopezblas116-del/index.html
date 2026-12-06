@@ -289,6 +289,7 @@ body.wizard-active #wizard-container::after {
 }
 
 /* ── BOTONES: el oro manda, el vidrio acompaña ── */
+#wizard-container #invocar-destino { white-space: nowrap; font-size: .95rem; } /* envuelto en dos líneas, el quiebre del gradiente al 55% leía como una banda oscura entre los textos */
 #wizard-container .button-primary {
   background: linear-gradient(135deg, var(--wz-oro-claro), var(--wz-oro) 55%, #d99a0f);
   border: 0; border-radius: 13px; color: #1b1204; font-weight: 800;
@@ -406,7 +407,7 @@ body.wizard-active #wizard-container::after {
    de 88px se pisaban en un radio de 104px. Ahora: orbes COMPACTOS (nombre
    solo) sobre la circunferencia real del compás; la atribución se revela al
    elegir (carta de constelación) y al volar (tooltip). */
-#wizard-container .anillo-fase{ position:relative; --anillo-r:min(158px,34vw); padding:calc(var(--anillo-r) + 26px) 0; }
+#wizard-container .anillo-fase{ position:relative; --anillo-r:min(158px, calc(50vw - 74px)); /* 34vw decapitaba las pastillas E/O: el radio no puede ignorar el ancho del card */ padding:calc(var(--anillo-r) + 26px) 0; }
 #wizard-container .anillo-rasgos{ position:absolute; inset:0; display:block; width:auto; height:auto; max-width:none; margin:0; pointer-events:none; }
 #wizard-container .rasgo-orbita{ position:absolute; left:50%; top:50%; width:auto; min-width:0; margin:0; padding:5px 11px; border-radius:999px; gap:0; pointer-events:auto; transform:translate(-50%,-50%) rotate(var(--ang)) translateY(calc(var(--anillo-r) * -1)) rotate(calc(-1 * var(--ang))); }
 #wizard-container .rasgo-orbita strong{ font-size:.78rem; }

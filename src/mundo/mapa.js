@@ -1800,7 +1800,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
         ctx.font = `600 ${(11 / cam.z).toFixed(1)}px Manrope, sans-serif`;
         const aw = ctx.measureText(txt).width + 14 / cam.z, ah = 17 / cam.z;
         const sube = (1 - _n.a) * 5 / cam.z; // al aparecer flota desde abajo, al irse sube
-        const abx = px - aw / 2, aby = by - ah - 7 / cam.z - sube;
+        const abx = px - aw / 2, aby = by - ah - 12 / cam.z - sube; // hueco que no se besa con el chip de nombre
         ctx.save();
         ctx.globalAlpha = Math.min(1, _n.a * 1.1);
         ctx.beginPath();

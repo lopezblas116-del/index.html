@@ -820,9 +820,12 @@ body.wizard-active #mil-chip { display: none !important; }
 @keyframes ecoPulso{ from{ transform:scale(.6); opacity:.95; } to{ transform:scale(3.2); opacity:0; } }
 @media (prefers-reduced-motion:reduce){ .eco-anillo{ display:none; } }
 
-/* 7 · WIZARD: nada se esconde detrás de la barra del Siguiente */
-#wizard-container .wizard-step.active{ padding-bottom:132px; }
-@media (max-width: 600px){ #wizard-container .wizard-step.active{ padding-bottom:150px; } }
+/* 7 · WIZARD: la barra de acciones ya es ESTÁTICA (fuera del scroll, wizard.css) —
+   el colchón de 132/150px era para el pie sticky viejo y hoy empuja el contenido
+   real (leyenda de la vista previa, posibilidades del destino, la bandera) hacia
+   el pliegue. Un aire mínimo basta. */
+#wizard-container .wizard-step.active{ padding-bottom:6px; }
+@media (max-width: 600px){ #wizard-container .wizard-step.active{ padding-bottom:6px; } }
 
 
 /* ═══ V21 · LA RAZÓN CRÍTICA: cada cosa donde el jugador la busca ═══
@@ -997,6 +1000,16 @@ button .nautical-icon{ pointer-events:none; }
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
 }
 #bottom-nav button[aria-expanded="true"]{ text-shadow:0 0 16px rgba(244,180,26,.55); }
+/* EL DOCK NUNCA QUEDA SECUESTRADO: el backdrop del HUD (z 1200) lo cubría y el
+   jugador necesitaba la ✕ para poder cambiar de pestaña. El dock sube POR ENCIMA
+   del backdrop (pero bajo el diálogo, que ya despeja su franja) — cambiar de
+   MAR a PUERTO con una hoja abierta vuelve a ser un toque. */
+/* EL DOCK VIVE ENCIMA DE LA HOJA (redesign.css lo declara y le reserva al
+   contenido un padding de 84px): la hoja móvil es un bottom-sheet hasta y=844,
+   así que el dock necesita MÁS z que el diálogo (2000) — un z intermedio (1250)
+   dejaba al dock debajo de la hoja: invisible, inclickeable, y el jugador
+   necesitado de la ✕ para poder cambiar de pestaña. */
+#bottom-nav{ z-index:2010; }
 
 /* 11 · chips flotantes: mismo vidrio, filo frío */
 #hud-header.one-hud-brand, #canvas-container .mil-chip{

@@ -64,7 +64,12 @@ function emit(name,detail={}){document.dispatchEvent(new CustomEvent(`onepiece:h
 // PATRÓN MODERNO DE MODAL: mientras el panel está abierto, el fondo (mapa, carta
 // de isla, dock, cabecera) queda INERT — nada detrás es clicable ni enfocable.
 function ponInert(alFondo){
-  const zonas=[document.getElementById("game-container"),root?.querySelector("#bottom-nav"),root?.querySelector("#hud-header"),root?.querySelector("#hud-hint")];
+  /* EL DOCK NO SE INERTIZA: es la barra de navegación y el diseño lo declara
+     ENCIMA de la hoja (redesign.css le reserva padding al contenido). Con inert,
+     el dock se pintaba pero quedaba muerto para el dedo — cambiar de MAR a
+     PUERTO con una hoja abierta exigía cerrar con la ✕ antes. El resto del HUD
+     (juego, encabezado, pista) sí se inertiza para atrapar el foco. */
+  const zonas=[document.getElementById("game-container"),root?.querySelector("#hud-header"),root?.querySelector("#hud-hint")];
   for(const el of zonas){if(!el)continue;if(alFondo)el.setAttribute("inert","");else el.removeAttribute("inert")}
 }
 function closePanel(fromHistory=false){if(!currentPanel)return;const id=modalHistoryId;modalHistoryId=null;currentPanel=null;selectedItem=null;selectedPsych=null;confirmingReset=false;gmAuthorized=false;panelSig="";/* el título no sobrevive al cierre: el audit lo cazaba como texto sin dialog */const tituloDialogo=root?.querySelector("#hud-dialog-title");if(tituloDialogo)tituloDialogo.textContent="";const overlay=root?.querySelector(".one-hud-backdrop");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");overlay.removeAttribute("id");root.querySelectorAll("[data-hud-panel]").forEach(button=>button.setAttribute("aria-expanded","false"));root.querySelector(".one-hud-nav [data-hud-map]")?.setAttribute("aria-current","page");document.dispatchEvent(new CustomEvent("onepiece:modal-visibility",{detail:{open:false}}));if(!fromHistory&&id&&history.state?.onepieceModal===id)history.back();ponInert(false);if(focoPrevio&&focoPrevio.isConnected)focoPrevio.focus?.();focoPrevio=null}

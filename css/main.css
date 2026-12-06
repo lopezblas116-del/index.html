@@ -62,9 +62,9 @@ p {line-height: 1.35; }
 .progress-step.active .step-number {color: var(--navy); border-color: var(--gold); background: var(--gold); }
 .progress-step.active .step-label {color: var(--text); }
 .wizard-step {display: none; min-height: 0; margin-top: 8px; }
-/* Colchón inferior: la barra de acciones es sticky y puede tapar la última fila
-   (tarjetas de rasgos) en pantallas bajas; el colchón deja despejarla con scroll. */
-.wizard-step.active {display: block; padding-bottom: 76px; animation: appear .16s ease-out; }
+/* La barra de acciones ya NO es sticky (wizard.css la sacó del scroll): el
+   colchón de 76px empujaba la última línea de cada fase al pliegue. Aire mínimo. */
+.wizard-step.active {display: block; padding-bottom: 8px; animation: appear .16s ease-out; }
 
 @keyframes appear { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .step-header {margin-bottom: 16px; }
@@ -1037,7 +1037,7 @@ body.mil-isla-viva #pop-isla{ width: min(360px, calc(100% - 24px)); }
   max-width: 34rem; }
 
 /* ── EL MOMENTO UNO PIECE: splash de la Era en el primer zarpe ── */
-#era-splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(20,34,66,.94),rgba(6,10,22,.97));opacity:0;transition:opacity .6s ease;cursor:pointer}
+#era-splash{position:fixed;inset:0;z-index:3000; /* sobre TODO el HUD: chip, banner y pista se dibujaban ENCIMA del cine */display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(20,34,66,.94),rgba(6,10,22,.97));opacity:0;transition:opacity .6s ease;cursor:pointer}
 #era-splash.ver{opacity:1}
 #era-splash[hidden]{display:none}
 #era-splash .era-pre{color:#9fb3d9;font-size:.95rem;margin:0 0 14px}
