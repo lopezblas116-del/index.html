@@ -751,3 +751,23 @@ dirección del flujo con vida propia, la salida al Paraíso más ancha, el OJO d
 embudo con gradiente radial, anillo de agua profunda en la base. Sin tocar
 coordenadas ni rutas. Queda la mitad lejana: franjas planas del globo y Muralla
 Roja rayada — necesita su propia pasada.
+
+## Entrada del 2026-12-06 (XXI) · La cámara respetuosa y el radar
+
+URGENTE DEL INFORME RESUELTO — LA CÁMARA RESPETUOSA: el ladrón real era
+fusion.registerCharacter — centra(isla) en CADA sincronización teletransportaba
+la cámara a mitad del juego (la deriva que se vivió toda la jornada XX). Ahora:
+todo gesto del jugador (drag, pellizco, rueda, teclado, tap del radar, botón de
+ubicar) anota intención (8 s) y la simulación espera. El ancla única: toca(),
+que ya cubría cada gesto.
+
+EL MINIMAPA ERA RUIDO → RADAR DE VECINDAD: 46 islas de 1,3 px en 148 px no se
+leen. El radar centra en TU capitán (mira al centro — misma familia del botón
+de ubicar, que queda intacto y validado por el usuario), islas a escala real,
+las 3 más cercanas NOMBRADAS, anillo dorado en tu isla, ✦/⚔/tormentas solo si
+pisan la vecindad, rectángulo de cámara, tap-vuela con mapeo propio y envoltura.
+Con el radar respondiendo siempre DÓNDE estás, el robo de cámara deja de ser
+necesario: son instrumentos del jugador, no cadenas.
+
+Lección: un dato correcto en un formato ilegible vale menos que la mitad del
+dato legible. 336 verdes; verificado en vivo 390×844.
