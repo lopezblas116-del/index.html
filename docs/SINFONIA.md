@@ -815,3 +815,30 @@ palabra clave por pantalla; una regla se dice una vez; el voseo es ley
 (Tocá/Entra vos/Creá); 'Avatar' jamás — acá hay capitanes. 336 verdes;
 verificado en vivo por pantalla: intro, fase 3, fase 4, El Puerto, Mundo
 Vivo, Tu Barco y las teselas.
+
+## Entrada del 2026-12-06 (XXIV) · Segunda ola: orden, ecos y gancho
+
+EL USUARIO INSISTIÓ: seguía habiendo textos mal ordenados, redundantes y que
+no atrapan al leer. Esta vez el método fue LEER EL JUEGO EN VIVO pantalla por
+pantalla (no solo grep de strings): intro, las cuatro fases, noticias del
+puerto, tablón, las seis pestañas del mundo, codex y footer.
+
+Lo cazado por lectura: UN TÍTULO QUE SE DECÍA DOS VECES ('Tu Tarjeta del
+Alma' arriba del pergamino 'TARJETA DEL ALMA'); UN EJE CON TRES NOMBRES
+('Alineación' en el legend, 'Ideología' en la tarjeta, 'BRÚJULA' en el
+panel); UNA PESTAÑA MAL BAUTIZADA ('Atlas del Alma' mostrando islas y rutas
+del Log Pose → 'Atlas del Mar'); SUEÑOS ESCRITOS COMO CV CORPORATIVO
+('mercados rentables', 'posición de mando', 'proteger la autonomía');
+TUTEO RESIDUAL en cinco lugares ('Elige', 'haces', 'prometes', 'tomarás',
+'contigo'); EL SÍMBOLO Y LA PALABRA ('฿180 Berries' es 'pesos $180 pesos');
+la regla repetida en tablón (título 'ENCARGOS DEL DÍA' + sub que lo
+volvía a decir); jerga de desarrollador en el footer ('Sandbox autónomo');
+y subs desparejos en las banderas (Revolucionario tenía una oración donde
+los demás tenían dos palabras).
+
+Lo que quedó intacto a propósito: las noticias del puerto ('Nadie se anima a
+ignorararlo'), los encargos ('La marea da dos horas.'), el codex ('~300
+almas viven este mapa sin pedirte permiso') y las historias del dado — ya
+enganchan. 336 verdes. Regla de casa nueva: si dos superficies dicen lo
+mismo con nombres distintos, una sola gana; y ningún texto de elección
+explica su sistema: lo explica el efecto.
