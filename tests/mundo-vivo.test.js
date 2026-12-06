@@ -186,13 +186,16 @@ test("nemesisRetorna: control indefinido se normaliza a 'libre' (sin crash en re
 });
 
 test("marcaCerca: el toque cerca del ✦ aterriza en esa isla; lejos vuela a coordenadas", () => {
-  const DI = { W: 800, H: 400, ISLA: { evia: { id: 'evia', n: 'Evia', x: 400, y: 200 }, frona: { id: 'frona', n: 'Frona', x: 100, y: 300 } } };
-  // píxel de Evia en la brújula: ex=3 + 400*(142/800)=74, 3 + 200*(76/400)=41
+  const DI = { W: 800, H: 400, ISLA: { evia: { id: 'evia', n: 'Evia', x: 400, y: 200 }, frona: { id: 'frona', n: 'Frona', x: 280, y: 200 } } };
+  // EL RADAR: la ventana se centra en la cámara (sin capitán) y la escala es
+  // MINI_W/RADAR_ANCHO (148/560) — misma en x e y, sin distorsión
+  globalThis.MAPA = { cam: { x: 400, y: 200, z: 1.6 } };
+  // píxel de Evia: centro exacto del radar (74, 41)
   const golpecito = ATM.marcaCerca(75, 42, { evento: { isl: 'evia' }, guerra: { frentes: [] } }, DI);
   assert.ok(golpecito && golpecito.tipo === 'evento' && golpecito.isl === 'evia', JSON.stringify(golpecito));
   assert.equal(ATM.marcaCerca(140, 78, { evento: { isl: 'evia' }, guerra: { frentes: [] } }, DI), null, "lejos: el clic vuela libre");
-  // ⚔ frente: píxel de Frona ≈ (20.75, 60) — el evento NO tapa al frente
-  const frente = ATM.marcaCerca(21, 60, { evento: { isl: 'evia' }, guerra: { frentes: [{ isl: 'frona' }] } }, DI);
+  // ⚔ frente: Frona a 120 unidades al oeste → 74 − 120·(148/560) ≈ 42.3 — el evento NO tapa al frente
+  const frente = ATM.marcaCerca(42, 42, { evento: { isl: 'evia' }, guerra: { frentes: [{ isl: 'frona' }] } }, DI);
   assert.ok(frente && frente.tipo === 'frente' && frente.isl === 'frona', JSON.stringify(frente));
   // sin DI ni datos: null sin tirar
   assert.equal(ATM.marcaCerca(0, 0, null, null), null);

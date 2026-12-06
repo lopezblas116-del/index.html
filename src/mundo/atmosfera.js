@@ -662,12 +662,27 @@
 
   // ── pure: qué testigo del mundo (✦ evento, ⚔ frente, 🏴 némesis) está bajo
   // el toque en la brújula. Umbral 11px: el dedo acierta, no apunta.
+  // ── EL RADAR: tu vecindad del mundo, no el mundo entero ──
+  // El minimapa-mundo de 148 px convertía 46 islas en ruido ilegible: el dato
+  // estaba, el vistazo no. El radar centra en TU capitán y nombra lo cercano:
+  // en una mirada sabés qué isla queda al oeste y dónde late el ✦. El mundo
+  // completo se recorre con el tap (vuela al punto tocado) y el botón de ubicar
+  // es su par perfecto: el radar dice DÓNDE estás, el ping te lo CONFIRMA.
+  const RADAR_ANCHO = 560; // unidades del mundo de ancho: 3-5 islas con nombre propio
+  const distXMini = (d, W) => { if (d > W / 2) d -= W; else if (d < -W / 2) d += W; return d; };
+  ATM.centroRadar = function (sim, cam) {
+    const pc = ATM.posicionCapitan && ATM.posicionCapitan(sim);
+    return pc ? { x: pc.x, y: pc.y, capitan: true } : { x: cam.x, y: cam.y, capitan: false };
+  };
   ATM.marcaCerca = function (mx, my, sim, DI) {
-    const D2 = DI || G.D;
-    if (!D2 || !D2.ISLA || !D2.W || !D2.H) return null;
-    const ex = 3, iw = MINI_W - ex * 2, ih = MINI_H - ex * 2;
-    const sx = iw / D2.W, sy = ih / D2.H;
-    const golpea = (isl) => Math.hypot(ex + isl.x * sx - mx, ex + isl.y * sy - my) <= 11;
+    const D2 = DI || G.D, MAPA = G.MAPA;
+    if (!D2 || !D2.ISLA || !D2.W || !D2.H || !MAPA) return null;
+    const centro = ATM.centroRadar(sim, MAPA.cam);
+    const sm = MINI_W / RADAR_ANCHO;
+    const golpea = (isl) => {
+      const dx = distXMini(isl.x - centro.x, D2.W), dy = isl.y - centro.y;
+      return Math.hypot(MINI_W / 2 + dx * sm - mx, MINI_H / 2 + dy * sm - my) <= 11;
+    };
     if (sim && sim.evento && sim.evento.isl && D2.ISLA[sim.evento.isl] && golpea(D2.ISLA[sim.evento.isl])) {
       const i = D2.ISLA[sim.evento.isl];
       return { x: i.x, y: i.y, isl: i.id, n: i.n, tipo: 'evento' };
@@ -690,6 +705,7 @@
   ATM.ubicarCapitan = function () {
     const sim = G.JUEGO && G.JUEGO.sim, MAPA = G.MAPA;
     if (!sim || !sim.user || !MAPA || !MAPA.volar || !MAPA.cam) return false;
+    if (MAPA.anotaIntencion) MAPA.anotaIntencion(); // es TU gesto: el mundo espera 8 s
     const pc = ATM.posicionCapitan(sim);
     if (!pc || !Number.isFinite(pc.x) || !Number.isFinite(pc.y)) return false;
     MAPA.volar(pc.x, pc.y, Math.max(MAPA.cam.z, pc.mar ? 1.6 : 2.3), 900);
@@ -706,12 +722,12 @@
     mini = document.createElement('canvas');
     mini.id = 'mil-minimapa';
     mini.width = MINI_W * MINI_ESC; mini.height = MINI_H * MINI_ESC;
-    mini.setAttribute('aria-label', 'Minimapa del mundo: haz clic para volar a ese punto');
-    mini.title = 'Minimapa del MUNDO ENTERO · marcas de evento y frente · tu capitán latiendo — tocá una marca para adentrarte en ella';
+    mini.setAttribute('aria-label', 'Radar de tu vecindad: tu capitán al centro; haz clic para volar a ese punto');
+    mini.title = 'RADAR de tu vecindad · tu capitán al centro · islas cercanas con nombre · tocá para volar ahí';
     // rótulo permanente: el cuadrado se explica solo (nadie adivina qué es)
     const etiqueta = document.createElement('span');
     etiqueta.className = 'mil-minimapa-etiqueta';
-    etiqueta.textContent = 'MUNDO';
+    etiqueta.textContent = 'RADAR';
     etiqueta.style.cssText = 'position:absolute;left:16px;bottom:calc(' + (88 + MINI_H - 12) + 'px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;font:700 8px/1 system-ui,sans-serif;letter-spacing:.16em;color:rgba(220,229,235,.62);text-shadow:0 1px 3px rgba(0,0,0,.8);';
     cvDe().parentElement.appendChild(etiqueta);
     mini._etiqueta = etiqueta;
@@ -721,14 +737,18 @@
       'px;z-index:6;border-radius:10px;cursor:pointer;transition:opacity .4s ease;box-shadow:0 8px 20px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,.05);border:1px solid rgba(190,205,215,0.16);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);';
     mini.addEventListener('click', (e) => {
       const MAPA = G.MAPA, D = G.D, simAhora = G.JUEGO && G.JUEGO.sim;
+      if (MAPA.anotaIntencion) MAPA.anotaIntencion(); // es TU gesto: la cámara respetuosa
       const r = mini.getBoundingClientRect();
       const mx = e.clientX - r.left, my = e.clientY - r.top;
       // ✦ y ⚔ SON botón: tocá cerca de una marca y la cámara se adentra en esa
       // isla a zoom de diorama — el mundo vivo se visita, no se adivina
       const marca = ATM.marcaCerca(mx, my, simAhora, D);
       if (marca) { MAPA.volar(marca.x, marca.y, Math.max(MAPA.cam.z, 2.3), 900); return; }
-      const wx = clamp(mx / (MINI_W / D.W), 0, D.W);
-      const wy = clamp(my / (MINI_H / D.H), 0, D.H);
+      // el radar lee tu VECINDAD: el tap mapea a unidades del mundo alrededor del capitán
+      const centro = ATM.centroRadar(simAhora, MAPA.cam);
+      const sm = MINI_W / RADAR_ANCHO;
+      const wx = ((centro.x + (mx - MINI_W / 2) / sm) % D.W + D.W) % D.W;
+      const wy = clamp(centro.y + (my - MINI_H / 2) / sm, 0, D.H);
       MAPA.volar(wx, wy, Math.max(MAPA.cam.z, 1.35), 750);
     });
     cvDe().parentElement.appendChild(mini);
@@ -754,93 +774,133 @@
 
   function pintaMini(sim, t, cam, D) {
     if (!miniCtx) return;
-    if (mini) mini.style.opacity = cam.z > 2.6 ? '0.25' : '1'; // de cerca, el minimapa se aparta
+    if (mini) mini.style.opacity = cam.z > 2.6 ? '0.25' : '1'; // de cerca, el radar se aparta
     if (mini && mini._etiqueta) mini._etiqueta.style.opacity = cam.z > 2.6 ? '0' : '1';
     const mctx = miniCtx;
     mctx.setTransform(MINI_ESC, 0, 0, MINI_ESC, 0, 0);
     mctx.clearRect(0, 0, MINI_W, MINI_H);
-    const ex = 3, iw = MINI_W - ex * 2, ih = MINI_H - ex * 2;
-    const sx = iw / D.W, sy = ih / D.H;
+    // fondo + marco dorado (la casa de siempre)
     mctx.fillStyle = 'rgba(7,14,30,0.85)';
     mctx.beginPath();
     if (mctx.roundRect) mctx.roundRect(0, 0, MINI_W, MINI_H, 10); else mctx.rect(0, 0, MINI_W, MINI_H);
     mctx.fill();
     mctx.strokeStyle = 'rgba(244,193,26,0.5)'; mctx.lineWidth = 1;
     mctx.stroke();
+    // la ventana del radar: centrada en TU capitán (o en la cámara si aún no existís)
+    const centro = ATM.centroRadar(sim, cam);
+    const sm = MINI_W / RADAR_ANCHO;          // mini px por unidad del mundo — MISMA escala x e y
+    const W2 = MINI_W / 2, H2 = MINI_H / 2;
+    const limX = W2 / sm, limY = H2 / sm;     // la ventana en unidades del mundo
+    const u = sim.user;
+    mctx.save();
+    mctx.beginPath();
+    if (mctx.roundRect) mctx.roundRect(0, 0, MINI_W, MINI_H, 10); else mctx.rect(0, 0, MINI_W, MINI_H);
+    mctx.clip();
     mctx.fillStyle = '#2565ad';
-    mctx.fillRect(ex, ex, iw, ih);
-    // los cuatro BLUE: el mismo mapa que el grande, de un vistazo
+    mctx.fillRect(0, 0, MINI_W, MINI_H);
+    // los cuatro BLUE como tinte de región (solo la parte que toca la ventana)
     for (const bl of [
-      [0, 0, D.RL_X, D.GL_Y0, 'rgba(120,190,225,0.14)'],
-      [D.RL_X, 0, D.W, D.GL_Y0, 'rgba(150,210,235,0.11)'],
-      [0, D.GL_Y1, D.RL_X, D.H, 'rgba(62,84,142,0.16)'],
-      [D.RL_X, D.GL_Y1, D.W, D.H, 'rgba(92,180,170,0.14)']
+      [0, 0, D.RL_X, D.GL_Y0, 'rgba(120,190,225,0.16)'],
+      [D.RL_X, 0, D.W, D.GL_Y0, 'rgba(150,210,235,0.13)'],
+      [0, D.GL_Y1, D.RL_X, D.H, 'rgba(62,84,142,0.18)'],
+      [D.RL_X, D.GL_Y1, D.W, D.H, 'rgba(92,180,170,0.16)']
     ]) {
-      mctx.fillStyle = bl[4];
-      mctx.fillRect(ex + bl[0] * sx, ex + bl[1] * sy, (bl[2] - bl[0]) * sx, (bl[3] - bl[1]) * sy);
-    }
-    // la Muralla Roja (costura del mundo): cordillera roja canónica
-    mctx.fillStyle = 'rgba(255,118,88,0.55)';
-    mctx.fillRect(ex + (D.RL_X * sx) - 1, ex, 2.5, ih);
-    // tormentas: puntos rojos vivos
-    if (sim.storms) {
-      for (const s of sim.storms) {
-        mctx.fillStyle = 'rgba(255,96,60,0.9)';
-        mctx.beginPath(); mctx.arc(ex + s.x * sx, ex + s.y * sy, 2.4, 0, 7); mctx.fill();
+      for (const off of [-D.W, 0, D.W]) {
+        const x0 = bl[0] + off - centro.x, x1 = bl[2] + off - centro.x;
+        const ix0 = Math.max(x0, -limX), ix1 = Math.min(x1, limX);
+        const iy0 = Math.max(bl[1] - centro.y, -limY), iy1 = Math.min(bl[3] - centro.y, limY);
+        if (ix1 <= ix0 || iy1 <= iy0) continue;
+        mctx.fillStyle = bl[4];
+        mctx.fillRect(W2 + ix0 * sm, H2 + iy0 * sm, (ix1 - ix0) * sm, (iy1 - iy0) * sm);
       }
     }
-    // EL MUNDO VIVO EN LA BRÚJULA: ✦ donde hay evento, ⚔ donde hay frente —
-    // ahora sabés dónde mirar sin abrir panel alguno
+    // la Muralla Roja si cruza tu vecindad
+    for (const off of [-D.W, 0, D.W]) {
+      const dx = distXMini(D.RL_X + off - centro.x, D.W);
+      if (Math.abs(dx) < limX) { mctx.fillStyle = 'rgba(255,118,88,0.55)'; mctx.fillRect(W2 + dx * sm - 1.5, 0, 3, MINI_H); }
+    }
+    // tormentas: puntos rojos vivos (si hay tormenta cerca, lo sabés de un vistazo)
+    if (sim.storms) {
+      for (const st of sim.storms) {
+        const dx = distXMini(st.x - centro.x, D.W);
+        if (Math.abs(dx) < limX && Math.abs(st.y - centro.y) < limY) {
+          mctx.fillStyle = 'rgba(255,96,60,0.9)';
+          mctx.beginPath(); mctx.arc(W2 + dx * sm, H2 + (st.y - centro.y) * sm, 2.4, 0, 7); mctx.fill();
+        }
+      }
+    }
+    // ✦ evento y ⚔ frente: solo si pisan tu vecindad (el feed cuenta el resto del mundo)
     const latidoMini = Math.sin(t / 260);
     if (sim.evento && sim.evento.isl && D.ISLA[sim.evento.isl]) {
       const iEv = D.ISLA[sim.evento.isl];
-      mctx.fillStyle = 'rgba(255,214,120,' + (0.75 + latidoMini * 0.25) + ')';
-      mctx.font = 'bold 9px system-ui, sans-serif';
-      mctx.fillText('✦', ex + iEv.x * sx - 3, ex + iEv.y * sy + 3);
+      const dx = distXMini(iEv.x - centro.x, D.W);
+      if (Math.abs(dx) < limX && Math.abs(iEv.y - centro.y) < limY) {
+        mctx.fillStyle = 'rgba(255,214,120,' + (0.75 + latidoMini * 0.25) + ')';
+        mctx.font = 'bold 9px system-ui, sans-serif';
+        mctx.fillText('✦', W2 + dx * sm - 3, H2 + (iEv.y - centro.y) * sm + 3);
+      }
     }
     if (sim.guerra && sim.guerra.frentes) {
       for (const f of sim.guerra.frentes) {
         if (!f.isl || !D.ISLA[f.isl]) continue;
         const iF = D.ISLA[f.isl];
+        const dx = distXMini(iF.x - centro.x, D.W);
+        if (Math.abs(dx) >= limX || Math.abs(iF.y - centro.y) >= limY) continue;
         mctx.fillStyle = 'rgba(255,110,80,' + (0.75 + latidoMini * 0.25) + ')';
         mctx.font = 'bold 9px system-ui, sans-serif';
-        mctx.fillText('⚔', ex + iF.x * sx - 3.5, ex + iF.y * sy + 3);
+        mctx.fillText('⚔', W2 + dx * sm - 3.5, H2 + (iF.y - centro.y) * sm + 3);
       }
     }
-    // islas: oro las del juego, espuma las demás
+    // islas a escala real dentro del radar; las 3 más cercanas llevan NOMBRE
+    const visibles = [];
     for (const i of D.ISLAS) {
       if (i.oculta) continue;
-      mctx.fillStyle = i.juego ? '#f4c445' : 'rgba(255,255,255,0.8)';
-      mctx.beginPath(); mctx.arc(ex + i.x * sx, ex + i.y * sy, Math.max(1.3, i.r * sx * 1.7), 0, 7); mctx.fill();
-      if (i.juego) {
-        mctx.strokeStyle = 'rgba(0,0,0,0.4)'; mctx.lineWidth = 0.5; mctx.stroke();
+      const dx = distXMini(i.x - centro.x, D.W), dy = i.y - centro.y;
+      if (Math.abs(dx) >= limX + 14 || Math.abs(dy) >= limY + 14) continue;
+      const px = W2 + dx * sm, py = H2 + dy * sm;
+      mctx.fillStyle = i.juego ? '#f4c445' : 'rgba(255,255,255,0.85)';
+      mctx.beginPath(); mctx.arc(px, py, Math.max(2.2, i.r * sm * 0.8), 0, 7); mctx.fill();
+      if (i.juego) { mctx.strokeStyle = 'rgba(0,0,0,0.45)'; mctx.lineWidth = 0.6; mctx.stroke(); }
+      if (u && u.isl === i.id) { // tu isla de origen: anillo dorado, casa reconocible
+        mctx.strokeStyle = 'rgba(246,224,94,0.95)'; mctx.lineWidth = 1.3;
+        mctx.beginPath(); mctx.arc(px, py, Math.max(4.5, i.r * sm * 0.8 + 3), 0, 7); mctx.stroke();
+      }
+      visibles.push({ i, px, py, d: dx * dx + dy * dy });
+    }
+    visibles.sort((a2, b2) => a2.d - b2.d);
+    mctx.font = '600 6.5px system-ui, sans-serif';
+    mctx.textAlign = 'center';
+    for (const v of visibles.slice(0, 3)) {
+      const nombre = (String(v.i.n).split(',')[0] || v.i.n).slice(0, 13);
+      const ly = v.py + Math.max(9, v.i.r * sm * 0.8 + 8);
+      mctx.fillStyle = 'rgba(4,10,22,0.78)';
+      mctx.fillText(nombre, v.px + 0.5, ly + 0.5);
+      mctx.fillStyle = 'rgba(235,242,248,0.92)';
+      mctx.fillText(nombre, v.px, ly);
+    }
+    // TU CAPITÁN: la mira al centro — el radar es SU instrumento (misma familia
+    // que el botón de ubicar: círculo, cruz y punto vivo)
+    if (centro.capitan) {
+      mctx.fillStyle = '#ffe97a';
+      mctx.beginPath(); mctx.arc(W2, H2, 2 + Math.sin(t / 240) * 0.4, 0, 7); mctx.fill();
+      mctx.strokeStyle = 'rgba(255,233,122,0.85)'; mctx.lineWidth = 1;
+      mctx.beginPath(); mctx.arc(W2, H2, 6, 0, 7); mctx.stroke();
+      for (const v2 of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+        mctx.beginPath();
+        mctx.moveTo(W2 + v2[0] * 8.5, H2 + v2[1] * 8.5);
+        mctx.lineTo(W2 + v2[0] * 5.5, H2 + v2[1] * 5.5);
+        mctx.stroke();
       }
     }
-    // tu isla de origen: rombo con halo
-    const u = sim.user;
-    if (u && u.isl && D.ISLA[u.isl]) {
-      const i = D.ISLA[u.isl];
-      const px = ex + i.x * sx, py = ex + i.y * sy;
-      mctx.strokeStyle = 'rgba(246,224,94,0.9)'; mctx.lineWidth = 1.2;
-      mctx.strokeRect(px - 3.5, py - 3.5, 7, 7);
+    // lo que ves ahora mismo: rectángulo de la cámara, si toca tu vecindad
+    const vw = (cvDe().clientWidth / cam.z) * sm, vh = (cvDe().clientHeight / cam.z) * sm;
+    const dcx = distXMini(cam.x - centro.x, D.W);
+    if (Math.abs(dcx) < limX + vw / (2 * sm) && Math.abs(cam.y - centro.y) < limY + vh / (2 * sm)) {
+      mctx.strokeStyle = 'rgba(255,255,255,0.9)'; mctx.lineWidth = 1.1;
+      mctx.strokeRect(W2 + dcx * sm - vw / 2, H2 + (cam.y - centro.y) * sm - vh / 2, vw, vh);
     }
-    // TU CAPITÁN sobre la brújula: un punto vivo donde pisa (tierra o mar), no solo su isla
-    const pc = ATM.posicionCapitan(sim);
-    if (pc) {
-      const qx = ex + pc.x * sx, qy = ex + pc.y * sy;
-      const latido = 1.5 + Math.sin(t / 240) * 0.45;
-      mctx.fillStyle = '#ffe97a';
-      mctx.beginPath(); mctx.arc(qx, qy, latido, 0, 7); mctx.fill();
-      mctx.strokeStyle = 'rgba(255,224,94,0.7)'; mctx.lineWidth = 1;
-      mctx.beginPath(); mctx.arc(qx, qy, latido + 2.4 + Math.sin(t / 240 + 1.2) * 0.7, 0, 7); mctx.stroke();
-    }
-    // lo que ves ahora mismo: rectángulo de la cámara (con envoltura)
-    const vw = (cvDe().clientWidth / cam.z) * sx, vh = (cvDe().clientHeight / cam.z) * sy;
-    mctx.strokeStyle = 'rgba(255,255,255,0.95)'; mctx.lineWidth = 1.1;
-    for (const d of [-D.W, 0, D.W]) {
-      mctx.strokeRect(ex + (cam.x + d) * sx - vw / 2, ex + cam.y * sy - vh / 2, vw, vh);
-    }
-    // N de norte
+    mctx.restore();
+    // N de norte (fuera del clip: la esquina siempre legible)
     mctx.fillStyle = 'rgba(244,193,26,0.9)';
     mctx.font = 'bold 8px system-ui, sans-serif';
     mctx.textAlign = 'center';
@@ -867,6 +927,7 @@
       const paso = 90 / MAPA.cam.z;
       const panea = (dx, dy) => {
         MAPA.cancelaVueloPublica && MAPA.cancelaVueloPublica();
+        MAPA.anotaIntencion && MAPA.anotaIntencion(); // el teclado también es intención
         MAPA.cam.x = ((MAPA.cam.x + dx) % D.W + D.W) % D.W;
         MAPA.cam.y = clamp(MAPA.cam.y + dy, 0, D.H);
       };

@@ -172,6 +172,7 @@ import { crearProyectorGlobo } from './globo_textura.js';
     let quietoTimer = null;
     const toca = () => {
       MAPA.interactuando = true;
+      MAPA.anotaIntencion && MAPA.anotaIntencion(); // LA CÁMARA RESPETUOSA: todo gesto tuyo pospone los vuelos del mundo
       clearTimeout(quietoTimer);
       quietoTimer = setTimeout(() => { MAPA.interactuando = false; }, 450);
     };
@@ -343,6 +344,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
   };
 
   MAPA.centra = function (x, y) { cam.x = x; cam.y = y; };
+  // ═══ LA CÁMARA RESPETUOSA: la intención del jugador manda ═══
+  // La simulación puede querer mover la cámara en pleno juego (sincronización de
+  // personaje, vuelos de mundo). El jugador que está paneando, pellizcando, tocando
+  // o navegando con teclado NO debe ser robado: su gesto anota intención y durante
+  // 8 s la simulación espera. El mundo no pierde nada — tu capitán queda señalado
+  // por el radar (siempre centrado en él) y el ping dorado del botón de ubicar,
+  // que son los instrumentos del jugador, no sus cadenas.
+  MAPA._intencionHasta = 0;
+  MAPA.anotaIntencion = function () { MAPA._intencionHasta = performance.now() + 8000; };
+  MAPA.intencionReciente = function () { return performance.now() < MAPA._intencionHasta; };
   // Encuadre completo de una isla: calcula el zoom para que la isla DENTRO del
   // mapa entre entera en pantalla (con su playa, aldea y muelle).
   MAPA.enfocarIsla = function (i, opts) {

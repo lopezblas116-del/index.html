@@ -299,7 +299,7 @@ function registerCharacter(character) {
   if (sim.user?._oneLatamId === character.id) {
     syncCharacter(character);
     const island = window.D.ISLA[sim.user.isl];
-    if (island && !character.location?.atSea) window.MAPA?.centra(island.x, island.y);
+    if (island && !character.location?.atSea && !window.MAPA?.intencionReciente?.()) window.MAPA?.centra(island.x, island.y); // la cámara respetuosa: si estás mirando, el mundo espera
     return sim.user;
   }
   if (sim.user) retireUser("un nuevo linaje");
@@ -318,7 +318,7 @@ function registerCharacter(character) {
   user._oneLatamId = character.id;
   syncCharacter(character);
   const island = window.D.ISLA[user.isl];
-  if (island && !character.location?.atSea) window.MAPA?.centra(island.x, island.y);
+  if (island && !character.location?.atSea && !window.MAPA?.intencionReciente?.()) window.MAPA?.centra(island.x, island.y); // la cámara respetuosa: si estás mirando, el mundo espera
   window.JUEGO.guardar(true);
   requestAnimationFrame(() => window.MAPA?.resize?.());
   return user;
