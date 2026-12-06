@@ -724,3 +724,30 @@ suelo nuevo: invariante de aldea, ZONAS_HITO y edificios con cuerpo.
 
 328 verdes en main (la suite del PR + la sinfonía, sin conflicto). CI y Deploy
 verdes; producción verificada.
+
+## Entrada del 2026-12-06 (XX) · Los cofres del capitán y el monte tallado
+
+CONTENIDO NUEVO — «LOS COFRES DEL CAPITÁN»: el modo caminar (#13) tenía suelo
+pero no tenía META. Cada isla esconde 0-2 cofres deterministas (semilla del id,
+mulberry32), validados contra el suelo y las casas; en el mapa una ✕ pulsante
+(borde oscuro + oro: interfaz funcional, no ornamento) marca el escondite; al
+LLEGAR caminando, el capitán cava: berries acotados (฿30-260 por escala real de
+isla — los r del mundo son px 20-46, cazado en vivo) y a veces la pista de otra
+isla con cofres pendientes: la cadena del tesoro. main.js otorga (registro
+idempotente — el mismo cofre jamás paga dos veces, verificado en vivo: 327→575
+berries sin duplicar), guarda YA y avisa con toast. 8 tests nuevos, 336 verdes.
+
+Errores cazados a medida que se hacía: (1) los umbrales de escala usaban ratios
+cuando los r del mundo son px — todas las islas eran "gigantes"; (2) el cache de
+cofres congelaba resultados vacíos del primer frame (carrera de arranque) — un
+resultado vacío ya no se congela; (3) la sonda de strokes de canvas fallaba por
+los ESPACIOS del color normalizado ('40, 28, 14' ≠ '40,28,14') y la cámara deriva
+con la autonomía del mundo: las ✕ dibujaban off-screen — fijar cam.x/cam.y para
+el diagnóstico.
+
+#16 (mitad cercana): el Monte Contracorriente se lee TALLADO — cuenca hundida
+de 4 capas (sombra, fondo, cauce, orilla iluminada), espumas alargadas EN
+dirección del flujo con vida propia, la salida al Paraíso más ancha, el OJO del
+embudo con gradiente radial, anillo de agua profunda en la base. Sin tocar
+coordenadas ni rutas. Queda la mitad lejana: franjas planas del globo y Muralla
+Roja rayada — necesita su propia pasada.
