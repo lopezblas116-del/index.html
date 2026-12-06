@@ -163,7 +163,7 @@ export function seaEncounter(character, random = Math.random) {
   const subio = gainExperience(character, xp);
   const before = character.bounty;
   if (character.faction === "Pirata") character.bounty = Math.max(0, before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500));
-  log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}. +${xp} XP${subio ? " · ¡subes de nivel!" : ""}`);
+  log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}. +${xp} XP${subio ? " · subís de nivel." : ""}`);
   if (subio) globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: `¡${character.name} alcanza el nivel ${character.level}! El mar forja a los suyos.` } }));
   if (character.bounty !== before) {
     const text = `SE BUSCA · ${character.name} · Recompensa: ฿${character.bounty} Berries.`;

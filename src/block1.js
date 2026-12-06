@@ -308,6 +308,6 @@ export function initBlock1({ getCharacter, onChange, onPublicAction } = {}) {
   document.addEventListener("onepiece:hud-contract-decision", (event) => update((character) => {
     const accepted = evaluateContract(character, event.detail?.contract, event.detail?.decision);
     if (accepted) onPublicAction?.("contract", { island: character.location?.island }, character);
-    return { toast: accepted ? "¡Contrato aceptado! Consulta tu bitácora" : character.contractNotice };
+    return { toast: accepted ? "Contrato aceptado. Quedó en tu bitácora." : character.contractNotice };
   }));
 }

@@ -126,7 +126,7 @@ export function createCharacter({ name, username = "@usuario", faction = "Pirata
     raceHunt: { exposed: isRacePursued(species), alertLevel: species === "lunarian" ? "active" : "latent" },
     racialLearning: { talentBonus: species === "human" ? 0.1 : species === "threeeye" ? 0.05 : 0 },
     status: "alive",
-    log: [{ time: new Date().toISOString(), message: `¡${displayName} (${username}) inicia su aventura en ${route[0]}, ${originSea}! Sueño: ${dream}.` }]
+    log: [{ time: new Date().toISOString(), message: `${displayName} (${username}) zarpó de ${route[0]}, ${originSea}. Sueño: ${dream}. El mar anota todo lo demás.` }]
   };
   ensurePsyche(character);
   ensureArchaeologyData(character);
@@ -538,7 +538,7 @@ function navigate(character, random = Math.random) {
         return `El Log Pose apunta a ${destino.name}: nueva pierna elegida por el carácter del avatar.`;
       }
     }
-    return `Has llegado al final de la ruta: ${character.location.island}. El mar aguarda una nueva aventura.`;
+    return `Has llegado al final de la ruta: ${character.location.island}. El Log Pose ya apunta al próximo mar.`;
   }
   const next = character.location.routeIndex + 1;
   const mission = character.mission;

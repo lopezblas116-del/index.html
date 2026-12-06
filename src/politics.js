@@ -100,5 +100,5 @@ export function resolveCapture(character, method, random = Math.random) {
   delete character.captured;
   character.autonomy.lastPulseAt = Date.now();
   log(character, `${character.name} es liberado de la subasta clandestina mediante ${method === "ransom" ? "el pago del rescate" : "una infiltración"}.`);
-  return { ok: true, message: "¡Rescate completado! El avatar vuelve a la aventura." };
+  return { ok: true, message: "Rescate pagado. Tu avatar vuelve a cubierta." };
 }

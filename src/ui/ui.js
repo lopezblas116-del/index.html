@@ -1143,7 +1143,7 @@ function configureWizardLayout(form) {
     return `<tr><td><b>${nombre}</b></td><td>${ficha.prob}</td><td class="pos-fuerte">${ficha.fuerte}</td><td class="pos-debil">${ficha.debil}</td></tr>`;
   };
   const posibilidades = document.createElement("details"); posibilidades.className = "gacha-posibilidades";
-  posibilidades.innerHTML = `<summary>${svgIcon("dice")} Ver las posibilidades</summary><p class="muted small-text">8 linajes, 4 mares. El humano llega lejos; las demás sangres traen dones. Lo que salga, se siente en el juego.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
+  posibilidades.innerHTML = `<summary>${svgIcon("dice")} Ver las posibilidades</summary><p class="muted small-text">8 linajes, 4 mares. Al humano no le regalaron nada: por eso llega lejos. Las demás sangres traen dones y deudas. Lo que salga, se siente.</p><table class="posibilidades-tabla"><thead><tr><th>Raza</th><th>Probabilidad</th><th>Fortaleza</th><th>Precio</th></tr></thead><tbody>${RAZAS_GACHA.map(([id, nombre, texto]) => fichaRow(id, nombre, texto)).join("")}</tbody></table>`;
   const notaGacha = document.createElement("p"); notaGacha.className = "muted"; notaGacha.textContent = "Raza y mar se sortean: tenés 3 monedas.";
   gacha.append(notaGacha, monedas, rueda, invocar, resultado, posibilidades);
   destino.append(gacha);
