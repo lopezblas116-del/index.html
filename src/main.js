@@ -25,6 +25,7 @@ import { attackWorldNoble, lootCelestialTribute, resolveCapture, sabotageTyrantP
 import { removeStorage } from "./storage_adapter.js";
 import { ensurePoliticalStance } from "./lore_engine.js";
 import { instalarEspejo } from "./espejo_capitan.js";
+import { claveCofre, marcarCavado, pistaDeOtraIsla } from "./mundo/cofres.js";
 import { EVENT_TYPES, onTypedEvent } from "./event_dispatcher.js";
 import { sendConsciousnessWhisper } from "./chat_engine.js";
 import { adjustLocalBounty, applyGMEvent, isLocalGMAvailable, scheduleGMEvent, transmitLocalGMMessage } from "./gm_engine.js";
@@ -332,6 +333,21 @@ listen(byId("character-form"), "submit", (event) => {
   }
   ensureBlockOneData(character);
   persistRender(true);
+});
+// ═══ LOS COFRES DEL CAPITÁN: el mapa detecta (llegada caminando), la partida otorga ═══
+// Registro idempotente: el mismo cofre jamás paga dos veces, ni recargando la página.
+// El botín entra como berries y a veces canta un fragmento de mapa hacia OTRA isla
+// con cofres pendientes: la cadena del tesoro que da un rumbo al caminar.
+listen(document, "onepiece:cofre-dug", (event) => {
+  const d = event.detail || {};
+  if (!character || d.isla == null || d.idx == null) return;
+  const registro = character.world.cofresDug || (character.world.cofresDug = []);
+  if (!marcarCavado(registro, claveCofre(d.isla, d.idx))) return;
+  character.berries = (character.berries || 0) + d.berries;
+  saveGame(character); // el botín se persiste YA: recargar no roba el hallazgo
+  const pista = pistaDeOtraIsla(window.D?.ISLAS || [], registro, d.isla, Math.random);
+  const pistaMsg = pista ? ` Un fragmento de mapa canta la ruta hacia ${pista.n}.` : "";
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `Enterrado en ${d.nombreIsla}: ฿${d.berries}.${pistaMsg}` } }));
 });
 listen(byId("whisper-form"), "submit", (event) => { event.preventDefault(); if (!character || character.status === "dead") return; const input = byId("whisper-input"); if (!input) return; const text = input.value; const before = publicSnapshot(character); sendConsciousnessWhisper(character, text); susurrar(text); publishChanges(before, character, true); if (character.location?.atSea) scoutFugitive(character); input.value = ""; persistRender(); input.focus(); });
 listen(byId("heir-form"), "submit", (event) => { event.preventDefault(); if (!character || character.status !== "dead") return; const heir = createHeir(character, { name: byId("heir-name")?.value.trim() || undefined, username: byId("heir-username")?.value.trim() || undefined }); if (!heir) return; character = heir; registerCharacter(character); ensureBlockOneData(character); event.currentTarget.reset(); closeLegacyModal(); persistRender(true); });

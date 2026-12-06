@@ -1,5 +1,6 @@
 import { pintaRelieve } from './relieve.js';
 import './suelo.js'; // EL SUELO COMPARTIDO (#13): agua y casas deciden quién camina
+import { generarCofres, cofreCerca, claveCofre, botinDe } from './cofres.js'; // LOS COFRES DEL CAPITÁN: el caminar tenía suelo, ahora tiene meta
 import { crearProyectorGlobo } from './globo_textura.js';
 
 // Mapa del mundo: GLOBO 16-bit girable que baja al mar con el zoom, mares, Muralla Roja,
@@ -9,6 +10,35 @@ import { crearProyectorGlobo } from './globo_textura.js';
   const D = G.D;
   const MAPA = (G.MAPA = {});
   const GLIFO_CAMINAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.4" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.3l-2.9 3.3 2.3 1.5-1.3 4.1M12.3 8.3l2.6 1.8 2.8-.7M11.4 13.1l-2.7 6.2M14.6 12.7l1.7 2.5.5 4.1"/></svg>';
+
+  // ═══ LOS COFRES DEL CAPITÁN: el mapa DETECTA, la partida OTORGA ═══
+  // Los escondites son deterministas por isla (cofres.js) y se validan contra el
+  // suelo real: ni agua ni edificios. El botín lo paga main.js («onepiece:cofre-dug»),
+  // que es dueño del personaje y del registro de lo cavado — el mapa nunca toca monedas.
+  const _cofresCache = new Map();
+  function cofresDeIslaConCache(isl) {
+    const ya = _cofresCache.get(isl.id);
+    if (ya && ya.length) return ya;
+    // un resultado VACÍO no se congela: si el mundo no estaba completo en el primer
+    // frame (carrera de arranque), el próximo frame reintenta — generarCofres cuesta µs
+    const cofres = generarCofres(isl, {
+      pisable: (i, x, y, obst) => G.SUELO.pisableIsla(i, x, y, obst),
+      obstaculos: (i) => { const lay = layoutIsla(i); return lay.casas.concat(lay.edificios || []); }
+    });
+    if (cofres.length) _cofresCache.set(isl.id, cofres);
+    return cofres;
+  }
+  function cavarSiHay(isl, u) {
+    const ch = G.JUEGO && G.JUEGO.character;
+    if (!ch || ch.status === 'dead' || !u.pos) return;
+    const cavados = ch.world.cofresDug || (ch.world.cofresDug = []);
+    const c = cofreCerca(cofresDeIslaConCache(isl), u.pos, cavados);
+    if (!c) return;
+    const berries = botinDe(isl, Math.random); // la VARIACIÓN del botín puede ser del momento; el escondite no
+    document.dispatchEvent(new CustomEvent('onepiece:cofre-dug', {
+      detail: { isla: isl.id, idx: c.idx, berries, nombreIsla: isl.n }
+    }));
+  }
 
   // Zoom: 0.5 = globo completo (esfera), 0.62 = aterrizando en el mar, 6.0 = dioramas.
   // La rueda y los botones mueven un OBJETIVO (zT) y la cámara lo persigue: zoom lupa, no salto.
@@ -1545,11 +1575,36 @@ import { crearProyectorGlobo } from './globo_textura.js';
         if (G.SUELO.pisableIsla(isl, sx, sy, layPaso.casas.concat(layPaso.edificios || []))) {
           u.pos.x = sx; u.pos.y = sy; caminando = true;
         } else MAPA._caminar = null;
-      } else MAPA._caminar = null;
+      } else { MAPA._caminar = null; cavarSiHay(isl, u); } // llegó al punto: ¿algo enterrado bajo los pies?
     }
     const pasoX = caminando && Math.floor(t / 150) % 2 ? 1 : -1;
     const px = isl.x + u.pos.x * isl.r * 0.7, py = isl.y + u.pos.y * isl.r * 0.5 + bobIsla(isl, t);
     const bob = caminando ? Math.sin(t / 150) * 0.16 : 0; // en tierra NO flota: solo el vaivén del paso
+    // las ✕ del suelo: cofres sin cavar de esta isla — tenues, pulso lento, paleta propia;
+    // son la META del caminar (#13 daba el suelo, esto da el porqué). Ya cavadas no se pintan.
+    if (cam.z >= DETALLE_Z) {
+      const cavados = G.JUEGO && G.JUEGO.character && G.JUEGO.character.world ? G.JUEGO.character.world.cofresDug : null;
+      for (const c of cofresDeIslaConCache(isl)) {
+        if (cavados && cavados.includes(claveCofre(isl.id, c.idx))) continue;
+        const cx = isl.x + c.x * isl.r * 0.7, cy = isl.y + c.y * isl.r * 0.5 + bobIsla(isl, t);
+        // legible sobre pasto o arena: alfa alto y borde oscuro — es una ORDEN de juego,
+        // no un ornamento (#19 apaga lo decorativo, no la interfaz)
+        const pulso = 0.62 + 0.22 * Math.sin(t / 480 + c.idx * 2.1);
+        const k = 5.4 / cam.z;
+        ctx.lineWidth = 3.2 / cam.z;
+        ctx.strokeStyle = 'rgba(40,28,14,0.55)';
+        ctx.beginPath();
+        ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k);
+        ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k);
+        ctx.stroke();
+        ctx.lineWidth = 2.1 / cam.z;
+        ctx.strokeStyle = 'rgba(250,220,130,' + pulso.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k);
+        ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k);
+        ctx.stroke();
+      }
+    }
     ctx.save();
     if (cam.z >= DETALLE_Z) {
       // sombra + mini capitán en la MISMA tinta del mundo: outline, luz del norte,
