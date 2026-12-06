@@ -185,6 +185,10 @@ import { pintaRelieve } from './relieve.js';
     ctx.save();
     ctx.translate(cx, cy);
     ctx.drawImage(relieveMonte, -100, -100, 200, 200);
+    // el agua SE HUNDE donde la roca entra al mar (#16): anillo profundo en la base,
+    // para que el embudo se lea hundido y no apoyado sobre el agua
+    ctx.strokeStyle = 'rgba(10,34,44,0.26)'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.ellipse(0, 0, 96, 76, 0, 0, TAU); ctx.stroke();
 
     // Cada trazo mantiene el agua continua; solo la espuma se anima.
     const canales = [
@@ -205,27 +209,53 @@ import { pintaRelieve } from './relieve.js';
         return g;
       };
       ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x1, y1, x2, y2, ex, ey);
-      ctx.strokeStyle = gradiente('rgba(48,35,34,0.40)'); ctx.lineWidth = 13; ctx.stroke();
-      ctx.strokeStyle = gradiente('#699ba0'); ctx.lineWidth = 8; ctx.stroke();
-      ctx.strokeStyle = 'rgba(211,232,218,0.62)'; ctx.lineWidth = 1;
-      for (let k = 0; k < 4; k++) {
-        const u = (t / 4500 + k / 4) % 1;
+      // LA CUENCA TALLADA (#16): el agua no es una línea sobre la roca, es un cauce
+      // hundido — sombra profunda, agua de fondo, cauce vivo y luz del norte en la orilla.
+      // La salida al Paraíso es EL embudo: más ancha, más profunda, más espuma.
+      const ancho = salida ? 1.3 : 1;
+      ctx.strokeStyle = gradiente('rgba(22,14,13,0.52)'); ctx.lineWidth = 18 * ancho; ctx.stroke();
+      ctx.strokeStyle = gradiente('rgba(48,66,68,0.88)'); ctx.lineWidth = 13 * ancho; ctx.stroke();
+      ctx.strokeStyle = gradiente('#3d6a70'); ctx.lineWidth = 9 * ancho; ctx.stroke();
+      ctx.strokeStyle = gradiente('rgba(130,186,188,0.5)'); ctx.lineWidth = 4 * ancho; ctx.stroke();
+      // orilla iluminada: la misma curva, desplazada hacia la luz — la roca lee tallada
+      ctx.save();
+      ctx.translate(-0.9, -1.3);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x1, y1, x2, y2, ex, ey);
+      ctx.strokeStyle = 'rgba(226,239,224,0.30)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.restore();
+      // LA CORRIENTE SE LEE: espumas alargadas EN dirección del flujo (no marcas sueltas),
+      // dos capas de velocidad — las cuatro aguas SUBEN a la cumbre, la salida DERRAMA al este
+      ctx.strokeStyle = 'rgba(226,244,236,0.72)'; ctx.lineWidth = 1.4;
+      const espumas = salida ? 10 : 7;
+      for (let k = 0; k < espumas; k++) {
+        const u = (t / (salida ? 2600 : 3800) + k / espumas) % 1;
         const v = 1 - u;
         const px = v * v * v * x + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * ex;
         const py = v * v * v * y + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * ey;
         const dx = v * v * (x1 - x) + 2 * v * u * (x2 - x1) + u * u * (ex - x2);
         const dy = v * v * (y1 - y) + 2 * v * u * (y2 - y1) + u * u * (ey - y2);
         const len = Math.hypot(dx, dy) || 1;
+        const nx = dx / len, ny = dy / len;
+        const vida = Math.sin(u * 19 + k * 2.7) * 0.5 + 0.5; // cada espuma respira en su tramo
         ctx.beginPath();
-        ctx.moveTo(px - dx / len * 2 - dy / len, py - dy / len * 2 + dx / len);
-        ctx.lineTo(px + dx / len * 2 + dy / len, py + dy / len * 2 - dx / len);
+        ctx.moveTo(px - nx * 3.6, py - ny * 3.6 - ny * 0.6);
+        ctx.lineTo(px + nx * 3.6, py + ny * 3.6 + nx * 0.4);
         ctx.stroke();
+        ctx.fillStyle = 'rgba(235,248,244,' + (vida * 0.5).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(px - ny * 2.2, py + nx * 2.2, 0.9 + vida * 0.7, 0, TAU); ctx.fill();
       }
     }
+    // el OJO del embudo: donde las cuatro aguas chocan, el agua se hunde y gira
+    const ojo = ctx.createRadialGradient(0, 0, 1, 0, 0, 13);
+    ojo.addColorStop(0, 'rgba(16,40,46,0.55)');
+    ojo.addColorStop(0.55, 'rgba(70,120,124,0.3)');
+    ojo.addColorStop(1, 'rgba(70,120,124,0)');
+    ctx.fillStyle = ojo;
+    ctx.beginPath(); ctx.ellipse(0, 0, 13, 10, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = '#8ab9b5';
     ctx.beginPath(); ctx.ellipse(0, 0, 7, 5, 0, 0, TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(226,239,224,0.65)'; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.arc(0, 0, 4, 0.2, 4.8); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 4, 0.2 + (t / 1400) % TAU, 4.8 + (t / 1400) % TAU); ctx.stroke();
     ctx.restore();
   }
   MAR.pintaMonte = pintaMonte;
