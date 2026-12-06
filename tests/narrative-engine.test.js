@@ -39,25 +39,31 @@ test("island crises persist a cause-linked event chain and change relationships"
   assert.equal(captain.world.story.relationships.Lina.score, 18);
   assert.equal(captain.world.story.relationships.Tomás.score, 4);
   assert.deepEqual(captain.world.story.islands.bruma, {
-    trust: 64, tension: 38, lastEventId: `${crisis.id}:resolved`
+    trust: 64, tension: 61, lastEventId: `${crisis.id}:resolved`
   });
   assert.equal(captain.world.story.events.length, 2);
   assert.match(captain.world.news[0].text, /ayudó a la comunidad/);
   assert.equal(activeIslandCrisis(captain, island.id), null);
 });
 
-test("an unresolved crisis is settled by the avatar when the world day advances", () => {
+test("an ignored crisis escalates: the world worsens instead of deciding for you (refs #28)", () => {
   const captain = makeCaptain();
   const crisis = beginIslandCrisis(captain, island, () => 0);
   captain.world.day += 1;
 
   const result = advanceIslandStory(captain);
   assert.equal(result.ok, true);
-  assert.equal(result.event.source, "avatar");
-  assert.equal(result.event.choice, "ignore");
-  assert.equal(result.event.causeId, `${crisis.id}:started`);
-  assert.equal(captain.world.story.islands.bruma.tension, 62);
-  assert.equal(advanceIslandStory(captain), null);
+  assert.equal(result.escalated, true);
+  assert.equal(captain.world.story.activeCrisis.status, "active"); // nadie decidió por vos
+  assert.equal(captain.world.story.arcs.bruma.ignored, 1); // la ausencia cuenta
+  assert.equal(captain.world.story.islands.bruma.tension, 58); // el pleito empeora
+  assert.match(captain.world.news[0].text, /empeora con la ausencia/);
+  assert.equal(advanceIslandStory(captain), null); // el mismo día no escala dos veces
+  captain.world.day += 1;
+  const segunda = advanceIslandStory(captain);
+  assert.equal(segunda.fallen, true); // dos ausencias y la isla cae
+  assert.equal(captain.world.story.arcs.bruma.estado, "caída");
+  assert.equal(captain.world.story.activeCrisis, null);
 });
 
 test("a failed crisis roll is not repeated on the same island and day", () => {
@@ -115,7 +121,7 @@ test("the starter adventure requires an actual island visit before the player's 
   assert.equal(captain.inventory.timber, 3);
   assert.equal(captain.berries, 120);
   assert.equal(captain.world.story.islands.bruma.trust, 58);
-  assert.equal(captain.world.story.islands.bruma.tension, 41);
+  assert.equal(captain.world.story.islands.bruma.tension, 61); // el próximo latido aprieta (refs #28)
   assert.match(result.event.text, /3 tablones y ฿20/);
 });
 

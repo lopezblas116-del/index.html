@@ -21,9 +21,10 @@ export function islandEncountersFor(island, character) {
         island.pois?.find((poi) => poi.type === "dock")
       : null;
     const canonIsla = !isStarterAdventure ? lineaCanon({ islaNombre: island?.name }) : "";
+    const arcoVivo = character.world?.story?.arcs?.[island.id];
     encounters.push({
       action: "story-crisis",
-      title: crisis.title,
+      title: arcoVivo && Number(arcoVivo.beat) > 1 ? `Parte ${arcoVivo.beat} · ${crisis.title}` : crisis.title,
       description: isStarterAdventure && !canChoose
         ? `${crisis.opening} El manifiesto de ${cluePoi?.name || "un muelle"} puede aclarar si alcanza para todos.`
         : isStarterAdventure
@@ -38,6 +39,18 @@ export function islandEncountersFor(island, character) {
         { choice: "mediate", label: "Negociar una tregua" },
         { choice: "ignore", label: "Seguir de largo" }
       ]
+    });
+  }
+  // LA OFERTA DE LA ISLA: dos historias forjadas y el puerto pone su bandera sobre la mesa (refs #28)
+  const oferta = character.world?.story?.islands?.[island.id]?.ofertaSoberania;
+  if (oferta && (!control?.owner_id || control.owner_id === character.id)) {
+    encounters.push({
+      action: "sovereignty",
+      title: "La isla pone su bandera sobre la mesa",
+      description: `Después de lo que pasó aquí, los de ${island.name} ofrecen su puerto a ${character.name}. Aceptar es gobernar: el impuesto también se hereda.`,
+      warning: "La bandera se acepta una vez; lo que sigue es cuidarla o perderla.",
+      investigation: null,
+      actions: [{ choice: "accept", label: `Aceptar ${island.name}` }]
     });
   }
   const canonTributo = lineaCanon({ tipo: "tribute", maxChars: 200 });

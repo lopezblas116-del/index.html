@@ -31,7 +31,7 @@ import { sendConsciousnessWhisper } from "./chat_engine.js";
 import { adjustLocalBounty, applyGMEvent, isLocalGMAvailable, scheduleGMEvent, transmitLocalGMMessage } from "./gm_engine.js";
 import { getMapIslands } from "./map.js";
 import { claimLocalSovereignty, startNavalBlockade } from "./geopolitics.js";
-import { beginStarterIslandAdventure, resolveIslandCrisis } from "./narrative_engine.js";
+import { aceptarSoberania, beginStarterIslandAdventure, resolveIslandCrisis } from "./narrative_engine.js";
 import { CHALUPA_COST } from "./config.js";
 import { anunciarLlegada, initUIBinding } from "../js/ui.js";
 import { canReadAncient, examinePoneglyph, sellPoneglyphRubbing, translateRubbing } from "./archaeology_system.js";
@@ -654,6 +654,7 @@ listen(document, "mil-encuentro", (event) => {
   if (action === "tribute") result = lootCelestialTribute(character, world);
   else if (action === "sabotage") result = sabotageTyrantPort(character, world);
   else if (action === "noble") result = attackWorldNoble(character, world);
+  else if (action === "sovereignty") result = aceptarSoberania(character, world); // la bandera que la isla ofrece (refs #28)
   if (result) {
     persistRender();
     document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
