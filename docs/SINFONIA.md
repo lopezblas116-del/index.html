@@ -868,3 +868,23 @@ conversaciones — vive en issues; idea nueva de MMORPG = issue nueva;
 (2) al trabajar un frente, referenciar el número de issue en el commit;
 (3) al cerrar criterios, tildar el checkbox del issue con API (PAT en remote);
 (4) toda entrada de trabajo queda en este ledger, como siempre.
+
+## Entrada del 2026-12-06 (XXVI) · MMORPG 1: la muerte cobra (refs #24)
+
+EL USUARIO PIDIÓ TODO EL ROADMAP COMO TAREAS: quedó en issues #23–#32 con
+regla de coordinación para ambas IAs (el backlog vive en issues, no en
+conversaciones). Primer frente ejecutado: MUERTE CON GRAVEDAD.
+Lo que cambió: morir ahora CUESTA — el Gobierno cobra el 30% de impuesto a
+la herencia (el heredero arranca con el 70% de las berries y la línea queda
+en su bitácora); el heredero despierta herido (hp ≤ 35, el cuerpo marca);
+DONDE CAYÓ UN CAPITÁN QUEDA SU TUMBA — POI visitable con cartel TUMBA en la
+isla del adiós, evento permanente en el archivo del Atlas ('La tumba de X
+queda en Y: causa.'), ping en el mapa, sección 'Las tumbas del mar' con las
+últimas 8 caídas; la deserción en la Grand Line ya no saltea el rito;
+las tumbas sobreviven al reload (save v1 + re-planta al cargar). El limbo
+no crashea el rito. 5 tests nuevos (impuesto, POI, plantilla, dedupe, rito
+sim completo con Sim real). 341 verdes. Lección del increment: los ids de
+isla del sim no son los del mapa del juego — todo puente por NOMBRE, nunca
+por id, y todo acceso a .n con fallback ('un mar sin nombre').
+Pendiente del issue #24: efecto al VISITAR la tumba (buff de voluntad) —
+queda para la segunda pasada junto con MMORPG 2 (#25).
