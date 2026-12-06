@@ -4,7 +4,20 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   base: "./",
-  build: {},
+  build: {
+    rollupOptions: {
+      output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          const path = id.replaceAll("\\", "/");
+          if (!path.includes("/src/")) return;
+          if (path.includes("/src/mundo/")) return "world";
+          if (path.endsWith("/src/ui/hud.js")) return "hud";
+          if (path.includes("/src/ui/")) return "interface";
+        }
+      }
+    }
+  },
   plugins: [{
     name: "copy-lazy-lore",
     closeBundle() {
