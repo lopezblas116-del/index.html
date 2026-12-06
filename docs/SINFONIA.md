@@ -913,3 +913,31 @@ viaja DENTRO del arco para sembrar sin estar presente (sin import de map.js).
 Pendiente del #28: pistas de Cubos Rojos dentro de los arcos (hoy viven en
 el sim) y arcos de GOBIERNO para islas bajo tu bandera (revueltas ya existen
 en advanceLocalWorld — falta engancharlas al arco).
+
+## Entrada del 2026-12-06 (XXVIII) · MMORPG 6: jefes reales + Buster Call real + capa sombría (refs #33/#34/#35)
+
+Directriz del usuario: «jefes y el buster call que sea real, le falta. Mucha
+animación pero no infantil — no da one piece para que sea infantil».
+
+- EL BUSTER ERA UNA MENTIRA: «un Almirante y una flota han sido movilizados»
+  y NUNCA llegaba. Ahora: AVISO (Den Den Mushi, 3 días, mar bloqueado) →
+  FLOTA (5 cruceros, nadie zarpa, defensa 0) → BOMBARDEO (Gobierno Mundial
+  toma la isla, caos 100, tesoro confiscado, ley marcial) → CENIZA (17 días,
+  re-movilizable si el caos vuelve). Triggers: noble, GM real, anarquía
+  sostenida (≥90 caos, 4%/día). Una sola flota en todo el mar a la vez.
+- EL PRECIO LOCAL: los arcos de la isla mueren SIN FINAL («nadie contará cómo
+  terminaba») y el capitán que esté en el puerto paga con el cuerpo (−65% HP,
+  muerte real).
+- JEFES: la guarida por fin se enfrenta (peaje de tropas −HP×4, duelo
+  dangerous real), victoria = recompensa + ISLA LIBRE (Libre, caos−40,
+  confianza+15). El ciclo de regreso ya existía — no se duplicó.
+- CAPA SOMBRÍA: viñeta+grano permanentes; cinemática por fase (letterbox,
+  Den Den pulsante, 5 siluetas de cruceros, temblor de puerto, pulso rojo,
+  humo, ceniza). Nada de rebotes de juguete; prefers-reduced-motion respetado.
+- 7 tests nuevos; 353 verdes; live: overlay/viñeta/DenDen/cruceros/temblor
+  verificados en la partida real; prod verificada por hash de assets.
+Lección: el guardio del Buster es GLOBAL (una flota en todo el mar) y el
+evento GM reescribía un `const text` — por eso no movilizaba. Los cofres del
+sim abren modales con z-index mayor que el juego: la cinemática va en 3000.
+Pendiente: pistas de Cubos Rojos dentro de los arcos (#34 nota), arcos de
+gobierno para islas propias, y la flota vista en el MAPA (siluetas en ruta).
