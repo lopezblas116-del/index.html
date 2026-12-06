@@ -255,7 +255,7 @@ export function renderCodex(container, character, abrirPanel) {
       const message = document.createElement("p");
       message.className = "one-hud-muted";
       message.setAttribute("role", "alert");
-      message.textContent = "No se pudo cargar el catálogo. Comprueba tu conexión e inténtalo de nuevo.";
+      message.textContent = "No se pudo cargar el catálogo. Comprobá tu conexión e intentalo de nuevo.";
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "one-hud-action";

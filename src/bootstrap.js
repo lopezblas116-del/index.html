@@ -26,7 +26,7 @@ function reportRuntimeError(error) {
   notice.id = "runtime-load-error";
   notice.className = "wz-error";
   notice.setAttribute("role", "alert");
-  notice.textContent = "No se pudo cargar el mundo. Comprueba tu conexión y recarga la página para volver a intentarlo.";
+  notice.textContent = "No se pudo cargar el mundo. Comprobá tu conexión y recargá la página para volver a intentarlo.";
   wizard.prepend(notice);
 }
 
