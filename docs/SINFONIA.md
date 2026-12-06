@@ -888,3 +888,28 @@ isla del sim no son los del mapa del juego — todo puente por NOMBRE, nunca
 por id, y todo acceso a .n con fallback ('un mar sin nombre').
 Pendiente del issue #24: efecto al VISITAR la tumba (buff de voluntad) —
 queda para la segunda pasada junto con MMORPG 2 (#25).
+
+## Entrada del 2026-12-06 (XXVII) · MMORPG 5: arcos largos (refs #28)
+
+EL FAVORITO DEL USUARIO. Su diseño: NPCs característicos por isla → la
+historia vive por latidos → ignorar agrava → el ciclo se repite → o los
+jugadores se adueñan. Así quedó:
+- EL ARCO: cada crisis es un LATIDO de un arco por isla (story.arcs) cuyo
+  cast son LOS NPC de la isla (island.npcs) — el pleito es de los vecinos.
+- LA AUSENCIA DECIDE: advanceIslandStory ya no auto-resuelve; un pleito
+  ignorado escala (+tensión +caos) y dos ausencias = CAÍDA del puerto
+  (explotadores locales, facción Tiranos, impuesto 15%, caos+25).
+- LA BANDERA: dos arcos forjados → la isla OFRECE su bandera (carta nueva)
+  → aceptarSoberania con claimLocalSovereignty real (impuesto heredado,
+  defensa por nivel/tripulación). Se adueñan los jugadores ✓.
+- EL CICLO: 10 días de consecuencia viva (cooldown) y el mar vuelve a
+  sembrar: rumor que llega solo + latido que despierta al pisar la isla.
+- Los latidos sembrados a distancia despiertan al arribo (pending adoption)
+  y la carta lee «Parte N · título».
+5 tests nuevos (latidos, rumor+carta, soberanía completa, caída, cooldown),
+346 verdes. Live: latido adoptado en la partida real (parte 3, beat 3).
+Lección: la llave del arco es islandId del MAPA (islands_control) — el cast
+viaja DENTRO del arco para sembrar sin estar presente (sin import de map.js).
+Pendiente del #28: pistas de Cubos Rojos dentro de los arcos (hoy viven en
+el sim) y arcos de GOBIERNO para islas bajo tu bandera (revueltas ya existen
+en advanceLocalWorld — falta engancharlas al arco).
