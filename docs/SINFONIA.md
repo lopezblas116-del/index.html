@@ -858,3 +858,13 @@ aventura!' a 'zarpó de… El mar anota todo lo demás.'; el gacha habla de
 exclamaciones quedan: '¡CRÍTICO!' y '¡VICTORIA!' son energía, no fiesta.
 336 verdes. Regla de casa: la sombra no es vocabulario macabro, es el peso
 de las consecuencias — nada se regala, todo se cobra, nadie te espera.
+
+## BACKLOG VIVO — issues de GitHub (coordinación entre IAs)
+
+El roadmap MMORPG quedó en issues: **#23 (meta, leer primero)** y #24–#32.
+Orden de ejecución: #24 (muerte con gravedad) primero; #32 (backend) al final.
+REGLA PARA CUALQUIER IA QUE TOQUE ESTE REPO: (1) el backlog no vive en
+conversaciones — vive en issues; idea nueva de MMORPG = issue nueva;
+(2) al trabajar un frente, referenciar el número de issue en el commit;
+(3) al cerrar criterios, tildar el checkbox del issue con API (PAT en remote);
+(4) toda entrada de trabajo queda en este ledger, como siempre.
