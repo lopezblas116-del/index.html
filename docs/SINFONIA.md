@@ -771,3 +771,25 @@ necesario: son instrumentos del jugador, no cadenas.
 
 Lección: un dato correcto en un formato ilegible vale menos que la mitad del
 dato legible. 336 verdes; verificado en vivo 390×844.
+
+## Entrada del 2026-12-06 (XXII) · Auditoría jugador: los obvios se arreglan primero
+
+EL USUARIO JUGÓ Y ENCONTRÓ MUCHOS ERRORES OBVIOS. Recorrido completo de jugador
+nuevo en 390×844 (nacimiento → mundo → paneles → interacciones), consola limpia
+todo el viaje: los bugs eran visuales y de interacción, no crashes.
+
+LA CAZA (10): anillo del carácter decapitado (el radio 34vw ignoraba el ancho
+del card); leyendas/bandera/posibilidades cortadas por el pie (reliquias del
+pie sticky: 132/150/76px de padding muerto sobre un pie que ya es estático);
+EL DOCK SECUESTRADO (ponInert inertizaba #bottom-nav al abrir cualquier hoja:
+se pintaba, el dedo no lo tocaba — tres capas de causa: velo come-taps, z del
+dock bajo su contexto, y el inert); el cine de nacimiento con el HUD garbled
+ENCIMA (splash z=300 < HUD); nube de acción besando el chip de nombre; botón
+Invocar envuelto con la banda del gradiente; y el silencioso: ?v= congelado —
+los fixes CSS jamás llegaban al dispositivo del jugador.
+
+Lecciones: (1) un elemento puede PINTARSE encima y seguir muerto para el dedo
+(inert salta el hit-test, no el pintado) — verificar con elementFromPoint, no
+con capturas; (2) sin bump de ?v=, arreglar CSS es escribir en el mar; (3) los
+"tapas el dock" son el pecado capital del móvil. 336 verdes; dockGana:true en
+vivo; el wiring del nombre quedó validado con tipeo real (falsa alarma retirada).
