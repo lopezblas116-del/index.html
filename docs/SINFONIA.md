@@ -842,3 +842,19 @@ almas viven este mapa sin pedirte permiso') y las historias del dado — ya
 enganchan. 336 verdes. Regla de casa nueva: si dos superficies dicen lo
 mismo con nombres distintos, una sola gana; y ningún texto de elección
 explica su sistema: lo explica el efecto.
+
+## Entrada del 2026-12-06 (XXV) · Voz sombría: el mar que cobra
+
+EL USUARIO PIDIÓ MODERNIZAR DE FORMA SOMBRÍA. La base ya era oscura (el
+patíbulo del Rey, 'la muerte que dobla la esquina', Reinos). Esta ola mató
+las islas de alegría que quedaban: el intro ahora dice 'El mar pondrá el
+precio'; las banderas dicen su verdad (Pirata: 'Una recompensa sobre tu
+cabeza'; Marina: 'Justicia absoluta' — doctrina canónica; Aventurero: 'Nadie
+te espera de vuelta'); la PRIMERA LÍNEA de la bitácora pasó de '¡inicia su
+aventura!' a 'zarpó de… El mar anota todo lo demás.'; el gacha habla de
+'dones y deudas'; los toasts perdieron las exclamaciones de cabecera
+('Rescate pagado.', 'Quedó en tu bitácora.') y el level-up quedó en voseo
+('subís de nivel.'); el footer es 'el mar se lleva todo'. EN COMBATE las
+exclamaciones quedan: '¡CRÍTICO!' y '¡VICTORIA!' son energía, no fiesta.
+336 verdes. Regla de casa: la sombra no es vocabulario macabro, es el peso
+de las consecuencias — nada se regala, todo se cobra, nadie te espera.
