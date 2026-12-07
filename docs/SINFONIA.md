@@ -941,3 +941,34 @@ evento GM reescribía un `const text` — por eso no movilizaba. Los cofres del
 sim abren modales con z-index mayor que el juego: la cinemática va en 3000.
 Pendiente: pistas de Cubos Rojos dentro de los arcos (#34 nota), arcos de
 gobierno para islas propias, y la flota vista en el MAPA (siluetas en ruta).
+
+## Entrada del 2026-12-07 (XXIX) · UI móvil: fuera el minimapa, paneles a prueba de invisible (refs #65)
+
+Directriz del usuario: «ese minimapa tiene que eliminarse no tiene utilidad
+real, en cambio el que es para apretar y te lleva al avatar sí… al presionar
+cualquiera de los botones no se ven los sub paneles, varias veces ya reclame,
+al menos en el movil no se ve».
+
+- AUDITORÍA PROFUNDA DEL FALSO CULPABLE: repro a 375×667 en dev y en el BUNDLE
+  DE PRODUCCIÓN (http.server sobre dist, save real inyectado por la clave
+  correcta one-latam-rpg-beta-1 — mp-latam-save-v1 es el MUNDO, no el
+  personaje), secuencia táctil completa pointerdown→up→click: Mar/Yo/Puerto
+  abren 375×534, MÁS abre quickmenu, cero errores. El código está sano: el
+  teléfono corriendo la queja tiene una BUILD VIEJA (SW cache-first anterior
+  al guardián network-first).
+- EL MINIMAPA SE FUE (pedido explícito): creaMini/pintaMini/marcaCerca/
+  centroRadar/MINI_* borrados (−261 líneas); #mil-ubicar queda como FAB
+  standalone (vuelo [1605,115] z2.3 + ping dorado verificados en vivo; tecla
+  L intacta). Test marcaCerca retirado con su feature → 352 verdes.
+- PANELES FAIL-VISIBLE: openPanel agrega .open ANTES del render — un throw a
+  mitad de camino deja el panel VISIBLE con su título en vez de un botón
+  muerto en silencio. La queja «no se ven» no puede volver a ser silenciosa.
+- ANTI-BUILD-VIEJA: sw.js?v=3 (la URL de registro cambia ⇒ re-instalación
+  inmediata, sin el TTL de 24h) + CACHE onelatam-v3 (activate purga las
+  viejas) + bump ?v= en dev. Prod verificada: sw.js?v=3 servido, bundle CSS
+  con hash cache-seguro, firmas del paquete presentes.
+Lección: los falsos positivos de repro vinieron de tres lugares: la clave del
+save del PERSONAJE no es mp-latam-save-v1 (es el mundo), el eval del CLI
+devuelve el string JSON-escapado (inyección doble-encodeada), y el HUD oculto
+(root.hidden) colapsa TODO a 0×0 — medir visibilidad ANTES de medir rectas.
+Pendiente: confirmación del usuario en el teléfono real (2 recargas).
