@@ -205,11 +205,22 @@ initHud();
 initBlock1({ getCharacter: () => character, onChange: () => persistRender(), onPublicAction: (type, data, actor) => network.publish(type, data, actor) });
 network.subscribe((state) => { sharedState = state; if (character) paint(); });
 network.sync();
-window.addEventListener("mil-almas:ready", () => {
-  if (!character) return;
+/* refs #36: el alma del jugador no puede depender de una carrera de arranque.
+   mundo/main.js dispara `mil-almas:ready` en top-level durante las importaciones —
+   este listener se cuelga DESPUÉS: el evento ya se fue. Si además el save viejo
+   trae un `user` que ya no resuelve (byId → null), nadie re-registraba jamás y
+   Mi Alma / Atlas del Mar le decían al jugador «Tu alma aún no existe» para
+   siempre. Ahora: registrar YA si el mundo ya está vivo, en el evento si llega,
+   y con un reintento único como red de seguridad. registerCharacter es
+   idempotente (mismo _oneLatamId → sync, no crea almas nuevas). */
+const registraAlma = () => {
+  if (!character || !window.JUEGO?.sim) return;
   registerCharacter(character);
   paint();
-});
+};
+window.addEventListener("mil-almas:ready", registraAlma);
+registraAlma();
+setTimeout(registraAlma, 800);
 // el espejo de eventos del mundo vivo corre dentro de syncCharacter (paint):
 // un segundo listener por tick duplicaba el recorrido del feed
 function resumeOffline() {
