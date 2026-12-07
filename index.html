@@ -14,17 +14,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Bitácora del Mar">
-  <link rel="stylesheet" href="./css/main.css?v=7">
-  <link rel="stylesheet" href="./css/ui.css?v=2">
-  <link rel="stylesheet" href="./css/world.css">
-  <link rel="stylesheet" href="./css/sao.css?v=34">
-  <link rel="stylesheet" href="./css/redesign.css?v=11">
+  <link rel="stylesheet" href="./css/main.css?v=8">
+  <link rel="stylesheet" href="./css/ui.css?v=3">
+  <link rel="stylesheet" href="./css/world.css?v=2">
+  <link rel="stylesheet" href="./css/sao.css?v=35">
+  <link rel="stylesheet" href="./css/redesign.css?v=12">
   <link rel="stylesheet" href="./css/grim.css?v=1">
   <link rel="stylesheet" href="./css/wizard.css?v=7">
   <script>
     // EL MUNDO NUNCA SE QUEDA VIEJO: GitHub Pages cachea los assets por un año —
     // sin este guardián, el jugador navega builds viejas mezcladas con HTML nuevo.
-    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=3') // cambia la URL ⇒ el navegador re-instala HOY, sin esperar 24 h.catch(() => {}));
     // EL GESTO DE INSTALAR: el navegador solo lo ofrece una vez — si se deja
     // caer, el botón de Ajustes nunca aparece. Lo capturamos y lo guardamos vivo.
     addEventListener('beforeinstallprompt', (e) => {

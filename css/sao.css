@@ -240,9 +240,6 @@
 
 @keyframes badgePulso{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.12);} }
 @media (prefers-reduced-motion: reduce) {.mil-badge {animation: none; } }
-/* el minimapa se presenta: marco oro y rótulo (los pone atmosfera.js) */
-#mil-minimapa {backdrop-filter: blur(3px); }
-.mil-minimapa-etiqueta {transition: opacity .4s ease; }
 @media (max-width: 700px) {.bandera-capa {grid-template-columns: 1fr; }
 .bandera-capa-titulo {padding-top: 2px; }
 .bandera-crew {flex-wrap: wrap; }
@@ -1070,7 +1067,7 @@ button .nautical-icon{ pointer-events:none; }
 .one-hud-mundo-fila small{ display:block; color:#93a3bd; font:600 11.5px/1.4 'Manrope', system-ui, sans-serif; }
 .one-hud-mundo-fila .one-hud-chev{ margin-left:auto; color:#f4b41a; font:800 16px/1 'Manrope', system-ui, sans-serif; }
 
-/* el minimapa tiene casa: sobre el dock, vidrio frío, y su mira de capitán dibujada */
+/* el botón UBICAR tiene casa propia: sobre el dock, vidrio frío, mira de capitán (refs #65) */
 #mil-ubicar{ width:30px; height:30px; min-width:30px; padding:0; display:grid; place-items:center;
   border-radius:50%; border:1px solid rgba(244,180,26,.55); background:rgba(9,16,34,.88); color:#f4b41a;
   box-shadow:0 6px 16px rgba(0,0,0,.5); cursor:pointer; z-index:8; }
