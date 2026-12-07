@@ -972,3 +972,31 @@ save del PERSONAJE no es mp-latam-save-v1 (es el mundo), el eval del CLI
 devuelve el string JSON-escapado (inyección doble-encodeada), y el HUD oculto
 (root.hidden) colapsa TODO a 0×0 — medir visibilidad ANTES de medir rectas.
 Pendiente: confirmación del usuario en el teléfono real (2 recargas).
+
+## Entrada del 2026-12-07 (XXX) · La carrera del history.back(): el bug móvil REAL (refs #36)
+
+«Sigue pasando con los paneles en mi celular» — y tenía razón: mi diagnóstico
+«build vieja» era FALSO. El SW nació network-first (bc00855, 28-11): su
+teléfono SIEMPRE trajo la build fresca. El bug estaba VIVO en el código.
+
+- REPRO FINAL: iPhone 12 emulado (UA táctil + 5 touch points + 390×844 +
+  DPR 2) + save de jugador real: abrir panel → cerrar → reabrir SIN esperar ⇒
+  el panel nuevo se abre, renderiza y SE CIERRA SOLO (open:false con contenido
+  intacto). En escritorio el back() aterriza en ms; en el teléfono tarda
+  cientos de ms (coordina con el hilo de UI): la ventana de la carrera es real.
+- RAÍZ: closePanel agenda history.back() (async). El popstate atrasado del
+  cierre anterior aterriza DESPUÉS del pushState del panel nuevo → el listener
+  (hud.js:719) ve state≠modalHistoryId → closePanel(true) → mata al nuevo.
+- FIX: flag backPendiente que CONSUME el popstate propio (no cierra nada) y
+  regenera la entrada de historial si el back se la tragó; openPanel difiere
+  el pushState mientras haya un back propio en vuelo (Chromium puede
+  coalescerlo y perder la entrada). 10 líneas.
+- VERIFICACIÓN: cerrar→reabrir inmediato ×3 ⇒ reabreRapido+sobrevive 3/3; los
+  4 botones del dock con tap real TouchEvent→click abren (375×534 / 675×534).
+- HONESTIDAD DEL MÉTODO: mi primera «rich save» envenenó la prueba — el probe
+  MURIÓ en la simulación de 40 días y el legacy-modal de muerte quedó
+  open=true (Escape globalmente muerto por el guard dialog[open] — artefacto
+  de test, no del jugador). Con capitana VIVA: matriz limpia 100% verde.
+Lección: el repro móvil exige (1) UA táctil REAL, (2) flujo cerrar→reabrir
+con tiempos humanos, (3) personaje vivo — y la historia del SW decide si el
+teléfono trae build fresca o no.
