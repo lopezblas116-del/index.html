@@ -10,6 +10,7 @@ import { RACES } from "../race_system.js";
 import { getGlobalChat, getWhisperHistory, postGlobalChat } from "../chat_engine.js";
 import { readJSON, writeJSON } from "../storage_adapter.js";
 import { svgIcon } from "./icons.js";
+import "../bit/ui.js"; // el modo Bit registra window.BitVida (refs #36)
 import { atlasPiedras } from "./atlas_piedras.js";
 import { rarezaDe, efectoDeProfesion } from "./vetas.js";
 import { sincronizarEstado } from "../../js/state.js";
@@ -651,11 +652,14 @@ export function initHud(){
     ["Mar","globe","map"],
     ["Yo","captain","profile"],
     ["Puerto","chat","tavern"],
+    ["Bit","bit","bit"],
     ["Más","more","menu"]
   ].map(([label,icon,panel])=>panel==="map"
     ? `<button type="button" data-hud-map aria-current="page" aria-label="${label}" title="Volver al mapa"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
     : panel==="menu"
     ? `<button type="button" data-hud-menu aria-haspopup="menu" aria-expanded="false" aria-controls="hud-quickmenu" aria-label="${label}" title="Barco · Mundo · Piedras · Sistema"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
+    : panel==="bit"
+    ? `<button type="button" data-hud-bit aria-label="${label}" title="El modo Bit: una vida entera del linaje"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
     : `<button type="button" data-hud-panel="${panel}" aria-expanded="false" aria-label="${label}" title="${(ACTIONS[panel]||["globe",label])[1]}"><span class="one-hud-nav-icon">${svgIcon(icon)}</span><span>${label}</span></button>`
   ).join("");
   document.body.append(root);
@@ -668,6 +672,9 @@ export function initHud(){
   // aquí solo abrimos paneles — sin emitir CustomEvents que nadie escucha.
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.hudPanel;if(button.dataset.codexTab)globalThis.__codexTab=button.dataset.codexTab;openPanel(key)}));
   root.querySelector("[data-hud-map]").addEventListener("click",()=>{if(!currentPanel)openPanel("mundo");else closePanel();root.querySelector("[data-hud-map]").setAttribute("aria-current","page")});
+  // EL MODO BIT (refs #36): una vida entera del linaje, en superficie propia —
+  // no compite con la hoja del HUD ni con el historial de los paneles.
+  root.querySelector("[data-hud-bit]")?.addEventListener("click",()=>{window.BitVida?.abrir?.()});
   // EL MENÚ FLOTANTE: máximo 4 botones en la barra — el resto vive aquí, a un
   // toque, sin aturdir. Se cierra al elegir, con Escape o tocando afuera.
   const menuBtn=root.querySelector("[data-hud-menu]"),quickMenu=root.querySelector("#hud-quickmenu");
