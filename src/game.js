@@ -278,9 +278,15 @@ export function checkDeath(character, cause) { // exportada para el puente del B
   // capitán — el linaje que venga (o quien herede el mundo) puede cobrarlo en el mar.
   const venganzaRecompensa = Math.max(5000, Math.round(((Number(character.bounty) || 0) * 0.25 + 5000)));
   character.world.contratos_venganza ??= [];
-  character.world.contratos_venganza.unshift({ id: `venganza-${character.id}`, victima: character.name, lineage: character.lineage.family, causa: cause, recompensa: venganzaRecompensa, enemigo: /Marina|marine|almirante/i.test(String(cause)) ? "Marina" : "Barco Pirata", day: character.world.day, cobrado: false });
+  // EL DEPÓSITO EN LA ISLA (refs #29): la recompensa no flota en el vacío — queda
+  // depositada en un puerto concreto (la isla de la caída, si hubo). Quien venga a
+  // ESE mar y derrote al enemigo cobra, sea de la familia o no: la venganza abre
+  // la puerta a cualquiera que se haga a la mar hasta el puerto del depósito.
+  const islas = getMapIslands(character);
+  const islaDeposito = (!character.location?.atSea && islas.find((entry) => entry.name === character.location?.island)) || islas[Math.floor(Math.random() * islas.length)];
+  character.world.contratos_venganza.unshift({ id: `venganza-${character.id}`, victima: character.name, lineage: character.lineage.family, causa: cause, recompensa: venganzaRecompensa, enemigo: /Marina|marine|almirante/i.test(String(cause)) ? "Marina" : "Barco Pirata", day: character.world.day, cobrado: false, deposito: islaDeposito?.name || "un puerto desconocido", mar_deposito: islaDeposito?.sea || null });
   character.world.contratos_venganza = character.world.contratos_venganza.slice(0, 12);
-  character.world.news.unshift({ type: "contract", text: `CONTRATO ABIERTO: vengar a ${character.name} (caída: ${cause}). Recompensa: ฿${venganzaRecompensa} para quien derrote a sus enemigos en el mar.`, day: character.world.day, location: character.location.atSea ? undefined : character.location.island });
+  character.world.news.unshift({ type: "contract", text: `CONTRATO ABIERTO: vengar a ${character.name} (caída: ${cause}). Recompensa: ฿${venganzaRecompensa} depositada en ${islaDeposito?.name || "un puerto desconocido"} (${islaDeposito?.sea || "mar desconocido"}) — para quien derrote a sus enemigos en ese mar.`, day: character.world.day, location: character.location.atSea ? undefined : character.location.island });
   addLog(character, `${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
   return true;
 }

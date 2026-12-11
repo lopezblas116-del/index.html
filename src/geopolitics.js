@@ -7,7 +7,7 @@ export function createLocalWorld() {
   const arlong = islands.find((island) => island.id === "arlong");
   return {
     islands_control: islands.map((island) => ({
-      island_id: island.id, name: island.name, faction: island.control,
+      island_id: island.id, name: island.name, sea: island.sea, faction: island.control,
       owner_id: null, owner_name: null, tax_rate: 0, taxes: 0, treasury: 0,
       chaos: 0, blockade_until_day: 0, besieged_by: null, defense_level: 0
     })),
@@ -134,8 +134,33 @@ export function startNavalBlockade(world, captain, islandId, { durationDays = 1,
   return { ok: true, island, cost, message: text };
 }
 
-export function isPortBlockaded(world, islandId, day = 0, captainId = null) {
-  const island = controlledIsland(world, islandId);
+// ── LA GUERRA DE LA ERA (refs #31): los mares se ganan y se pierden ──
+// Cada ciclo las islas alimentan el poder de facción de SU mar: islas bajo la
+// Marina (o el Gobierno) alimentan a la Marina; islas libres, tiranas o
+// rebeldes alimentan a la piratería. El poder se erosiona con los ciclos
+// (×0.9): una era se sostiene mientras las islas lo sostengan. Ventaja ≥4
+// declara el dominio del mar ante el mundo — con consecuencias reales: la
+// Marina dominante intensifica la caza (recompensas ×1.25 y ventas ×0.9),
+// la piratería dominante paga el contrabando (ventas ×1.1 y caza ×0.85).
+export function poderDeEra(world) {
+  return (world.guerra_era ??= { por_mar: {} });
+}
+function marDeEra(world, sea) {
+  const ge = poderDeEra(world);
+  return (ge.por_mar[sea] ??= { marina: 0, piratas: 0, dominio: null, declarado_day: 0 });
+}
+export function dominioDeMar(world, sea) {
+  if (!sea) return null;
+  return marDeEra(world, sea).dominio;
+}
+export function ajusteDeEra(world, sea) {
+  const dominio = dominioDeMar(world, sea);
+  if (dominio === "Marina") return { caza: 1.25, venta: 0.9 };
+  if (dominio === "Piratas") return { caza: 0.85, venta: 1.1 };
+  return { caza: 1, venta: 1 };
+}
+
+export function isPortBlockaded(world, islandId, day = 0, captainId = null) {  const island = controlledIsland(world, islandId);
   return Boolean(island && island.owner_id !== captainId && island.besieged_by?.id !== captainId &&
     Number(island.blockade_until_day) > day);
 }
@@ -166,6 +191,34 @@ export function advanceLocalWorld(world, day, random = Math.random) {
     // el puerto vuelve a su ritmo y los precios se relajan solos.
     for (const stocks of Object.values(world.market_stock || {})) {
       for (const bien of Object.keys(stocks)) stocks[bien] = Math.max(0, Math.round((Number(stocks[bien]) || 0) * 0.9));
+    }
+    // ── LA GUERRA DE LA ERA (refs #31): cada mar cuenta sus islas ──
+    for (const island of world.islands_control || []) {
+      const sea = island.sea || island.region || null;
+      if (!sea) continue;
+      const mar = marDeEra(world, sea);
+      // la era se erosiona: sin islas que la sostengan, el dominio se apaga solo
+      mar.marina *= 0.9;
+      mar.piratas *= 0.9;
+      if (island.faction === "Marina" || island.owner_name === "Gobierno Mundial") mar.marina += 1;
+      else mar.piratas += 1;
+      const ventaja = mar.marina - mar.piratas;
+      const nuevoDominio = ventaja >= 4 ? "Marina" : ventaja <= -4 ? "Piratas" : null;
+      if (nuevoDominio !== mar.dominio) {
+        mar.dominio = nuevoDominio;
+        mar.declarado_day = cycle;
+        recordWorldEvent(world, {
+          event_id: `era-${sea}-${cycle}`,
+          type: "era",
+          text: nuevoDominio === "Marina"
+            ? `LA ERA CAMBIA: ${sea} cae bajo el dominio de la Marina — la caza de piratas se intensifica (recompensas +25%) y el contrabando se aprieta (ventas −10%).`
+            : nuevoDominio === "Piratas"
+              ? `LA ERA CAMBIA: ${sea} pertenece a la piratería — el contrabando paga (ventas +10%) y la caja de la Marina falla (recompensas −15%).`
+              : `LA ERA CAMBIA: ${sea} vuelve a aguas disputadas — ni la Marina ni los piratas mandan.`,
+          location: sea,
+          created_at: new Date().toISOString()
+        });
+      }
     }
     // La política tiene memoria: los impuestos altos enardecen el puerto y
     // una tasación justa calma las aguas. Causa y efecto en ambos sentidos.

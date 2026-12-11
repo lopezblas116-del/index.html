@@ -3,7 +3,7 @@ import { createScenePosition, getMapIslands } from "./map.js";
 import { cargoCapacity, raceTreatmentAtPort } from "./race_system.js";
 import { politicalTradeAdjustment, pickWeightedEnemy } from "./lore_engine.js";
 import { awardBerries } from "./gm_engine.js";
-import { assessPortTax, isPortBlockaded } from "./geopolitics.js";
+import { assessPortTax, isPortBlockaded, ajusteDeEra } from "./geopolitics.js";
 import { gainExperience } from "./game.js";
 
 const GOODS = {
@@ -39,7 +39,10 @@ export function marketPrices(character) {
     const stock = Number(character.world?.market_stock?.[island?.id || port]?.[id]) || 0;
     const compra = Math.min(0.3, stock * 0.015); // desabastecimiento: comprar encarece
     const venta = Math.min(0.35, stock * 0.02); // saturación: vender deprecia
-    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * (1 - venta + tratoFama))) }];
+    // LA GUERRA DE LA ERA (refs #31): el dominio del mar toca los precios — la
+    // Marina dominante aprieta el contrabando (ventas −10%), la piratería lo paga (+10%).
+    const era = ajusteDeEra(character.world, island?.sea);
+    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * era.venta * (1 - venta + tratoFama))) }];
   }));
 }
 export function trade(character, id, action, localWorld) {
@@ -218,15 +221,22 @@ export function seaEncounter(character, random = Math.random) {
   const xp = Math.round((XP_POR_ENEMIGO[enemy] || 18) * escala);
   const subio = gainExperience(character, xp);
   const before = character.bounty;
-  if (character.faction === "Pirata") character.bounty = Math.max(0, before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500));
+  // LA GUERRA DE LA ERA (refs #31): el dominio del mar toca la caza — en un mar
+  // dominado por la Marina las recompensas suben (×1.25); bajo piratería, decaen (×0.85).
+  const cazaEra = ajusteDeEra(character.world, character.location?.region).caza;
+  if (character.faction === "Pirata") character.bounty = Math.max(0, Math.round(before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500) * cazaEra));
   // LA VENGANZA SE COBRA (refs #29): derrotar al enemigo del contrato de familia
   // paga la recompensa puesta por la muerte del antecesor — el contrato sobrevive al capitán.
+  // EL DEPÓSITO EN LA ISLA (refs #29): y no solo para la familia — quien navegue el
+  // mar del depósito y derrote al enemigo cobra igual: la recompensa espera en ese puerto.
   const familia = character.lineage?.family || character.name;
-  const contrato = (character.world?.contratos_venganza || []).find((entry) => !entry.cobrado && (entry.lineage === familia || entry.victima === familia) && entry.enemigo === enemy);
+  const marActual = character.location?.region || character.originSea;
+  const contrato = (character.world?.contratos_venganza || []).find((entry) => !entry.cobrado && entry.enemigo === enemy && ((entry.lineage === familia || entry.victima === familia) || (entry.mar_deposito && entry.mar_deposito === marActual)));
   if (contrato) {
     contrato.cobrado = true;
     const pagoVenganza = awardBerries(character, contrato.recompensa);
-    log(character, `[CONTRATO] Venganza cumplida: por ${contrato.victima} (caída: ${contrato.causa}) — ${enemy} derrotado. +฿${pagoVenganza} de la recompensa abierta por su muerte.`);
+    const porDeposito = !(contrato.lineage === familia || contrato.victima === familia);
+    log(character, `[CONTRATO] Venganza cumplida: por ${contrato.victima} (caída: ${contrato.causa}) — ${enemy} derrotado${porDeposito ? ` en el mar de su depósito (${contrato.mar_deposito})` : ""}. +฿${pagoVenganza} de la recompensa depositada en ${contrato.deposito || "un puerto del mar"}.`);
     globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: `Venganza cumplida por ${character.name}: +฿${pagoVenganza}.` } }));
   }
   log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}. +${xp} XP${subio ? " · subís de nivel." : ""}`);

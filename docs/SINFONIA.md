@@ -1053,3 +1053,12 @@ Otro playtest con personaje nuevo encontró la siguiente tanda:
 Test nuevo: tests/oficios-reputacion.test.js (5 pruebas). Suite 371/371.
 
 APÉNDICE (IV-b): la fama local (#27) iba en un renderizador MUERTO — renderSoulCard no tiene call sites; la tarjeta viva es la rama profile de openPanel. La reputación ahora vive como chip «fama local» en la carta real («aún un desconocido» → «N tratos aquí» → «te conocen: precios amables (N)»).
+
+---
+
+## 2026-12-11 (V) · LA GUERRA DE LA ERA (#31, cerrado) + EL DEPÓSITO DE LA VENGANZA (#29, cerrado)
+
+- **#31 GUERRA DE LA ERA (3/3, cerrado)**: los mares se ganan y se pierden. Cada ciclo, las islas de un mar alimentan el poder de su facción (islas bajo Marina/Gobierno → Marina; libres, tiranas o rebeldes → piratería) y ese poder SE EROSIONA (×0.9 por ciclo: una era se sostiene solo mientras las islas la sostengan). Ventaja ≥4 declara el dominio del mar ante el mundo (evento era en la Gaceta) con consecuencias reales: **Marina dominante** — la caza de piratas se intensifica (recompensas ×1.25 tras cada victoria) y el contrabando se aprieta (ventas ×0.9); **piratería dominante** — el contrabando paga (ventas ×1.1) y la caja de la Marina falla (recompensas ×0.85). El panel Mundo muestra el dominio del mar en vivo («disputado» mientras nadie manda). Engine: `poderDeEra/dominioDeMar/ajusteDeEra` + pulso en `advanceLocalWorld`; `islands_control` ahora lleva el mar de cada isla.
+- **#29 EL DEPÓSITO DE LA VENGANZA (3/3, cerrado)**: la recompensa por el capitán caído ya no flota en el vacío — queda DEPOSITADA en la isla de la caída (con su mar), y la Gaceta lo anuncia: «฿X depositada en {isla} ({mar})». Quien venga a ESE mar y derrote al enemigo cobra, familia o no; fuera del mar del depósito solo el linaje cobra. La bitácora nombra el depósito al cobrar.
+
+Test nuevo: tests/guerra-era.test.js (7 pruebas). Suite 378/378.
