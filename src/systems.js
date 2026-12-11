@@ -437,7 +437,11 @@ export function getTavernCandidates(character) {
     };
   }
   const recruited = new Set(character.crew.map((member) => member.visitorId));
-  return character.tavern.visitors.filter((visitor) => !recruited.has(visitor.id));
+  // EL ROSTRO NO CAMBIA CON EL PUERTO: el id del visitante se regenera en cada
+  // taberna (puerto-índice) — filtrar solo por id ofrecía OTRA VEZ a quien ya
+  // navega contigo. El nombre no cambia de puerto en puerto: también decide.
+  const aBordo = new Set(character.crew.map((member) => member.name));
+  return character.tavern.visitors.filter((visitor) => !recruited.has(visitor.id) && !aBordo.has(visitor.name));
 }
 
 export function tavernAction(character, visitorId, action, random = Math.random) {
@@ -503,6 +507,7 @@ export function tavernAction(character, visitorId, action, random = Math.random)
       return { ok: false, message: `La taberna de ${character.location?.island} no sirve a tu raza. Gana la confianza de la Revolución (sabotea puertos tiránicos) y sus redes te ayudarán a reclutar.` };
     }
     const cost = 75;
+    if (character.crew.some((member) => member.name === visitor.name)) return { ok: false, message: `${visitor.name} ya navega contigo: la taberna no vende dos veces al mismo rostro.` };
     if (visitor.loyalty < 60) return { ok: false, message: `${visitor.name} necesita al menos 60% de lealtad antes de unirse.` };
     if (character.berries < cost) return { ok: false, message: `Necesitas ฿${cost} para formalizar el reclutamiento.` };
     character.berries -= cost;

@@ -1074,3 +1074,13 @@ APÉNDICE (V-b): LA ERA VIVE EN EL MUNDO QUE PULSA — el juego real mantiene DO
 - **#20 (avanza)**: tono sobrio sin perder el voseo — «La pista canta»→«La pista está», «¡Pista conseguida! Decidí tu rumbo»→«Pista conseguida. Decidí tu rumbo.», Coliseo «¡Ganaste!»→«Coliseo: {fighter} levanta la copa. +฿X». El «premio» del Coliseo queda: es mecánica literal. El wizard ya estaba sobrio («LA TRAVESÍA COMIENZA»).
 
 Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (crop), sin X.
+
+---
+
+## 2026-12-11 (VII) · LA SESIÓN QUE JUGÓ DE VERDAD: el lazo central funciona · reclutar se explica · el roster no vende dos veces al mismo rostro
+
+- **Sesión de juego completa, cero excepciones**: pista → investigar el Muelle → jornada de muelle (+฿90/+฿45 con toast) → madera 3/3 → chalupa construida → reclutar → provisiones → zarpe con gate que HABLA («recluta navegante o carpintero») → viaje → LLEGADA POR NOMBRE a Shells Town (sin deriva, el fix de la SINFONIA anterior confirmado en vivo). Tablón, taberna, mercado, Barco, Piedras, Mundo Vivo (Reinos/Soberanía/Saber/Mi Alma), GM local: todos renderizan contenido real y legible.
+- **Tres falsos positivos de la instrumentación** (lección para el próximo zarpe): el toast vive en `[data-hud-toast]` (no en `[class*=toast]`); el objetivo de caminar vive en `character.location.localTarget` (no en `character.avatar.location`); el slot «Provisión de viajex3» era el textContent concatenado — visualmente son dos líneas limpias. Antes de gritar bug, mirar el render.
+- **Bug real #1 — el candado sin porqué**: seis fichas en la taberna, tres con «Reclutar» deshabilitado (lealtad <60) y NINGUNA pista de cómo abrirlo. FIX: cada ficha candada ahora dice «Lealtad 49%: no se fía de vos todavía. Invitale una ronda (฿25) para ganar su confianza antes de reclutar.» Verificado en juego: candadas con hint, abiertas sin él.
+- **Bug real #2 — el roster vendía dos veces al mismo rostro**: los ids de visitante se regeneran por puerto (`puerto-índice`), así que quien ya navega contigo reaparecía como candidato en la taberna siguiente. FIX doble: `getTavernCandidates` excluye también por NOMBRE (constante entre puertos) y `tavernAction` rechaza el reclutado duplicado aunque llegue por otra vía. Test nuevo lo blinda («EL ROSTRO NO CAMBIA CON EL PUERTO»).
+- Suite 379/379. #32 (backend) sigue intacto.

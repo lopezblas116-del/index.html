@@ -121,6 +121,22 @@ test("crew recruitment, abandonment, and Calm Belt supplies", () => {
   assert.equal(c.travel.speedMultiplier, 0.5);
 });
 
+test("EL ROSTRO NO CAMBIA CON EL PUERTO: quien ya navega contigo no se ofrece en otra taberna", () => {
+  const c = character();
+  c.berries = 500;
+  const visitado = getTavernCandidates(c)[0];
+  assert.equal(tavernAction(c, visitado.id, "round").ok, true);
+  assert.equal(tavernAction(c, visitado.id, "recruit").ok, true);
+  // cambiar de puerto regenera la taberna con ids nuevos — el filtro es por NOMBRE
+  c.location.island = "Otro Puerto";
+  const nombres = getTavernCandidates(c).map((candidate) => candidate.name);
+  assert.ok(!nombres.includes(visitado.name), "la taberna del nuevo puerto no ofrece a quien ya es tripulación");
+  // el id viejo ya no matchea en el nuevo puerto: la taberna no vende al ausente
+  const repetido = tavernAction(c, visitado.id, "recruit");
+  assert.equal(repetido.ok, false);
+  assert.match(repetido.message, /ya no está disponible/);
+});
+
 test("unmapped regions receive a stable procedural climate instead of a generic default", () => {
   const c = character();
   c.location.region = "Archipiélago de la Bruma";
