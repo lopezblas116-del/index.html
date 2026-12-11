@@ -1051,3 +1051,5 @@ Otro playtest con personaje nuevo encontró la siguiente tanda:
 - **#27 EL ESPEJO DEL CAPITÁN (3/3, cerrado)**: la Tarjeta del Alma muestra la fama local — «Aún eres un desconocido», «N tratos en {isla}» o «Te conocen (5+ tratos): precios amables» — leyendo world.famas (la memoria que persiste entre capitanes).
 
 Test nuevo: tests/oficios-reputacion.test.js (5 pruebas). Suite 371/371.
+
+APÉNDICE (IV-b): la fama local (#27) iba en un renderizador MUERTO — renderSoulCard no tiene call sites; la tarjeta viva es la rama profile de openPanel. La reputación ahora vive como chip «fama local» en la carta real («aún un desconocido» → «N tratos aquí» → «te conocen: precios amables (N)»).
