@@ -150,6 +150,23 @@ export function advanceLocalWorld(world, day, random = Math.random) {
         recordWorldEvent(world, { event_id: `blockade-lifted-${island.island_id}-${cycle}`, type: "blockade", text: `El bloqueo naval de ${island.name} ha terminado.`, location: island.name, created_at: new Date().toISOString() });
       }
     }
+    // EL TRIBUTO ESCALA CON LO QUE PRODUCE (refs #25): el Gobierno drena el 10%
+    // de la tesorería de cada isla gobernada — la riqueza acumulada no es gratis,
+    // las islas ricas pagan más. La corona es el sumidero de la corona.
+    for (const island of world.islands_control || []) {
+      if (!island.owner_id) continue;
+      const tesoreria = Number(island.treasury) || 0;
+      if (tesoreria > 0) {
+        const tributo = Math.max(1, Math.floor(tesoreria * 0.1));
+        island.treasury = tesoreria - tributo;
+        world.gobierno_tesoro = (Number(world.gobierno_tesoro) || 0) + tributo;
+      }
+    }
+    // EL MERCADO SE LIMPIA (refs #25): la saturación se diluye con el ciclo —
+    // el puerto vuelve a su ritmo y los precios se relajan solos.
+    for (const stocks of Object.values(world.market_stock || {})) {
+      for (const bien of Object.keys(stocks)) stocks[bien] = Math.max(0, Math.round((Number(stocks[bien]) || 0) * 0.9));
+    }
     // La política tiene memoria: los impuestos altos enardecen el puerto y
     // una tasación justa calma las aguas. Causa y efecto en ambos sentidos.
     for (const island of world.islands_control || []) {

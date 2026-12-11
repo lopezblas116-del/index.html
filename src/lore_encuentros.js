@@ -1,7 +1,33 @@
 // Puente canon → encuentros: da fundamento canónico a la cadena causa→efecto.
 // Cada tipo de encuentro y cada isla con entrada en el catálogo recibe un
 // extracto breve del lore real (341/341 entradas con texto desde el lorebook).
-import { CATALOGO_ENTRADAS } from "./catalogo_engine.js";
+//
+// CARGA DIFERIDA (refs #21): el catálogo pesa ~720 KB de datos — si esta módulo
+// lo importara estáticamente, el arranque del juego lo pagaría COMPLETO antes de
+// que el mapa pinte un pixel. Ahora el catálogo viaja en su propio chunk (vite
+// manualChunks) y se pide en paralelo sin bloquear el arranque: las líneas de
+// canon enriquecen cartas de encuentro que ocurren segundos después del zarpe,
+// nunca antes de que el chunk haya aterrizado.
+let ENTRADAS = []; // vacío hasta que el chunk del catálogo aterrice
+let indiceCanonMapa = new Map();
+
+function reconstruirIndice() {
+  const mapa = new Map();
+  for (const entry of ENTRADAS) {
+    if (!(entry.texto || "").trim()) continue;
+    const claves = [entry.nombre, ...(entry.claves ?? [])].map(normalize).filter((k) => k.length >= 4);
+    for (const clave of claves) {
+      if (!mapa.has(clave)) mapa.set(clave, entry);
+    }
+  }
+  indiceCanonMapa = mapa;
+}
+
+export const catalogoCanonListo = import("./catalogo_engine.js").then((mod) => {
+  ENTRADAS = mod.CATALOGO_ENTRADAS || [];
+  reconstruirIndice();
+  return ENTRADAS.length;
+}).catch(() => 0); // sin catálogo (offline): el canon se calla, el juego sigue
 
 const normalize = (value) => String(value ?? "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es")
@@ -15,18 +41,6 @@ const CANON_TIPO = Object.freeze({
   crisis: []
 });
 
-const indiceCanon = (() => {
-  const mapa = new Map();
-  for (const entry of CATALOGO_ENTRADAS) {
-    if (!(entry.texto || "").trim()) continue;
-    const claves = [entry.nombre, ...(entry.claves ?? [])].map(normalize).filter((k) => k.length >= 4);
-    for (const clave of claves) {
-      if (!mapa.has(clave)) mapa.set(clave, entry);
-    }
-  }
-  return mapa;
-})();
-
 export function extractoCanon(entry, maxChars = 220) {
   if (!entry?.texto) return "";
   const frase = String(entry.texto).replace(/\s+/g, " ").trim();
@@ -39,12 +53,12 @@ export function extractoCanon(entry, maxChars = 220) {
 export function canonParaNombre(nombre) {
   const needle = normalize(nombre);
   if (!needle || needle.length < 4) return null;
-  return indiceCanon.get(needle) ?? null;
+  return indiceCanonMapa.get(needle) ?? null;
 }
 
 export function canonParaTipo(tipo) {
   for (const id of CANON_TIPO[tipo] ?? []) {
-    const entry = CATALOGO_ENTRADAS.find((item) => item.id === id && (item.texto || "").trim());
+    const entry = ENTRADAS.find((item) => item.id === id && (item.texto || "").trim());
     if (entry) return entry;
   }
   return null;

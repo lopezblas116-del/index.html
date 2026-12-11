@@ -79,6 +79,20 @@ export function performDockyardAction(character, action, random = Math.random) {
     character.log.unshift({ time: new Date().toISOString(), message: `Trabajas en el muelle y ganas ฿${earned} para tu primer barco.` });
     return { ok: true, message: `Trabajo completado: +฿${earned}.` };
   }
+  // EL SUMIDERO DEL ASTILLERO (refs #25): el casco degrada de verdad en el mar y
+  // devolverlo al 100% se paga — ฿5 por punto de daño + ฿20 de faena. El astillero
+  // deja de ser texto en un log: reparar DUELE en el bolsillo, como debe doler.
+  if (action === "repair") {
+    if (!character.ship?.acquired) return { ok: false, message: "No hay barco que reparar: primero consigue un casco." };
+    const falta = Math.max(0, Math.min(100, 100 - (Number(character.ship.health) || 0)));
+    if (falta <= 0) return { ok: false, message: "El casco está entero: el carpintero no cobra por nada." };
+    const costo = Math.ceil(falta * 5 + 20);
+    if (character.berries < costo) return { ok: false, message: `El astillero pide ฿${costo} por ${falta}% de casco dañado. Vuelve con monedas o navega con riesgo.` };
+    character.berries -= costo;
+    character.ship.health = 100;
+    character.log.unshift({ time: new Date().toISOString(), message: `Astillero de ${character.location?.island || "puerto"}: casco reparado (${falta}% de daño) por ฿${costo}. El mar siempre cobra; el astillero también (refs #25).` });
+    return { ok: true, message: `Casco al 100% por ฿${costo}.` };
+  }
   if (character.ship.acquired && action !== "gather") return { ok: false, message: "Ya tienes un barco; el astillero solo ofrece trabajo y reparaciones." };
   if (action === "gather") {
     const timber = 1 + (random() < 0.35 ? 1 : 0);

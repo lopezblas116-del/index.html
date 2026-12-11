@@ -274,6 +274,13 @@ export function checkDeath(character, cause) { // exportada para el puente del B
   character.world.pantheon.unshift({ id: character.id, name: character.name, username: character.username, family: character.lineage.family, generation: character.lineage.generation, faction: character.faction, level: character.level, bounty: character.bounty, reputation: character.reputation, dream: character.soulCard.dream, cause, location: character.location.atSea ? undefined : character.location.island, achievements: [`Nivel ${character.level}`, character.location.island, ...(character.fruit ? [`Portador de ${character.fruit.name}`] : [])], time: new Date().toISOString() });
   character.world.pantheon = character.world.pantheon.slice(0, 30);
   registrarTumba(character.location?.island, { name: `Tumba de ${character.name}`, causa: cause });
+  // LA VENGANZA CON PRECIO (refs #29): la muerte abre un contrato que sobrevive al
+  // capitán — el linaje que venga (o quien herede el mundo) puede cobrarlo en el mar.
+  const venganzaRecompensa = Math.max(5000, Math.round(((Number(character.bounty) || 0) * 0.25 + 5000)));
+  character.world.contratos_venganza ??= [];
+  character.world.contratos_venganza.unshift({ id: `venganza-${character.id}`, victima: character.name, lineage: character.lineage.family, causa: cause, recompensa: venganzaRecompensa, enemigo: /Marina|marine|almirante/i.test(String(cause)) ? "Marina" : "Barco Pirata", day: character.world.day, cobrado: false });
+  character.world.contratos_venganza = character.world.contratos_venganza.slice(0, 12);
+  character.world.news.unshift({ type: "contract", text: `CONTRATO ABIERTO: vengar a ${character.name} (caída: ${cause}). Recompensa: ฿${venganzaRecompensa} para quien derrote a sus enemigos en el mar.`, day: character.world.day, location: character.location.atSea ? undefined : character.location.island });
   addLog(character, `${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
   return true;
 }
@@ -473,10 +480,30 @@ function applySailRisks(character, random = Math.random) {
     addLog(character, `Deriva: sin Navegante ni Carpintero a bordo, la corriente arrastra la ${character.ship?.model || "carabela"} y el rumbo se pierde un día entero.`);
     return { drifted: true };
   }
-  if (Number(character.ship?.health) < 40 && random() < 0.35) {
-    const damage = 8 + rand(9);
+  // LA TORMENTA COBRA (refs #30): el clima deja de ser adorno — el casco lo siente.
+  const tormenta = character.travel?.weather === "storm" || character.world?.travel?.weather === "storm";
+  if (Number(character.ship?.health) < 40 && random() < (tormenta ? 0.5 : 0.35)) {
+    const damage = (tormenta ? 12 : 8) + rand(9);
     character.ship.health = Math.max(1, character.ship.health - damage);
-    addLog(character, `El casco castigado (${character.ship.health}% antes) cede en alta mar: -$${damage} de integridad. Reparar en un astillero cuesta menos que hundirse.`);
+    addLog(character, `El casco castigado (${character.ship.health}% antes) cede en alta mar${tormenta ? " con mar de tormenta" : ""}: -$${damage} de integridad. Reparar en un astillero cuesta menos que hundirse.`);
+  }
+  // EL PROVISION SE COME (refs #25): cada zarpe consume 1 — navegar no es gratis.
+  // Y la bodega no es bóveda: el exceso se pudre (sumidero de largo plazo).
+  const inv = character.inventory;
+  if ((Number(inv.provisions) || 0) > 0) {
+    inv.provisions -= 1;
+    const conCocinero = character.profession === "Cocinero" || (character.crew || []).some((member) => member?.role === "Cocinero" || member?.profesion === "Cocinero");
+    if (conCocinero && character.stats.health < character.stats.maxHealth) {
+      // EL COCINERO MIDE (refs #26): su guiso sostiene — efecto real, no texto.
+      const sahumerio = Math.min(5, character.stats.maxHealth - character.stats.health);
+      character.stats.health += sahumerio;
+      addLog(character, `El cocinero rinde el guiso antes de zarpar: +${sahumerio} HP y nadie maldice la olla.`);
+    }
+    if (inv.provisions > 25) {
+      const podridas = Math.min(inv.provisions - 25, 1 + Math.floor(random() * 2));
+      inv.provisions -= podridas;
+      addLog(character, `La bodega aprieta: ${podridas} provisiones se pudren. Acumular sin rumbo también cobra (refs #25).`);
+    }
   }
   if (provisions < 1) {
     const hambre = 8 + rand(5);

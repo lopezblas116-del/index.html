@@ -26,11 +26,19 @@ export function marketPrices(character) {
   const island = getMapIslands(character).find((entry) => entry.name === port);
   const { portPriceModifier } = raceTreatmentAtPort(character.race, island);
   const political = politicalTradeAdjustment(character);
+  // EL MERCADO RESPIRA (refs #25): vender mucho satura el puerto (baja el precio de
+  // venta); comprar mucho lo desabastece (sube el de compra). Y LA FAMA LOCAL (refs
+  // #27): quien comercio repetido conoce a los del muelle — mejor trato, hasta 6%.
+  const famaComercios = Number(character.world?.famas?.[island?.id || port]?.comercios) || 0;
+  const tratoFama = Math.min(0.06, famaComercios * 0.006);
   return Object.fromEntries(Object.entries(GOODS).map(([id, good]) => {
     const change = (hash(`${port}:${day}:${id}`) % 41 - 20) / 100;
     const specialty = island?.specialty === id ? 0.75 : 1;
     const discrimination = portPriceModifier;
-    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy)), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell)) }];
+    const stock = Number(character.world?.market_stock?.[island?.id || port]?.[id]) || 0;
+    const compra = Math.min(0.3, stock * 0.015); // desabastecimiento: comprar encarece
+    const venta = Math.min(0.35, stock * 0.02); // saturación: vender deprecia
+    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * (1 - venta + tratoFama))) }];
   }));
 }
 export function trade(character, id, action, localWorld) {
@@ -42,6 +50,18 @@ export function trade(character, id, action, localWorld) {
     return { ok: false, message: "El bloqueo naval impide operar en este puerto." };
   }
   const prices = marketPrices(character);
+  // LA MEMORIA DE LOS MUELLES (refs #27): cada trato queda en la memoria de la isla
+  // — persiste entre capitanes (la isla recuerda, el capitán muere). Y EL STOCK
+  // (refs #25): vender satura el puerto; comprar lo desabastece.
+  const claveIsla = island?.id || character.location.island;
+  const famas = (character.world.famas ??= {});
+  const fama = (famas[claveIsla] ??= { comercios: 0, ultimoDia: 0 });
+  fama.comercios += 1;
+  fama.ultimoDia = Number(character.world?.day) || 0;
+  const stocks = (character.world.market_stock ??= {});
+  const stockBien = (stocks[claveIsla] ??= {});
+  stockBien[id] = action === "buy" ? Math.max(0, (Number(stockBien[id]) || 0) - 1) : (Number(stockBien[id]) || 0) + 1;
+  const teConocen = fama.comercios >= 5 ? ` (los de ${character.location.island} ya te conocen: ${fama.comercios} tratos)` : "";
   if (!Object.hasOwn(prices, id) || !["buy", "sell"].includes(action)) return { ok: false, message: "Operación de mercado inválida." };
   const good = prices[id];
   const inv = character.inventory;
@@ -58,7 +78,7 @@ export function trade(character, id, action, localWorld) {
     if (good.kind === "ship") character.ship.reinforced = true;
     else if (good.kind === "water") inv.water = (Number(inv.water) || 0) + 1;
     else inv[good.kind].push(good.label);
-    log(character, `Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.`);
+    log(character, `Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.${teConocen}`);
     return { ok: true, message: `Compraste ${good.label} por ฿${total}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
   }
   const ref = { kind: good.kind === "equipment" ? "equipment" : "item", name: good.label };
@@ -75,7 +95,7 @@ export function trade(character, id, action, localWorld) {
   }
   const tax = localWorld ? assessPortTax(localWorld, island?.id, good.sell, character.id) : { net: good.sell, tax: 0 };
   const earned = awardBerries(character, tax.net);
-  log(character, `Vende ${good.label} por ฿${earned} en ${character.location.island}.`);
+  log(character, `Vende ${good.label} por ฿${earned} en ${character.location.island}.${teConocen}`);
   return { ok: true, message: `Vendiste ${good.label} por ฿${earned}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
 }
 
@@ -114,17 +134,35 @@ export function seaEncounter(character, random = Math.random) {
   let enemyHealth = Math.round((20 + character.level * 3) * escala);
   let turn = 0;
   log(character, `[COMBATE] Encuentro en alta mar (${character.location?.region || "aguas conocidas"}): ${enemy}. ${bold ? "Ataque total." : "Maniobras defensivas."}`);
+  // EL MAR LEE QUIÉN PELEA (refs #30): clima, casco, Haki, fruta y oficio cambian
+  // el resultado real — los stats solos no alcanzan.
+  character.haki ??= { survivalEvents: 0, resonance: 0 };
+  const armamento = character.haki?.busoshoku === true;
+  const observacion = character.haki?.kenbunshoku === true;
+  const conquista = character.haki?.haoshoku === true;
+  const fruta = character.fruit || null;
+  const esMarina = enemy === "Marina";
+  // HAKI VS FRUTA (refs #30): los oficiales de la Marina leen y contrarrestan frutas;
+  // contra piratas y monstruos la fruta manda. El mismo poder, dos resultados.
+  const golpeFruta = fruta ? Math.max(0, Math.round((fruta.bonus ?? 8) * (esMarina ? 0.4 : 1.4))) : 0;
+  const cascoFuerte = character.ship?.reinforced === true;
+  const conArtillero = character.profession === "Artillero" || (character.crew || []).some((member) => member?.role === "Artillero" || member?.profesion === "Artillero");
+  const tormenta = character.travel?.weather === "storm" || character.world?.travel?.weather === "storm";
+  if (conquista && enemy === "Barco Pirata" && Number(character.level) >= 25 && random() < 0.32) {
+    log(character, `[COMBATE] El Haki de Reyes estalla sobre la cubierta pirata: la tripulación cae inconsciente sin que ${character.name} toque un cañón.`);
+    enemyHealth = 0;
+  }
   while (enemyHealth > 0 && character.stats.health > 0 && turn < 8) {
     if (cautious && character.stats.health < character.stats.maxHealth * 0.3) {
       log(character, `[COMBATE] ${character.name} huye de ${enemy}: salud crítica y prudencia.`);
       return { enemy, fled: true };
     }
     turn += 1;
-    const hit = Math.max(1, character.stats.strength + Math.floor(random() * 6) + (bold ? 5 : 1));
+    const hit = Math.max(1, Math.round((character.stats.strength + golpeFruta) * (armamento ? 1.08 : 1)) + Math.floor(random() * 6) + (bold ? 5 : 1) + (conArtillero ? 3 : 0));
     enemyHealth = Math.max(0, enemyHealth - hit);
     let damage = 0;
     if (enemyHealth > 0) {
-      damage = Math.max(1, 4 + Math.floor(random() * 7) + (bold ? 3 : 0) + Math.max(0, Math.floor(escala) - 1) - Math.floor(character.stats.agility / 5));
+      damage = Math.max(1, Math.round((4 + Math.floor(random() * 7) + (bold ? 3 : 0) + Math.max(0, Math.floor(escala) - 1) - Math.floor(character.stats.agility / 5) - (armamento ? 2 : 0)) * (observacion ? 0.75 : 1) * (cascoFuerte ? 0.85 : 1)) + (tormenta ? 2 : 0));
       character.stats.health = Math.max(0, character.stats.health - damage);
     }
     log(character, `[COMBATE] Turno ${turn}: ${enemy} recibe ${hit}; ${character.name} pierde ${damage} HP.`);
@@ -150,6 +188,19 @@ export function seaEncounter(character, random = Math.random) {
     log(character, `[COMBATE] ${enemy} se retira tras ${turn} turnos.`);
     return { enemy, fled: true };
   }
+  // EL FILO DE LA MUERTE FORJA (refs #30): sobrevivir al límite alimenta la
+  // resonancia de Haki — la causa real de que un veterano despierte (codex).
+  if (character.stats.health > 0 && character.stats.health < character.stats.maxHealth * 0.3) {
+    character.haki.survivalEvents = (Number(character.haki.survivalEvents) || 0) + 1;
+    character.haki.resonance = Math.min(5, (Number(character.haki.resonance) || 0) + 1);
+  }
+  const conMedico = character.profession === "Médico" || (character.crew || []).some((member) => member?.role === "Médico" || member?.profesion === "Médico");
+  if (conMedico && character.stats.health > 0 && character.stats.health < character.stats.maxHealth) {
+    // EL MÉDICO MIDE (refs #26): remienda de verdad tras la refriega.
+    const cura = Math.min(Math.ceil(character.stats.maxHealth * 0.12), character.stats.maxHealth - character.stats.health);
+    character.stats.health += cura;
+    log(character, `[COMBATE] El médico a bordo remienda a la tripulación: +${cura} HP tras la refriega.`);
+  }
   const tabla = BOTIN_POR_ENEMIGO[enemy] || ["Madera", "Ron", "Arma de puerto"];
   const booty = tabla[Math.floor(random() * tabla.length)];
   if (booty === "Arma de puerto") character.inventory.equipment.push(booty);
@@ -163,6 +214,16 @@ export function seaEncounter(character, random = Math.random) {
   const subio = gainExperience(character, xp);
   const before = character.bounty;
   if (character.faction === "Pirata") character.bounty = Math.max(0, before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500));
+  // LA VENGANZA SE COBRA (refs #29): derrotar al enemigo del contrato de familia
+  // paga la recompensa puesta por la muerte del antecesor — el contrato sobrevive al capitán.
+  const familia = character.lineage?.family || character.name;
+  const contrato = (character.world?.contratos_venganza || []).find((entry) => !entry.cobrado && (entry.lineage === familia || entry.victima === familia) && entry.enemigo === enemy);
+  if (contrato) {
+    contrato.cobrado = true;
+    const pagoVenganza = awardBerries(character, contrato.recompensa);
+    log(character, `[CONTRATO] Venganza cumplida: por ${contrato.victima} (caída: ${contrato.causa}) — ${enemy} derrotado. +฿${pagoVenganza} de la recompensa abierta por su muerte.`);
+    globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: `Venganza cumplida por ${character.name}: +฿${pagoVenganza}.` } }));
+  }
   log(character, `[COMBATE] Victoria sobre ${enemy}. Botín: ${booty} y ฿${berries}. +${xp} XP${subio ? " · subís de nivel." : ""}`);
   if (subio) globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: `¡${character.name} alcanza el nivel ${character.level}! El mar forja a los suyos.` } }));
   if (character.bounty !== before) {

@@ -1000,3 +1000,19 @@ teléfono SIEMPRE trajo la build fresca. El bug estaba VIVO en el código.
 Lección: el repro móvil exige (1) UA táctil REAL, (2) flujo cerrar→reabrir
 con tiempos humanos, (3) personaje vivo — y la historia del SW decide si el
 teléfono trae build fresca o no.
+
+---
+
+## 2026-12-11 · Los frentes MMORPG golpean de verdad (#24/#25/#26/#27/#29/#30/#31 + #21)
+
+Un solo zarpe, varios frentes. Todo con tests nuevos (`tests/mmorpg-frentes.test.js`, 10 pruebas).
+
+- **#25 Sumideros (los 4 ítems)**: la reparación EXISTE (performDockyardAction `repair`: ฿5/punto + ฿20, botón en el astillero con costo visible); cada zarpe consume 1 provisión y el exceso (>25) se pudre; el Gobierno drena 10%/día de la tesorería de cada isla gobernada (`advanceLocalWorld` → `gobierno_tesoro`); el mercado respira (vender satura → precio de venta baja hasta −35%, comprar desabastece → compra sube hasta +30%, se diluye 10%/ciclo).
+- **#30 Combate con decisiones (los 3 ítems)**: tormenta castiga el casco y el cuerpo en el mar; casco reforzado −15% de daño; el combate de MAR por fin lee el Haki (Armadura +8%/−2, Observación ×0.75, Haoshoku noquea piratas a nivel 25+), y la fruta tiene matchup: contra la Marina pierde filo (×0.4), contra piratas y monstruos manda (×1.4). Morir en combate ya era real (Impel Down o la muerte).
+- **#26 Oficios medibles (3 de 4)**: Cocinero cura el guiso (+5 HP por zarpe), Médico remienda tras la refriega (+12%), Artillero +3 por golpe, Navegante ya existía (deriva). Falta: la acción exclusiva de oficio en puerto/mar.
+- **#27 Memoria NPC (2 de 3)**: `world.famas` por isla persiste entre capitanes (la isla recuerda, el capitán muere); 5+ tratos dan trato preferente (±6% precios) y el log lo dice. Falta: el espejo del capitán mostrando la reputación local.
+- **#29 Venganza con precio (2 de 3)**: `checkDeath` abre `world.contratos_venganza` (recompensa ฿25% del cartel + ฿5000, enemigo por causa) con noticia pública; el linaje lo cobra derrotando al enemigo del contrato en el mar. Falta: depósitos en islas para el que venga.
+- **#21 Rendimiento**: el catálogo (~720 KB) salió del grafo de arranque — ahora viaja en su chunk y se pide en paralelo sin bloquear el primer mapa (`lore_encuentros.js` dejó de importarlo estáticamente; si falta, el canon se calla y el juego sigue). Tipografía: el juego NO depende de Google Fonts (stacks de sistema con fallback desde siempre).
+- **#24/#28/#34/#35 verificados con tests**: heredero hereda estado con impuesto del 30% y casco herido; jefes de isla, Buster Call y arcos largos ya estaban verdes (buster-jefes.test.js, arcos-largos.test.js).
+
+HONESTIDAD: #31 sigue abierto (Laugh Tale gated por las 4 Piedras Rojas ya existía y está testeado; falta Guerra de la Era con facciones ganando/pierdiendo mares). #32 no se toca (backend al final). #16/#19/#20 sin tocar.
