@@ -1064,3 +1064,13 @@ APÉNDICE (IV-b): la fama local (#27) iba en un renderizador MUERTO — renderSo
 Test nuevo: tests/guerra-era.test.js (7 pruebas). Suite 378/378.
 
 APÉNDICE (V-b): LA ERA VIVE EN EL MUNDO QUE PULSA — el juego real mantiene DOS mundos: el personal (character.world) y el compartido (character.world.shared.world), que es el que pulsa advanceCycle → advanceLocalWorld. La primera versión leía la era del mundo personal: dominio siempre "disputado" y precios sordos. Las lecturas (precios, caza, fila del panel Mundo) ahora resuelven `shared.world || mundo personal` — en pruebas sin shared, el personal manda (378/378).
+
+---
+
+## 2026-12-11 (VI) · #16 CERRADO: el remolino que mata la X · #19 y #20 avanzan
+
+- **#16 (3/3, cerrado)**: la X del Monte Contracorriente en el globo. El hallazgo vino del píxel: el stamp cercano congelado (espumas a t=0) aplana en una X — y la primera corrección (cuatro bezier curvos AL ojo) seguía leyéndose como X, porque cuatro trazos que APUNTAN al ojo desde esquinas opuestas forman una X sin importar cuánto curven. La lección: el remolino se cuenta TANGENCIAL. Nuevo emblema lejano (`MAR.pintaMonteLejos`, estampado en la superficie del globo en `crearBase`): cuatro corrientes en ESPIRAL que se enrollan al ojo (r≈92→9 girando ~110°, eje aplanado ×0.82), el derrame al este sale tangencialmente como desagüe (única ruta al Paraíso), anillo de agua profunda, el ojo con cuerpo y dos arcos de espuma. Misma roca (textura 47), misma paleta, misma orientación: la transición globo→mar no cambia de mundo. Coordenadas y rutas simuladas intactas; sin fidelidad afirmada al mapa externo.
+- **#19 (avanza)**: la tierra ya no flota — `dibujaIsla` pinta sombra suave abajo-derecha antes del cuerpo (salvo islas del cielo y el monte, que apoya en su anillo); el barco del jugador estrena sombra en el agua (los barcos de la simulación ya la tenían); los rótulos de mares suben 0.16→0.24 (legibles sin competir). Día/noche y avatar intactos: el arte original se preserva.
+- **#20 (avanza)**: tono sobrio sin perder el voseo — «La pista canta»→«La pista está», «¡Pista conseguida! Decidí tu rumbo»→«Pista conseguida. Decidí tu rumbo.», Coliseo «¡Ganaste!»→«Coliseo: {fighter} levanta la copa. +฿X». El «premio» del Coliseo queda: es mecánica literal. El wizard ya estaba sobrio («LA TRAVESÍA COMIENZA»).
+
+Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (crop), sin X.

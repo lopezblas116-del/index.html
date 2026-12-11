@@ -260,6 +260,99 @@ import { pintaRelieve } from './relieve.js';
   }
   MAR.pintaMonte = pintaMonte;
 
+  // ═══ 3-b. EL MONTE VISTO DE LEJOS (#16): emblema para la superficie del globo ═══
+  // El stamp cercano congelado (espumas a t=0, orillas de 1px) se aplana en una
+  // X de guiones a escala planetaria. De lejos, el embudo se cuenta con menos
+  // palabras y más cuerpo: roca, anillo de agua profunda, cuatro corrientes que
+  // CURVAN hacia el ojo (ríos, no diagonales) y el derrame al este. La misma
+  // paleta y orientación que el cercano: la transición globo→mar no cambia de mundo.
+  let relieveMonteLejos;
+  MAR.pintaMonteLejos = function (ctx) {
+    ctx.save();
+    ctx.translate(MONTE.x, MONTE.y);
+    if (!relieveMonteLejos) {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 600;
+      const roca = cv.getContext('2d');
+      roca.scale(3, 3); roca.translate(100, 100);
+      pintaRelieve(roca, [
+        [-42, -80], [-56, -67], [-61, -51], [-76, -36], [-70, -18],
+        [-78, 4], [-71, 23], [-75, 38], [-56, 58], [-44, 80],
+        [44, 80], [57, 59], [73, 42], [70, 22], [78, 4],
+        [70, -18], [77, -35], [60, -53], [54, -68], [42, -80]
+      ], 47);
+      roca.globalCompositeOperation = 'destination-in';
+      const borde = roca.createLinearGradient(0, -80, 0, 80);
+      borde.addColorStop(0, 'rgba(0,0,0,0)');
+      borde.addColorStop(0.13, 'rgba(0,0,0,1)');
+      borde.addColorStop(0.87, 'rgba(0,0,0,1)');
+      borde.addColorStop(1, 'rgba(0,0,0,0)');
+      roca.fillStyle = borde; roca.fillRect(-100, -100, 200, 200);
+      relieveMonteLejos = cv;
+    }
+    // el agua SE HUNDE alrededor: el mismo anillo profundo del cercano, más rotundo de lejos
+    ctx.strokeStyle = 'rgba(9,30,40,0.4)'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.ellipse(0, 0, 99, 79, 0, 0, TAU); ctx.stroke();
+    ctx.drawImage(relieveMonteLejos, -100, -100, 200, 200);
+    // CUATRO CORRIENTES EN ESPIRAL (#16): la lección del crop — cuatro trazos que
+    // APUNTAN al ojo desde esquinas opuestas se leen como una X sin importar cuánto
+    // curven. El remolino se cuenta TANGENCIAL: cada corriente entra por su Blue y
+    // SE ENROLLA alrededor del ojo (espiral que aprieta de r≈92 a r≈9 girando ~110°),
+    // así ninguna anti-diagonal cruza la cumbre. La misma paleta del cercano.
+    const espiral = (theta0, theta1, r0, r1) => {
+      const pts = [];
+      const pasos = 7;
+      for (let k = 0; k <= pasos; k++) {
+        const u = k / pasos;
+        const ang = theta0 + (theta1 - theta0) * u;
+        const r = r0 * Math.pow(r1 / r0, u) + (ruido(k * 3.7 + theta0 * 9) - 0.5) * 4;
+        pts.push([Math.cos(ang) * r, Math.sin(ang) * r * 0.82]);
+      }
+      return pts;
+    };
+    const traza = (pts) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length - 1; k++) {
+        const mx = (pts[k][0] + pts[k + 1][0]) / 2, my = (pts[k][1] + pts[k + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[k][0], pts[k][1], mx, my);
+      }
+      const fin = pts[pts.length - 1];
+      ctx.lineTo(fin[0], fin[1]);
+    };
+    const agua = (lw) => {
+      ctx.strokeStyle = 'rgba(22,14,13,0.42)'; ctx.lineWidth = lw + 4; ctx.stroke();
+      ctx.strokeStyle = 'rgba(48,66,68,0.8)'; ctx.lineWidth = lw + 1.5; ctx.stroke();
+      ctx.strokeStyle = '#3d6a70'; ctx.lineWidth = lw; ctx.stroke();
+      ctx.strokeStyle = 'rgba(130,186,188,0.4)'; ctx.lineWidth = Math.max(1.6, lw * 0.4); ctx.stroke();
+    };
+    for (let v = 0; v < 4; v++) {
+      const base = -Math.PI * 0.82 + v * (Math.PI / 2); // cuatro entradas a 90°
+      const pts = espiral(base, base + Math.PI * 0.62, 92, 9);
+      traza(pts); agua(5.5);
+    }
+    // EL DERRAME al este: la salida al Paraíso — sigue la vuelta del remolino y sale
+    // tangencialmente al este, como desagüe del embudo (lore: única ruta a la Gran Ruta)
+    const salida = espiral(Math.PI * 0.1, -Math.PI * 0.06, 11, 94);
+    traza(salida); agua(7.5);
+    // espuma mínima del derrame: dos arcos vivos donde el agua cae
+    ctx.strokeStyle = 'rgba(226,244,236,0.55)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(34, -6, 9, -0.6, 1.1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(58, -2, 11, -0.9, 0.9); ctx.stroke();
+    // EL OJO: donde las cuatro aguas chocan — remolino con cuerpo, no un punto
+    const ojo = ctx.createRadialGradient(0, 0, 1, 0, 0, 17);
+    ojo.addColorStop(0, 'rgba(14,36,42,0.6)');
+    ojo.addColorStop(0.55, 'rgba(70,120,124,0.34)');
+    ojo.addColorStop(1, 'rgba(70,120,124,0)');
+    ctx.fillStyle = ojo;
+    ctx.beginPath(); ctx.ellipse(0, 0, 17, 13, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#8ab9b5';
+    ctx.beginPath(); ctx.ellipse(0, 0, 8, 6, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(226,239,224,0.6)'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0.3, 4.9); ctx.stroke();
+    ctx.restore();
+  };
+
   // ═══ 4. SOBRE LAS ISLAS: Mary Geoise coronando el muro + sello del paso ═══
   MAR.sobreIslas = function (ctx, cam, ancho, alto, t) {
     const z = cam.z;

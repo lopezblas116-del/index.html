@@ -1519,6 +1519,10 @@ import { crearProyectorGlobo } from './globo_textura.js';
     // estela de espuma a popa
     ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(-9, 1.6); ctx.quadraticCurveTo(-4.5, 2.8, 0, 1.9); ctx.stroke();
+    // SOMBRA EN EL AGUA (#19): el casco apoya en su mar — luz arriba-izquierda,
+    // sombra abajo-derecha; el barco deja de flotar pegado a la pantalla.
+    ctx.fillStyle = 'rgba(8,24,34,0.26)';
+    ctx.beginPath(); ctx.ellipse(0.9, 2.7, 5.8, 1.8, 0, 0, 7); ctx.fill();
     // casco con tu color de banda
     ctx.fillStyle = casco; ctx.fillRect(-4.5, 0.2, 9, 2.7);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-4.5, 2.1, 9, 0.8);
@@ -2032,6 +2036,16 @@ import { crearProyectorGlobo } from './globo_textura.js';
   };
 
   function dibujaIsla(i, ox, t) {
+    // LA TIERRA NO FLOTA (#19): sombra suave sobre el agua antes del cuerpo — luz
+    // arriba-izquierda, sombra abajo-derecha: la isla se apoya en su mar y deja de
+    // leerse como sticker. Las islas del cielo flotan por diseño; el monte lleva
+    // su propio anillo de agua profunda (#16).
+    if (!i.cielo && i.id !== 'skypiea' && !(i.id === 'reverse' && G.MAR)) {
+      ctx.fillStyle = 'rgba(8,24,34,0.2)';
+      ctx.beginPath();
+      ctx.ellipse(i.x + ox + i.r * 0.16, i.y + i.r * 0.24, i.r * 0.96, i.r * 0.82, 0, 0, 7);
+      ctx.fill();
+    }
     // UN SOLO ARTISTA a todo zoom: la MISMA isla pixel-art (sprite) de lejos a cerca.
     // El acercamiento no cambia de dibujo: el arte escala y gana nitidez —
     // así la entrada a la isla es un adentrarse real, sin salto ni cambio de artista.
@@ -2251,7 +2265,14 @@ import { crearProyectorGlobo } from './globo_textura.js';
     superficie.width = 1300; superficie.height = 700;
     const superficieCtx = superficie.getContext('2d', { willReadFrequently: true });
     superficieCtx.drawImage(cb, 0, 0, superficie.width, superficie.height);
-    if (G.MAR && G.MAR.pintaMonte) {
+    if (G.MAR && G.MAR.pintaMonteLejos) {
+      // EL MONTE DE LEJOS (#16): la superficie del globo lleva el emblema lejano —
+      // corrientes que curvan al ojo, sin las espumas congeladas que leían como una X.
+      superficieCtx.save();
+      superficieCtx.scale(superficie.width / D.W, superficie.height / D.H);
+      G.MAR.pintaMonteLejos(superficieCtx);
+      superficieCtx.restore();
+    } else if (G.MAR && G.MAR.pintaMonte) {
       superficieCtx.save();
       superficieCtx.scale(superficie.width / D.W, superficie.height / D.H);
       G.MAR.pintaMonte(superficieCtx, 0);
@@ -2259,12 +2280,14 @@ import { crearProyectorGlobo } from './globo_textura.js';
     }
     MAPA._superficieGlobo = superficieCtx.getImageData(0, 0, superficie.width, superficie.height);
     c.textAlign = 'center';
-    c.font = '600 18px Georgia, serif'; c.fillStyle = 'rgba(226,235,240,0.16)';
+    // RÓTULOS LEGIBLES (#19): los mares al 0.16 desaparecían — 0.24 se lee sin
+    // competir con las islas (luz contenida, nunca un cartel).
+    c.font = '600 18px Georgia, serif'; c.fillStyle = 'rgba(226,235,240,0.24)';
     c.fillText('M A R   D E L   N O R T E', 650, 250);
     c.fillText('M A R   D E L   E S T E', 1950, 250);
     c.fillText('M A R   D E L   O E S T E', 650, 1190);
     c.fillText('M A R   D E L   S U R', 1950, 1190);
-    c.font = '700 18px Georgia, serif'; c.fillStyle = 'rgba(231,222,198,0.18)';
+    c.font = '700 18px Georgia, serif'; c.fillStyle = 'rgba(231,222,198,0.26)';
     c.fillText('N U E V O   M U N D O', 650, D.GL_Y0 + 105);
     c.fillText('P A R A Í S O', 1950, D.GL_Y0 + 105);
     c.font = '600 11px Georgia, serif'; c.fillStyle = 'rgba(210,225,222,0.32)';

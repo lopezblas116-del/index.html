@@ -537,8 +537,8 @@ setInterval(() => {
     const premio = Math.round(amount * 2.6);
     character.berries = Number(character.berries) + premio;
     character.coliseo.last = `${fighter} ganó la jornada: cobraste ฿${premio}.`;
-    character.log.unshift({ time: new Date().toISOString(), message: `Coliseo: ¡${fighter} levanta la copa! Cobras ฿${premio}.` });
-    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `¡Ganaste el Coliseo! +฿${premio}` } }));
+    character.log.unshift({ time: new Date().toISOString(), message: `Coliseo: ${fighter} levanta la copa. Cobras ฿${premio}.` });
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `Coliseo: ${fighter} levanta la copa. +฿${premio}` } }));
   } else {
     character.coliseo.last = `${rival} noqueó a ${fighter}: perdiste ฿${amount}.`;
     character.log.unshift({ time: new Date().toISOString(), message: `Coliseo: ${rival} noqueó a ${fighter}. Perdiste ฿${amount}.` });

@@ -805,9 +805,9 @@ import { countUnreadWorldEvents } from './notificaciones.js';
           ? 'La pista espera en ' + nombrePista + ', ' + islaInicio
           : camino && camino.id === pista?.id
             ? 'Tu avatar va caminando a ' + (camino.name || nombrePista) + ': la pista queda al llegar.'
-            : 'La pista canta en ' + nombrePista + '. Tocá tu isla.';
+            : 'La pista está en ' + nombrePista + '. Tocá tu isla.';
       } else if (aventura?.status === 'decision-ready') {
-        txt = '¡Pista conseguida! Decidí tu rumbo';
+        txt = 'Pista conseguida. Decidí tu rumbo.';
       } else if (aventura?.status === 'complete' && !avatar.ship?.acquired) {
         const madera = Number(avatar.inventory?.timber) || 0;
         const berries = Number(avatar.berries) || 0;
