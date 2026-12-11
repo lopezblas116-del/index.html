@@ -811,11 +811,19 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       } else if (aventura?.status === 'complete' && !avatar.ship?.acquired) {
         const madera = Number(avatar.inventory?.timber) || 0;
         const berries = Number(avatar.berries) || 0;
+        // EL PANEL SE NOMBRA: "construí tu chalupa" sin decir DÓNDE era un acertijo —
+        // el astillero vive en MÁS → Barco y ningún jugador primerizo lo encuentra.
         if (madera >= 3 && berries >= CHALUPA_COST) {
-          txt = 'Materiales listos. Construí tu chalupa.';
+          txt = 'Materiales listos: MÁS → Barco → «Construir chalupa».';
         } else if (madera >= 3) {
-          txt = 'Te faltan ฿' + (CHALUPA_COST - berries).toLocaleString('es') + '. El muelle paga.';
+          txt = 'Te faltan ฿' + (CHALUPA_COST - berries).toLocaleString('es') + ' para la chalupa: el muelle paga («Trabajar» en MÁS → Barco).';
+        } else {
+          txt = 'Sin barco no hay mar: el astillero espera en MÁS → Barco — el muelle paga ฿90 y la madera se recupera en tu isla.';
         }
+      } else if (avatar?.ship?.acquired && avatar?.starterChallenge && !((avatar.crew || []).some((m) => /^(naveg|carpint)/i.test(String(m.role || ''))))) {
+        txt = 'Tu barco flota pero el mar exige oficio: recluta navegante o carpintero en Puerto → Reclutar.';
+      } else if (avatar?.ship?.acquired && (avatar.crew || []).some((m) => /^(naveg|carpint)/i.test(String(m.role || ''))) && (Number(avatar.inventory?.provisions) || 0) <= 0) {
+        txt = 'Provisiones en cero: el Mercado de tu isla vende comida antes de zarpar.';
       } else if (ev) {
         txt = '' + ev.nom + (ev.isl && D.ISLA[ev.isl] ? ' · ' + D.ISLA[ev.isl].n : '') + ': está pasando — los héroes cobran al cerrar';
       } else if (frente) {

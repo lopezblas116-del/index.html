@@ -79,6 +79,32 @@ export function performDockyardAction(character, action, random = Math.random) {
     character.log.unshift({ time: new Date().toISOString(), message: `Trabajas en el muelle y ganas ฿${earned} para tu primer barco.` });
     return { ok: true, message: `Trabajo completado: +฿${earned}.` };
   }
+  // ── OFICIOS CON MANOS (refs #26): el oficio no es un número en una tarjeta ──
+  // Cada oficio a bordo abre SU acción de puerto: el cocinero macera, el médico
+  // remiende, el carpintero refuerza, el navegante levanta cartas. Se paga al
+  // oficio, como en todo puerto que respira. Solo con el oficio en la tripulación.
+  const OFICIOS_PORTUARIOS = {
+    "job-cocinero": { raiz: "cocin", costo: 25, faena: "la gran olla: +2 provisiones para la ruta" },
+    "job-medico": { raiz: "medic", costo: 40, faena: "el botiquín: la salud remendada (+25)" },
+    "job-carpintero": { raiz: "carpint", costo: 50, faena: "los travesaños: casco reforzado (+15)" },
+    "job-navegante": { raiz: "naveg", costo: 30, faena: "las cartas levantadas: el Log Pose alinea +1" }
+  };
+  if (OFICIOS_PORTUARIOS[action]) {
+    const oficio = OFICIOS_PORTUARIOS[action];
+    const sinAcento = oficio.raiz.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const aBordo = (character.crew || []).some((m) => { const rol = String(m.role || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return rol.startsWith(oficio.raiz) || rol.startsWith(sinAcento); });
+    if (!aBordo) return { ok: false, message: "Ese oficio no navega contigo: la taberna tiene candidatos." };
+    if (Number(character.berries) < oficio.costo) return { ok: false, message: `El oficio cobra ฿${oficio.costo} y tu bolsillo no llega.` };
+    if (action === "job-cocinero" && (Number(character.inventory?.provisions) || 0) >= 25) return { ok: false, message: "La bodega respira: no se compra comida que se va a pudrir." };
+    character.berries -= oficio.costo;
+    if (action === "job-cocinero") character.inventory.provisions = (Number(character.inventory.provisions) || 0) + 2;
+    else if (action === "job-medico") character.stats.health = Math.min(Number(character.stats.maxHealth) || 100, Number(character.stats.health) + 25);
+    else if (action === "job-carpintero") character.ship.health = Math.min(100, (Number(character.ship.health) || 0) + 15);
+    else if (action === "job-navegante") character.logPose.alignment = Math.min(Number(character.logPose?.required) || 3, (Number(character.logPose?.alignment) || 0) + 1);
+    const mensaje = `El oficio trabaja: ${oficio.faena} (฿${oficio.costo}).`;
+    character.log.unshift({ time: new Date().toISOString(), message: mensaje });
+    return { ok: true, message: mensaje };
+  }
   // EL SUMIDERO DEL ASTILLERO (refs #25): el casco degrada de verdad en el mar y
   // devolverlo al 100% se paga — ฿5 por punto de daño + ฿20 de faena. El astillero
   // deja de ser texto en un log: reparar DUELE en el bolsillo, como debe doler.

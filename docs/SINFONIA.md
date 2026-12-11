@@ -1039,3 +1039,15 @@ Siguiendo el hilo del zarpe: `starterChallenge:true` lo traen TODOS los personaj
 2. **El gate del mar se dice UNA vez**: si el latido igual intenta zarpar, la entrada queda en bitácora + toast, sin repetirse cada 75s.
 
 Test nuevo: «el bloqueo de zarpe se DICE, no se calla» (avisa a tiempo + bitácora + sin spam). Suite 366/366.
+
+---
+
+## 2026-12-11 (IV) · LA BRÚJULA NOMBRA PANELES + OFICIOS CON MANOS (#26) + EL ESPEJO DEL CAPITÁN (#27)
+
+Otro playtest con personaje nuevo encontró la siguiente tanda:
+
+- **LA GUÍA NO NOMBRA DÓNDE**: el jugador primerizo con «Tocá para zarpar» y una pista poética nunca encuentra el astillero (vive en MÁS → Barco). La brújula ahora dice la RUTA COMPLETA: «MÁS → Barco → Construir chalupa», «el muelle paga ('Trabajar' en MÁS → Barco)», «Sin barco no hay mar: el astillero espera en MÁS → Barco». Dos rutas nuevas de retención: barco sin tripulación náutica → «recluta navegante o carpintero en Puerto → Reclutar», y tripulación lista sin provisiones → «el Mercado vende comida antes de zarpar».
+- **#26 OFICIOS CON MANOS (4/4, cerrado)**: el oficio ya no es decoración de tarjeta — cada oficio a bordo abre SU acción de puerto en el panel Barco: Cocinero «Gran olla» (+2 provisiones, ฿25), Médico «Botiquín» (+25 salud, ฿40), Carpintero «Travesaños» (casco +15, ฿50), Navegante «Levantar cartas» (Log Pose alinea +1, ฿30). Se paga al oficio, exige SU tripulante (roles femeninos incluidos: Cocinera/Médica matchean sin acento y sin género), rechaza bodega llena (>25 provisiones se pudre) y bolsillo vacío.
+- **#27 EL ESPEJO DEL CAPITÁN (3/3, cerrado)**: la Tarjeta del Alma muestra la fama local — «Aún eres un desconocido», «N tratos en {isla}» o «Te conocen (5+ tratos): precios amables» — leyendo world.famas (la memoria que persiste entre capitanes).
+
+Test nuevo: tests/oficios-reputacion.test.js (5 pruebas). Suite 371/371.
