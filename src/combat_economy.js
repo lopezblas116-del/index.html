@@ -41,7 +41,8 @@ export function marketPrices(character) {
     const venta = Math.min(0.35, stock * 0.02); // saturación: vender deprecia
     // LA GUERRA DE LA ERA (refs #31): el dominio del mar toca los precios — la
     // Marina dominante aprieta el contrabando (ventas −10%), la piratería lo paga (+10%).
-    const era = ajusteDeEra(character.world, island?.sea);
+    // La era vive en el mundo que PULSA (shared.world) o, en pruebas, en el personal.
+    const era = ajusteDeEra(character.world?.shared?.world || character.world, island?.sea);
     return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * era.venta * (1 - venta + tratoFama))) }];
   }));
 }
@@ -223,7 +224,8 @@ export function seaEncounter(character, random = Math.random) {
   const before = character.bounty;
   // LA GUERRA DE LA ERA (refs #31): el dominio del mar toca la caza — en un mar
   // dominado por la Marina las recompensas suben (×1.25); bajo piratería, decaen (×0.85).
-  const cazaEra = ajusteDeEra(character.world, character.location?.region).caza;
+  // La era vive en el mundo que PULSA (shared.world) o, en pruebas, en el personal.
+  const cazaEra = ajusteDeEra(character.world?.shared?.world || character.world, character.location?.region).caza;
   if (character.faction === "Pirata") character.bounty = Math.max(0, Math.round(before + (enemy === "Marina" ? 5000 : enemy === "Barco Pirata" ? 2000 : -500) * cazaEra));
   // LA VENGANZA SE COBRA (refs #29): derrotar al enemigo del contrato de familia
   // paga la recompensa puesta por la muerte del antecesor — el contrato sobrevive al capitán.

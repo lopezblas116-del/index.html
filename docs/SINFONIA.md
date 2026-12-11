@@ -1062,3 +1062,5 @@ APÉNDICE (IV-b): la fama local (#27) iba en un renderizador MUERTO — renderSo
 - **#29 EL DEPÓSITO DE LA VENGANZA (3/3, cerrado)**: la recompensa por el capitán caído ya no flota en el vacío — queda DEPOSITADA en la isla de la caída (con su mar), y la Gaceta lo anuncia: «฿X depositada en {isla} ({mar})». Quien venga a ESE mar y derrote al enemigo cobra, familia o no; fuera del mar del depósito solo el linaje cobra. La bitácora nombra el depósito al cobrar.
 
 Test nuevo: tests/guerra-era.test.js (7 pruebas). Suite 378/378.
+
+APÉNDICE (V-b): LA ERA VIVE EN EL MUNDO QUE PULSA — el juego real mantiene DOS mundos: el personal (character.world) y el compartido (character.world.shared.world), que es el que pulsa advanceCycle → advanceLocalWorld. La primera versión leía la era del mundo personal: dominio siempre "disputado" y precios sordos. Las lecturas (precios, caza, fila del panel Mundo) ahora resuelven `shared.world || mundo personal` — en pruebas sin shared, el personal manda (378/378).
