@@ -1016,3 +1016,16 @@ Un solo zarpe, varios frentes. Todo con tests nuevos (`tests/mmorpg-frentes.test
 - **#24/#28/#34/#35 verificados con tests**: heredero hereda estado con impuesto del 30% y casco herido; jefes de isla, Buster Call y arcos largos ya estaban verdes (buster-jefes.test.js, arcos-largos.test.js).
 
 HONESTIDAD: #31 sigue abierto (Laugh Tale gated por las 4 Piedras Rojas ya existía y está testeado; falta Guerra de la Era con facciones ganando/pierdiendo mares). #32 no se toca (backend al final). #16/#19/#20 sin tocar.
+
+---
+
+## 2026-12-11 (II) · EL ZARPE QUE SE COMÍA LAS ÓRDENES: jugabilidad de punta a punta
+
+Jugué el juego como jugador nuevo (wizard → Flevance → muelle → chalupa → taberna → mar) y encontré la madre del cordero:
+
+- **RAÍZ: DOS MAPAS, UN MAR.** El mundo vivo dibuja Water 7 en (815,310) y el motor la tiene en otra escala — el matching del destino por `hypot<2` NUNCA matcheaba: la orden «Pedir a tu avatar zarpar aquí» zarpaba, derivaba en mar abierto y VOLVÍA A CASA sin decir nada. FIX: el aterrizaje matchea por NOMBRE (la llave honesta entre mapas); la distancia queda de reserva.
+- **LA ORDEN MANDA.** suggestSail rechazaba el zarpe por tirada de personalidad (18-96%): pedís zarpar y el avatar «no está de ánimo». FIX: la orden explícita va FORZADA — el avatar puede quejarse, no desobedecer. El capricho reserva para sus decisiones propias.
+- **LA COMIDA EXISTE.** El hambre castigaba pero el mercado NO VENDÍA provisiones (solo misiones las daban): a la tercera travesía, hambre eterna. FIX: «Provisiones de viaje» en el mercado (฿15), compra/venta con contador real de bodega.
+- La alineación del Log Pose queda intacta (es el mecanismo de misión, contrato del arranque) — pero ahora el zarpe ORDENADO la ignora a favor: el destino elegido viaja directo (redirectTarget corre antes del alignment).
+
+VERIFICACIÓN: probe `scripts/probe-loop.mjs` (orden forzada → llegada a Water 7 → mercado → reparación, todo ✓) + 3 tests nuevos (tests/zarpe-jugable.test.js). Suite 365/365.

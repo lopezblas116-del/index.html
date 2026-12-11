@@ -566,7 +566,11 @@ function navigate(character, random = Math.random) {
     const target = character.redirectTarget;
     delete character.redirectTarget;
     character.mapPosition = { x: target.x, y: target.y };
-    const island = getMapIslands(character).find((place) => Math.hypot(place.x - target.x, place.y - target.y) < 2);
+    // DOS MAPAS, UN MAR: el mundo vivo y el motor usan espacios de coordenadas
+    // distintos (la misma isla vive en (815,310) y en (2275,650)). El nombre es
+    // la única llave honesta: por él se aterriza; la distancia queda de reserva.
+    const island = getMapIslands(character).find((place) => place.name && target.name && place.name === target.name)
+      || getMapIslands(character).find((place) => Math.hypot(place.x - target.x, place.y - target.y) < 2);
     if (!island) {
       character.location.atSea = true;
       return `La carabela explora mar abierto en X:${Math.round(target.x)} Y:${Math.round(target.y)}.`;
@@ -735,7 +739,10 @@ export function performAction(character, action, { availableFruitIds } = {}) {
 // ── Sugerir zarpar a una isla concreta: el avatar lo evalúa con su carácter ──
 // Las condiciones son suaves (solo barco y estar vivo y libre); si la preparación
 // es mala, el mar cobra: deriva sin navegante, casco castigado, hambre sin provisiones.
-export function suggestSail(character, target, random = Math.random) {
+// ORDEN EXPLÍCITA (jugabilidad): cuando el capitán toca "Pedir a tu avatar zarpar
+// aquí" la orden va FORZADA — el avatar puede quejarse, no desobedecer. El
+// capricho del avatar reserva para sus decisiones propias, no para mandatos.
+export function suggestSail(character, target, random = Math.random, { forced = true } = {}) {
   if (character.status === "dead") return { ok: false, message: "El avatar está en el Panteón; su linaje decide ahora." };
   if (character.captured) return { ok: false, message: "El avatar está cautivo; el rescate va primero." };
   if (!character.ship?.acquired) return { ok: false, message: "Sin barco no hay zarpe: el astillero de este puerto espera." };
@@ -744,7 +751,7 @@ export function suggestSail(character, target, random = Math.random) {
   const traits = traitsOf(character);
   const affinity = character.whisper?.affinity ?? 55;
   const hp = character.stats.health / Math.max(1, character.stats.maxHealth);
-  const chance = clamp(64 + affinity * 0.22
+  const chance = forced ? 100 : clamp(64 + affinity * 0.22
     + (traits.some((t) => ["valiente", "curioso", "impulsivo"].includes(t)) ? 8 : 0)
     - (traits.includes("rebelde") ? 12 : 0)
     - (hp < 0.4 ? 22 : 0), 18, 96);

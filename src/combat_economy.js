@@ -7,6 +7,7 @@ import { assessPortTax, isPortBlockaded } from "./geopolitics.js";
 import { gainExperience } from "./game.js";
 
 const GOODS = {
+  provision: { label: "Provisiones de viaje", price: 15, kind: "provision" },
   wood: { label: "Madera", price: 20, kind: "items" },
   water: { label: "Agua", price: 10, kind: "water" },
   rum: { label: "Ron", price: 18, kind: "items" },
@@ -77,6 +78,7 @@ export function trade(character, id, action, localWorld) {
     character.berries -= total;
     if (good.kind === "ship") character.ship.reinforced = true;
     else if (good.kind === "water") inv.water = (Number(inv.water) || 0) + 1;
+    else if (good.kind === "provision") inv.provisions = (Number(inv.provisions) || 0) + 1; // LA COMIDA EXISTE: el hambre ya es evitable comprando (refs #25)
     else inv[good.kind].push(good.label);
     log(character, `Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.${teConocen}`);
     return { ok: true, message: `Compraste ${good.label} por ฿${total}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
@@ -88,6 +90,9 @@ export function trade(character, id, action, localWorld) {
   if (good.kind === "water") {
     if (!(inv.water > 0)) return { ok: false, message: "No hay agua para vender." };
     inv.water -= 1;
+  } else if (good.kind === "provision") {
+    if (!(Number(inv.provisions) > 0)) return { ok: false, message: "No hay provisiones para vender." };
+    inv.provisions -= 1;
   } else {
     const index = inv[good.kind].indexOf(good.label);
     if (index < 0) return { ok: false, message: `No tienes ${good.label} para vender.` };
