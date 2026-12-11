@@ -489,7 +489,8 @@ function applySailRisks(character, random = Math.random) {
   }
   // EL PROVISION SE COME (refs #25): cada zarpe consume 1 — navegar no es gratis.
   // Y la bodega no es bóveda: el exceso se pudre (sumidero de largo plazo).
-  const inv = character.inventory;
+  // El inventario se autorrepara: capitanes viejos y susurros autónomos llegan sin él.
+  const inv = (character.inventory ??= { provisions: 0, items: [], equipment: [], water: 0, timber: 0 });
   if ((Number(inv.provisions) || 0) > 0) {
     inv.provisions -= 1;
     const conCocinero = character.profession === "Cocinero" || (character.crew || []).some((member) => member?.role === "Cocinero" || member?.profesion === "Cocinero");

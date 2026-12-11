@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CATALOGO_ENTRADAS } from "../src/catalogo_engine.js";
-import { canonParaNombre, canonParaTipo, extractoCanon, lineaCanon } from "../src/lore_encuentros.js";
+import { canonParaNombre, canonParaTipo, extractoCanon, lineaCanon, catalogoCanonListo } from "../src/lore_encuentros.js";
 import { islandEncountersFor } from "../src/island_encounters.js";
 
 function personajeBase(islaNombre) {
@@ -28,7 +28,8 @@ test("el catálogo queda 341/341 con texto real del lorebook", () => {
   }
 });
 
-test("extractoCanon corta por frase y respeta el límite", () => {
+test("extractoCanon corta por frase y respeta el límite", async () => {
+  await catalogoCanonListo; // el catálogo viaja en su propio chunk: esperar su llegada
   const entry = canonParaTipo("noble");
   assert.ok(entry, "World Noble debe estar disponible como canon");
   const texto = extractoCanon(entry, 200);
@@ -36,25 +37,29 @@ test("extractoCanon corta por frase y respeta el límite", () => {
   assert.ok(texto.length > 40, "extracto con contenido real");
 });
 
-test("canonParaNombre resuelve islas conocidas y falla suave en desconocidas", () => {
+test("canonParaNombre resuelve islas conocidas y falla suave en desconocidas", async () => {
+  await catalogoCanonListo; // el catálogo viaja en su propio chunk: esperar su llegada
   const conocida = canonParaNombre("Mary Geoise");
   assert.ok(conocida, "Mary Geoise tiene entrada canon");
   const desconocida = canonParaNombre("Isla Inexistente de Prueba");
   assert.equal(desconocida, null);
 });
 
-test("canonParaTipo mapea tributo→Marines y sabotaje→Ejército Revolucionario", () => {
+test("canonParaTipo mapea tributo→Marines y sabotaje→Ejército Revolucionario", async () => {
+  await catalogoCanonListo; // el catálogo viaja en su propio chunk: esperar su llegada
   assert.match(canonParaTipo("tribute").nombre, /Marines/i);
   assert.match(canonParaTipo("sabotaje").nombre, /Revolutionary/i);
   assert.ok(canonParaTipo("noble"), "noble tiene canon");
 });
 
-test("lineaCanon anteponga el prefijo de registros del mundo", () => {
+test("lineaCanon anteponga el prefijo de registros del mundo", async () => {
+  await catalogoCanonListo; // el catálogo viaja en su propio chunk: esperar su llegada
   const linea = lineaCanon({ tipo: "noble", maxChars: 180 });
   assert.ok(linea.startsWith("Según los registros del mundo:"), `línea: ${linea.slice(0, 60)}`);
 });
 
-test("los encuentros llevan canon: tributo y noble fundamentados en el lore real", () => {
+test("los encuentros llevan canon: tributo y noble fundamentados en el lore real", async () => {
+  await catalogoCanonListo;
   const island = { id: "isl-test", name: "Isla de Prueba", control: "Marina", affiliated: true, npcs: [] };
   const personaje = personajeBase("Isla de Prueba");
   personaje.world.nobleAlert = false;

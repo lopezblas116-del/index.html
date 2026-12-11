@@ -17,7 +17,9 @@ test("political actions appear as contextual encounters at an arrived port", () 
   assert.deepEqual(encounters.map(({ action }) => action), ["tribute", "sabotage"]);
 });
 
-test("encounters stay hidden at sea, on a preview island, or after the tribute cycle closes", () => {
+test("encounters stay hidden at sea, on a preview island, or after the tribute cycle closes", async () => {
+  const { catalogoCanonListo } = await import("../src/lore_encuentros.js");
+  await catalogoCanonListo; // el canon llega en su chunk propio: esperar antes de exigirlo
   assert.deepEqual(islandEncountersFor(island, captain({ location: { island: "Other", atSea: false } })), []);
   assert.deepEqual(islandEncountersFor(island, captain({ location: { island: island.name, atSea: true } })), []);
   const sabotajes = islandEncountersFor(island, captain({ world: { day: 7, lastTributeDay: 1, nobleAlert: true } }));
