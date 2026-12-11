@@ -1,9 +1,17 @@
 import { cpSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
+// EL SELLO DEL BUILD (refs #36): cada build lleva su hash de commit — el jugador
+// puede verlo en Sistema (MÁS) y saber en 2 segundos si su navegador está
+// mostrando la build nueva o una vieja guardada.
+let SELLO = "dev";
+try { SELLO = execSync("git rev-parse --short HEAD").toString().trim() + " · " + new Date().toISOString().slice(0, 10); } catch { /* sin git */ }
+
 export default defineConfig({
   base: "./",
+  define: { __BUILD_VERSION__: JSON.stringify(SELLO) },
   build: {
     rollupOptions: {
       output: {
