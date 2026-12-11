@@ -684,7 +684,16 @@ export function performAction(character, action, { availableFruitIds } = {}) {
     // tripulación náutica tampoco suelta el muelle (deterministas, no de azar)
     const gate = redLineGate(character)
       || (character.starterChallenge && !hasNauticalCrew(character) ? "El mar no perdona la improvisación: antes de zarpar hay que reclutar al menos un navegante o carpintero." : null);
-    if (gate) return gate;
+    if (gate) {
+      // EL GATE SE DICE, NO SE CALLA: el bloqueo silencioso era el peor bug de
+      // jugabilidad — el capitán ordena zarpar, el toast promete el viaje, y el
+      // gate mudo lo tragaba latido tras latido. Una vez basta (no spam): log + aviso.
+      if (character.log[0]?.message !== gate) {
+        addLog(character, gate);
+        globalThis.dispatchEvent?.(new CustomEvent("onepiece:systems-toast", { detail: { message: gate } }));
+      }
+      return gate;
+    }
     const risks = applySailRisks(character);
     if (risks.drifted) {
       character.location.atSea = true;
@@ -746,6 +755,9 @@ export function suggestSail(character, target, random = Math.random, { forced = 
   if (character.status === "dead") return { ok: false, message: "El avatar está en el Panteón; su linaje decide ahora." };
   if (character.captured) return { ok: false, message: "El avatar está cautivo; el rescate va primero." };
   if (!character.ship?.acquired) return { ok: false, message: "Sin barco no hay zarpe: el astillero de este puerto espera." };
+  // EL MISMO GATE DEL MAR, PERO A TIEMPO: el desafío inicial exige tripulación
+  // náutica — decirlo al pedir el zarpe y no 75 segundos después en silencio.
+  if (character.starterChallenge && !hasNauticalCrew(character)) return { ok: false, message: "El mar no perdona la improvisación: recluta al menos un navegante o carpintero y el zarpe es tuyo." };
   if (character.location?.atSea) return { ok: false, message: "Ya están en mar abierto; la carabela obedece a la corriente." };
   if (!target || !Number.isFinite(target.x) || !Number.isFinite(target.y)) return { ok: false, message: "No hay un destino válido para zarpar." };
   const traits = traitsOf(character);

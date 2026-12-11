@@ -1029,3 +1029,13 @@ Jugué el juego como jugador nuevo (wizard → Flevance → muelle → chalupa �
 - La alineación del Log Pose queda intacta (es el mecanismo de misión, contrato del arranque) — pero ahora el zarpe ORDENADO la ignora a favor: el destino elegido viaja directo (redirectTarget corre antes del alignment).
 
 VERIFICACIÓN: probe `scripts/probe-loop.mjs` (orden forzada → llegada a Water 7 → mercado → reparación, todo ✓) + 3 tests nuevos (tests/zarpe-jugable.test.js). Suite 365/365.
+
+---
+
+## 2026-12-11 (III) · EL GATE MUDO: el desafío inicial ya no traga órdenes en silencio
+
+Siguiendo el hilo del zarpe: `starterChallenge:true` lo traen TODOS los personajes nuevos (wizard), y el gate «recluta un navegante o carpintero» hacía `return gate` SIN loguear — el tick descartaba el mensaje. El capitán ordenaba zarpar, el toast prometía el viaje, y el gate mudo lo tragaba latido tras latido (la bitácora solo mostraba «Orden de zarpe pendiente» eterna). FIX doble:
+1. **suggestSail avisa A TIEMPO**: pedir zarpar sin tripulación náutica ahora rechaza la orden con el motivo real («recluta al menos un navegante o carpintero y el zarpe es tuyo») — el toast explica en el momento.
+2. **El gate del mar se dice UNA vez**: si el latido igual intenta zarpar, la entrada queda en bitácora + toast, sin repetirse cada 75s.
+
+Test nuevo: «el bloqueo de zarpe se DICE, no se calla» (avisa a tiempo + bitácora + sin spam). Suite 366/366.

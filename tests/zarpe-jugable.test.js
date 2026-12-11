@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createCharacter, suggestSail, autonomousTick } from "../src/game.js";
+import { createCharacter, suggestSail, autonomousTick, performAction } from "../src/game.js";
 import { trade, marketPrices } from "../src/combat_economy.js";
 
 // ── Jugabilidad: el zarpe elegido por el capitán llega, el hambre es evitable ──
@@ -47,4 +47,23 @@ test("el mercado vende provisiones: el hambre en alta mar es evitable comprando"
   const venta = trade(captain, "provision", "sell");
   assert.equal(venta.ok, true);
   assert.equal(captain.inventory.provisions, antes);
+});
+
+test("el bloqueo de zarpe se DICE, no se calla: el desafío inicial avisa en bitácora", () => {
+  const novato = createCharacter({ name: "Novato", faction: "Pirata", race: "human", originSea: "North Blue", starterChallenge: true });
+  novato.ship = { model: "chalupa", acquired: true, health: 100 };
+  novato.crew = [{ name: "Sena", role: "Cocinera", loyalty: 80 }]; // sin navegante: el gate del desafío
+  novato.inventory ??= { provisions: 3, items: [], equipment: [], water: 3, timber: 0 };
+  novato.location = { island: "Isla Flevance", atSea: false, region: "North Blue", routeIndex: 0, scenePosition: { x: 0, y: 0 } };
+  // 1) al PEDIR el zarpe, el gate avisa a tiempo (no 75 segundos después)
+  const orden = suggestSail(novato, { name: "Orange Town", x: 100, y: 100 });
+  assert.equal(orden.ok, false);
+  assert.match(orden.message, /navegante o carpintero/);
+  // 2) si el latido igual intenta zarpar, el gate queda en la bitácora (visible, no spam)
+  const mensaje = performAction(novato, "navigate");
+  assert.match(mensaje, /reclutar al menos un navegante/);
+  assert.ok(novato.log.some((line) => line.message.includes("reclutar")), "el gate no puede ser mudo");
+  const segunda = performAction(novato, "navigate");
+  assert.equal(segunda, mensaje); // mismo gate, sin repetir la entrada
+  assert.equal(novato.log.filter((line) => line.message.includes("reclutar")).length, 1, "una sola entrada: sin spam de latidos");
 });

@@ -37,3 +37,16 @@ console.log("   vender:", venta.ok ? `✓ ${c.inventory.provisions} provisiones`
 c.ship.health = 55;
 const rep = performDockyardAction(c, "repair");
 console.log("4) reparar:", rep.ok ? `✓ casco ${c.ship.health}% (฿${500 - c.berries + 0})` : "✗ " + rep.message);
+
+// ── 5) EL GATE SE DICE, NO SE CALLA: capitan del desafio inicial sin navegante ──
+import { performAction } from "../src/game.js";
+const novato = createCharacter({ name: "Novato", faction: "Pirata", race: "human", originSea: "North Blue", starterChallenge: true });
+novato.ship = { model: "chalupa", acquired: true, health: 100 };
+novato.crew = [{ name: "Sena", role: "Cocinera", loyalty: 80 }];
+novato.inventory ??= { provisions: 3, items: [], equipment: [], water: 3, timber: 0 };
+novato.location = { island: "Isla Flevance", atSea: false, region: "North Blue", routeIndex: 0, scenePosition: { x: 0, y: 0 } };
+const ordenNovato = suggestSail(novato, { name: "Orange Town", x: 100, y: 100 });
+console.log("5) orden sin navegante:", !ordenNovato.ok && /navegante|carpintero/.test(ordenNovato.message) ? "✓ avisa a tiempo" : `✗ ${JSON.stringify(ordenNovato)}`);
+const msg = performAction(novato, "navigate");
+console.log("   gate en el mar:", /reclutar al menos un navegante/.test(msg) ? "✓ el gate responde" : `✗ "${msg}"`);
+console.log("   queda en bitácora:", novato.log[0]?.message?.includes("reclutar") ? "✓ visible" : "✗ silencioso");
