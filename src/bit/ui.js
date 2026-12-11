@@ -18,7 +18,7 @@ const CSS = `
   font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 #bit-veil.bit-abierto{display:block}
 .bit-marco{height:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;padding:clamp(8px,2vw,20px)}
-.bit-cabecera{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:8px 56px 8px 4px;border-bottom:1px solid rgba(244,180,26,.25)}
+.bit-cabecera{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:8px 4px;border-bottom:1px solid rgba(244,180,26,.25)}
 .bit-cabecera h2{font-size:clamp(15px,4vw,20px);letter-spacing:.14em;margin:0;color:#f4b41a;font-weight:800;text-transform:uppercase}
 .bit-cabecera .bit-gen{color:#8fa0bd;font-size:12px;letter-spacing:.06em}
 .bit-recursos{margin-left:auto;display:flex;gap:10px;font-size:12px;color:#c3cddc;font-variant-numeric:tabular-nums}
@@ -181,7 +181,7 @@ function pintaVelo() {
     );
     raiz.querySelector('.bit-marco').append(velo);
   }
-  velo.children[1].textContent = `${v.nombre} murió a los ${v.edad} ${v.edad === 1 ? 'año' : 'años'}: ${v.causa}.`;
+  velo.children[1].textContent = `${v.nombre} murió a los ${v.edad} años: ${v.causa}.`;
   velo.children[2].textContent = `Herencia del linaje: ฿${(v.herencia || 0).toLocaleString('es')}`;
 }
 
@@ -213,7 +213,7 @@ function pinta() {
   if (sinVida) return;
   raiz.querySelector('.bit-pendiente')?.remove();
   pintaStats(); pintaTimeline(); pintaAcciones(); pintaVelo();
-  raiz.querySelector('[data-bit-nombre]').textContent = `${bit.vivos.nombre} · ${bit.vivos.edad} ${bit.vivos.edad === 1 ? 'año' : 'años'}${bit.vivos.estado === 'prision' ? ' · PRESO' : ''}`;
+  raiz.querySelector('[data-bit-nombre]').textContent = `${bit.vivos.nombre} · ${bit.vivos.edad} años${bit.vivos.estado === 'prision' ? ' · PRESO' : ''}`;
 }
 
 function persiste() { guardar(bit); }
