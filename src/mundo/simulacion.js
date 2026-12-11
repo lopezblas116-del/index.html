@@ -494,11 +494,18 @@ import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el ter
   };
 
   // ── XP y niveles ──
+  // EL UMBRAL DEL JUGADOR ES UNO SOLO (refs #36): el alma del jugador usa la
+  // misma regla que el personaje (level×100, ver game.js) — antes el alma
+  // nivelaba a 20 mientras el personaje exigía 100 y Mi Alma mostraba «0/20»
+  // de un progreso que el HUD no reconocía.
+  Sim.prototype.xpNecesaria = function (a) { return a.user ? a.level * 100 : XP_NEED(a.level); };
   Sim.prototype.ganarXp = function (a, amount) {
     if (a.level >= 50) return;
     a.xp += amount;
-    while (a.xp >= XP_NEED(a.level) && a.level < 50) {
-      a.xp -= XP_NEED(a.level); a.level++;
+    if (a.user) return; // el nivel del jugador lo manda el personaje via syncCharacter: sin niveles dobles
+    const need = XP_NEED(a.level);
+    while (a.xp >= need && a.level < 50) {
+      a.xp -= need; a.level++;
       a.hp = 100;
       this.ev('nivel', { a: this.nm(a), n: a.level, esJugador: !!a.user }, { ids: [a.id] });
       if (a.level % 10 === 0 && a.habil.length < D.HABILIDADES.length) {
@@ -1731,4 +1738,5 @@ import './suelo.js'; // EL SUELO COMPARTIDO (#13): las llegadas consultan el ter
 
   G.Sim = Sim;
   G.Sim.XP_NEED = XP_NEED; // la ficha y la sim comparten la misma fórmula de nivel
+  G.Sim.xpNecesaria = (a) => (a && a.user) ? a.level * 100 : XP_NEED(a ? a.level : 1); // umbral unificado del jugador (refs #36)
 })(typeof window !== 'undefined' ? window : globalThis);

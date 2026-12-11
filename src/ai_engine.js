@@ -201,7 +201,14 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
     character.location.localVenue = { id: target.id, name: target.name, type: target.type };
     delete character.location.localTarget;
     delete character.localSuggestion;
-    recordStarterClueVisit(character, island, target);
+    const pistaNueva = recordStarterClueVisit(character, island, target);
+    if (pistaNueva && typeof document !== "undefined") {
+      // la pista aterriza con aviso: la caminata tarda un par de pulsos y el
+      // jugador no puede adivinar que terminó (refs #36 — feedback de la caminata)
+      document.dispatchEvent(new CustomEvent("onepiece:systems-toast", {
+        detail: { message: `Llegada a ${target.name}: la pista quedó en tu bitácora. Decidí tu rumbo.` }
+      }));
+    }
     // el tablón es negocio del puerto: si había encargo sugerido, el mundo responde
     const esTablon = target.type === "tablon";
     const experience = esTablon

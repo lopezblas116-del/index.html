@@ -335,6 +335,7 @@ function syncCharacter(character) {
   }
   user.name = character.name;
   user.level = character.level;
+  user.xp = Number(character.experience) || 0; // la experiencia se espeja entera: un solo progreso de XP para el jugador (refs #36)
   user.bounty = character.bounty;
   user.berries = character.berries;
   user.hp = character.status === "dead"

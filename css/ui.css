@@ -123,6 +123,11 @@ body.mil-cine #canvas-container .mil-chip {display: none; }
   font: 700 13px/1.3 system-ui, sans-serif; letter-spacing: .03em; }
 #mil-salir-cine {top: 12px; right: 12px; padding: 9px 18px; cursor: pointer; }
 #mil-salir-cine:hover {background: rgba(24,38,62,0.92); border-color: #f4c445; }
+/* en teléfono las píldoras del HUD (฿ · nivel · día) viven arriba a la derecha:
+   la píldora "Alejar" baja debajo de ellas en vez de pisarlas (refs #36) */
+@media (max-width: 600px) {
+  #mil-salir-cine { top: calc(max(10px, env(safe-area-inset-top)) + 96px); right: 10px; }
+}
 body.mil-cine #mil-salir-cine {opacity: 1; pointer-events: auto; }
 #mil-cine-nombre {top: 12px; left: 50%; transform: translateX(-50%);
   padding: 8px 20px; font-size: 15px;

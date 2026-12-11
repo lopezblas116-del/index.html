@@ -800,9 +800,12 @@ import { countUnreadWorldEvents } from './notificaciones.js';
         const pista = isla?.pois?.find((poi) => poi.id === aventura.cluePoiId) ||
           isla?.pois?.find((poi) => poi.type === 'dock');
         const nombrePista = pista?.name || 'un lugar del puerto';
+        const camino = avatar.location?.localTarget;
         txt = avatar.location?.atSea
           ? 'La pista espera en ' + nombrePista + ', ' + islaInicio
-          : 'La pista canta en ' + nombrePista + '. Tocá tu isla.';
+          : camino && camino.id === pista?.id
+            ? 'Tu avatar va caminando a ' + (camino.name || nombrePista) + ': la pista queda al llegar.'
+            : 'La pista canta en ' + nombrePista + '. Tocá tu isla.';
       } else if (aventura?.status === 'decision-ready') {
         txt = '¡Pista conseguida! Decidí tu rumbo';
       } else if (aventura?.status === 'complete' && !avatar.ship?.acquired) {
@@ -884,7 +887,7 @@ import { countUnreadWorldEvents } from './notificaciones.js';
     $('ft-raza').textContent = rz + (D.OPRIMIDAS.includes(a.raza) ? ' · raza perseguida: la Marina te mira de más' : ' · raza sin tributo de sangre');
     $('ft-sueno').textContent = S ? S.n : '';
     $('ft-frase').textContent = S ? '«' + S.cita + '»' : '';
-    $('ft-nivel').textContent = 'Nivel ' + a.level + ' · ' + a.xp + '/' + G.Sim.XP_NEED(a.level) + ' XP';
+    $('ft-nivel').textContent = 'Nivel ' + a.level + ' · ' + a.xp + '/' + G.Sim.xpNecesaria(a) + ' XP';
     $('ft-stats').innerHTML = D.STATS.map(k => '<span><b>' + D.STAT_N[k] + '</b> ' + a.stats[k] + '</span>').join('');
     $('ft-belis').textContent = fmtBelis(a.berries) + ' Berries (฿)';
     $('ft-cartel').innerHTML = a.bounty > 0 ? 'Cartel: <b class="oro">' + fmtBelis(a.bounty) + '</b>' : 'Sin cartel. Todavía.';
@@ -1043,12 +1046,12 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       '<div><strong>' + esc(a.name) + '</strong><span class="one-hud-muted">' + esc(a.epi ? '«' + a.epi + '»' : 'sin apodo todavía') + '</span></div>' +
       '<div><strong>' + esc(D.FACCIONES[a.fac].n) + '</strong><span>' + esc(D.RANGOS[a.fac][Math.min(a.rank, D.RANGOS[a.fac].length - 1)]) + '</span></div>' +
       '<div><strong>' + esc(rz) + '</strong><span>' + (D.OPRIMIDAS.includes(a.raza) ? 'raza perseguida' : 'raza sin tributo') + '</span></div>' +
-      '<div><strong>Nivel ' + a.level + '</strong><span>' + a.xp + '/' + G.Sim.XP_NEED(a.level) + ' XP · ' + esc(D.SUEÑOS.find(x => x.k === a.sueno) ? S.n : '') + '</span></div>' +
+      '<div><strong>Nivel ' + a.level + '</strong><span>' + a.xp + '/' + G.Sim.xpNecesaria(a) + ' XP · ' + esc(D.SUEÑOS.find(x => x.k === a.sueno) ? S.n : '') + '</span></div>' +
       '</div>');
     // la barra del nivel: progreso con destino conocido — crece, nunca alarma
     const celdaNivel = caja.querySelector('.one-hud-stats > div:last-child');
     if (celdaNivel) {
-      const xp = Number(a.xp) || 0, need = Number(G.Sim.XP_NEED(a.level)) || 20;
+      const xp = Number(a.xp) || 0, need = Number(G.Sim.xpNecesaria(a)) || 20;
       const bar = document.createElement('div');
       bar.className = 'one-bar one-bar-mini';
       bar.setAttribute('role', 'progressbar');

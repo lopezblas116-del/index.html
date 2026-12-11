@@ -439,7 +439,7 @@ listen(document, "onepiece:hud-local-visit-suggest", (event) => {
   character.location.localVenue = null;
   character.avatarActivity = "walking";
   persistRender();
-  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `${character.name} recibió la pista: va a investigar ${poi.name}.` } }));
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `${character.name} recibió la pista: va a investigar ${poi.name} (llega en un par de minutos).` } }));
 });
 listen(document, "onepiece:hud-tablon-suggest", (event) => {
   // sugerir, no controlar: el encargo viaja al avatar, el mar decide el resto
