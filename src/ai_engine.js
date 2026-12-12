@@ -235,15 +235,19 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
   actualizarInteres(character, island); // con la isla en mano el interés se afina (guaridas, venues)
   if (character.location.localTarget) {
     const target = character.location.localTarget;
-    target.progress = Math.min(2, (Number(target.progress) || 0) + 1);
+    // LLEGA AL TOQUE EL DÍA 0 (refs: primeros 60 segundos que enseñan): la
+    // pista inicial no puede costar dos pulsos de 75s — el primer día el
+    // rumbo se cruza en un latido; después el mundo vuelve a su ritmo
+    const umbral = (Number(character.world?.day) || 0) === 0 ? 1 : 2;
+    target.progress = Math.min(umbral, (Number(target.progress) || 0) + 1);
     const start = target.from || character.location.scenePosition || target.position;
-    const blend = target.progress / 2;
+    const blend = target.progress / umbral;
     character.location.scenePosition = {
       x: start.x + (target.position.x - start.x) * blend,
       y: start.y + (target.position.y - start.y) * blend
     };
     character.avatarActivity = "walking";
-    if (target.progress < 2) return { action: "walking", message: `${character.name} cruza las calles rumbo a ${target.name}.` };
+    if (target.progress < umbral) return { action: "walking", message: `${character.name} cruza las calles rumbo a ${target.name}.` };
     character.location.scenePosition = { ...target.position };
     character.location.localVenue = { id: target.id, name: target.name, type: target.type };
     delete character.location.localTarget;

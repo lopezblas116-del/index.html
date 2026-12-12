@@ -55,6 +55,7 @@ test("urgent fatigue defers whispers and the avatar walks to its data-driven loc
   const whisper = sendWhisper(captain, "entrena", () => 0);
   assert.equal(whisper.deferred, true);
   assert.equal(captain.location.localTarget.name, "Taberna de Makino");
+  captain.world.day = 1; // el ritmo de dos latidos es el del mundo ya asentado; el día 0 llega al toque
   resolveLocalActivity(captain, () => 0);
   const visit = resolveLocalActivity(captain, () => 0);
   assert.match(visit.message, /entra en Taberna de Makino/);

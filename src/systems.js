@@ -67,7 +67,9 @@ export function performDockyardAction(character, action, random = Math.random) {
     return { ok: false, message: "Solo puedes trabajar en un astillero mientras estés libre y atracado." };
   }
   // el muelle siempre paga: con barco la jornada es de marinero experimentado (฿45),
-  // sin barco es la faena que financia el primer casco (฿90)
+  // sin barco es la faena que financia el primer casco (฿90). LA PRIMERA JORNADA
+  // PAGA MÁS (฿150): los primeros 60 segundos tienen que enseñar, pagar y emocionar
+  // — el capataz premia las ganas y el jugador entiende el valor de un click.
   if (action === "work") {
     if (character.ship.acquired) {
       const earned = 45;
@@ -75,10 +77,16 @@ export function performDockyardAction(character, action, random = Math.random) {
       character.log.unshift({ time: new Date().toISOString(), message: `Jornada portuaria con tu propio barco amarrado al lado: +฿${earned}. El capataz ya sabe que sos fiable.` });
       return { ok: true, message: `Jornada portuaria: +฿${earned}.` };
     }
-    const earned = 90;
+    const primera = !character._primerPagoMuelle;
+    if (primera) character._primerPagoMuelle = true;
+    const earned = primera ? 150 : 90;
     character.berries += earned;
-    character.log.unshift({ time: new Date().toISOString(), message: `Trabajas en el muelle y ganas ฿${earned} para tu primer barco.` });
-    return { ok: true, message: `Trabajo completado: +฿${earned}.` };
+    character.log.unshift({ time: new Date().toISOString(), message: `Trabajas en el muelle y ganas ฿${earned}${primera ? " — el capataz premia las ganas" : ""} para tu primer barco.` });
+    return {
+      ok: true,
+      message: primera ? "Primera jornada: +฿150. El capataz te mira bien." : `Trabajo completado: +฿${earned}.`,
+      beat: primera ? "Paso 2: juntá 3 tablones (gratis) y ฿120 para la chalupa." : null
+    };
   }
   // ── OFICIOS CON MANOS (refs #26): el oficio no es un número en una tarjeta ──
   // Cada oficio a bordo abre SU acción de puerto: el cocinero macera, el médico
@@ -156,7 +164,12 @@ export function performDockyardAction(character, action, random = Math.random) {
   character.ship.model ||= "carabela";
   character.ship.health = character.ship.maxHealth;
   character.log.unshift({ time: new Date().toISOString(), message: `Consigues el barco «${character.ship.model}». Puedes zarpar solo desde Navegación… pero sin navegante, el mar cobra caro.` });
-  return { ok: true, message: `¡Ya tienes un barco: ${character.ship.model}! Zarpá desde Navegación; sin navegante el mar cobra caro.` };
+  // EL ÚLTIMO BEAT DEL ONBOARDING: el casco existe, falta la gente que lo guía
+  return {
+    ok: true,
+    message: `¡Ya tienes un barco: ${character.ship.model}! Zarpá desde Navegación.`,
+    beat: "Paso 3: un Navegante en la taberna (฿75) y el mar es tuyo."
+  };
 }
 
 export function suggestNavigation(character, target, random = Math.random) {

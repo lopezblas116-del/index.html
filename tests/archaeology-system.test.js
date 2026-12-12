@@ -137,6 +137,7 @@ test("legacy saves gain archaeology defaults without losing their existing state
 test("eligible characters autonomously walk to a data-defined Poneglyph", () => {
   const captain = createCharacter({ name: "Exploradora", race: "threeeye", originSea: "West Blue" });
   captain.location.island = "Isla Ohara";
+  captain.world.day = 1; // el paseo de tres latidos es el ritmo asentado; el día 0 llega al toque
   const first = resolveLocalActivity(captain, () => 0);
   assert.equal(first.action, "walking");
   assert.equal(captain.location.localTarget.id, "ohara-stone");

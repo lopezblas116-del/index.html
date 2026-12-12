@@ -1097,3 +1097,15 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **Textos TikTok**: las chispas fuertes (>=65) hablan en primera persona — «Orgullo puro. Lo hice yo.», «Duele. Y se aprende.», «Sin pila. Una cama ya.»; el gate del zarpe «Sin navegante no se zarpa. Reclutá uno y listo.»; la pista «La pista llega al toque.» Sobrio de vocabulario, corto de aliento.
 - **Liados del camino arreglados**: faltaban imports (sentirPorVictoria/Derrota), sentir/actualizarInteres ahora son blindados (la psique puede no existir cuando alguien aprieta temprano), validación de eventos nuevos (emocion-chispa, interes-pica) en el dispatcher, tests de gate actualizados al texto nuevo (3 asserts).
 - Suite 384/384 (5 tests nuevos del humano). #32 backend intacto.
+
+---
+
+## 2026-12-12 (IX) · LA CURVA TEMPRANA COMPRIMIDA: los primeros 60 segundos enseñan, pagan y emocionan · 389/389
+
+- **El veredicto de la jugada**: el funnel en clicks ya era rápido (muelle ฿90, 3 faenas de tablones gratis, chalupa ฿120, navegante ฿75 ≈ 6-7 clicks) pero el jugador NO SABÍA la ruta y la pista inicial costaba 2 pulsos de 75s. La retención se perdía en la confusión, no en el grind.
+- **Primer pago generoso (systems.js)**: la primera jornada paga ฿150 (no ฿90) — «Primera jornada: +฿150. El capataz te mira bien.» — y su beat enseña el paso 2 en la misma ráfaga. Un solo click ya enseña, paga y emociona (el chip humano se enciende con el entusiasmo).
+- **Onboarding de 3 pasos, cada uno con su latido**: Paso 1 «Laburá el muelle. Monedas al toque.» (boot, solo día 0 y sin barco) → Paso 2 «Juntá 3 tablones (gratis) y ฿120» (llega 2.6s después del primer pago) → Paso 3 «Un Navegante en la taberna (฿75) y el mar es tuyo.» (al conseguir el casco). El paso obsoleto no suena: si el jugador veloz ya tiene barco cuando el paso 2 llega a sonar, se calla — un tutorial nunca le explica al que ya llegó. Y al que arranca CON barco (el azar del mar lo asigna) tampoco: sin barco no hay lección de muelle.
+- **La pista llega al toque el día 0 (ai_engine)**: el umbral de caminata del rumbo local baja de 2 latidos a 1 el primer día — el toast «La pista llega al toque» por fin dice la verdad. El día 1 el mundo vuelve a su ritmo de dos latidos.
+- **Medido jugando**: wizard «Al mar al azar» → capitana en 2.4s; funnel completo (trabajo + 3 faenas + chalupa) en ~5s de clicks con todos los beats en orden; chip humano «entusiasmado» tras el pago. El barco ya no está a minutos: está a un respiro.
+- **Liados del camino**: el azar del asistente puede dar origen CON barco — dos corridas de prueba cayeron ahí; el guard del Paso 1 lo maneja sin toasts espurios. Tests existentes de ritmo (archaeology, ai-engine) alineados a día 1 — su premisa era el mundo asentado, no el arranque.
+- Suite 389/389 (5 tests nuevos de curva temprana).

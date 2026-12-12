@@ -279,6 +279,14 @@ if (character) {
   // el alma visible desde el primer frame: nadie espera 75 segundos para
   // saber quién es su capitán hoy
   window.ESTADO_HUMANO = lineaHumana(character);
+  // PASO 1 DEL ONBOARDING (refs: primeros 60 segundos): el día 0 sin barco,
+  // una sola frase que arranca el funnel — el resto de los pasos llegan con
+  // cada logro (primer pago, chalupa lista)
+  if (!character.ship?.acquired && (Number(character.world?.day) || 0) === 0 && !character._onboardingPaso1) {
+    character._onboardingPaso1 = true;
+    saveGame(character);
+    setTimeout(() => document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "Paso 1: laburá el muelle. Monedas al toque." } })), 1800);
+  }
   if (character.status !== "dead" && !character.captured) scheduleTick();
 } else showSetup();
 
@@ -418,6 +426,15 @@ listen(document, "onepiece:hud-shipyard-action", (event) => {
   if (pago) recompensaFlotante(pago, event.detail?.x, event.detail?.y); // #6: el pago se VE desde el toque
   if (pago) sentirPorPago(character, Number(String(pago).replace(/[^0-9]/g, "")) || 0); // la moneda que entra, la ráfaga que se siente
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  // EL BEAT DEL ONBOARDING (refs: primeros 60 segundos que enseñan): el paso
+  // siguiente llega a los 2.6s — se lee el pago primero, el rumbo después.
+  // Y si al llegar ya quedó obsoleto (jugador veloz: barco antes del paso 2),
+  // no suena — un tutorial nunca le explica al que ya llegó
+  if (result.ok && result.beat) setTimeout(() => {
+    const sigueAqui = window.ONE_LATAM?.getCharacter?.();
+    if (/tablones/.test(result.beat) && sigueAqui?.ship?.acquired) return;
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.beat } }));
+  }, 2600);
 });
 listen(document, "onepiece:hud-sail-suggest", (event) => {
   if (!character || character.status === "dead") return;
