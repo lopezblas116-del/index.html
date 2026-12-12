@@ -1109,3 +1109,10 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **Medido jugando**: wizard «Al mar al azar» → capitana en 2.4s; funnel completo (trabajo + 3 faenas + chalupa) en ~5s de clicks con todos los beats en orden; chip humano «entusiasmado» tras el pago. El barco ya no está a minutos: está a un respiro.
 - **Liados del camino**: el azar del asistente puede dar origen CON barco — dos corridas de prueba cayeron ahí; el guard del Paso 1 lo maneja sin toasts espurios. Tests existentes de ritmo (archaeology, ai-engine) alineados a día 1 — su premisa era el mundo asentado, no el arranque.
 - Suite 389/389 (5 tests nuevos de curva temprana).
+
+### Ajuste del mismo día (XI-a): el paso 1 nace con el personaje, no con la página
+
+- La grieta: el Paso 1 vivía en el boot, pero el personaje nace DESPUÉS (el asistente lo crea a mitad de la carga) — el paso nunca sonaba en la primera partida.
+- Ahora `decirPaso1()` corre desde `persistRender`: cualquier render lo evalúa con su bandera one-time — suena a los 1.8s de la creación, y solo si el funnel aplica (día 0 y sin barco).
+- Guard verificado en vivo en AMBOS sentidos: al origen con barco no le habla (correcto); al sin barco le dice «Paso 1: laburá el muelle. Monedas al toque.».
+- Lección anotada: nada que dependa del personaje puede vivir en el boot de la página — el boot corre antes de que el alma exista.

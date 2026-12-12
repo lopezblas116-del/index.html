@@ -199,6 +199,7 @@ function persistRender(reschedule = false) {
   ensureBlockOneData(character);
   ensureAdvancedSystems(character);
   sincronizarEstado(character); // el chip del capitán y el chrome reflejan el alma viva
+  decirPaso1(); // el paso 1 del funnel corre con cada render: nace con el personaje, no con la página
   // EL HUMANO EN PANTALLA (refs: emociones + ánimo + cansancio + interés): la
   // línea TikTok que el mapa pinta bajo el nombre del capitán — una sola línea,
   // siempre visible, el alma se lee en un respiro
@@ -279,16 +280,20 @@ if (character) {
   // el alma visible desde el primer frame: nadie espera 75 segundos para
   // saber quién es su capitán hoy
   window.ESTADO_HUMANO = lineaHumana(character);
-  // PASO 1 DEL ONBOARDING (refs: primeros 60 segundos): el día 0 sin barco,
-  // una sola frase que arranca el funnel — el resto de los pasos llegan con
-  // cada logro (primer pago, chalupa lista)
-  if (!character.ship?.acquired && (Number(character.world?.day) || 0) === 0 && !character._onboardingPaso1) {
-    character._onboardingPaso1 = true;
-    saveGame(character);
-    setTimeout(() => document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "Paso 1: laburá el muelle. Monedas al toque." } })), 1800);
-  }
   if (character.status !== "dead" && !character.captured) scheduleTick();
 } else showSetup();
+
+// PASO 1 DEL ONBOARDING (refs: primeros 60 segundos): el día 0 sin barco, una
+// sola frase que arranca el funnel. Vive en persistRender — NO en el boot —
+// porque el personaje nace DESPUÉS del arranque (el asistente lo crea a mitad
+// de la carga): el boot se pasa de largo y el paso 1 nunca sonaría.
+function decirPaso1() {
+  if (!character || character._onboardingPaso1) return;
+  if (character.ship?.acquired || (Number(character.world?.day) || 0) !== 0) return;
+  character._onboardingPaso1 = true;
+  saveGame(character);
+  setTimeout(() => document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "Paso 1: laburá el muelle. Monedas al toque." } })), 1800);
+}
 
 function startQuickAdventure() {
   if (character) return;
