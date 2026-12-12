@@ -4,6 +4,7 @@ import { proceduralLore } from "./world_lore.js";
 import { raceTreatmentAtPort } from "./race_system.js";
 import { revolutionaryTrust } from "./lore_engine.js";
 import { CARAVEL_COST, CHALUPA_COST } from "./config.js";
+import { sentirPorPago } from "./human_state.js";
 
 const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, Number(value) || 0));
 const hash = (value) => [...String(value)].reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7);
@@ -513,6 +514,7 @@ export function tavernAction(character, visitorId, action, random = Math.random)
     character.berries -= cost;
     character.crew.push({ visitorId: visitor.id, name: visitor.name, role: visitor.role, trait: visitor.trait, loyalty: visitor.loyalty, attributes: visitor.attributes, port: character.tavern.port });
     character.avatarActivity = "tavern";
+    sentirPorPago(character, 75); // alguien dijo sí: la ráfaga de no estar solo
     character.log.unshift({ time: new Date().toISOString(), message: `${visitor.name} se une a la tripulación como ${visitor.role}.` });
     if (treatment.tavernPolicy === "watched") {
       character.log.unshift({ time: new Date().toISOString(), message: `El reclutamiento quedó registrado: la sangre perseguida atrae ojos del Gobierno en este puerto.` });

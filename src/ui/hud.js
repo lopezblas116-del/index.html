@@ -6,6 +6,7 @@ import { dominioDeMar } from "../geopolitics.js";
 import { marketPrices } from "../combat_economy.js";
 import { renderNewspaper, renderPsychology, drawFlag } from "./ui.js";
 import { progressionGuide } from "./progression-guide.js";
+import { fichaHumana } from "../human_state.js";
 import { getMapIslands } from "../map.js";
 import { RACES } from "../race_system.js";
 import { getGlobalChat, getWhisperHistory, postGlobalChat } from "../chat_engine.js";
@@ -490,6 +491,19 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     for(const [title,text] of [["Cómo despierta el Haki",powerGuide.haki],["Cómo encuentra una fruta",powerGuide.fruit]]){const details=document.createElement("details");details.className="one-hud-contract";const summary=document.createElement("summary");summary.textContent=title;const p=document.createElement("p");p.textContent=text;details.append(summary,p);content.append(details)}
     // las brújulas morales también con su barra: números desnudos no se leen
     stats(content,[["Ánimo",c.psyche?.mood||"Eufórico"]]);
+    // TU CUERPO HOY (refs: emociones + ánimo + cansancio + interés): el humano
+    // entero en una tarjeta — energía y hambre con barra, la chispa emocional con
+    // intensidad, y lo que le pica AHORA con nombre propio. Texto TikTok: corto.
+    const cuerpoHoy=fichaHumana(c);
+    const humano=document.createElement("section");humano.className="one-hud-crew";
+    const humanoTitulo=document.createElement("h3");humanoTitulo.textContent="Tu cuerpo hoy";humano.append(humanoTitulo);
+    meter(humano,"Energía",cuerpoHoy.energia,"baja",`${cuerpoHoy.energia}%`);
+    meter(humano,"Hambre",cuerpoHoy.hambre,"alta",cuerpoHoy.hambre>=60?"con hambre":"satisfecho");
+    const chispa=document.createElement("p");chispa.className="one-hud-muted";chispa.textContent=cuerpoHoy.emocion?`Se siente ${cuerpoHoy.emocion.palabra} (${cuerpoHoy.emocion.intensidad}).`:"Sin chispas ahora mismo: el mar manda el clima.";
+    humano.append(chispa);
+    const pica=document.createElement("p");pica.className="one-hud-objective";pica.textContent=cuerpoHoy.interes?`LE PICA: ${cuerpoHoy.interes.label}`:"LE PICA: ver qué rompe la rutina";
+    humano.append(pica);
+    content.append(humano);
     const honorVal=c.psyche?.morality?.honor??50,codiciaVal=c.psyche?.morality?.greed??50,libertadVal=c.psyche?.morality?.liberty??50;
     meter(content,"Honor",honorVal,"neutro",String(honorVal));
     meter(content,"Codicia",codiciaVal,"neutro",String(codiciaVal));
@@ -745,6 +759,11 @@ export function initHud(){
   // el cartel WANTED se estampa solo cuando la recompensa da un salto que el mundo tiene que ver
   window.addEventListener("onepiece:hud-wanted",event=>{const bounty=Number(event.detail?.bounty)||0;if(bounty>0)showToast(`SE BUSCA · MUERTO O VIVO — ฿${fmt(bounty)}`)});
   document.addEventListener("onepiece:systems-toast",event=>showToast(event.detail?.message));
+  // LAS CHISPAS SE DICEN (refs: humano con emociones): una ráfaga fuerte habla en
+  // primera persona, estilo TikTok — tres palabras, el alma en un respiro. Las suaves
+  // se quedan en la línea del chip; el toast es para lo que duele o entusiasma.
+  const BEATS_EMOCION={orgullo:"Orgullo puro. Lo hice yo.",dolor:"Duele. Y se aprende.",curiosidad:"Me pica curiosear eso.",entusiasmo:"Ánimo arriba, moneda arriba.",frustracion:"Sin monedas. Las cuenta el mar.",cansancio:"Sin pila. Una cama ya.",hambre:"Hambre de verdad. Algo caliente.",alivio:"Respiro. Al fin.",fiebre:"La revancha me llama.",fiebreDuelo:"Ese duelo no lo suelto."};
+  document.addEventListener("onepiece:emocion-chispa",event=>{const {tipo,intensidad}=event.detail||{};if(Number(intensidad)>=65&&BEATS_EMOCION[tipo])showToast(BEATS_EMOCION[tipo])});
   root.querySelector(".one-hud-close").addEventListener("click",()=>closePanel());
   // puente con la capa del mundo: la carta de isla manda cerrar el diálogo
   // principal al abrirse (las dos superficies nunca coexisten: cero solapamientos)

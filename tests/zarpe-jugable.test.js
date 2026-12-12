@@ -58,12 +58,12 @@ test("el bloqueo de zarpe se DICE, no se calla: el desafío inicial avisa en bit
   // 1) al PEDIR el zarpe, el gate avisa a tiempo (no 75 segundos después)
   const orden = suggestSail(novato, { name: "Orange Town", x: 100, y: 100 });
   assert.equal(orden.ok, false);
-  assert.match(orden.message, /navegante o carpintero/);
+  assert.match(orden.message, /Sin navegante no se zarpa/);
   // 2) si el latido igual intenta zarpar, el gate queda en la bitácora (visible, no spam)
   const mensaje = performAction(novato, "navigate");
-  assert.match(mensaje, /reclutar al menos un navegante/);
-  assert.ok(novato.log.some((line) => line.message.includes("reclutar")), "el gate no puede ser mudo");
+  assert.match(mensaje, /Sin navegante no se zarpa/);
+  assert.ok(novato.log.some((line) => /reclut/i.test(line.message)), "el gate no puede ser mudo");
   const segunda = performAction(novato, "navigate");
   assert.equal(segunda, mensaje); // mismo gate, sin repetir la entrada
-  assert.equal(novato.log.filter((line) => line.message.includes("reclutar")).length, 1, "una sola entrada: sin spam de latidos");
+  assert.equal(novato.log.filter((line) => /reclut/i.test(line.message)).length, 1, "una sola entrada: sin spam de latidos");
 });

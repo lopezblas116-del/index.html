@@ -1084,3 +1084,16 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **Bug real #1 — el candado sin porqué**: seis fichas en la taberna, tres con «Reclutar» deshabilitado (lealtad <60) y NINGUNA pista de cómo abrirlo. FIX: cada ficha candada ahora dice «Lealtad 49%: no se fía de vos todavía. Invitale una ronda (฿25) para ganar su confianza antes de reclutar.» Verificado en juego: candadas con hint, abiertas sin él.
 - **Bug real #2 — el roster vendía dos veces al mismo rostro**: los ids de visitante se regeneran por puerto (`puerto-índice`), así que quien ya navega contigo reaparecía como candidato en la taberna siguiente. FIX doble: `getTavernCandidates` excluye también por NOMBRE (constante entre puertos) y `tavernAction` rechaza el reclutado duplicado aunque llegue por otra vía. Test nuevo lo blinda («EL ROSTRO NO CAMBIA CON EL PUERTO»).
 - Suite 379/379. #32 (backend) sigue intacto.
+
+---
+
+## 2026-12-12 (VIII) · EL HUMANO VISIBLE: emociones + ánimo + cansancio + interés en pantalla · textos TikTok · 384/384
+
+- **El veredicto de la jugada honesta**: la psique ya simulaba (MOODS, morality, needs.fatigue/hunger, diary) pero NADA lo mostraba — el jugador veía un marcador, no una persona. Por eso no atrapaba: el alma era invisible.
+- **src/human_state.js (nuevo)**: emociones momentáneas (`sentir`: curiosidad, orgullo, dolor, frustración, cansancio, hambre, alivio... con intensidad que decae por tic y se apaga sola — nadie queda clavado), interés concreto (`actualizarInteres`: «espiar la guarida de Higuma», «3 tablones y zarpo», «una cama ya» — derivado del cuerpo y el bolsillo), y la línea TikTok (`lineaHumana`): energía solo cuando aprieta (<=50) · emoción con palabra humana · «quiere X».
+- **El instinto lee el interés**: chooseAutonomousAction recibe los pesos por tag (pesoPorInteres) — el avatar actúa por lo que quiere y el jugador ve POR QUÉ. Probado por muestreo, no por dado único.
+- **Los disparadores**: victoria→orgullo (74), derrota→dolor, pago→entusiasmo (muelle y reclutado), estudio de venue→curiosidad, descanso→alivio, no poder pagar comida→frustración, umbrales del cuerpo (fatiga>=65, hambre>=60) disparan UNA vez y se rearmar al bajar.
+- **Se ve en DOS pantallas**: (1) el chip ámbar bajo el nombre del capitán en el mapa — «orgulloso · quiere husmear en Taberna de Makino» — con lerp de aparición, actualizado por latido y desde el primer frame; (2) «TU CUERPO HOY» en el panel Yo — energía y hambre con barra, la chispa con intensidad, «LE PICA: X».
+- **Textos TikTok**: las chispas fuertes (>=65) hablan en primera persona — «Orgullo puro. Lo hice yo.», «Duele. Y se aprende.», «Sin pila. Una cama ya.»; el gate del zarpe «Sin navegante no se zarpa. Reclutá uno y listo.»; la pista «La pista llega al toque.» Sobrio de vocabulario, corto de aliento.
+- **Liados del camino arreglados**: faltaban imports (sentirPorVictoria/Derrota), sentir/actualizarInteres ahora son blindados (la psique puede no existir cuando alguien aprieta temprano), validación de eventos nuevos (emocion-chispa, interes-pica) en el dispatcher, tests de gate actualizados al texto nuevo (3 asserts).
+- Suite 384/384 (5 tests nuevos del humano). #32 backend intacto.

@@ -689,7 +689,7 @@ export function performAction(character, action, { availableFruitIds } = {}) {
     // gates que anteceden a la deriva: la Red Line no negocia, y el starter sin
     // tripulación náutica tampoco suelta el muelle (deterministas, no de azar)
     const gate = redLineGate(character)
-      || (character.starterChallenge && !hasNauticalCrew(character) ? "El mar no perdona la improvisación: antes de zarpar hay que reclutar al menos un navegante o carpintero." : null);
+      || (character.starterChallenge && !hasNauticalCrew(character) ? "Sin navegante no se zarpa. Reclutá uno y listo." : null);
     if (gate) {
       // EL GATE SE DICE, NO SE CALLA: el bloqueo silencioso era el peor bug de
       // jugabilidad — el capitán ordena zarpar, el toast promete el viaje, y el
@@ -763,7 +763,7 @@ export function suggestSail(character, target, random = Math.random, { forced = 
   if (!character.ship?.acquired) return { ok: false, message: "Sin barco no hay zarpe: el astillero de este puerto espera." };
   // EL MISMO GATE DEL MAR, PERO A TIEMPO: el desafío inicial exige tripulación
   // náutica — decirlo al pedir el zarpe y no 75 segundos después en silencio.
-  if (character.starterChallenge && !hasNauticalCrew(character)) return { ok: false, message: "El mar no perdona la improvisación: recluta al menos un navegante o carpintero y el zarpe es tuyo." };
+  if (character.starterChallenge && !hasNauticalCrew(character)) return { ok: false, message: "Sin navegante no se zarpa. Reclutá uno y listo." };
   if (character.location?.atSea) return { ok: false, message: "Ya están en mar abierto; la carabela obedece a la corriente." };
   if (!target || !Number.isFinite(target.x) || !Number.isFinite(target.y)) return { ok: false, message: "No hay un destino válido para zarpar." };
   const traits = traitsOf(character);

@@ -3,6 +3,8 @@ export const EVENT_TYPES = Object.freeze({
   journalEntry: "journal-entry",
   newsArticle: "news-article",
   psycheUpdate: "psyche-update",
+  emocion: "emocion-chispa",
+  interes: "interes-pica",
   worldEvent: "world-event",
   gmEvent: "gm-event",
   yonkouDeclared: "YONKOU_DECLARED",
@@ -56,6 +58,10 @@ function validDetail(type, detail) {
   if (type === "BUSTER_CALL_STARTED") return typeof detail.islandId === "string" && typeof detail.islandName === "string";
   if (type === "PONEGLYPH_TRANSLATED") return typeof detail.siteId === "string" &&
     typeof detail.title === "string" && typeof detail.captainId === "string";
+  // el humano visible: chispa emocional e interés con forma validada
+  if (type === "emocion-chispa") return typeof detail.tipo === "string" &&
+    Number.isFinite(detail.intensidad) && typeof detail.palabra === "string";
+  if (type === "interes-pica") return typeof detail.label === "string" && typeof detail.tag === "string";
   return typeof detail.type === "string" && typeof detail.text === "string";
 }
 

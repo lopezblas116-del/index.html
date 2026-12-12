@@ -39,6 +39,7 @@ import { canReadAncient, examinePoneglyph, sellPoneglyphRubbing, translateRubbin
 import { syncCodex } from "./codex_engine.js";
 import { emitVfx, initVfx, recompensaFlotante, showDockyardWork, textoRecompensaDe, trackVisualChanges } from "./vfx_engine.js";
 import { celebrateAvatar } from "./island_renderer.js";
+import { sentirPorPago, lineaHumana } from "./human_state.js";
 import { registerCharacter, retirarUser, susurrar, syncCharacter } from "./mundo/fusion.js";
 import "./mundo/index.js";
 
@@ -184,6 +185,10 @@ function scheduleTick() {
     if (sharedState.status === "local") network.persistLocalWorld();
     claimPendingFruit(character);
     if (character.location?.atSea) scoutFugitive(character);
+    // EL HUMANO EN PANTALLA, POR LATIDO (refs: emociones + ánimo + cansancio + interés):
+    // la línea TikTok que la nube del capitán pinta bajo el nombre — cada pulso
+    // del mar actualiza el alma visible, no solo los explícitos
+    window.ESTADO_HUMANO = lineaHumana(character);
     saveGame(character);
     paint();
     scheduleTick();
@@ -194,6 +199,10 @@ function persistRender(reschedule = false) {
   ensureBlockOneData(character);
   ensureAdvancedSystems(character);
   sincronizarEstado(character); // el chip del capitán y el chrome reflejan el alma viva
+  // EL HUMANO EN PANTALLA (refs: emociones + ánimo + cansancio + interés): la
+  // línea TikTok que el mapa pinta bajo el nombre del capitán — una sola línea,
+  // siempre visible, el alma se lee en un respiro
+  window.ESTADO_HUMANO = lineaHumana(character);
   renderGameStateUI();
   saveGame(character);
   paint();
@@ -267,6 +276,9 @@ if (character) {
   claimPendingFruit(character);
   if (offline.ticks || pending !== character.autonomy.pendingBranch) saveGame(character);
   paint();
+  // el alma visible desde el primer frame: nadie espera 75 segundos para
+  // saber quién es su capitán hoy
+  window.ESTADO_HUMANO = lineaHumana(character);
   if (character.status !== "dead" && !character.captured) scheduleTick();
 } else showSetup();
 
@@ -404,6 +416,7 @@ listen(document, "onepiece:hud-shipyard-action", (event) => {
   if (result.ok && event.detail?.action === "work") showDockyardWork(character, result.message);
   const pago = result.ok ? textoRecompensaDe(result.message) : null;
   if (pago) recompensaFlotante(pago, event.detail?.x, event.detail?.y); // #6: el pago se VE desde el toque
+  if (pago) sentirPorPago(character, Number(String(pago).replace(/[^0-9]/g, "")) || 0); // la moneda que entra, la ráfaga que se siente
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
 });
 listen(document, "onepiece:hud-sail-suggest", (event) => {
@@ -439,7 +452,7 @@ listen(document, "onepiece:hud-local-visit-suggest", (event) => {
   character.location.localVenue = null;
   character.avatarActivity = "walking";
   persistRender();
-  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `${character.name} recibió la pista: va a investigar ${poi.name} (llega en un par de minutos).` } }));
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: `${character.name} va a investigar ${poi.name}. La pista llega al toque.` } }));
 });
 listen(document, "onepiece:hud-tablon-suggest", (event) => {
   // sugerir, no controlar: el encargo viaja al avatar, el mar decide el resto

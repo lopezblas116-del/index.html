@@ -55,7 +55,7 @@ test("new-game starters must earn a ship and recruit a nautical crewmate before 
   assert.equal(captain.ship.acquired, true);
   assert.equal(hasNauticalCrew(captain), false);
   assert.notEqual(chooseAutonomousAction(captain, () => 0), "navigate");
-  assert.match(performAction(captain, "navigate"), /reclutar al menos un navegante o carpintero/i);
+  assert.match(performAction(captain, "navigate"), /Sin navegante no se zarpa/i);
 
   const navigator = getTavernCandidates(captain).find((visitor) => visitor.role === "Navegante");
   assert.ok(navigator);

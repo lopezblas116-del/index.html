@@ -5,6 +5,7 @@ import { canReadAncient } from "./archaeology_system.js";
 import { hasNauticalCrew, resolverEncargo } from "./systems.js";
 import { recordStarterClueVisit } from "./narrative_engine.js";
 import missionData from "./data/missions_data.json" with { type: "json" };
+import { actualizarInteres, energiaDe, sentir, sentirPorEstudio, sentirPorDescanso, sentirPorFrustracion, sentirPorVictoria, sentirPorDerrota, pesoPorInteres } from "./human_state.js";
 
 export const MOODS = Object.freeze(["Eufórico", "Cauteloso", "Ambicioso", "Melancólico", "Vengativo"]);
 const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, Number(value) || 0));
@@ -42,7 +43,42 @@ export function ensurePsyche(character) {
     fatigue: clamp(needs?.fatigue),
     hunger: clamp(needs?.hunger)
   };
+  // EL HUMANO COMPLETO (refs: emociones + ánimo + cansancio + interés): la ráfaga
+  // emocional y el interés viven junto al ánimo y se apagan solos — el cuerpo
+  // existe aunque nadie lo mire, pero ahora también se ve.
+  if (!character.psyche.emocion || typeof character.psyche.emocion !== "object") character.psyche.emocion = null;
+  if (character.psyche.emocion && (Number(character.psyche.emocion.tics) <= 0 || !EMOCIONES_VALIDAS.includes(character.psyche.emocion.tipo))) character.psyche.emocion = null;
+  if (!character.psyche.interes || typeof character.psyche.interes !== "object") character.psyche.interes = null;
   return character.psyche;
+}
+
+const EMOCIONES_VALIDAS = Object.freeze([
+  "curiosidad", "entusiasmo", "orgullo", "frustracion", "cansancio",
+  "hambre", "dolor", "fiebre", "alivio", "fiebreDuelo"
+]);
+
+// EL LATIDO DEL CUERPO: se corre por tic. Las necesidades suben, las chispas
+// se apagan y el interés se recalcula — el humano respira aunque nadie lo mire.
+export function latidoHumano(character, island = null) {
+  const psyche = ensurePsyche(character);
+  const needs = psyche.needs;
+  // los umbrales del cuerpo disparan la chispa una sola vez por cruce
+  if (Number(needs.fatigue) >= 65 && Number(character._umbralCansancio || 0) < 65) {
+    character._umbralCansancio = 65;
+    sentir(character, "cansancio", 58, 6);
+  }
+  if (Number(needs.fatigue) < 45) character._umbralCansancio = 0;
+  if (Number(needs.hunger) >= 60 && Number(character._umbralHambre || 0) < 60) {
+    character._umbralHambre = 60;
+    sentir(character, "hambre", 55, 6);
+  }
+  if (Number(needs.hunger) < 40) character._umbralHambre = 0;
+  if (psyche.emocion) {
+    psyche.emocion.tics = Number(psyche.emocion.tics) - 1;
+    psyche.emocion.intensidad = clamp(Number(psyche.emocion.intensidad) - 12);
+    if (Number(psyche.emocion.tics) <= 0 || Number(psyche.emocion.intensidad) <= 8) psyche.emocion = null;
+  }
+  return actualizarInteres(character, island);
 }
 
 function emitPsyche(character) {
@@ -78,8 +114,10 @@ export function recordActionOutcome(character, action, result = {}) {
   if (won) {
     morality.honor = clamp(morality.honor + 2);
     psyche.mood = "Eufórico";
+    sentirPorVictoria(character);
   } else if (typeof result === "object" && result?.wins === false) {
     psyche.mood = "Vengativo";
+    sentirPorDerrota(character);
   }
   if (character.stats?.health <= character.stats?.maxHealth * 0.2) psyche.mood = "Melancólico";
   emitPsyche(character);
@@ -108,6 +146,10 @@ export function chooseAutonomousAction(character, random = Math.random) {
   if (psyche.mood === "Ambicioso") { weights.train += 1; weights.searchFruit += 0.8; }
   if (psyche.mood === "Eufórico" || psyche.mood === "Vengativo") weights.navigate += 0.7;
   if (psyche.mood === "Melancólico") weights.rest += 1.8;
+  // EL INTERÉS MANDA (refs: humano con interés): lo que le pica inclina el dado.
+  // No es decoración — el avatar actúa por lo que quiere, y el jugador ve POR QUÉ.
+  const nudgeInteres = pesoPorInteres(psyche.interes?.tag);
+  if (nudgeInteres) for (const [accion, peso] of Object.entries(nudgeInteres)) weights[accion] = (weights[accion] || 0) + peso;
   weights.navigate += liberty / 50;
   weights.train += Math.max(0, 50 - honor) / 80;
   weights.searchFruit += greed / 35;
@@ -152,6 +194,7 @@ function satisfyLocalNeed(character, target) {
     needs.fatigue = Math.max(12, needs.fatigue - 58);
     character.stats.health = Math.min(character.stats.maxHealth, character.stats.health + 8);
     character.avatarActivity = "resting";
+    sentirPorDescanso(character);
     return `descansa en ${target.name} y recupera ${Math.round(recovered)} puntos de energía`;
   }
   if (["market", "restaurant", "kitchen"].includes(target.type)) {
@@ -169,10 +212,12 @@ function satisfyLocalNeed(character, target) {
     }
     character.avatarActivity = "idle";
     needs.hunger = Math.max(0, needs.hunger - 8);
+    sentirPorFrustracion(character);
     return `visita ${target.name}, pero no puede pagar alimentos`;
   }
   character.avatarActivity = "inspecting";
   psyche.mood = "Ambicioso";
+  sentirPorEstudio(character);
   return `inspecciona ${target.name} por curiosidad y ambición`;
 }
 
@@ -182,10 +227,12 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
   if (advanceNeeds) {
     psyche.needs.fatigue = clamp(psyche.needs.fatigue + 1.5);
     psyche.needs.hunger = clamp(psyche.needs.hunger + 1);
+    latidoHumano(character); // el cuerpo respira: chispas se apagan, interés se recalcula
   }
   if (character.location?.atSea) return null;
   const island = getMapIslands(character).find((entry) => entry.name === character.location?.island);
   if (!island) return null;
+  actualizarInteres(character, island); // con la isla en mano el interés se afina (guaridas, venues)
   if (character.location.localTarget) {
     const target = character.location.localTarget;
     target.progress = Math.min(2, (Number(target.progress) || 0) + 1);

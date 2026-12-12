@@ -1789,6 +1789,30 @@ import { crearProyectorGlobo } from './globo_textura.js';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(nombre, px, by + fh / 2);
       ctx.restore();
+      // EL HUMANO EN PANTALLA (refs: emociones + ánimo + cansancio + interés):
+      // bajo el nombre, la línea TikTok del alma — «energía 68 · curioso · quiere
+      // sondear el naufragio». Corta, viva, siempre legible: el jugador ve a una
+      // persona, no un marcador. Lerp de aparición para nunca hacer un pop seco.
+      const humano = String(window.ESTADO_HUMANO || '');
+      if (humano && cam.z >= 0.8) {
+        const _h = MAPA._humanoNube || (MAPA._humanoNube = { a: 0, txt: '' });
+        _h.a += (1 - _h.a) * 0.1;
+        if (_h.txt !== humano) _h.txt = humano;
+        const txtH = _h.txt.length > 54 ? _h.txt.slice(0, 53) + '…' : _h.txt;
+        ctx.font = `600 ${(10 / cam.z).toFixed(1)}px Manrope, sans-serif`;
+        const hw = ctx.measureText(txtH).width + 12 / cam.z, hh = 14 / cam.z;
+        const hbx = px - hw / 2, hby = by + fh + 3 / cam.z;
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.95, _h.a);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(hbx, hby, hw, hh, 4 / cam.z); else ctx.rect(hbx, hby, hw, hh);
+        ctx.fillStyle = 'rgba(244,180,26,0.14)'; // ámbar velado: humano, no sistema
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(244,180,26,0.5)'; ctx.lineWidth = 0.7 / cam.z; ctx.stroke();
+        ctx.fillStyle = '#ffe9b3';
+        ctx.fillText(txtH, px, hby + hh / 2 + 0.5 / cam.z);
+        ctx.restore();
+      }
       // LA NUBE DE ACCIONES: qué está haciendo el capitán AHORA. El sim lo narra
       // de verdad («En la taberna», «Navegando a Wano», «Descansa») y la nube
       // flota sobre el nombre con colita apuntando a su dueño — saber qué hace
