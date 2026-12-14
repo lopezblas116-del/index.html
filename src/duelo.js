@@ -212,6 +212,8 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
     fase: 1,
     faseNombre: FASES[1].nombre,
     turno: 0,
+    lecturas: 0, // LA RESONANCIA: las lecturas limpias encadenadas alimentan la apuesta
+    apuestaGanada: false,
     haoshokuUsado: false,
     blindaje: tactic === "defensive" ? 0.85 : 1,
     intencion: null,
@@ -235,7 +237,18 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
 export function responderDuelo(character, accion, rng = Math.random) {
   const duelo = character?.dueloEnCurso;
   if (!duelo) return { ok: false, message: "No hay duelo abierto." };
-  if (!["esquivar", "golpear", "haki"].includes(accion)) return { ok: false, message: "Esa postura no existe en este duelo." };
+  // la migración del duelo viejo: el medidor nace a 0 aunque el save no lo conozca
+  duelo.lecturas ??= 0;
+  duelo.apuestaGanada ??= false;
+  if (!["esquivar", "golpear", "haki", "todo-o-nada"].includes(accion)) return { ok: false, message: "Esa postura no existe en este duelo." };
+  // EL TODO O NADA es la apuesta de la voluntad: solo se abre con 3 lecturas
+  // limpias encadenadas — el aire se corta, la guarida aguanta la respiración
+  if (accion === "todo-o-nada") {
+    if ((Number(duelo.lecturas) || 0) < 3) {
+      return { ok: false, message: `La voluntad no está afinada: ${Number(duelo.lecturas) || 0} lecturas limpias de 3. Seguí leyendo.` };
+    }
+    return responderTodoONada(character, rng);
+  }
   if (character.status === "dead") return { ok: false, message: "El duelo terminó con el capitán." };
   if (character.captured || character.location?.atSea || (duelo.islaId && !getMapIslands(character).some((isla) => isla.id === duelo.islaId && isla.name === character.location?.island))) {
     return { ok: false, message: "Debes estar libre en la isla del duelo; también puedes retirarte." };
@@ -256,57 +269,69 @@ export function responderDuelo(character, accion, rng = Math.random) {
   let vendado = false;
   let aturdidoUsado = false;
 
+  const leer = (limpia) => { duelo.lecturas = Math.max(0, Math.min(5, (Number(duelo.lecturas) || 0) + (limpia ? 1 : -1))); };
   if (intencion === "devastador") {
     if (accion === "esquivar") {
       lineas.push("El golpe parte el aire donde ya no estás: el jefe queda vendado.");
       daniarJefe(duelo, golpe + 16); // la vendetta por leerlo bien
       vendado = true;
+      leer(true); // LECTURA LIMPIA: la más grande del duelo
     } else if (accion === "haki") {
       daniarCapitan(character, DANIO_BASE.devastador * mult * 0.3, duelo);
       daniarJefe(duelo, 6 + (Number(character.stats?.strength) || 0) / 20);
       lineas.push("El brazo te pasa por encima de la Armadura: duele, pero estás de pie.");
+      leer(false);
     } else {
       daniarCapitan(character, DANIO_BASE.devastador * mult, duelo);
       daniarJefe(duelo, golpe);
       lineas.push(`Cambiaste golpes con algo que pesaba como un barco: -${Math.round(DANIO_BASE.devastador * mult)} HP.`);
+      leer(false);
     }
   } else if (esRapido) {
     if (accion === "esquivar") {
       if (rng() < 0.45) {
         daniarJefe(duelo, golpe + 8);
         lineas.push("Lo leíste: el zarpazo roza un pelo y tu golpe entra limpio.");
+        leer(true); // LECTURA LIMPIA: el doble mentía y el ojo lo vio
       } else {
         daniarCapitan(character, DANIO_BASE.rapido * mult * 0.9 * alivioVendado, duelo);
         daniarJefe(duelo, golpe);
         lineas.push("El zarpazo era mentira del doble: entró antes que tu esquiva.");
+        leer(false);
       }
     } else if (accion === "haki") {
       daniarCapitan(character, DANIO_BASE.rapido * mult * 0.2 * alivioVendado, duelo);
       daniarJefe(duelo, 6 + (Number(character.stats?.strength) || 0) / 20);
       lineas.push("La Armadura come el golpe veloz: casi ni se siente.");
+      leer(false);
     } else {
       daniarCapitan(character, DANIO_BASE.rapido * mult * alivioVendado, duelo);
       daniarJefe(duelo, golpe);
       lineas.push("Se lastimaron los dos: velocidad contra volumen.");
+      leer(false);
     }
   } else if (intencion === "aliento") {
     if (accion === "golpear") {
       daniarJefe(duelo, golpe + 22); // el corte corta la carga: el aliento muere adentro
       lineas.push("Tu golpe entró en la carga: el aliento le explotó en la cara.");
       vendado = true;
+      leer(true); // LECTURA LIMPIA: cortar la carga es el arte del espadachín
     } else if (accion === "haki") {
       daniarCapitan(character, DANIO_BASE.aliento * mult * 0.35, duelo);
       daniarJefe(duelo, 6 + (Number(character.stats?.strength) || 0) / 20);
       lineas.push("Aguantaste el aliento con la Armadura: el piso se quebró, vos no.");
+      leer(false);
     } else {
       daniarCapitan(character, DANIO_BASE.aliento * mult, duelo);
       lineas.push("Esquivaste algo que no apuntaba a vos: el aliento se tragó la guarida.");
+      leer(false);
     }
   } else if (intencion === "aturdido") {
     aturdidoUsado = true;
     duelo.haoshokuUsado = true;
     daniarJefe(duelo, golpe + 15);
     lineas.push("La voluntad propia dobló la ajena: golpe libre, sin respuesta.");
+    leer(true); // la voluntad también se lee
   }
 
   // EL DUELO ALIMENTA EL HAKI (causa canon): intercambiar con un tirano es
@@ -321,15 +346,23 @@ export function responderDuelo(character, accion, rng = Math.random) {
 
   // HP del jefe en 0 → la victoria es del que lee; devuelvo el veredicto
   if (duelo.hpJefe <= 0) {
-    lineas.push(`${duelo.jefe} cae de rodillas: la guarida entera aguanta el aire.`);
-    character.log.unshift({ time: new Date().toISOString(), message: `Duelo ganado: ${duelo.jefe} cayó tras ${duelo.turno} intercambios.` });
+    const apuesta = Boolean(duelo.apuestaGanada);
+    lineas.push(apuesta
+      ? `${duelo.jefe} cae de rodillas: el golpe que apostaste cierra la era del tirano.`
+      : `${duelo.jefe} cae de rodillas: la guarida entera aguanta el aire.`);
+    character.log.unshift({ time: new Date().toISOString(), message: `Duelo ganado: ${duelo.jefe} cayó tras ${duelo.turno} intercambios${apuesta ? " (TODO O NADA)" : ""}.` });
     character.dueloEnCurso = null;
-    return { ok: true, resultado: "victoria", relato: lineas, message: `Le ganaste el duelo a ${duelo.jefe}.` };
+    return { ok: true, resultado: "victoria", apuestaGanada: apuesta, relato: lineas, message: `Le ganaste el duelo a ${duelo.jefe}.` };
   }
 
   // el piso 1 derrotó al capitán antes que el jefe
   if ((Number(character.stats.health) || 0) <= 1) {
     lineas.push("El cuerpo dijo basta: la guarida te escupe hecho pedazos.");
+    // EL RUMOR DE LA CAÍDA: el mundo recuerda la humillación — causa y efecto
+    // (el que cayó ante un tirano tiene que volver a ganarse el nombre)
+    character.world.news ??= [];
+    character.world.news.unshift({ type: "rumor", text: `Se rumorea que ${character.name} cayó ante ${duelo.jefe} — el puerto lo susurra y la recompensa espera su próximo intento.`, day: character.world.day, location: character.location?.island });
+    character.world.news = character.world.news.slice(0, 60);
     character.log.unshift({ time: new Date().toISOString(), message: `Duelo perdido contra ${duelo.jefe} tras ${duelo.turno} intercambios. La guarida queda en pie.` });
     character.dueloEnCurso = null;
     return { ok: true, resultado: "derrota", relato: lineas, message: `El duelo contra ${duelo.jefe} te venció. Volvé cuando el cuerpo aguante más.` };
@@ -354,6 +387,45 @@ export function responderDuelo(character, accion, rng = Math.random) {
   duelo.intencion = elegirIntencion(rng, duelo.fase, vendado ? "vendado" : null, duelo.jefe);
   duelo.relato = [...lineas, duelo.intencion.texto, ...(duelo.relato || [])].slice(0, 5);
   return { ok: true, resultado: null, relato: lineas, message: "El duelo sigue." };
+}
+
+// EL TODO O NADA (capitán: «arriesguense»): con 3 lecturas limpias la voluntad
+// se afina y se abre LA apuesta — todo el daño en un golpe que puede cerrar la
+// era del tirano, o despertar a la bestia que te cobra con todo. La adicción
+// es la casi-derrota: caer al piso 1 y ver al jefe respirar de nuevo.
+function responderTodoONada(character, rng) {
+  const duelo = character.dueloEnCurso;
+  const mult = FASES[duelo.fase].mult;
+  const golpe = golpeDelCapitan(character) * 2.2; // LA APUESTA: 2.2× en un solo golpe
+  duelo.turno += 1;
+  const lineas = [];
+  lineas.push("El aire se corta: dejás la guardia y apostás todo el cuerpo en un golpe.");
+  daniarJefe(duelo, golpe);
+  lineas.push(`Tu golpe entró con todo lo que tenés: -${Math.round(golpe)} HP al tirano.`);
+  if (duelo.hpJefe <= 0) {
+    duelo.apuestaGanada = true; // la victoria se cobra con el precio del riesgo
+    lineas.push(`${duelo.jefe} cae con el golpe que apostaste: la guarida entera no puede respirar.`);
+    character.log.unshift({ time: new Date().toISOString(), message: `TODO O NADA: ${duelo.jefe} cayó con la apuesta de ${character.name} tras ${duelo.turno} intercambios.` });
+    character.dueloEnCurso = null;
+    return { ok: true, resultado: "victoria", apuestaGanada: true, relato: lineas, message: `La apuesta pagó: ${duelo.jefe} cayó con tu golpe final.` };
+  }
+  // LA BESTIA RESPIRA: la apuesta falló — contra a 1.7× sin defensa posible,
+  // el piso 1 te recibe y el tirano se levanta con el 15% de su vida
+  const contra = DANIO_BASE.devastador * mult * 1.7;
+  daniarCapitan(character, contra, duelo);
+  const respiracion = Math.round(duelo.hpJefe * 0 + 15); // +15 HP: el aliento que volvió
+  duelo.hpJefe = Math.min(100, duelo.hpJefe + 15);
+  duelo.lecturas = 0; // la voluntad se quebró: hay que volver a leer
+  lineas.push(`Falló: ${duelo.jefe} aguanta la apuesta y cobra sin aviso (-${Math.round(contra)} HP).`);
+  lineas.push("La bestia respira de nuevo: se levanta con el aliento que creías robado. La guarida ruge.");
+  if ((Number(character.stats.health) || 0) <= 1) {
+    lineas.push("Quedás de pie por inercia: el cuerpo no aguanta otra apuesta.");
+  }
+  character.log.unshift({ time: new Date().toISOString(), message: `TODO O NADA falló contra ${duelo.jefe}: la bestia respiró (+${respiracion} HP) y cobró a 1.7×.` });
+  // el jefe sigue vivo: nueva intención con la furia puesta
+  duelo.intencion = elegirIntencion(rng, duelo.fase, null, duelo.jefe);
+  duelo.relato = [...lineas, duelo.intencion.texto, ...(duelo.relato || [])].slice(0, 5);
+  return { ok: true, resultado: null, relato: lineas, message: "La apuesta falló: la bestia respira." };
 }
 
 // ── retirarse: la guarida te escupe, el jefe queda en pie, nadie cobra nada ──

@@ -780,7 +780,7 @@ listen(document, "onepiece:hud-duelo-responder", (event) => {
     const isla = dueloPrevio.islaId ? islas.find((entry) => entry.id === dueloPrevio.islaId) : islas.find((entry) => entry.name === character.location?.island);
     const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.name === dueloPrevio.jefe && entry.status === "active");
     if (jefe && isla) {
-      const { earned, haki } = liquidarCaidaJefe(character, world, jefe, isla);
+      const { earned, haki } = liquidarCaidaJefe(character, world, jefe, isla, { arriesgado: Boolean(result.apuestaGanada) });
       recompensaFlotante(`+฿${earned}`);
       sentirPorPago(character, earned);
       if (haki && /Despierta/.test(haki)) {

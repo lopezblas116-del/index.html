@@ -450,3 +450,118 @@ test("EL DESPERTAR LLEGA CUANDO LA CAUSA EXISTE: resonancia + cicatrices + Grand
     assert.match(haki, /Despierta el Haki/, "la puerta se abre: el duelo fue la causa final");
   } finally { Math.random = originalRandom; }
 });
+
+// ── EL RIESGO ES LA ESENCIA (capitán: «arriesgado, moderno, adictivo — innova») ──
+
+test("LA RESONANCIA: tres lecturas limpias encadenadas afilan la voluntad (y el error la quebró)", () => {
+  const captain = makeCaptain();
+  captain.stats.strength = 12; // el aprendiz: lee bien pero pega poco — las lecturas muerden, no matan
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO); // devastador
+  responderDuelo(captain, "esquivar", AZAR_FIJO);    // lectura limpia 1
+  assert.equal(captain.dueloEnCurso.lecturas, 1);
+  responderDuelo(captain, "esquivar", AZAR_FIJO);    // vendado + dado 0.05 < 0.45: limpia 2
+  assert.equal(captain.dueloEnCurso.lecturas, 2);
+  responderDuelo(captain, "esquivar", AZAR_FIJO);    // devastador de nuevo: limpia 3
+  assert.equal(captain.dueloEnCurso.lecturas, 3, "tres limpias encadenadas");
+  captain.dueloEnCurso.hpJefe = 60; // el jefe aguanta: el error no lo mata (queremos ver el medidor caer)
+  responderDuelo(captain, "golpear", AZAR_FIJO); // golpear vs devastador: lectura fallada
+  assert.equal(captain.dueloEnCurso.lecturas, 2, "el error cuesta lectura");
+});
+
+test("EL TODO O NADA se niega sin lecturas: la voluntad no se apuesta vacía", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  const negado = responderDuelo(captain, "todo-o-nada", AZAR_FIJO);
+  assert.equal(negado.ok, false);
+  assert.match(negado.message, /no está afinada/, "sin lecturas limpias no hay apuesta");
+  assert.ok(captain.dueloEnCurso, "el duelo sigue abierto: el rechazo no castiga");
+});
+
+test("EL TODO O NADA MATA: la apuesta pagó — botín ×1.35 y cartel EL GOLPE QUE SE APOSTÓ", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  world.bosses[0].reward = 500000;
+  captain.world.shared = { world };
+  captain.world.story = { islands: { dawn: { trust: 50, tension: 50 } } };
+  captain.stats.strength = 12; // el aprendiz: las tres lecturas muerden sin matar
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  for (let i = 0; i < 3; i++) responderDuelo(captain, "esquivar", AZAR_FIJO);
+  assert.equal(captain.dueloEnCurso.lecturas, 3);
+  captain.dueloEnCurso.hpJefe = 3; // la apuesta cierra de una: la promesa del golpe final
+  const berriesAntes = captain.berries;
+  const veredicto = responderDuelo(captain, "todo-o-nada", AZAR_FIJO);
+  assert.equal(veredicto.resultado, "victoria");
+  assert.equal(veredicto.apuestaGanada, true);
+  liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" }, { arriesgado: true });
+  assert.ok(captain.berries >= Math.round(500000 * 1.35) - 1000, `el atrevimiento paga (฿${captain.berries - berriesAntes})`);
+  assert.ok(captain.world.news.some((n) => /EL GOLPE QUE SE APOSTÓ/.test(n.text)), "la noticia del golpe que se apostó corre el puerto");
+  assert.ok(captain.bounty >= 300000 - 1000, `gloria ×1.5 (bounty: ฿${captain.bounty})`);
+});
+
+test("LA BESTIA RESPIRA: la apuesta que no mata cobra a 1.7×, el tirano se levanta y la voluntad se quebró", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  captain.stats.strength = 12;
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  for (let i = 0; i < 3; i++) responderDuelo(captain, "esquivar", AZAR_FIJO);
+  captain.dueloEnCurso.hpJefe = 90; // la apuesta del aprendiz NO cierra
+  const hpAntes = captain.stats.health;
+  const hpJefeAntes = captain.dueloEnCurso.hpJefe;
+  const veredicto = responderDuelo(captain, "todo-o-nada", AZAR_FIJO);
+  assert.equal(veredicto.resultado, null, "el duelo sigue: la casi-derrota es el anzuelo");
+  assert.ok(captain.dueloEnCurso.hpJefe > hpJefeAntes - 40, "la apuesta mordió y la bestia respiró: termina con más vida que el daño neto");
+  assert.ok(captain.dueloEnCurso.hpJefe <= 100, "el aliento que volvió respeta el tope");
+  assert.equal(captain.dueloEnCurso.lecturas, 0, "la voluntad se quebró: hay que volver a leer");
+  assert.ok(captain.stats.health < hpAntes, "el contra a 1.7× se cobró");
+  assert.match(veredicto.message, /respira/);
+});
+
+test("LA CAÍDA QUE SE CUENTA: caer un nombre del doble de tu cartel multiplica; caer chicos no crece el nombre", () => {
+  const captain = makeCaptain();
+  captain.faction = "Pirata";
+  captain.bounty = 50000;
+  const world = makeWorldConJefe();
+  captain.world.shared = { world };
+  captain.world.story = { islands: { dawn: { trust: 50, tension: 50 } } };
+  // nombre grande: el jefe vale 4× mi cabeza → ×1.5
+  world.bosses[0].reward = 200000;
+  liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" });
+  const bountyGrande = captain.bounty;
+  assert.ok(bountyGrande >= 100000 - 1000, `la hazaña ante el grande paga ×1.5 (฿${bountyGrande})`);
+  assert.ok(captain.world.news.some((n) => /LA CAÍDA QUE SE CUENTA/.test(n.text)), "la Marina repite la historia");
+  // nombre chico: vale menos que la mitad de mi cabeza → ×0.5
+  const world2 = createLocalWorld();
+  const jefeChico = { name: "Ladrón de Bolsillo", status: "active", island_id: "dawn", troops: 0, reward: 10000, hideout: "Isla Dawn" };
+  world2.bosses = [jefeChico];
+  captain.world.shared = { world: world2 };
+  liquidarCaidaJefe(captain, world2, jefeChico, { id: "dawn", name: "Isla Dawn" });
+  assert.ok(captain.bounty < bountyGrande + 70000, `caer chicos apenas mueve el cartel (฿${captain.bounty})`);
+});
+
+test("EL RUMOR DE LA CAÍDA: la derrota deja noticia y el mundo recuerda", () => {
+  const captain = makeCaptain();
+  captain.stats.health = 1; // el próximo golpe real manda al piso: derrota
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO); // devastador
+  captain.dueloEnCurso.intencion = { tipo: "devastador", texto: "todo encima" };
+  const veredicto = responderDuelo(captain, "golpear", AZAR_FIJO); // cambiar golpes con el devastador: el cuerpo cae
+  assert.equal(veredicto.resultado, "derrota");
+  assert.ok(captain.world.news.some((n) => /cayó ante/.test(n.text) && /Se rumorea/.test(n.text)), "el puerto susurra la caída");
+});
+
+test("MIGRACIÓN DE SAVES: un duelo restaurado del save viejo (sin medidor) se juega sin romper nada", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  // el save viejo: el medidor no existe en el objeto guardado
+  delete captain.dueloEnCurso.lecturas;
+  delete captain.dueloEnCurso.apuestaGanada;
+  const negado = responderDuelo(captain, "todo-o-nada", AZAR_FIJO);
+  assert.equal(negado.ok, false, "sin lecturas, la apuesta se niega con gracia");
+  assert.match(negado.message, /0 lecturas limpias/);
+  const respuesta = responderDuelo(captain, "esquivar", AZAR_FIJO);
+  assert.equal(respuesta.ok, true, "el duelo viejo responde normal");
+  assert.equal(captain.dueloEnCurso.lecturas, 1, "y el medidor nace: la migración es viva");
+});

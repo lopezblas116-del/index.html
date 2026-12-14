@@ -397,12 +397,30 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
 // ruta instantánea (autonomía) y el duelo interactivo liquidan la victoria
 // por acá — el mundo responde igual en los dos caminos: recompensa, isla
 // liberada, confianza del pueblo, noticia en la Bitácora.
-export function liquidarCaidaJefe(character, world, boss, island) {
-  const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
+export function liquidarCaidaJefe(character, world, boss, island, { arriesgado = false } = {}) {
+  // LA CAÍDA QUE SE CUENTA (capitán: «arriesgado y adictivo»): el nombre crece
+  // contra NOMBRES — caer un jefe que vale el doble de tu cabeza es LA hazaña
+  // (canon: Crocodile 80M ante un pirata de 30M), caer chicos no mueve nada
+  const miCabeza = Number(character.bounty) || 0;
+  const suPremio = Math.max(0, Number(boss.reward) || 0);
+  const nombreGrande = miCabeza <= 0 || suPremio >= miCabeza * 2;
+  const nombreChico = miCabeza > 0 && suPremio < miCabeza / 2;
+  let fama = nombreGrande ? 1.5 : nombreChico ? 0.5 : 1;
+  if (arriesgado) fama *= 1.5; // EL GOLPE QUE SE APOSTÓ: la gloria del riesgo multiplica
+  const earnedBase = Math.max(0, Number(boss.reward) || 0);
+  const earned = awardBerries(character, Math.round(earnedBase * (arriesgado ? 1.35 : 1)));
   // LA CABEZA VALE (causa → efecto canon): tirar a un tirano no se paga solo
   // con berries — la Marina registra la hazaña y el cartel SE BUSCA sube
   // (Arlong 20M → Luffy 30M: la fama se gana contra nombres, no contra nada)
-  addReputation(character, Math.round(Math.max(60000, (Number(boss.reward) || 400000) / 3)), `la caída de ${boss.name}`);
+  addReputation(character, Math.round(Math.max(60000, (Number(boss.reward) || 400000) / 3) * fama), `la caída de ${boss.name}`);
+  if (arriesgado) {
+    character.world.news ??= [];
+    character.world.news.unshift({ type: "boss_defeated", text: `EL GOLPE QUE SE APOSTÓ: ${boss.name} cayó con todo en la apuesta — la guarida reparte el doble de botín por el atrevimiento.`, day: character.world.day, location: island.name });
+  }
+  if (nombreGrande && miCabeza > 0) {
+    character.world.news ??= [];
+    character.world.news.unshift({ type: "boss_defeated", text: `LA CAÍDA QUE SE CUENTA: ${boss.name}, que valía ฿${suPremio}, cayó ante ${character.name}, cuyo cartel aún apena: la Marina repite la historia en cada base.`, day: character.world.day, location: island.name });
+  }
   boss.status = "imprisoned";
   boss.troops = 0;
   delete boss.secret_location;

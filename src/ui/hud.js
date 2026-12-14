@@ -239,6 +239,19 @@ function renderDuelo(container,c){
   const etiqueta=document.createElement("span");etiqueta.className=`duelo-etiqueta ${duelo.intencion?.tipo||"rapido"}`;etiqueta.textContent=etiquetas[duelo.intencion?.tipo]||"RÁPIDO";
   const texto=document.createElement("p");texto.textContent=`${duelo.jefe} ${duelo.intencion?.texto||""}`;
   intencion.append(etiqueta,texto);
+  // LA RESONANCIA: las lecturas limpias encadenadas — el medidor que abre LA
+  // apuesta. Tres círculos llenos y el aire se corta: el TODO O NADA despierta
+  const lecturas=Math.max(0,Math.min(5,Number(duelo.lecturas)||0));
+  const resonancia=document.createElement("div");resonancia.className="duelo-resonancia";
+  const circulos="●".repeat(lecturas)+"○".repeat(5-lecturas);
+  const etiquetaRes=document.createElement("span");
+  etiquetaRes.textContent=lecturas>=3?`LECTURAS ${circulos} · EL TODO O NADA ESTÁ LISTO`:`LECTURAS ${circulos} · 3 limpias desbloquean la apuesta`;
+  resonancia.append(etiquetaRes);
+  if(lecturas>=3){
+    const apuesta=document.createElement("button");apuesta.type="button";apuesta.className="one-hud-action duelo-todo-nada";apuesta.textContent="⚡ TODO O NADA";apuesta.title="La apuesta de la voluntad: ×2.2 en un golpe. Si no muere, la bestia respira (+15 HP) y te cobra a 1.7× sin defensa.";apuesta.setAttribute("aria-label","TODO O NADA — el golpe que se apuesta: cierra el duelo con gloria doble o despertar a la bestia");
+    apuesta.addEventListener("click",()=>emit("duelo-responder",{accion:"todo-o-nada"}));
+    resonancia.append(apuesta);
+  }
   // LAS TRES POSTURAS: leer y contestar — golpear es la CTA de oro
   const posturas=document.createElement("div");posturas.className="duelo-posturas";
   for(const [accion,label,ayuda,principal] of [["golpear","Golpear","interrumpe la carga",true],["esquivar","Esquivar","evita lo pesado",false],["haki","Haki","la Armadura frena lo veloz",false]]){
@@ -253,7 +266,7 @@ function renderDuelo(container,c){
   const salir=document.createElement("button");salir.type="button";salir.className="one-hud-action one-hud-action-secundario";salir.textContent="Retirarse de la guarida";
   salir.addEventListener("click",()=>emit("duelo-retirar"));
   const cierre=document.createElement("section");cierre.className="duelo-cierre";cierre.append(salir);
-  container.append(barras,intencion,posturas,relato,cierre);
+  container.append(barras,intencion,resonancia,posturas,relato,cierre);
 }
 
 // EL MERCADO VIVE EN LA TABERNA: era un panel separado al que solo se llegaba
