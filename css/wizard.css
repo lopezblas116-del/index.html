@@ -487,3 +487,8 @@ body.wizard-active #wizard-container::after {
 @media (max-width: 560px) {
   #wizard-container .wizard-progress::after { top: 17px; }
 }
+
+/* LA PROLIJIDAD DEL WIZARD: la barra de acciones vive sobre el scroll con un
+   degradado translúcido — el final del formulario («Vista previa pixel art»)
+   quedaba debajo. El cuerpo reserva su espacio y el final se lee completo. */
+.wizard-cuerpo { padding-bottom: 96px; }

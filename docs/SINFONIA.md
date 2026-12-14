@@ -1195,3 +1195,19 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
   4. **LA SOBERANÍA EXPLICADA**: el impuesto dice qué hace — «cada comercio paga tu impuesto a la tesorería; la defensa se arma sola: +4 por nivel, +8 por tripulante leal».
 - **La casa de los textos**: voseo, la coma de la causa («duele, pero estás de pie»), números concretos, cero jerga. La verdad no se decoró: se TRADUJO del motor.
 - **Tests**: 2 nuevos (precios idénticos entre análisis y cobro; las fórmulas del tracker = las del motor, Reverse Mountain índice 6 incluido). 453/453.
+
+---
+
+## Entrada del 2026-12-14 (XXXV) · LA PROLIJIDAD: la interfaz moderna, entendible, accesible · 453/453
+
+- **La orden**: «innová y mejorá en general; la interfaz: moderna, entendible, accesible y prolija.»
+- **El método**: jugar el juego con ojos críticos ANTES de tocar código — móvil (mapa, YO, PUERTO, MÁS) + el asistente de creación, con capturas. Seis hallazgos, cada uno verificado con screenshot, cada fix verificado en vivo:
+  1. **EL MÁS INVASOR**: abrir PUERTO dejaba el quickmenu flotando ENCIMA del modal (z-index 1600 sobre las tabs). Ahora abrir un panel cierra el MÁS, y tocar MÁS con un panel abierto cierra el panel — un tap, un efecto predecible. Verificado: `menuTrasAbrirPuerto:false`.
+  2. **LAS TABS SE PARTÍAN**: Coliseo caía a una segunda fila con el icono "arena" que se leía como ✗ de error. La causa profunda: redesign.css convertía las tabs en GRID de 2 columnas (165px 165px) — el primer parche (flex-wrap) era inerte. Ahora: una fila flex que scrollea de costado + icono de espada. Verificado: `tops:[560]` (una fila).
+  3. **EL FOCO INVISIBLE**: 0 reglas focus-visible en todo el juego — navegar con teclado era a ciegas. Anillo dorado 2px consistente en HUD y wizard. Verificado: `focoAnillo:"2px"`.
+  4. **EL TOAST COLISIONABA**: tapaba las tarjetas del MÁS y el pie del panel. Elevado sobre la zona de navegación.
+  5. **EL WIZARD RECORTADO**: la barra de acciones (degradado translúcido) se comía el final del formulario ("Vista previa pixel art" ilegible). El cuerpo ahora reserva 96px. Verificado en captura: el contador 0/280 se lee completo.
+  6. **«Usuario» CONFUNDIRÍA**: ahora es «Tu marca (así te ven los otros capitanes)» — en el wizard y en el heredero.
+- **La lección del turno**: dos replaces silenciosos (el bloque CSS cayó en el string equivocado y perdió la especificidad contra `#one-hud .one-hud-tabs` de sao.css) — verificado con medición real del DOM, no con «✓» del script. La cascada de CSS ganó dos batallas antes de rendirse.
+- **Roadmap de prolijidad en Issues**: #50 tokens de diseño, #51 onboarding interactivo, #52 contraste AA.
+- **Tests**: 453/453 — los fixes de UI se verificaron jugando (medición del DOM + capturas), no con tests falsos.
