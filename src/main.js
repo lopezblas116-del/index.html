@@ -15,7 +15,7 @@ import { generateRandomOrigin, isBiographyValid } from "./character_creation.js"
 import { ensureBlockOneData, initBlock1 } from "./block1.js";
 import {
   draftTestament, ensureAdvancedSystems, performDockyardAction,
-  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo
+  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo, ejecutarEncargo
 } from "./systems.js";
 import { pagarTributo, desoibirTributo, consultarFilosofo } from "./world_government.js";
 import { trade } from "./combat_economy.js";
@@ -484,6 +484,22 @@ listen(document, "onepiece:hud-tablon-suggest", (event) => {
   const result = sugerirEncargo(character, encargo);
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
+});
+listen(document, "onepiece:hud-tablon-take", (event) => {
+  // EL ENCARGO EN MANO (refs #38): el jugador corre la faena al toque — el pago
+  // se celebra igual que el muelle: flotante, chispa y el beat que enseña
+  if (!character || character.status === "dead") return;
+  const result = ejecutarEncargo(character, event.detail?.encargoId);
+  persistRender();
+  if (result.ok && result.pago) {
+    recompensaFlotante(`+฿${result.pago}`);
+    sentirPorPago(character, result.pago);
+  }
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  if (result.ok && result.beat) setTimeout(() => {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.beat } }));
+  }, 2600);
   document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
 });
 listen(document, "onepiece:hud-tributo-action", (event) => {

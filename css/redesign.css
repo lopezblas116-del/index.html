@@ -173,6 +173,26 @@ body.game-active .one-hud-action {
 }
 body.game-active .one-hud-action:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
 body.game-active .one-hud-action:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
+/* LA SEÑAL DE «HAY MÁS» (refs #42): el teléfono no tiene scrollbar — la sombra
+   aparece SOLO mientras quede contenido por deslizar (hud.js la marca con el
+   estado real del scroll). Sin ella el jugador cree que la tarjeta termina
+   donde se corta: la queja repetida de sub-paneles invisibles. */
+body.game-active .one-hud-sombra {
+  position: absolute; left: 10px; right: 10px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  height: 46px; pointer-events: none; z-index: 2;
+  background: linear-gradient(to top, var(--r-panel-solido) 12%, transparent);
+  border-radius: 0 0 12px 12px;
+  opacity: 0; transition: opacity .18s ease;
+}
+body.game-active .one-hud-sombra:not([hidden]) { opacity: 1; }
+/* EL ENCARGO EN MANO (refs #38): dos caminos por fila — «Tomar» es la CTA de
+   oro (la faena corre al toque y cobra al cierre) y «Sugerir» pasa al avatar */
+body.game-active #one-hud .one-hud-encargo-acciones { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+body.game-active #one-hud .one-hud-action-secundario {
+  background: transparent; color: var(--r-texto-2);
+  border: 1px solid var(--r-borde-fuerte); box-shadow: none;
+}
 body.game-active .one-hud-list li { border-left: 2px solid var(--r-borde-fuerte); background: var(--r-panel-2); border-radius: 0 10px 10px 0; }
 body.game-active .one-hud-stats div { border: 1px solid var(--r-borde); border-radius: 10px; background: var(--r-panel-2); }
 body.game-active .one-hud-stats strong { color: var(--r-texto); }

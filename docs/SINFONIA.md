@@ -1116,3 +1116,14 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - Ahora `decirPaso1()` corre desde `persistRender`: cualquier render lo evalúa con su bandera one-time — suena a los 1.8s de la creación, y solo si el funnel aplica (día 0 y sin barco).
 - Guard verificado en vivo en AMBOS sentidos: al origen con barco no le habla (correcto); al sin barco le dice «Paso 1: laburá el muelle. Monedas al toque.».
 - Lección anotada: nada que dependa del personaje puede vivir en el boot de la página — el boot corre antes de que el alma exista.
+
+---
+
+## 2026-12-12 (XII) · EL TABLÓN EN MANO + LA SEÑAL DE «HAY MÁS» · 394/394
+
+- **El encargo al toque (refs #38)**: el tablón prometía «Berries al toque, sin preguntas» pero solo SUGERÍA — el encargo viajaba al avatar autónomo y el pago se lo comía el fondo. Ahora cada encargo tiene «Tomar»: el jugador corre la faena AL TOQUE y el pago se celebra igual que el muelle (flotante + chispa + beat del gremio en pagos ≥ ฿100). «Sugerir» sigue vivo: dos caminos, una misma respuesta del mundo (resolverEncargoCore es el corazón compartido).
+- **Sin doble cobro**: si el avatar ya llevaba el encargo sugerido y el jugador lo toma a mano, la sugerencia se libera — nadie cobra la misma changa dos veces. Probado en test y en jugada.
+- **La señal de «hay más» (refs #42, #36)**: la hoja móvil scrollea desde el rediseño, pero el teléfono no tiene scrollbar — la queja repetida era «sub-paneles invisibles»: la Tarjeta del Alma se cortaba en ฿ y «Tu cuerpo hoy» vivía 295px bajo el pliegue sin pista de que existía. Ahora la sombra ámbar aparece SOLO mientras quede tira por deslizar (scroll, mutación del contenido y resize la re-evalúan; MutationObserver atrapa los renders async). Al fondo, se va: la señal es honesta.
+- **Medido jugando a 375px**: encargo «Tomar» paga ฿120 con toast; sombra visible arriba (1354px por ver) y oculta al fondo del scroll; «Sugerir» convive con «Tomar» sin pisarse.
+- **Auditoría móvil completa**: la hoja inferior ya respira desde el rediseño (max-height + overflow correctos); el chip humano del mapa no está en la escena de isla — queda para la próxima (parte del #42 abierta).
+- Suite 394/394 (5 tests nuevos de tablón en mano).

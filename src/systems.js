@@ -340,13 +340,19 @@ export function resolverEncargo(character, random = Math.random, sim = null) {
   const encargo = character.encargoSugerido;
   if (!encargo) return { message: "El tablón no guarda ningún encargo sugerido." };
   delete character.encargoSugerido;
+  return resolverEncargoCore(character, encargo, random, sim);
+}
+
+// EL CORAZÓN DEL TABLÓN: el núcleo que comparten el avatar autónomo y el
+// jugador que toma el encargo a mano — el mundo responde igual en los dos caminos
+function resolverEncargoCore(character, encargo, random = Math.random, sim = null) {
   const atributo = encargo.riesgo === 3 ? (Number(character.stats?.strength) || 0) : (Number(character.stats?.agility) || 0);
   const exito = random() < ({ 1: 0.92, 2: 0.78, 3: 0.58 }[encargo.riesgo] || 0.8) + Math.min(0.2, atributo / 400);
   if (!exito) {
     const danio = { 1: 5, 2: 12, 3: 22 }[encargo.riesgo] || 8;
     character.stats.health = Math.max(1, character.stats.health - danio);
     character.log.unshift({ time: new Date().toISOString(), message: `«${encargo.nombre}» terminó mal: ${danio} HP menos. El encargo volvió al tablón con sal salada.` });
-    return { message: `«${encargo.nombre}» salió mal (-${danio} HP).` };
+    return { ok: false, message: `«${encargo.nombre}» salió mal (-${danio} HP).` };
   }
   character.berries = (Number(character.berries) || 0) + encargo.pago;
   const experiencia = { 1: 8, 2: 18, 3: 32 }[encargo.riesgo] || 10;
@@ -376,7 +382,28 @@ export function resolverEncargo(character, random = Math.random, sim = null) {
       } catch (e) { /* un feed roto no cobra el contrato */ }
     }
   }
-  return { message: `Encargo cumplido: +฿${encargo.pago}.${mundo}` };
+  return { ok: true, message: `Encargo cumplido: +฿${encargo.pago}.${mundo}`, pago: encargo.pago };
+}
+
+// EL ENCARGO EN MANO (refs #38): el jugador toma el encargo del tablón y lo
+// corre AL TOQUE — sin esperar al avatar autónomo. «Berries al toque, sin
+// preguntas»: la promesa del tablón se cumple con un toque, y el pago se
+// celebra igual que el muelle (flotante + chispa + beat).
+export function ejecutarEncargo(character, encargoId, random = Math.random, sim = null) {
+  if (!character || character.status === "dead") return { ok: false, message: "Un encargo exige un capitán de pie." };
+  if (character.location?.atSea) return { ok: false, message: "El encargo es de este puerto: primero hay que atracar." };
+  const encargo = tablonDelPuerto(character, sim).find((item) => item.id === encargoId);
+  if (!encargo) return { ok: false, message: "Ese encargo ya no está en el tablón: el puerto rodó el día." };
+  // sin doble cobro: si el avatar ya llevaba este encargo sugerido, se libera
+  if (character.encargoSugerido?.id === encargoId) delete character.encargoSugerido;
+  const result = resolverEncargoCore(character, encargo, random, sim);
+  if (result.ok) {
+    // el beat de la primera faena: la misma retención del muelle, ahora en el tablón
+    result.beat = result.pago >= 100
+      ? `El gremio anota tu nombre: los encargos de riesgo pagan ฿${encargo.pago}. Volve mañana.`
+      : null;
+  }
+  return result;
 }
 // en los Cuatro Blues cualquiera baja del barco. En la Grand Line la gente que
 // entró contigo espera llegar contigo: despedir o desertar despierta furia, y
