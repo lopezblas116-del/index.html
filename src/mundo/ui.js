@@ -663,19 +663,44 @@ import { countUnreadWorldEvents } from './notificaciones.js';
       return;
     }
     const nivelRiesgo = { 1: 'bajo', 2: 'medio', 3: 'alto' };
-    cuerpo.innerHTML = '<p class="mil-muted">Le señalás el encargo a tu avatar: él decide ir y el mundo responde a su carácter.</p>';
+    cuerpo.innerHTML = '<p class="mil-muted">Tomá un encargo al instante o sugeríselo a tu avatar. Hay riesgo de heridas y cada encargo se intenta una vez al día.</p>';
+    if (car.encargoSugerido) {
+      const pendiente = document.createElement('p');
+      pendiente.textContent = 'Encargo pendiente: ' + car.encargoSugerido.nombre;
+      const cancelar = document.createElement('button');
+      cancelar.type = 'button';
+      cancelar.textContent = 'Cancelar encargo pendiente';
+      cancelar.addEventListener('click', () => {
+        document.dispatchEvent(new CustomEvent('onepiece:hud-tablon-cancel'));
+        UI.lugarTablon(cuerpo, i);
+      });
+      cuerpo.append(pendiente, cancelar);
+    }
     for (const encargo of encargos) {
       const fila = document.createElement('div');
       fila.className = 'mil-encargo';
       fila.innerHTML = '<div><span class="mil-riesgo r-' + nivelRiesgo[encargo.riesgo] + '">riesgo ' + nivelRiesgo[encargo.riesgo] + '</span> <b>' + esc(encargo.nombre) + '</b><small>' + esc(encargo.texto) + ' · Pago ฿' + encargo.pago + '</small></div>';
+      const intentado = TAB.intentado(car, encargo);
+      const tomar = document.createElement('button');
+      tomar.type = 'button';
+      tomar.className = 'ab-btn';
+      tomar.textContent = intentado ? 'Intentado hoy' : 'Tomar';
+      tomar.disabled = intentado || Boolean(car.captured);
+      tomar.addEventListener('click', () => {
+        const r = tomar.getBoundingClientRect();
+        document.dispatchEvent(new CustomEvent('onepiece:hud-tablon-take', { detail: { encargoId: encargo.id, presaId: encargo.presaId, x: r.left + r.width / 2, y: r.top + r.height / 2 } }));
+        UI.lugarTablon(cuerpo, i);
+      });
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ab-btn';
       btn.textContent = 'Sugerir';
+      btn.disabled = intentado || Boolean(car.captured);
       btn.addEventListener('click', () => {
-        document.dispatchEvent(new CustomEvent('onepiece:hud-tablon-suggest', { detail: { encargoId: encargo.id } }));
+        document.dispatchEvent(new CustomEvent('onepiece:hud-tablon-suggest', { detail: { encargoId: encargo.id, presaId: encargo.presaId } }));
+        UI.lugarTablon(cuerpo, i);
       });
-      fila.append(btn);
+      fila.append(tomar, btn);
       cuerpo.append(fila);
     }
   };

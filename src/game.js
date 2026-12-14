@@ -299,7 +299,7 @@ function learnCombatTechnique(character) {
   const names = { busoshoku: "Busoshoku (Armadura)", kenbunshoku: "Kenbunshoku (Observación)" };
   return ` ¡Despierta el Haki ${names[haki]}! ${resonance >= 3 ? "Las batallas vividas reverberan en su voluntad." : ""}`.trimEnd();
 }
-function resolveCombat(character, rivalType = "piratas rivales", dangerous = false, mission = false) {
+function resolveCombat(character, rivalType = "piratas rivales", dangerous = false, mission = false, { defensive = false, attackModifier = 0 } = {}) {
   const traits = traitsOf(character);
   const cautious = traits.some((t) => ["astuto", "prudente"].includes(t));
   const hpRatio = character.stats.health / character.stats.maxHealth;
@@ -322,7 +322,7 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   const atGrandLine = reverseMountain >= 0 && Number(character.location?.routeIndex) >= reverseMountain;
   const moonlitSulong = race === "mink" && character.world.day % 28 >= 12 && character.world.day % 28 <= 15 && character.world.minuteOfDay >= 19 * 60;
   const reachBonus = ["longlimb", "tontatta", "giant"].includes(race) ? 2 : 0;
-  const attackPower = character.stats.strength + character.level * 2 + (armament ? 9 : 0) + fruitBonus + (conqueror ? 12 : 0) + reachBonus + (moonlitSulong ? 5 : 0) + rand(12);
+  const attackPower = character.stats.strength + character.level * 2 + (armament ? 9 : 0) + fruitBonus + (conqueror ? 12 : 0) + reachBonus + (moonlitSulong ? 5 : 0) + rand(12) + attackModifier - (defensive ? 8 : 0);
   const rivalPower = rivalLevel * 5 + rand(14) + (dangerous ? 5 : 0);
   const wins = conqueror || attackPower + (playerFirst ? 7 : 0) >= rivalPower;
   let damage = wins ? rand(12) + (dangerous ? 4 : 1) : 12 + rand(18) + (dangerous ? 12 : 0);
@@ -333,6 +333,7 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   if (playerFirst) damage = Math.max(0, damage - Math.floor(character.stats.agility / 3));
   if (observation) damage = Math.max(0, damage - 5);
   if (conqueror) damage = Math.floor(damage / 2);
+  if (defensive) damage = Math.floor(damage * 0.75);
   character.stats.health = Math.max(0, character.stats.health - damage);
   if (character.fruit && character.stats.health > 0 && hpRatio <= 0.2) {
     const fruit = character.fruit;
@@ -393,21 +394,39 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
 }
 // ── EL JEFE DE LA GUARIDA (refs #34): en su isla, con sus tropas, cara a cara ──
 // La guarida no se enfrenta limpio: las tropas cobran su peaje antes del duelo.
-export function desafiarJefeDeIsla(character, world) {
+export const probabilidadSigiloJefe = (character) =>
+  clamp(0.35 + (Number(character.stats?.agility) || 0) / 200, 0.35, 0.8);
+
+export function desafiarJefeDeIsla(character, world, tactic = "fight", random = Math.random) {
   const island = getMapIslands(character).find((entry) => entry.name === character.location?.island);
   const boss = world?.bosses?.find((entry) => entry.island_id === island?.id && entry.status === "active");
   if (character.status === "dead" || character.captured || character.location?.atSea || !boss) {
     return { ok: false, message: "Sin jefe en pie en esta isla." };
   }
+  if (!["fight", "stealth", "defensive"].includes(tactic)) {
+    return { ok: false, message: "Esa táctica no está disponible." };
+  }
   const troops = Math.max(0, Number(boss.troops) || 0);
+  let multiplier = tactic === "defensive" ? 0.5 : 1;
+  let stealthSucceeded = null;
+  if (tactic === "stealth") {
+    stealthSucceeded = random() < probabilidadSigiloJefe(character);
+    multiplier = stealthSucceeded ? 0.25 : 1.5;
+    addLog(character, stealthSucceeded
+      ? `La infiltración sorprende a ${boss.name} y evita a la mayor parte de sus tropas.`
+      : `La infiltración fracasa: ${boss.name} prepara una emboscada.`);
+  }
   if (troops > 0) {
-    const peaje = Math.min(Math.max(0, (Number(character.stats.health) || 0) - 1), troops * 4);
+    const peaje = Math.min(Math.max(0, (Number(character.stats.health) || 0) - 1), Math.ceil(troops * 4 * multiplier));
     if (peaje > 0) {
       character.stats.health -= peaje;
       addLog(character, `Las tropas de ${boss.name} (${troops}) cobran su peaje antes del duelo: -${peaje} HP.`);
     }
   }
-  const result = resolveCombat(character, boss.name, true, false);
+  const result = resolveCombat(character, boss.name, true, false, {
+    defensive: tactic === "defensive",
+    attackModifier: stealthSucceeded === null ? 0 : stealthSucceeded ? 6 : -6
+  });
   if (result.wins) {
     const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
     boss.status = "imprisoned";
@@ -428,7 +447,9 @@ export function desafiarJefeDeIsla(character, world) {
     character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });
     addLog(character, `${boss.name} cayó en su guarida. Recompensa: ฿${formatNum(earned)}.`);
   }
-  return { ok: true, ...result, boss: boss.name, message: result.wins ? `${boss.name} cayó en su guarida.` : `La guarida de ${boss.name} te expulsó.` };
+  const outcome = result.fled ? `Te replegaste antes del duelo contra ${boss.name}.` : result.wins ? `${boss.name} cayó en su guarida.` : `La guarida de ${boss.name} te expulsó.`;
+  const approach = stealthSucceeded === null ? "" : stealthSucceeded ? " La infiltración sorprendió al jefe." : " La infiltración provocó una emboscada.";
+  return { ok: true, ...result, boss: boss.name, tactic, stealthSucceeded, message: `${outcome}${approach}` };
 }
 
 export function confrontFugitive(character, name) {
@@ -908,7 +929,7 @@ export function autonomousTick(character, { interactive = false, now = Date.now(
   const news = (newDay && character.world.day % 7 === 0) || Math.random() < 0.06 ? `Día ${character.world.day}, ${character.world.era}: ${pick(WORLD_NEWS)}` : null;
   if (news) { character.world.news.unshift({ day: character.world.day, era: character.world.era, text: news }); character.world.news = character.world.news.slice(0, 30); addLog(character, `${news}`); }
   if (character.autonomy.tickCount % 3 === 0 && Math.random() < 0.55) factionEvent(character);
-  const localActivity = character.sailOrder ? null : resolveLocalActivity(character, Math.random, { advanceNeeds: true });
+  const localActivity = character.sailOrder ? null : resolveLocalActivity(character, Math.random, { advanceNeeds: true, sim: globalThis.JUEGO?.sim });
   const action = character.sailOrder ? "navigate" : localActivity ? "local" : chooseAutonomousAction(character);
   if (character.sailOrder) addLog(character, `Orden de zarpe pendiente: ${character.name} deja los encantos del puerto para el próximo latido del mar.`);
   else if (localActivity) addLog(character, `Decisión autónoma local: ${localActivity.message}`);
@@ -996,7 +1017,7 @@ function parseWhisper(text) {
 export function sendWhisper(character, text, random = Math.random) {
   if (character.status === "dead") return { obeyed: false, action: null };
   const phrase = String(text).trim().slice(0, 160);
-  const localPriority = resolveLocalActivity(character, random, { prioritizeOnly: true });
+  const localPriority = resolveLocalActivity(character, random, { prioritizeOnly: true, sim: globalThis.JUEGO?.sim });
   if (localPriority) {
     addLog(character, `El susurro «${phrase}» queda pendiente: ${character.name} prioriza una necesidad inmediata y decide por sí mismo.`);
     return { obeyed: false, deferred: true, action: localPriority.action };

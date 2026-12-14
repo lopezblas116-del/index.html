@@ -221,7 +221,7 @@ function satisfyLocalNeed(character, target) {
   return `inspecciona ${target.name} por curiosidad y ambición`;
 }
 
-export function resolveLocalActivity(character, random = Math.random, { advanceNeeds = false, prioritizeOnly = false } = {}) {
+export function resolveLocalActivity(character, random = Math.random, { advanceNeeds = false, prioritizeOnly = false, sim = null } = {}) {
   if (!character || character.status === "dead" || character.captured) return null;
   const psyche = ensurePsyche(character);
   if (advanceNeeds) {
@@ -263,7 +263,7 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
     // el tablón es negocio del puerto: si había encargo sugerido, el mundo responde
     const esTablon = target.type === "tablon";
     const experience = esTablon
-      ? resolverEncargo(character, random).message
+      ? resolverEncargo(character, random, sim).message
       : satisfyLocalNeed(character, target);
     const corrected = esTablon
       ? `[BITÁCORA · ${psyche.mood}] ${character.name} se planta frente al Tablón de Puerto: ${experience}`

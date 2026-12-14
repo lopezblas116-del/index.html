@@ -111,3 +111,17 @@ test("fallar el contrato duele y la presa sigue libre: la sangre no se compra co
   assert.equal(car.berries, 0, "sin pago");
   assert.ok(r.message.length > 0, "el mundo responde al fracaso");
 });
+
+test("una presa que salió del puerto no paga un contrato pendiente", () => {
+  const car = { name: "Capitán", location: { island: "Reino Torino" }, world: { day: 1 }, stats: { strength: 200 }, berries: 0, experience: 0, log: [], autonomy: {} };
+  const presa = { id: "p1", name: "Rata Salaz", isl: "torino", state: "libre", bounty: 8e6, fac: "pir" };
+  const sim = { agents: [presa] };
+  sugerirEncargo(car, tablonDelPuerto(car, sim).find((encargo) => encargo.id === "sangre"));
+  presa.isl = "ohara";
+  const result = resolverEncargo(car, () => 0, sim);
+  assert.equal(result.ok, false);
+  assert.match(result.message, /ya no está disponible/);
+  assert.equal(car.berries, 0);
+  assert.equal(presa.state, "libre");
+  assert.equal(car.encargoSugerido, undefined);
+});

@@ -14,8 +14,8 @@ import { sincronizarEstado } from "../js/state.js";
 import { generateRandomOrigin, isBiographyValid } from "./character_creation.js";
 import { ensureBlockOneData, initBlock1 } from "./block1.js";
 import {
-  cancelarEncargo, draftTestament, ensureAdvancedSystems, performDockyardAction,
-  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo, tomarEncargo
+  cancelarEncargo, draftTestament, encargoIntentadoHoy, ensureAdvancedSystems, performDockyardAction,
+  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo, ejecutarEncargo
 } from "./systems.js";
 import { pagarTributo, desoibirTributo, consultarFilosofo } from "./world_government.js";
 import { trade } from "./combat_economy.js";
@@ -479,21 +479,31 @@ listen(document, "onepiece:hud-local-visit-suggest", (event) => {
 listen(document, "onepiece:hud-tablon-suggest", (event) => {
   // sugerir, no controlar: el encargo viaja al avatar, el mar decide el resto
   if (!character || character.status === "dead") return;
-  const encargo = tablonDelPuerto(character).find((item) => item.id === event.detail?.encargoId);
-  if (!encargo) return;
+  const encargo = tablonDelPuerto(character, globalThis.JUEGO?.sim).find((item) => item.id === event.detail?.encargoId);
+  if (!encargo || (encargo.id === "sangre" && encargo.presaId !== event.detail?.presaId)) {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "Ese encargo ya no está disponible. Revisá el tablón." } }));
+    return;
+  }
   const result = sugerirEncargo(character, encargo);
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
   document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
 });
 listen(document, "onepiece:hud-tablon-take", (event) => {
-  const result = tomarEncargo(character, event.detail?.encargoId);
+  const sim = globalThis.JUEGO?.sim;
+  const encargo = tablonDelPuerto(character, sim).find((item) => item.id === event.detail?.encargoId);
+  const result = !encargo || (encargo.id === "sangre" && encargo.presaId !== event.detail?.presaId)
+    ? { ok: false, message: "Ese encargo ya no está disponible. Revisá el tablón." }
+    : ejecutarEncargo(character, encargo.id, Math.random, sim);
   if (result.ok) {
     persistRender();
     if (result.exito) recompensaFlotante(`+฿${result.pago}`, event.detail?.x, event.detail?.y);
     document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
   }
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+  if (result.ok && result.beat) setTimeout(() => {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.beat } }));
+  }, 2600);
 });
 listen(document, "onepiece:hud-tablon-cancel", () => {
   const result = cancelarEncargo(character);
@@ -711,15 +721,23 @@ listen(document, "mil-encuentro", (event) => {
     return;
   }
   const world = character.world?.shared?.world || character.world;
+  const before = action === "boss" ? publicSnapshot(character) : null;
   let result = null;
   if (action === "tribute") result = lootCelestialTribute(character, world);
   else if (action === "sabotage") result = sabotageTyrantPort(character, world);
   else if (action === "noble") result = attackWorldNoble(character, world);
   else if (action === "sovereignty") result = aceptarSoberania(character, world); // la bandera que la isla ofrece (refs #28)
-  else if (action === "boss") result = desafiarJefeDeIsla(character, world); // la guarida existe y se enfrenta (refs #34)
+  else if (action === "boss") {
+    result = sharedState.status === "local"
+      ? desafiarJefeDeIsla(character, world, choice || "fight")
+      : { ok: false, message: "Los duelos de guarida solo están disponibles en el mundo local; la versión compartida aún no puede guardar el resultado." };
+  }
   if (result) {
-    persistRender();
-    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+    if (action === "boss" && result.ok) publishChanges(before, character);
+    persistRender(action === "boss");
+    const persisted = action !== "boss" || !result.ok || network.persistLocalWorld();
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: persisted ? result.message : `${result.message} No se pudo guardar el mundo local.` } }));
+    if (action === "boss" && result.ok) document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
   }
 });
 
@@ -740,4 +758,4 @@ grimVignette(true); // viñeta + grano: el tono sombrío es permanente (refs #33
 window.__ARQUEOLOGIA__ = { examinePoneglyph, canReadAncient };
 // puente para el lugar "Tablón de encargos" del pop de isla: los encargos del día
 // los calcula el motor raíz (semilla por isla+día) y el pop los muestra por capas
-window.__TABLON__ = { encargos: tablonDelPuerto };
+window.__TABLON__ = { encargos: tablonDelPuerto, intentado: encargoIntentadoHoy };

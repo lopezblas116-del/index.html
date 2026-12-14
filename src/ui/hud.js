@@ -172,9 +172,9 @@ function renderTablonDelDia(container,c){
   if(c.location?.atSea||c.status==="dead")return;
       const tablon=document.createElement("section");tablon.className="one-hud-tablon";
       const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
-      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent="Elegí un encargo: se resuelve al instante, con posibilidad de ganar o sufrir heridas. Cada uno puede intentarse una vez por día en este puerto.";
+      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent="Tomá un encargo al instante o sugeríselo a tu avatar. Hay riesgo de heridas y cada encargo se intenta una vez al día en este puerto.";
       tablon.append(tabIntro);
-      const ENCARGOS=tablonDelPuerto(c);
+      const ENCARGOS=tablonDelPuerto(c,globalThis.JUEGO?.sim);
       const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
       for(const encargo of ENCARGOS){
         const fila=document.createElement("div");fila.className="one-hud-encargo";
@@ -186,9 +186,14 @@ function renderTablonDelDia(container,c){
         const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago\u00A0฿${encargo.pago}`;
         info.append(head,texto);
         const intentado=encargoIntentadoHoy(c,encargo);
-        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent=intentado?"Intentado hoy":"Tomar encargo";btn.disabled=intentado||Boolean(c.captured);btn.setAttribute("aria-label",`${intentado?"Ya intentado":"Tomar encargo"}: ${encargo.nombre}`);
-        btn.addEventListener("click",()=>{const r=btn.getBoundingClientRect();emit("tablon-take",{encargoId:encargo.id,x:r.left+r.width/2,y:r.top+r.height/2})});
-        fila.append(info,btn);
+        const acciones=document.createElement("div");acciones.className="one-hud-encargo-acciones";
+        const tomar=document.createElement("button");tomar.type="button";tomar.className="one-hud-action";tomar.textContent=intentado?"Intentado hoy":"Tomar";tomar.disabled=intentado||Boolean(c.captured);tomar.setAttribute("aria-label",`${intentado?"Ya intentado":"Tomar al toque"}: ${encargo.nombre}`);
+        tomar.addEventListener("click",()=>{const r=tomar.getBoundingClientRect();emit("tablon-take",{encargoId:encargo.id,presaId:encargo.presaId,x:r.left+r.width/2,y:r.top+r.height/2})});
+        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action one-hud-action-secundario";btn.textContent="Sugerir";btn.setAttribute("aria-label",`Sugerir a ${c.name||"el avatar"}`);
+        btn.disabled=intentado||Boolean(c.captured);
+        btn.addEventListener("click",()=>emit("tablon-suggest",{encargoId:encargo.id,presaId:encargo.presaId}));
+        acciones.append(tomar,btn);
+        fila.append(info,acciones);
         tablon.append(fila);
       }
       if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo pendiente: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} irá al tablón cuando pueda.`;const cancelar=document.createElement("button");cancelar.type="button";cancelar.className="one-hud-action";cancelar.textContent="Cancelar encargo pendiente";cancelar.addEventListener("click",()=>emit("tablon-cancel"));tablon.append(pendiente,cancelar)}
@@ -694,7 +699,22 @@ export function initHud(){
   const style=document.createElement("style");style.textContent=STYLE;document.head.append(style);
   root=document.createElement("div");root.id="one-hud";
   root.style.setProperty("--color-ocean",PALETTE.ocean);root.style.setProperty("--color-panel",PALETTE.panel);root.style.setProperty("--color-gold",PALETTE.gold);
-  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div id="hud-quickmenu" class="one-hud-quickmenu" role="menu" aria-label="Más secciones"><button type="button" role="menuitem" data-hud-panel="chest" aria-label="Barco"><span class="one-hud-quick-ico">${svgIcon("chest")}</span><span><b>Barco</b><small>Tu tripulación</small></span></button><button type="button" role="menuitem" data-hud-panel="mundo" aria-label="Mundo"><span class="one-hud-quick-ico">${svgIcon("shield")}</span><span><b>Mundo</b><small>El Mundo Vivo</small></span></button><button type="button" role="menuitem" data-hud-panel="piedras" aria-label="Piedras"><span class="one-hud-quick-ico">${svgIcon("scroll")}</span><span><b>Piedras</b><small>Atlas de las Ocho Piedras</small></span></button><button type="button" role="menuitem" data-hud-panel="more" aria-label="Sistema"><span class="one-hud-quick-ico">${svgIcon("gear")}</span><span><b>Sistema</b><small>Ajustes y guardado</small></span></button></div><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div></section></div>`;
+  root.innerHTML=`<header id="hud-header" class="one-hud-brand"><span class="one-hud-res one-hud-count" data-hud-berries>฿ 0</span><span class="one-hud-res"><small>Nivel</small> <span data-hud-nivel>1</span></span><span class="one-hud-res"><small>Día</small> <span data-hud-dia>1</span></span></header><div class="one-hud-toast" data-hud-toast role="status" hidden></div><div id="hud-hint" class="one-hud-hint" role="button" tabindex="0" aria-label="Sugerencia del mundo" hidden></div><nav id="bottom-nav" class="one-hud-nav" aria-label="Navegación del juego"></nav><div id="hud-quickmenu" class="one-hud-quickmenu" role="menu" aria-label="Más secciones"><button type="button" role="menuitem" data-hud-panel="chest" aria-label="Barco"><span class="one-hud-quick-ico">${svgIcon("chest")}</span><span><b>Barco</b><small>Tu tripulación</small></span></button><button type="button" role="menuitem" data-hud-panel="mundo" aria-label="Mundo"><span class="one-hud-quick-ico">${svgIcon("shield")}</span><span><b>Mundo</b><small>El Mundo Vivo</small></span></button><button type="button" role="menuitem" data-hud-panel="piedras" aria-label="Piedras"><span class="one-hud-quick-ico">${svgIcon("scroll")}</span><span><b>Piedras</b><small>Atlas de las Ocho Piedras</small></span></button><button type="button" role="menuitem" data-hud-panel="more" aria-label="Sistema"><span class="one-hud-quick-ico">${svgIcon("gear")}</span><span><b>Sistema</b><small>Ajustes y guardado</small></span></button></div><div class="one-hud-backdrop" aria-hidden="true"><section class="one-hud-dialog" role="dialog" aria-modal="true" aria-labelledby="hud-dialog-title"><div class="one-hud-heading"><span id="hud-dialog-title" class="one-hud-heading-title"></span><button class="one-hud-close" type="button" aria-label="Cerrar">✕</button></div><div class="one-hud-content"></div><div class="one-hud-sombra" data-hud-mas hidden></div></section></div>`;
+  // LA SEÑAL DE «HAY MÁS» (refs #42): la hoja móvil scrollea desde el rediseño,
+  // pero en un teléfono no hay scrollbar que lo diga — la queja repetida era
+  // "sub-paneles invisibles". La sombra vive bajo el contenido y aparece solo
+  // mientras quede tira por deslizar: scroll, contenido mutado o resize la
+  // re-evalúan — nadie vuelve a perderse «Tu cuerpo hoy» al fondo de la tarjeta.
+  const sombraMas=root.querySelector(".one-hud-sombra");
+  const contenidoHoja=root.querySelector(".one-hud-content");
+  const marcarMas=()=>{
+    if(!sombraMas||!contenidoHoja)return;
+    const falta=contenidoHoja.scrollHeight-contenidoHoja.scrollTop-contenidoHoja.clientHeight;
+    sombraMas.hidden=falta<=28;
+  };
+  contenidoHoja.addEventListener("scroll",marcarMas,{passive:true});
+  new MutationObserver(marcarMas).observe(contenidoHoja,{childList:true,subtree:true});
+  globalThis.addEventListener("resize",marcarMas,{passive:true});
   root.querySelector("#bottom-nav").innerHTML=[
     ["Mar","globe","map"],
     ["Yo","captain","profile"],

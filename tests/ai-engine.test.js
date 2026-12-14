@@ -100,6 +100,20 @@ test("el resultado del encargo usa el azar de la simulación", () => {
   assert.equal(captain.encargoSugerido, undefined);
 });
 
+test("un contrato de sangre sugerido captura a la presa del mundo al llegar", () => {
+  const captain = createCharacter({ name: "Navegante", originSea: "East Blue" });
+  captain.world.day = 0;
+  const target = { id: "presa", name: "Pirata", isl: "dawn", state: "libre", bounty: 8e6, fac: "pir" };
+  const sim = { t: 10, agents: [target] };
+  const encargo = tablonDelPuerto(captain, sim).find((item) => item.id === "sangre");
+  assert.ok(encargo);
+  sugerirEncargo(captain, encargo);
+  resolveLocalActivity(captain, () => 0, { sim });
+  const result = resolveLocalActivity(captain, () => 0, { sim });
+  assert.match(result.message, /Encargo cumplido/);
+  assert.equal(target.state, "calabozo");
+});
+
 test("arriving at a starting-island point of interest unlocks the starter decision", () => {
   const captain = createCharacter({ name: "Navegante", originSea: "East Blue", starterChallenge: true });
   const island = getMapIslands(captain).find((entry) => entry.name === captain.location.island);
