@@ -25,6 +25,21 @@
 4. **Commits pequeños y claros** (`feat(catalogo): …`) para que otro agente o Copilot
    pueda continuar el trabajo sin conflictos.
 
+## Jugabilidad · 2026-12-14
+
+- **Tablón**: desde Puerto se puede tomar un encargo y conocer el resultado al instante.
+  Cada encargo se intenta una vez al día por isla, también después de recargar; la
+  recompensa suma experiencia y puede subir de nivel. Los encargos pendientes de
+  partidas anteriores se pueden cancelar.
+- **Sin conexión**: corregido el script que impedía registrar el service worker. Se
+  puede reabrir sin red después de cargar y guardar los recursos en una visita previa.
+- **Guaridas**: el duelo local ofrece asalto directo, guardia o infiltración, con
+  riesgos visibles; el resultado del jefe y la isla se guarda en el mundo local.
+  La sincronización de estos duelos en el mundo compartido aún no está disponible.
+- **Pendiente prioritario**: confirmar los paneles en el teléfono del jugador (#36),
+  mejorar el ritmo del primer viaje (#37) y convertir pistas en objetivos accionables
+  (#39). El acceso y pago inmediatos avanzan #38, pero no completan todos sus criterios.
+
 ## Próximos pasos (priorizados)
 
 1. **El catálogo alimenta el mundo vivo**: usar nombres, lugares y categorías del

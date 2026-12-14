@@ -1,5 +1,6 @@
 import { activeIslandCrisis } from "./narrative_engine.js";
 import { lineaCanon } from "./lore_encuentros.js";
+import { probabilidadSigiloJefe } from "./game.js";
 
 export function islandEncountersFor(island, character) {
   const present = island && character?.status !== "dead" && !character?.captured &&
@@ -56,13 +57,18 @@ export function islandEncountersFor(island, character) {
   // EL JEFE EN SU GUARIDA: ahora sí se le puede enfrentar (refs #34)
   const jefe = world?.bosses?.find((entry) => entry.island_id === island.id && entry.status === "active");
   if (jefe) {
+    const sigilo = Math.round(probabilidadSigiloJefe(character) * 100);
     encounters.push({
       action: "boss",
       title: `La guarida de ${jefe.name}`,
       description: `El tirano sigue en pie: ${Math.max(0, Number(jefe.troops) || 0)} tropas defienden su guarida. La recompensa pende de su cabeza: ฿${Number(jefe.reward || 0).toLocaleString("es")}.`,
-      warning: "Las tropas cobran peaje antes del duelo; la muerte no negocia.",
+      warning: `Asalto: daño normal. Guardia: mitad del daño de tropas y 25% menos daño en el duelo, pero −8 de ataque. Sigilo (${sigilo}%): si funciona, evita la mayor parte de las tropas y da +6 de ataque; si falla, aumenta el daño de tropas y resta 6 de ataque. La muerte es permanente.${character.world?.shared?.status && character.world.shared.status !== "local" ? " Disponible solo en el mundo local." : ""}`,
       investigation: null,
-      actions: [{ choice: "fight", label: `Desafiar a ${jefe.name}` }]
+      actions: [
+        { choice: "fight", label: "Asalto directo" },
+        { choice: "defensive", label: "Avanzar con guardia" },
+        { choice: "stealth", label: "Intentar infiltración" }
+      ]
     });
   }
   // LA FLOTA DEL GOBIERNO: el Buster Call se lee en la isla (refs #35)

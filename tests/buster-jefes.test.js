@@ -9,6 +9,9 @@ import { applyGMEvent } from "../src/gm_engine.js";
 import { aplicarBusterLocal } from "../src/narrative_engine.js";
 import { EVENT_TYPES } from "../src/event_dispatcher.js";
 import { createCharacter } from "../src/game.js";
+import { islandEncountersFor } from "../src/island_encounters.js";
+import { getMapIslands } from "../src/map.js";
+import { createNetwork } from "../src/network.js";
 
 function makeWorld() {
   const world = createLocalWorld();
@@ -122,6 +125,122 @@ test("el jefe de la guarida se enfrenta: peaje de tropas, recompensa, isla libre
     assert.equal(captain.world.story.islands.dawn.trust, 65); // el pueblo recuerda quién vino
     assert.ok(captain.stats.health <= hpInicial - 8); // el peaje de 2 tropas + el duelo duele
     assert.match(captain.world.news[0].text, /cayó en su guarida/);
+  } finally { Math.random = originalRandom; }
+});
+
+test("las tácticas alteran el riesgo y muestran la probabilidad real", () => {
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.1;
+    const fight = (tactic, roll = () => 0) => {
+      const world = makeWorld();
+      world.bosses = [{ name: "Arlong", status: "active", island_id: "dawn", troops: 2, reward: 500 }];
+      const captain = makeCaptain();
+      captain.level = 25;
+      captain.stats.strength = 200;
+      captain.stats.agility = 0;
+      captain.stats.health = captain.stats.maxHealth = 200;
+      captain.world.shared = { status: "local", world };
+      const card = islandEncountersFor(getMapIslands(captain).find((island) => island.id === "dawn"), captain).find((entry) => entry.action === "boss");
+      assert.deepEqual(card.actions.map((action) => action.choice), ["fight", "defensive", "stealth"]);
+      assert.match(card.warning, /35%/);
+      const result = desafiarJefeDeIsla(captain, world, tactic, roll);
+      assert.equal(result.wins, true);
+      return { result, lost: 200 - captain.stats.health };
+    };
+    const direct = fight("fight");
+    const guard = fight("defensive");
+    const stealth = fight("stealth");
+    const ambush = fight("stealth", () => 0.99);
+    assert.equal(direct.lost, 13);
+    assert.equal(guard.lost, 7);
+    assert.equal(stealth.lost, 7);
+    assert.equal(ambush.lost, 17);
+    assert.equal(stealth.result.stealthSucceeded, true);
+    assert.equal(ambush.result.stealthSucceeded, false);
+  } finally { Math.random = originalRandom; }
+});
+
+test("una táctica inválida no modifica la partida y una derrota deja al jefe en pie", () => {
+  const world = makeWorld();
+  world.bosses = [{ name: "Arlong", status: "active", island_id: "dawn", troops: 2, reward: 500 }];
+  const captain = makeCaptain();
+  captain.level = 1;
+  captain.stats.strength = 0;
+  captain.stats.agility = 0;
+  captain.stats.health = 10;
+  const before = JSON.stringify({ captain, world });
+  assert.equal(desafiarJefeDeIsla(captain, world, "unknown").ok, false);
+  assert.equal(JSON.stringify({ captain, world }), before);
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.99;
+    const result = desafiarJefeDeIsla(captain, world, "fight");
+    assert.equal(result.wins, false);
+    assert.equal(result.dead, true);
+    assert.equal(world.bosses[0].status, "active");
+  } finally { Math.random = originalRandom; }
+});
+
+test("la guardia reduce el poder de ataque y puede cambiar el resultado", () => {
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0;
+    const fight = (tactic) => {
+      const world = makeWorld();
+      world.bosses = [{ name: "Arlong", status: "active", island_id: "dawn", troops: 0, reward: 0 }];
+      const captain = makeCaptain();
+      captain.level = 1;
+      captain.stats.strength = 8;
+      captain.stats.agility = 0;
+      captain.stats.ingenuity = 0;
+      return desafiarJefeDeIsla(captain, world, tactic);
+    };
+    assert.equal(fight("fight").wins, true);
+    assert.equal(fight("defensive").wins, false);
+  } finally { Math.random = originalRandom; }
+});
+
+test("el sigilo cambia el duelo incluso cuando no hay tropas", () => {
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0;
+    const fight = (roll) => {
+      const world = makeWorld();
+      world.bosses = [{ name: "Arlong", status: "active", island_id: "dawn", troops: 0, reward: 0 }];
+      const captain = makeCaptain();
+      captain.level = 1;
+      captain.stats.strength = 4;
+      captain.stats.agility = 0;
+      captain.stats.ingenuity = 0;
+      return desafiarJefeDeIsla(captain, world, "stealth", roll);
+    };
+    assert.equal(fight(() => 0).wins, true);
+    assert.equal(fight(() => 1).wins, false);
+  } finally { Math.random = originalRandom; }
+});
+
+test("la victoria en una guarida persiste en el mundo local", () => {
+  const entries = new Map();
+  const storage = {
+    getItem: (key) => entries.get(key) ?? null,
+    setItem: (key, value) => entries.set(key, value),
+    removeItem: (key) => entries.delete(key)
+  };
+  const network = createNetwork({ config: {}, storage });
+  const world = network.snapshot().world;
+  world.bosses = [{ name: "Arlong", status: "active", island_id: "dawn", troops: 2, reward: 500 }];
+  const captain = makeCaptain();
+  captain.level = 25;
+  captain.stats.strength = 200;
+  captain.world.shared = { status: "local", world };
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.1;
+    assert.equal(desafiarJefeDeIsla(captain, world, "defensive").wins, true);
+    assert.equal(network.persistLocalWorld(), true);
+    const reloaded = createNetwork({ config: {}, storage }).snapshot().world;
+    assert.equal(reloaded.bosses.find((boss) => boss.island_id === "dawn").status, "imprisoned");
   } finally { Math.random = originalRandom; }
 });
 

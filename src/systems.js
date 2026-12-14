@@ -5,6 +5,7 @@ import { raceTreatmentAtPort } from "./race_system.js";
 import { revolutionaryTrust } from "./lore_engine.js";
 import { CARAVEL_COST, CHALUPA_COST } from "./config.js";
 import { sentirPorPago } from "./human_state.js";
+import { gainExperience } from "./progression.js";
 
 const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, Number(value) || 0));
 const hash = (value) => [...String(value)].reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7);
@@ -289,19 +290,45 @@ export function tablonDelPuerto(character, sim = null) {
   // la Compañía pone su nombre en el tablón — y el pago es una parte del cartel.
   const sangre = encargoSangre(character, sim, semilla);
   if (sangre) base[3] = sangre; // la más jugosa reemplaza la changa de riesgo alto
+  if ((Number(character?.world?.day) || 0) === 0 && !base.some((item) => item.pago >= 80 && item.pago <= 150)) {
+    base[0] = ENCARGOS[5 + semilla % 5];
+  }
   return base;
+}
+
+function claveEncargo(encargo) {
+  return encargo.id === "sangre" && encargo.presaId != null ? `sangre:${encargo.presaId}` : encargo.id;
+}
+
+export function encargoIntentadoHoy(character, encargo) {
+  const registro = character?.encargosPorPuerto?.[character?.location?.island];
+  return registro?.dia === (Number(character?.world?.day) || 0) && Array.isArray(registro.ids) && registro.ids.includes(claveEncargo(encargo));
+}
+
+function registrarIntentoEncargo(character, encargo) {
+  character.encargosPorPuerto ??= {};
+  const isla = character.location.island;
+  const dia = Number(character.world?.day) || 0;
+  let registro = character.encargosPorPuerto[isla];
+  if (!registro || registro.dia !== dia || !Array.isArray(registro.ids)) {
+    registro = character.encargosPorPuerto[isla] = { dia, ids: [] };
+  }
+  registro.ids.push(claveEncargo(encargo));
 }
 
 // una cabeza cobrable: pirata o revolucionario libre en esta isla, cartel entre
 // ฿2M y ฿100M (más grande es pelea de leyendas, no changa de tablón), que no
 // sea el alma del jugador ni gente de su tripulación
+function idIslaEncargo(character) {
+  const raiz = getMapIslands(character).find((item) => item.name === character.location.island);
+  return raiz?.id || raiz?.juegoId || globalThis.D?.ISLAS?.find((item) => item.n === character.location.island)?.id;
+}
+
 export function encargoSangre(character, sim, semilla = 7) {
   if (!sim || !Array.isArray(sim.agents) || !character?.location?.island || character.location?.atSea) return null;
-  const D = globalThis.D;
   // el modelo raíz llama a las islas por su nombre de carta («Isla Ohara»), el sim
   // por su id de juego ('ohara'): la unión vive en getMapIslands().juegoId
-  const raiz = getMapIslands(character).find((x) => x.name === character.location.island);
-  const idIsla = raiz?.id || raiz?.juegoId || D?.ISLAS?.find((x) => x.n === character.location.island)?.id;
+  const idIsla = idIslaEncargo(character);
   if (!idIsla) return null;
   const crewDelAlma = sim.user && sim.user.crew;
   const candidatas = sim.agents.filter((a) =>
@@ -324,7 +351,10 @@ export function encargoSangre(character, sim, semilla = 7) {
 // ── sugerir, no controlar: el jugador señala el encargo, el avatar decide ir ──
 export function sugerirEncargo(character, encargo) {
   if (!character || character.status === "dead") return { ok: false, message: "El capitán no puede sugerir nada desde ese estado." };
+  if (character.captured) return { ok: false, message: "El capitán está cautivo y no puede aceptar encargos." };
   if (character.location?.atSea) return { ok: false, message: "El avatar está en mar abierto: primero hay que llegar a puerto." };
+  if (!character.location?.island || !encargo?.id) return { ok: false, message: "Ese encargo no está disponible en este puerto." };
+  if (encargoIntentadoHoy(character, encargo)) return { ok: false, message: "Ese encargo ya se intentó hoy. El tablón se renueva mañana." };
   character.localSuggestion = "puerto-tablon";
   character.encargoSugerido = { ...encargo, isla: character.location?.island };
   character.location.localVenue = null;
@@ -337,26 +367,39 @@ export function sugerirEncargo(character, encargo) {
 // la ejecución del encargo: el avatar ya está en el tablón, el mundo responde
 // (sim opcional: los contratos de sangre sacan a la presa de circulación)
 export function resolverEncargo(character, random = Math.random, sim = null) {
-  const encargo = character.encargoSugerido;
-  if (!encargo) return { message: "El tablón no guarda ningún encargo sugerido." };
+  const encargo = character?.encargoSugerido;
+  if (!encargo) return { ok: false, message: "El tablón no guarda ningún encargo sugerido." };
+  if (character.status === "dead" || character.captured || character.location?.atSea || !character.location?.island) {
+    return { ok: false, message: "Solo puedes hacer encargos mientras estés libre en puerto." };
+  }
+  if (encargo.isla && encargo.isla !== character.location.island) {
+    return { ok: false, message: `Este encargo pertenece a ${encargo.isla}, no a este puerto.` };
+  }
+  if (encargoIntentadoHoy(character, encargo)) {
+    delete character.encargoSugerido;
+    return { ok: false, message: "Ese encargo ya se intentó hoy. El tablón se renueva mañana." };
+  }
+  if (encargo.id === "sangre") {
+    const presa = sim?.agents?.find((item) => item.id === encargo.presaId);
+    if (!presa || presa.state !== "libre" || presa.isl !== idIslaEncargo(character)) {
+      delete character.encargoSugerido;
+      return { ok: false, message: "La presa ya no está disponible en este puerto. Revisá el tablón." };
+    }
+  }
   delete character.encargoSugerido;
-  return resolverEncargoCore(character, encargo, random, sim);
-}
-
-// EL CORAZÓN DEL TABLÓN: el núcleo que comparten el avatar autónomo y el
-// jugador que toma el encargo a mano — el mundo responde igual en los dos caminos
-function resolverEncargoCore(character, encargo, random = Math.random, sim = null) {
+  registrarIntentoEncargo(character, encargo);
   const atributo = encargo.riesgo === 3 ? (Number(character.stats?.strength) || 0) : (Number(character.stats?.agility) || 0);
   const exito = random() < ({ 1: 0.92, 2: 0.78, 3: 0.58 }[encargo.riesgo] || 0.8) + Math.min(0.2, atributo / 400);
   if (!exito) {
     const danio = { 1: 5, 2: 12, 3: 22 }[encargo.riesgo] || 8;
     character.stats.health = Math.max(1, character.stats.health - danio);
-    character.log.unshift({ time: new Date().toISOString(), message: `«${encargo.nombre}» terminó mal: ${danio} HP menos. El encargo volvió al tablón con sal salada.` });
-    return { ok: false, message: `«${encargo.nombre}» salió mal (-${danio} HP).` };
+    character.log.unshift({ time: new Date().toISOString(), message: `«${encargo.nombre}» terminó mal: ${danio} HP menos. El puerto volverá a ofrecer encargos mañana.` });
+    return { ok: true, exito: false, message: `«${encargo.nombre}» salió mal (-${danio} HP).` };
   }
   character.berries = (Number(character.berries) || 0) + encargo.pago;
   const experiencia = { 1: 8, 2: 18, 3: 32 }[encargo.riesgo] || 10;
-  character.experience = (Number(character.experience) || 0) + experiencia;
+  character.experience = Number(character.experience) || 0;
+  const subio = gainExperience(character, experiencia);
   character.avatarActivity = "victory";
   character.log.unshift({ time: new Date().toISOString(), message: `Encargo cumplido: «${encargo.nombre}» (+฿${encargo.pago}, +${experiencia} XP). El tablón anota tu nombre.` });
   // EL MUNDO RESPONDE: la cabeza del contrato deja de caminar — entra al
@@ -380,30 +423,41 @@ function resolverEncargoCore(character, encargo, random = Math.random, sim = nul
         if (granCabeza && sim.ev) sim.ev("arresto_gran", { a: character.name, b: presa.name, isla: "Impel Down", por: "El contrato del tablón", recompensa: "฿" + Math.round(presa.bounty).toLocaleString("es-AR") }, { ids: [presa.id] });
         else if (sim.ev) sim.ev("caceriaPirata", { a: character.name, b: presa.name, isla: encargo.isla || sim.isl?.(presa)?.n || "un puerto" }, { ids: [presa.id] });
       } catch (e) { /* un feed roto no cobra el contrato */ }
+      if (globalThis.JUEGO?.sim === sim) globalThis.JUEGO.guardar(true);
     }
   }
-  return { ok: true, message: `Encargo cumplido: +฿${encargo.pago}.${mundo}`, pago: encargo.pago };
+  sentirPorPago(character, encargo.pago);
+  return { ok: true, exito: true, pago: encargo.pago, message: `Encargo cumplido: +฿${encargo.pago}, +${experiencia} XP.${subio ? ` Nivel ${character.level}.` : ""}${mundo}` };
 }
 
-// EL ENCARGO EN MANO (refs #38): el jugador toma el encargo del tablón y lo
-// corre AL TOQUE — sin esperar al avatar autónomo. «Berries al toque, sin
-// preguntas»: la promesa del tablón se cumple con un toque, y el pago se
-// celebra igual que el muelle (flotante + chispa + beat).
 export function ejecutarEncargo(character, encargoId, random = Math.random, sim = null) {
-  if (!character || character.status === "dead") return { ok: false, message: "Un encargo exige un capitán de pie." };
-  if (character.location?.atSea) return { ok: false, message: "El encargo es de este puerto: primero hay que atracar." };
+  if (!character || character.status === "dead" || character.captured || character.location?.atSea || !character.location?.island) {
+    return { ok: false, message: "Solo puedes hacer encargos mientras estés libre y puedas atracar en puerto." };
+  }
   const encargo = tablonDelPuerto(character, sim).find((item) => item.id === encargoId);
-  if (!encargo) return { ok: false, message: "Ese encargo ya no está en el tablón: el puerto rodó el día." };
-  // sin doble cobro: si el avatar ya llevaba este encargo sugerido, se libera
-  if (character.encargoSugerido?.id === encargoId) delete character.encargoSugerido;
-  const result = resolverEncargoCore(character, encargo, random, sim);
-  if (result.ok) {
-    // el beat de la primera faena: la misma retención del muelle, ahora en el tablón
-    result.beat = result.pago >= 100
-      ? `El gremio anota tu nombre: los encargos de riesgo pagan ฿${encargo.pago}. Volve mañana.`
-      : null;
+  if (!encargo) return { ok: false, message: "Ese encargo ya no está en el tablón." };
+  if (encargoIntentadoHoy(character, encargo)) return { ok: false, message: "Ese encargo ya se intentó hoy. El tablón se renueva mañana." };
+  if (character.encargoSugerido && (character.encargoSugerido.id !== encargo.id || character.encargoSugerido.presaId !== encargo.presaId || (character.encargoSugerido.isla && character.encargoSugerido.isla !== character.location.island))) {
+    return { ok: false, message: "Ya tienes otro encargo sugerido. Cancélalo antes de tomar uno nuevo." };
+  }
+  character.encargoSugerido = { ...encargo, isla: character.location.island };
+  if (character.localSuggestion === "puerto-tablon") delete character.localSuggestion;
+  if (character.location.localTarget?.id === "puerto-tablon") delete character.location.localTarget;
+  const result = resolverEncargo(character, random, sim);
+  if (result.exito && result.pago >= 100) {
+    result.beat = `El gremio anota tu nombre: los encargos de riesgo pagan ฿${result.pago}. Volvé mañana.`;
   }
   return result;
+}
+
+export { ejecutarEncargo as tomarEncargo };
+
+export function cancelarEncargo(character) {
+  if (!character?.encargoSugerido) return { ok: false, message: "No hay ningún encargo pendiente." };
+  delete character.encargoSugerido;
+  if (character.localSuggestion === "puerto-tablon") delete character.localSuggestion;
+  if (character.location?.localTarget?.id === "puerto-tablon") delete character.location.localTarget;
+  return { ok: true, message: "Encargo pendiente cancelado." };
 }
 // en los Cuatro Blues cualquiera baja del barco. En la Grand Line la gente que
 // entró contigo espera llegar contigo: despedir o desertar despierta furia, y

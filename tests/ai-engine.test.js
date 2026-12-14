@@ -4,6 +4,7 @@ import { chooseAutonomousAction, ensurePsyche, evaluateWhisper, recordActionOutc
 import { createCharacter, sendWhisper } from "../src/game.js";
 import { getMapIslands } from "../src/map.js";
 import { beginStarterIslandAdventure } from "../src/narrative_engine.js";
+import { sugerirEncargo, tablonDelPuerto } from "../src/systems.js";
 
 test("legacy avatars receive a bounded psyche and personality-weighted decisions", () => {
   const captain = createCharacter({ name: "Cartógrafa", alignment: "Justicia", traits: ["Prudente", "Leal"] });
@@ -62,6 +63,55 @@ test("urgent fatigue defers whispers and the avatar walks to its data-driven loc
   assert.equal(captain.location.localVenue.id, "makino-tavern");
   assert.equal(captain.location.scenePosition.x, 112);
   assert.ok(captain.psyche.diary[0].text.includes("Taberna de Makino"));
+});
+
+test("un encargo sigue pendiente después de descansar y se resuelve al llegar al tablón", () => {
+  const captain = createCharacter({ name: "Navegante", originSea: "East Blue" });
+  captain.world.day = 0;
+  captain.psyche.needs.fatigue = 70;
+  const encargo = tablonDelPuerto(captain)[0];
+  const berries = captain.berries;
+  assert.equal(sugerirEncargo(captain, encargo).ok, true);
+
+  resolveLocalActivity(captain, () => 0);
+  assert.equal(captain.location.localTarget.type, "tavern");
+  resolveLocalActivity(captain, () => 0);
+  assert.equal(captain.localSuggestion, "puerto-tablon");
+  assert.equal(captain.encargoSugerido.id, encargo.id);
+  resolveLocalActivity(captain, () => 0);
+  assert.equal(captain.location.localTarget.type, "tablon");
+  const result = resolveLocalActivity(captain, () => 0);
+  assert.match(result.message, /Encargo cumplido/);
+  assert.equal(captain.berries, berries + encargo.pago);
+  assert.equal(captain.encargoSugerido, undefined);
+  assert.equal(captain.localSuggestion, undefined);
+});
+
+test("el resultado del encargo usa el azar de la simulación", () => {
+  const captain = createCharacter({ name: "Navegante", originSea: "East Blue" });
+  captain.world.day = 0;
+  const encargo = { id: "prueba", nombre: "Encargo arriesgado", riesgo: 3, pago: 100 };
+  sugerirEncargo(captain, encargo);
+  const berries = captain.berries;
+  resolveLocalActivity(captain, () => 0.99);
+  const result = resolveLocalActivity(captain, () => 0.99);
+  assert.match(result.message, /salió mal/);
+  assert.equal(captain.berries, berries);
+  assert.equal(captain.encargoSugerido, undefined);
+});
+
+test("un contrato de sangre sugerido captura a la presa del mundo al llegar", () => {
+  const captain = createCharacter({ name: "Navegante", originSea: "East Blue" });
+  captain.world.day = 0;
+  const target = { id: "presa", name: "Pirata", isl: "dawn", state: "libre", bounty: 8e6, fac: "pir" };
+  const sim = { t: 10, agents: [target] };
+  const encargo = tablonDelPuerto(captain, sim).find((item) => item.id === "sangre");
+  assert.ok(encargo);
+  sugerirEncargo(captain, encargo);
+  resolveLocalActivity(captain, () => 0, { sim });
+  const result = resolveLocalActivity(captain, () => 0, { sim });
+  assert.match(result.message, /Encargo cumplido/);
+  assert.equal(target.state, "calabozo");
 });
 
 test("arriving at a starting-island point of interest unlocks the starter decision", () => {
