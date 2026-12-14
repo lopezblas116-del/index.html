@@ -326,7 +326,7 @@ function startQuickAdventure() {
   ensureBlockOneData(character);
   persistRender(true);
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", {
-    detail: { message: `La isla está en conflicto: investiga el muelle y decide. Al resolverlo recibirás 3 tablones y los Berries necesarios para la chalupa (฿${CHALUPA_COST}).` }
+    detail: { message: `La isla está en conflicto: investiga el muelle y decide. Si ayudas, el puerto aportará materiales para tu chalupa (฿${CHALUPA_COST}); también puedes trabajar en el astillero.` }
   }));
 }
 listen(document, "onepiece:quick-start", startQuickAdventure);

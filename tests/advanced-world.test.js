@@ -91,8 +91,9 @@ test("market transactions enforce port, funds, inventory and priority", () => {
   c.whisper.priorityItems.push({ kind: "item", name: "Madera" });
   assert.equal(trade(c, "wood", "sell").ok, false);
   c.whisper.priorityItems = [];
+  const salePrice = marketPrices(c).wood.sell;
   assert.equal(trade(c, "wood", "sell").ok, true);
-  assert.equal(c.berries, 100 - price.buy + price.sell);
+  assert.equal(c.berries, 100 - price.buy + salePrice);
   assert.equal(trade(c, "wood", "sell").ok, false);
   assert.equal(trade(c, "toString", "buy").ok, false);
   c.location.atSea = true;

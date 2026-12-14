@@ -31,7 +31,9 @@ export function islandEncountersFor(island, character) {
         : isStarterAdventure
           ? `${crisis.opening} La pista ya está en tu bitácora; decide qué hacer con las provisiones.`
           : crisis.opening + (canonIsla ? ` ${canonIsla}` : ""),
-      warning: "La decisión quedará en la bitácora y cambiará los vínculos de esta isla.",
+      warning: isStarterAdventure
+        ? "Ayudar o mediar gana el apoyo del puerto; si seguís de largo tendrás que reunir tus propios materiales. La confianza también influye en el mercado de viaje."
+        : "La decisión quedará en la bitácora y cambiará la confianza y los precios del mercado de viaje de esta isla.",
       investigation: isStarterAdventure && !canChoose && cluePoi
         ? { poiId: cluePoi.id, label: `Pedir que investigue ${cluePoi.name}` }
         : null,

@@ -197,6 +197,9 @@ export function resolveIslandCrisis(character, choice, { source = "jugador" } = 
   if (!crisis || crisis.status !== "active" || !outcome || character.status === "dead") {
     return { ok: false, message: "Ese conflicto ya no está disponible." };
   }
+  if (character.captured || character.location?.atSea || character.location?.island !== crisis.location) {
+    return { ok: false, message: `Para intervenir debes estar libre en ${crisis.location}.` };
+  }
   const adventure = story.starterAdventure;
   const isStarterAdventure = adventure?.crisisId === crisis.id;
   if (isStarterAdventure && adventure.status !== "decision-ready") {
@@ -225,11 +228,15 @@ export function resolveIslandCrisis(character, choice, { source = "jugador" } = 
   if (isStarterAdventure) {
     adventure.status = "complete";
     adventure.choice = choice;
-    character.inventory ??= { provisions: 0, equipment: [], items: [] };
-    character.inventory.timber = Math.max(0, Number(character.inventory.timber) || 0) + 3;
-    const berryReward = Math.max(20, CHALUPA_COST - Math.max(0, Number(character.berries) || 0));
-    character.berries = Math.max(0, Number(character.berries) || 0) + berryReward;
-    rewardText = ` El puerto aporta 3 tablones y ฿${berryReward}; ya tienes materiales y fondos para construir una chalupa en el astillero.`;
+    if (choice === "ignore") {
+      rewardText = " El puerto no aporta materiales: puedes trabajar y recuperar madera en el astillero para construir tu chalupa.";
+    } else {
+      character.inventory ??= { provisions: 0, equipment: [], items: [] };
+      character.inventory.timber = Math.max(0, Number(character.inventory.timber) || 0) + 3;
+      const berryReward = Math.max(20, CHALUPA_COST - Math.max(0, Number(character.berries) || 0));
+      character.berries = Math.max(0, Number(character.berries) || 0) + berryReward;
+      rewardText = ` En agradecimiento, el puerto aporta 3 tablones y ฿${berryReward}; ya tienes materiales y fondos para construir una chalupa en el astillero.`;
+    }
   }
 
   const event = {
@@ -272,7 +279,6 @@ export function resolveIslandCrisis(character, choice, { source = "jugador" } = 
       } else {
         arco.beat = (Number(arco.beat) || 1) + 1;
         arco.nextBeatDay = crisis.resolvedDay + 4 + arco.beat;
-        islandState.tension = clamp(Math.max(Number(islandState.tension) || 0, 45 + arco.beat * 8), 0, 100); // el próximo latido aprieta
         desenlaceTxt = `La historia de ${crisis.location} sigue abierta: parte ${arco.beat}, y el pueblo ya sabe que ${character.name} respondió.`;
       }
     }

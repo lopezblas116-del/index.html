@@ -39,7 +39,7 @@ test("island crises persist a cause-linked event chain and change relationships"
   assert.equal(captain.world.story.relationships.Lina.score, 18);
   assert.equal(captain.world.story.relationships.Tomás.score, 4);
   assert.deepEqual(captain.world.story.islands.bruma, {
-    trust: 64, tension: 61, lastEventId: `${crisis.id}:resolved`
+    trust: 64, tension: 38, lastEventId: `${crisis.id}:resolved`
   });
   assert.equal(captain.world.story.events.length, 2);
   assert.match(captain.world.news[0].text, /ayudó a la comunidad/);
@@ -121,8 +121,45 @@ test("the starter adventure requires an actual island visit before the player's 
   assert.equal(captain.inventory.timber, 3);
   assert.equal(captain.berries, 120);
   assert.equal(captain.world.story.islands.bruma.trust, 58);
-  assert.equal(captain.world.story.islands.bruma.tension, 61); // el próximo latido aprieta (refs #28)
+  assert.equal(captain.world.story.islands.bruma.tension, 41);
   assert.match(result.event.text, /3 tablones y ฿20/);
+});
+
+test("ignorar el primer conflicto no recibe gratitud ni recursos del puerto", () => {
+  const captain = makeCaptain();
+  captain.starterChallenge = true;
+  captain.berries = 5;
+  captain.inventory = { timber: 0 };
+  captain.location.routeIndex = 0;
+  const startingIsland = { ...island, pois: [{ id: "departure-dock", name: "Muelle de Partida", type: "dock" }] };
+  beginStarterIslandAdventure(captain, startingIsland);
+  captain.location.localVenue = { id: "departure-dock" };
+  recordStarterClueVisit(captain, startingIsland, startingIsland.pois[0]);
+  const result = resolveIslandCrisis(captain, "ignore");
+  assert.equal(result.ok, true);
+  assert.equal(captain.berries, 5);
+  assert.equal(captain.inventory.timber, 0);
+  assert.equal(captain.world.story.starterAdventure.status, "complete");
+  assert.match(result.message, /trabajar y recuperar madera/);
+  assert.equal(captain.world.story.islands.bruma.trust, 42);
+  assert.equal(captain.world.story.islands.bruma.tension, 62);
+});
+
+test("una decisión local no puede ejecutarse desde el mar, otra isla o el cautiverio", () => {
+  const captain = makeCaptain();
+  beginIslandCrisis(captain, island, () => 0);
+  for (const location of [
+    { island: island.name, atSea: true },
+    { island: "Otra isla", atSea: false }
+  ]) {
+    captain.location = location;
+    assert.equal(resolveIslandCrisis(captain, "help").ok, false);
+    assert.equal(captain.world.story.activeCrisis.status, "active");
+  }
+  captain.location = { island: island.name, atSea: false };
+  captain.captured = { island: island.name };
+  assert.equal(resolveIslandCrisis(captain, "help").ok, false);
+  assert.equal(captain.world.story.activeCrisis.status, "active");
 });
 
 test("the starter reward tops up low Berry balances to the chalupa cost", () => {

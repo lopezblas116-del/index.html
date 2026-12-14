@@ -27,6 +27,10 @@
 
 ## Jugabilidad · 2026-12-14
 
+- **Causa y efecto**: ayudar o mediar en la primera historia gana apoyo para el
+  barco; ignorarla no da esa recompensa, pero sigue siendo posible trabajar y
+  recuperar madera. La confianza y la tensión afectan los precios de viaje de
+  ese puerto; solo los intercambios completados cambian su stock y su reputación.
 - **Tablón**: desde Puerto se puede tomar un encargo y conocer el resultado al instante.
   Cada encargo se intenta una vez al día por isla, también después de recargar; la
   recompensa suma experiencia y puede subir de nivel. Los encargos pendientes de
