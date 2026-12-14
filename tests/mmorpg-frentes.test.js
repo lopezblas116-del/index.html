@@ -144,7 +144,7 @@ test("#25 tributo: el Gobierno drena el 10% de la tesorería de cada isla gobern
   isla.owner_name = "Capitana Sumidero";
   isla.treasury = 1000;
   world.gobierno_tesoro = 0;
-  advanceLocalWorld(world, 1);
+  advanceLocalWorld(world, 1, () => 0.5);
   assert.equal(isla.treasury, 900);
   assert.equal(world.gobierno_tesoro, 100);
 });
