@@ -40,6 +40,9 @@
 - **Guaridas**: el duelo local ofrece asalto directo, guardia o infiltración, con
   riesgos visibles; el resultado del jefe y la isla se guarda en el mundo local.
   La sincronización de estos duelos en el mundo compartido aún no está disponible.
+- **Alianzas en la guarida**: con 60 de confianza, el puerto puede distraer a las
+  tropas y sorprender al jefe. Exponer a los vecinos cuesta 15 de confianza al
+  entrar, aun al retirarse; eso puede cambiar los precios del mercado de viaje.
 - **Pendiente prioritario**: confirmar los paneles en el teléfono del jugador (#36),
   mejorar el ritmo del primer viaje (#37) y convertir pistas en objetivos accionables
   (#39). El acceso y pago inmediatos avanzan #38, pero no completan todos sus criterios.

@@ -27,6 +27,14 @@ const FASES = {
 
 const DANIO_BASE = { devastador: 24, rapido: 11, aliento: 30 };
 
+export const CONFIANZA_APOYO_PUERTO = 60;
+export const COSTO_APOYO_PUERTO = 15;
+
+export function confianzaParaApoyo(character, islaId) {
+  const confianza = character?.world?.story?.islands?.[islaId]?.trust;
+  return confianza != null && Number.isFinite(Number(confianza)) ? Number(confianza) : 50;
+}
+
 // LA HISTORIA VIVE EN LOS GOLPES (capitán: «sentido de historia de One Piece»):
 // los jefes canon telegrafían SUS movimientos de firma — el duelo contra
 // Arlong se siente como Arlong, no como un stat block genérico
@@ -164,14 +172,26 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
   if (character.location?.atSea) return { ok: false, message: "La guarida está en tierra: primero hay que atracar." };
   if (!boss || boss.status !== "active") return { ok: false, message: "Sin jefe en pie en esta isla." };
   if (character.dueloEnCurso) return { ok: false, message: "Hay un duelo abierto: terminarlo antes de desafiar a otro." };
-  if (!["fight", "stealth", "defensive"].includes(tactic)) return { ok: false, message: "Esa táctica no está disponible." };
+  if (!["fight", "stealth", "defensive", "port-support"].includes(tactic)) return { ok: false, message: "Esa táctica no está disponible." };
+  if (tactic === "port-support") {
+    const isla = getMapIslands(character).find((entry) => entry.id === islaId && entry.name === character.location?.island);
+    if (!isla || boss.island_id !== isla.id) return { ok: false, message: "El apoyo solo puede pedirse en la isla del jefe." };
+    if (confianzaParaApoyo(character, islaId) < CONFIANZA_APOYO_PUERTO) {
+      return { ok: false, message: `Necesitas ${CONFIANZA_APOYO_PUERTO} de confianza en este puerto para pedir apoyo.` };
+    }
+  }
 
   // LA GUARIDA NO SE ENFRENTA LIMPIO: las tropas cobran su peaje antes del duelo
   // — y la TÁCTICA del arquitecto decide CUÁNTO pesa: sigilo 0.25 si sorprende
   // (o 1.5 si embosca), defensiva 0.5, pelear el precio entero
   const troops = Math.max(0, Number(boss.troops) || 0);
-  let multiplicador = tactic === "defensive" ? 0.5 : 1;
+  let multiplicador = tactic === "port-support" ? 0 : tactic === "defensive" ? 0.5 : 1;
   let sigiloSorprendio = null;
+  if (tactic === "port-support") {
+    const estado = character.world.story.islands[islaId];
+    estado.trust = confianzaParaApoyo(character, islaId) - COSTO_APOYO_PUERTO;
+    character.log.unshift({ time: new Date().toISOString(), message: `El puerto distrae a las tropas de ${boss.name}. Exponer a sus vecinos reduce la confianza a ${estado.trust}/100, incluso si te retiras.` });
+  }
   if (tactic === "stealth") {
     sigiloSorprendio = rng() < probabilidadSigiloJefe(character);
     multiplicador = sigiloSorprendio ? 0.25 : 1.5;
@@ -196,7 +216,8 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
     blindaje: tactic === "defensive" ? 0.85 : 1,
     intencion: null,
     relato: [
-      tactic === "defensive" ? "Entraste en guardia: menos peaje en las tropas y el cuerpo aguanta más cada golpe."
+      tactic === "port-support" ? "Los vecinos distrajeron a las tropas y sorprendieron al jefe. El puerto teme represalias por haberse expuesto."
+      : tactic === "defensive" ? "Entraste en guardia: menos peaje en las tropas y el cuerpo aguanta más cada golpe."
       : sigiloSorprendio ? `La infiltración funcionó: sorprendiste a ${boss.name} antes de que pudiera prepararse.`
       : sigiloSorprendio === false ? "La emboscada te recibió: llegás al duelo sangrando y él ya sabía que venías."
       : `${boss.name} te reconoce y sonríe con la boca llena de años de impunidad.`,
@@ -205,7 +226,7 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
   };
   // la táctica abre el duelo: el sigilo sorprendido deja al jefe vendado; la
   // emboscada llega con el golpe pesado ya en el aire
-  character.dueloEnCurso.intencion = elegirIntencion(rng, 1, sigiloSorprendio === true ? "vendado" : sigiloSorprendio === false ? "devastador" : null, boss.name);
+  character.dueloEnCurso.intencion = elegirIntencion(rng, 1, tactic === "port-support" || sigiloSorprendio === true ? "vendado" : sigiloSorprendio === false ? "devastador" : null, boss.name);
   character.log.unshift({ time: new Date().toISOString(), message: `Duelo abierto contra ${boss.name}: ${character.dueloEnCurso.intencion.texto}` });
   return { ok: true, message: `El duelo contra ${boss.name} comienza. Leé al jefe.` };
 }
