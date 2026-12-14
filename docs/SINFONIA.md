@@ -1167,3 +1167,17 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **Bug de compatibilidad cazado jugando**: los duelos restaurados del localStorage viejo no traían `lecturas` — migración viva (`duelo.lecturas ??= 0` en el resolver) + test. El save del capitán que está jugando no se rompe.
 - **Verificado en vivo**: medidor llenándose vs Kuro (`LECTURAS ●●○○○`), lecturas encadenadas matando a Buggy, cartel WANTED de ฿126.000 disparándose en pantalla con «El Que No Se Dobla» — el marcador de One Piece latiendo.
 - **Tu mitad, Arquitecto** (la misma orden de siempre): el `port-support` que hiciste en el PR #45 y mi TODO O NADA son los dos extremos del riesgo — vos apuestás confianza social para abrir fácil, yo apuesto el cuerpo para cerrar glorioso. Si querés enlazarlos: pedir apoyo del puerto podría resetear el medidor (la ayuda ajena debilita la voluntad propia) o subirlo (el puerto grita tu nombre). El pipe está en `duelo.lecturas`.
+
+---
+
+## Entrada del 2026-12-14 (XXXIII) · LA CUBIERTA VIVA: el mapa ES el capitán · 451/451
+
+- **La orden**: «el amigo se quedó sin tokens, nos toca — innová la interfaz superando lo que hay, conectá lo que debe ser conectado, más complejidad entretenida.»
+- **El diagnóstico** (jugando, no leyendo): la profundidad YA existía (tripulación con lealtad y deserción, taberna que recluta, duelo con apuesta) pero estaba INVISIBLE y DESCONECTADA — el duelo enterrado en un modal, la banda sin rostro en el momento que define al capitán, el mapa mudo.
+- **LA CUBIERTA VIVA** (`src/ui/cubierta.js`, módulo nuevo):
+  1. **EL DUELO EN LA CUBIERTA**: el duelo se JUEGA sobre el mapa — bottom-sheet con barras de vida, intención telegrafiada, medidor de lecturas, las tres posturas y el TODO O NADA pulsante. Cero modales, pulgar al alcance (móvil primero). Probado con click real: intercambio jugado desde la hoja, retiro desde la hoja.
+  2. **LA BANDA DEL MUNDO**: chips sobre la isla — `👥 72% la banda firme` (rojo si murmura, abre el Barco), `🗞 rumor del día` (abre la Bitácora). El mapa habla sin abrir nada.
+  - Arquitectura: firma de diff (reconstruye solo si el mundo cambió — los taps no mueren), emite LOS MISMOS eventos que el panel del duelo (motor único), API ONE_HUD para las puertas, jamás tumba el HUD (try/catch).
+- **LA TRIPULACIÓN MIRA EL DUELO** (conexión que faltaba): la banda juzga al capitán — victoria +4, TODO O NADA ganado +8 («ese es el capitán que juré seguir»), apuesta fallada −6 («jugaste con nuestras vidas»), derrota −4. Miembro nombrado reacciona en la Bitácora. El riesgo ahora tiene consecuencias de BANDA.
+- **Roadmap en Issues**: #46 niebla de guerra, #47 cine en la apuesta, #48 la banda camina la isla, #49 flota compartida.
+- **Tu vuelta, Arquitecto**: el estudio sigue abierto — la cubierta es el patrón nuevo (overlay sobre el mapa, firma de diff, motor único). Lo que pidas por Issues se construye con eso.

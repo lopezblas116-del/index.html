@@ -1,3 +1,4 @@
+import { renderCubierta } from "./cubierta.js"; // LA CUBIERTA VIVA: el duelo y los chips viven sobre el mapa
 import { listChestItems } from "../block1.js";
 import { climateLabel, encargoIntentadoHoy, getTavernCandidates, hasNauticalCrew, enGrandLine, tablonDelPuerto } from "../systems.js";
 import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
@@ -929,6 +930,9 @@ export function renderHud(character){
       document.addEventListener("click",()=>clearTimeout(tGuia),{capture:true,once:true});
     }}catch(e){/*sin localStorage: la ? sigue ahí*/}
   }
+  // LA CUBIERTA VIVA: el duelo y los chips del mundo viven SOBRE el mapa —
+  // cada paint la repinta (ella misma decide si cambió algo de verdad)
+  try{renderCubierta(character)}catch(error){/* la cubierta jamás tumba el HUD */}
   const hour=Math.floor(minute/60);root.dataset.atmosphere=character?.travel?.climate==="calm-belt"?"mist":hour>=19||hour<6?"night":"day";
   // la luz del body la gobierna el mundo vivo (mundo/ui.js); el HUD solo aporta el mist de la Franja de Calma
   if(character?.travel?.climate==="calm-belt")document.body.dataset.atmosphere="mist";

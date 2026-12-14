@@ -565,3 +565,61 @@ test("MIGRACIÓN DE SAVES: un duelo restaurado del save viejo (sin medidor) se j
   assert.equal(respuesta.ok, true, "el duelo viejo responde normal");
   assert.equal(captain.dueloEnCurso.lecturas, 1, "y el medidor nace: la migración es viva");
 });
+
+// ── LA TRIPULACIÓN MIRA EL DUELO (orden: «conecta lo que debe ser conectado») ──
+
+test("LA BANDA JUEGA: la tripulación sube la lealtad cuando el capitán vence (+4) y vibra con la apuesta ganada (+8)", () => {
+  const captain = makeCaptain();
+  captain.stats.strength = 12;
+  captain.crew = [
+    { name: "Nami del Sur", role: "Navegante", loyalty: 60 },
+    { name: "Roronoa Joven", role: "Espadachín", loyalty: 55 }
+  ];
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  for (let i = 0; i < 3; i++) responderDuelo(captain, "esquivar", AZAR_FIJO);
+  captain.dueloEnCurso.hpJefe = 5;
+  responderDuelo(captain, "golpear", AZAR_FIJO); // victoria común (no apuesta)
+  assert.deepEqual(captain.crew.map((m) => m.loyalty), [64, 59], "+4 a cada uno por la victoria común");
+  // la apuesta ganada: +8 y la línea del juramento
+  const world2 = makeWorldConJefe();
+  iniciarDuelo(captain, world2.bosses[0], AZAR_FIJO);
+  captain.crew = [{ name: "Nami del Sur", role: "Navegante", loyalty: 50 }];
+  for (let i = 0; i < 3; i++) responderDuelo(captain, "esquivar", AZAR_FIJO);
+  captain.dueloEnCurso.hpJefe = 3;
+  const veredicto = responderDuelo(captain, "todo-o-nada", AZAR_FIJO);
+  assert.equal(veredicto.apuestaGanada, true);
+  assert.equal(captain.crew[0].loyalty, 58, "la apuesta ganada vale +8");
+  assert.ok(captain.log.some((l) => /capitán que juré seguir/.test(l.message)), "la cubierta vibra con nombre y apellido");
+});
+
+test("LA BANDA JUEGA II: la apuesta fallada asusta (−6), la derrota pesa (−4) y el tope no se rompe", () => {
+  const captain = makeCaptain();
+  captain.stats.strength = 12;
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  captain.crew = [{ name: "Usopp Nervioso", role: "Tirador", loyalty: 70 }];
+  for (let i = 0; i < 3; i++) responderDuelo(captain, "esquivar", AZAR_FIJO);
+  captain.dueloEnCurso.hpJefe = 90;
+  responderDuelo(captain, "todo-o-nada", AZAR_FIJO); // la bestia respira
+  assert.equal(captain.crew[0].loyalty, 64, "la apuesta fallada cuesta −6");
+  assert.ok(captain.log.some((l) => /jugaste con nuestras vidas/.test(l.message)), "la banda protesta con nombre");
+  // derrota: −4
+  const captain2 = makeCaptain();
+  captain2.stats.health = 1;
+  captain2.crew = [{ name: "Chico Valiente", loyalty: 50 }];
+  iniciarDuelo(captain2, world.bosses[0], AZAR_FIJO);
+  captain2.dueloEnCurso.intencion = { tipo: "devastador", texto: "todo encima" };
+  const veredicto = responderDuelo(captain2, "golpear", AZAR_FIJO);
+  assert.equal(veredicto.resultado, "derrota");
+  assert.equal(captain2.crew[0].loyalty, 46, "la derrota cuesta −4");
+  // el tope: lealtad 99 + victoria no rompe el 100
+  const captain3 = makeCaptain();
+  captain3.stats.strength = 12;
+  captain3.crew = [{ name: "Fan Total", loyalty: 99 }];
+  const world3 = makeWorldConJefe();
+  iniciarDuelo(captain3, world3.bosses[0], AZAR_FIJO);
+  captain3.dueloEnCurso.hpJefe = 5;
+  responderDuelo(captain3, "golpear", AZAR_FIJO);
+  assert.equal(captain3.crew[0].loyalty, 100, "el tope de la lealtad respeta 100");
+});

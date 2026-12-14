@@ -351,6 +351,7 @@ export function responderDuelo(character, accion, rng = Math.random) {
       ? `${duelo.jefe} cae de rodillas: el golpe que apostaste cierra la era del tirano.`
       : `${duelo.jefe} cae de rodillas: la guarida entera aguanta el aire.`);
     character.log.unshift({ time: new Date().toISOString(), message: `Duelo ganado: ${duelo.jefe} cayó tras ${duelo.turno} intercambios${apuesta ? " (TODO O NADA)" : ""}.` });
+    reaccionTripulacion(character, rng, apuesta ? "apuestaGanada" : "victoria", duelo.jefe);
     character.dueloEnCurso = null;
     return { ok: true, resultado: "victoria", apuestaGanada: apuesta, relato: lineas, message: `Le ganaste el duelo a ${duelo.jefe}.` };
   }
@@ -364,6 +365,7 @@ export function responderDuelo(character, accion, rng = Math.random) {
     character.world.news.unshift({ type: "rumor", text: `Se rumorea que ${character.name} cayó ante ${duelo.jefe} — el puerto lo susurra y la recompensa espera su próximo intento.`, day: character.world.day, location: character.location?.island });
     character.world.news = character.world.news.slice(0, 60);
     character.log.unshift({ time: new Date().toISOString(), message: `Duelo perdido contra ${duelo.jefe} tras ${duelo.turno} intercambios. La guarida queda en pie.` });
+    reaccionTripulacion(character, rng, "derrota", duelo.jefe);
     character.dueloEnCurso = null;
     return { ok: true, resultado: "derrota", relato: lineas, message: `El duelo contra ${duelo.jefe} te venció. Volvé cuando el cuerpo aguante más.` };
   }
@@ -389,6 +391,28 @@ export function responderDuelo(character, accion, rng = Math.random) {
   return { ok: true, resultado: null, relato: lineas, message: "El duelo sigue." };
 }
 
+// LA TRIPULACIÓN MIRA EL DUELO: la lealtad no es un número suelto — la banda
+// juzga al capitán cuando arriesga. Canon: los que siguen a Luffy lo siguen
+// POR cómo arriesga (Zoro juró tras ver el riesgo, no tras las victorias).
+//   victoria común +4 · TODO O NADA ganado +8 (la cubierta vibra)
+//   TODO O NADA fallado −6 (jugaste con nuestras vidas) · derrota −4
+function reaccionTripulacion(character, rng, tipo, jefe) {
+  const crew = character.crew;
+  if (!Array.isArray(crew) || !crew.length) return;
+  const cambios = { victoria: 4, apuestaGanada: 8, apuestaFallada: -6, derrota: -4 };
+  const delta = cambios[tipo] ?? 0;
+  if (!delta) return;
+  for (const member of crew) member.loyalty = Math.max(0, Math.min(100, (Number(member.loyalty) || 50) + delta));
+  const member = crew[Math.floor(rng() * crew.length)] || crew[0];
+  const lineas = {
+    victoria: `${member.name} canta la victoria en la cubierta: ${jefe} cayó y la banda lo vio. La lealtad sube (${delta > 0 ? "+" : ""}${delta}).`,
+    apuestaGanada: `${member.name} te mira distinto después del golpe que apostaste: "ese es el capitán que juré seguir". La cubierta entera vibra (+${delta} lealtad).`,
+    apuestaFallada: `${member.name} aprieta los puños en la cubierta: "jugaste con nuestras vidas, capitán". La bestia respiró y la banda lo sintió (${delta} lealtad).`,
+    derrota: `${member.name} te carga de vuelta al puerto: la derrota pesa doble cuando todos la ven (${delta} lealtad).`
+  };
+  character.log.unshift({ time: new Date().toISOString(), message: lineas[tipo] });
+}
+
 // EL TODO O NADA (capitán: «arriesguense»): con 3 lecturas limpias la voluntad
 // se afina y se abre LA apuesta — todo el daño en un golpe que puede cerrar la
 // era del tirano, o despertar a la bestia que te cobra con todo. La adicción
@@ -406,6 +430,7 @@ function responderTodoONada(character, rng) {
     duelo.apuestaGanada = true; // la victoria se cobra con el precio del riesgo
     lineas.push(`${duelo.jefe} cae con el golpe que apostaste: la guarida entera no puede respirar.`);
     character.log.unshift({ time: new Date().toISOString(), message: `TODO O NADA: ${duelo.jefe} cayó con la apuesta de ${character.name} tras ${duelo.turno} intercambios.` });
+    reaccionTripulacion(character, rng, "apuestaGanada", duelo.jefe);
     character.dueloEnCurso = null;
     return { ok: true, resultado: "victoria", apuestaGanada: true, relato: lineas, message: `La apuesta pagó: ${duelo.jefe} cayó con tu golpe final.` };
   }
@@ -422,6 +447,7 @@ function responderTodoONada(character, rng) {
     lineas.push("Quedás de pie por inercia: el cuerpo no aguanta otra apuesta.");
   }
   character.log.unshift({ time: new Date().toISOString(), message: `TODO O NADA falló contra ${duelo.jefe}: la bestia respiró (+${respiracion} HP) y cobró a 1.7×.` });
+  reaccionTripulacion(character, rng, "apuestaFallada", duelo.jefe);
   // el jefe sigue vivo: nueva intención con la furia puesta
   duelo.intencion = elegirIntencion(rng, duelo.fase, null, duelo.jefe);
   duelo.relato = [...lineas, duelo.intencion.texto, ...(duelo.relato || [])].slice(0, 5);
