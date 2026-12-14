@@ -399,6 +399,10 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
 // liberada, confianza del pueblo, noticia en la Bitácora.
 export function liquidarCaidaJefe(character, world, boss, island) {
   const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
+  // LA CABEZA VALE (causa → efecto canon): tirar a un tirano no se paga solo
+  // con berries — la Marina registra la hazaña y el cartel SE BUSCA sube
+  // (Arlong 20M → Luffy 30M: la fama se gana contra nombres, no contra nada)
+  addReputation(character, Math.round(Math.max(60000, (Number(boss.reward) || 400000) / 3)), `la caída de ${boss.name}`);
   boss.status = "imprisoned";
   boss.troops = 0;
   delete boss.secret_location;
@@ -416,7 +420,18 @@ export function liquidarCaidaJefe(character, world, boss, island) {
   character.world.news ??= [];
   character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });
   addLog(character, `${boss.name} cayó en su guarida. Recompensa: ฿${formatNum(earned)}.`);
-  return { earned };
+  // EL DUELO ALIMENTA EL HAKI: vencer a un tirano es batalla peligrosa — las
+  // mismas causas que resolveCombat (cicatrices, resonancia) y la misma ley
+  // canon: en los Cuatro Mares el Haki no despierta
+  const ruta = routeFor(character.originSea);
+  const enGrandLine = ruta.indexOf("Reverse Mountain") >= 0 && Number(character.location?.routeIndex) >= ruta.indexOf("Reverse Mountain");
+  if (enGrandLine) {
+    character.haki.grandLineSince ??= Date.now();
+    character.haki.survivalEvents += 1;
+    character.haki.resonance = (Number(character.haki.resonance) || 0) + 3;
+  }
+  const haki = learnCombatTechnique(character);
+  return { earned, haki };
 }
 
 // La guarida no se enfrenta limpio: las tropas cobran su peaje antes del duelo.

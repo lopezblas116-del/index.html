@@ -780,9 +780,14 @@ listen(document, "onepiece:hud-duelo-responder", (event) => {
     const isla = dueloPrevio.islaId ? islas.find((entry) => entry.id === dueloPrevio.islaId) : islas.find((entry) => entry.name === character.location?.island);
     const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.name === dueloPrevio.jefe && entry.status === "active");
     if (jefe && isla) {
-      const { earned } = liquidarCaidaJefe(character, world, jefe, isla);
+      const { earned, haki } = liquidarCaidaJefe(character, world, jefe, isla);
       recompensaFlotante(`+฿${earned}`);
       sentirPorPago(character, earned);
+      if (haki && /Despierta/.test(haki)) {
+        // EL CIELO SE RAJA OTRA VEZ: el despertar es EL momento — se anuncia
+        // (mi intento compuesto con la integración al red del arquitecto)
+        document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: haki.trim() } }));
+      }
       worldChanged = true;
     } else message = "El jefe del duelo ya no está disponible; no se ha entregado recompensa.";
   }

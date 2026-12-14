@@ -3,11 +3,13 @@
 // lo pesado se esquiva, lo que carga se corta, lo rápido castiga.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createCharacter, liquidarCaidaJefe } from "../src/game.js";
+import { createCharacter, liquidarCaidaJefe, routeFor } from "../src/game.js";
 import { createLocalWorld } from "../src/geopolitics.js";
 import { iniciarDuelo, responderDuelo, retirarDuelo } from "../src/duelo.js";
 
 const AZAR_FIJO = () => 0.05; // siempre devastador y el primer renglón del telegraf
+
+function character_haki(c) { return c.haki || {}; }
 
 function makeCaptain() {
   const captain = createCharacter({ name: "Capitana", originSea: "East Blue" });
@@ -265,4 +267,92 @@ test("TÁCTICA QUE NO EXISTE NO ABRE DUELO: los candados del arquitecto se respe
   assert.equal(inicio.ok, false);
   assert.match(inicio.message, /táctica no está disponible/);
   assert.equal(captain.dueloEnCurso, undefined);
+});
+
+// ── LAS CONEXIONES ESENCIALES (capitán: «causa y efecto, el porqué de las cosas») ──
+
+test("SABOR CANON: el telegraf de Arlong nombra su diente de sierra, no un golpe genérico", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO); // rng 0.05 → devastador
+  assert.match(captain.dueloEnCurso.intencion.texto, /SHARK ON DARTS|hocico de sierra/, "la historia vive en los golpes");
+  // el telegraf canon respeta las fases: la furia acelera la misma firma
+  captain.dueloEnCurso.hpJefe = 95; // el intercambio baja 42: 95-42 = 53 → fase 2
+  responderDuelo(captain, "esquivar", AZAR_FIJO);
+  assert.match(captain.dueloEnCurso.intencion.texto, /la furia lo acelera/);
+});
+
+test("SABOR CANON: los jefes sin ficha canon tienen telegraf genérico (ningún texto roto)", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  world.bosses = [{ name: "Tirano Sin Nombre", status: "active", island_id: "dawn", troops: 0, reward: 100000, hideout: "Isla Dawn" }];
+  const inicio = iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  assert.equal(inicio.ok, true);
+  assert.ok(captain.dueloEnCurso.intencion.texto.length > 20, "el fallback genérico siempre habla");
+});
+
+test("EL DUELO ALIMENTA EL HAKI (causa canon): batalla peligrosa suma cicatrices y resonancia en el Grand Line", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  const idx = routeFor("East Blue").indexOf("Reverse Mountain"); // la puerta al Paraíso (idx 6)
+  captain.location.routeIndex = idx; // cruzar la puerta: mismo cálculo que resolveCombat
+  const cicatricesAntes = character_haki(captain).survivalEvents || 0;
+  const resonanciaAntes = character_haki(captain).resonance || 0;
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  responderDuelo(captain, "esquivar", AZAR_FIJO);
+  assert.equal(character_haki(captain).survivalEvents, cicatricesAntes + 1, "cada intercambio con un tirano deja marca");
+  assert.equal(character_haki(captain).resonance, resonanciaAntes + 3, "el duelo es batalla peligrosa (+3, como el mar manda)");
+});
+
+test("EL HAKI NO DESPIERTA EN LOS CUATRO MARES: la ley canon se respeta (East Blue no alimenta)", () => {
+  const captain = makeCaptain(); // East Blue, routeIndex 0: antes de Reverse Mountain
+  const world = makeWorldConJefe();
+  const resonanciaAntes = captain.haki.resonance; // East Blue fresca: undefined, el Haki aún no respira
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  responderDuelo(captain, "esquivar", AZAR_FIJO);
+  assert.equal(character_haki(captain).resonance, resonanciaAntes, "sin Grand Line, sin causa: el canon manda");
+});
+
+test("LA CABEZA VALE: caer un tirano sube el cartel SE BUSCA (causa → efecto canon)", () => {
+  const captain = makeCaptain();
+  captain.faction = "Pirata";
+  const world = makeWorldConJefe();
+  world.bosses[0].reward = 600000; // Arlong: ฿600k → reputación ≈ 200k
+  captain.world.shared = { world };
+  captain.world.story = { islands: { dawn: { trust: 50, tension: 50 } } };
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  let veredicto = null;
+  for (let i = 0; i < 6 && !veredicto; i++) {
+    veredicto = responderDuelo(captain, "esquivar", AZAR_FIJO).resultado || null;
+  }
+  assert.equal(veredicto, "victoria");
+  liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" });
+  assert.ok(captain.bounty >= 200000 - 1000, `la Marina registra la hazaña (bounty: ${captain.bounty})`);
+  assert.ok(captain.world.news.some((n) => n.text.includes("SE BUSCA")), "el cartel se cuelga en la Bitácora");
+  assert.match(captain.world.news[0].text, /cayó en su guarida/, "la hazaña sigue siendo la primera noticia");
+});
+
+test("EL DESPERTAR LLEGA CUANDO LA CAUSA EXISTE: resonancia + cicatrices + Grand Line abren la puerta", () => {
+  const captain = makeCaptain();
+  captain.faction = "Pirata";
+  captain.haki.grandLineSince = Date.now() - 45 * 24 * 60 * 60 * 1000; // meses en el Paraíso
+  captain.haki.survivalEvents = 5; // cicatrices reales (umbral: 3 sin resonancia)
+  const world = makeWorldConJefe();
+  const idx = routeFor("East Blue").indexOf("Reverse Mountain");
+  captain.location.routeIndex = idx; // cruzar la puerta
+  captain.world.shared = { world };
+  captain.world.story = { islands: { dawn: { trust: 50, tension: 50 } } };
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO);
+  let veredicto = null;
+  for (let i = 0; i < 6 && !veredicto; i++) {
+    veredicto = responderDuelo(captain, "esquivar", AZAR_FIJO).resultado || null;
+  }
+  assert.equal(veredicto, "victoria");
+  const azarDespierto = () => 0.01; // el dado del despertar entra (chance 0.1)
+  const originalRandom = Math.random;
+  try {
+    Math.random = azarDespierto;
+    const { haki } = liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" });
+    assert.match(haki, /Despierta el Haki/, "la puerta se abre: el duelo fue la causa final");
+  } finally { Math.random = originalRandom; }
 });
