@@ -1,6 +1,7 @@
 import { activeIslandCrisis } from "./narrative_engine.js";
 import { lineaCanon } from "./lore_encuentros.js";
 import { probabilidadSigiloJefe } from "./game.js";
+import { confianzaParaApoyo, CONFIANZA_APOYO_PUERTO, COSTO_APOYO_PUERTO } from "./duelo.js";
 
 export function islandEncountersFor(island, character) {
   const present = island && character?.status !== "dead" && !character?.captured &&
@@ -60,16 +61,19 @@ export function islandEncountersFor(island, character) {
   const jefe = world?.bosses?.find((entry) => entry.island_id === island.id && entry.status === "active");
   if (jefe) {
     const sigilo = Math.round(probabilidadSigiloJefe(character) * 100);
+    const confianza = confianzaParaApoyo(character, island.id);
+    const apoyo = confianza >= CONFIANZA_APOYO_PUERTO;
     encounters.push({
       action: "boss",
       title: `La guarida de ${jefe.name}`,
       description: `El tirano sigue en pie: ${Math.max(0, Number(jefe.troops) || 0)} tropas defienden su guarida. La recompensa pende de su cabeza: ฿${Number(jefe.reward || 0).toLocaleString("es")}.`,
-      warning: `Asalto: entrada directa. Guardia: mitad del daño de tropas y 15% menos daño durante el duelo. Sigilo (${sigilo}%): si funciona, evita la mayor parte de las tropas y sorprende al jefe; si falla, aumenta el daño de tropas y el jefe ataca primero. El duelo puede dejarte con 1 HP.${character.world?.shared?.status && character.world.shared.status !== "local" ? " Disponible solo en el mundo local." : ""}`,
+      warning: `Asalto: entrada directa. Guardia: mitad del daño de tropas y 15% menos daño durante el duelo. Sigilo (${sigilo}%): si funciona, evita la mayor parte de las tropas y sorprende al jefe; si falla, aumenta el daño de tropas y el jefe ataca primero. Apoyo del puerto: requiere ${CONFIANZA_APOYO_PUERTO} de confianza (actual: ${confianza}); los vecinos distraen a todas las tropas y sorprenden al jefe, pero exponerlos cuesta ${COSTO_APOYO_PUERTO} de confianza incluso si te retiras. Puede afectar los precios del mercado de viaje. El duelo puede dejarte con 1 HP.${character.world?.shared?.status && character.world.shared.status !== "local" ? " Disponible solo en el mundo local." : ""}`,
       investigation: null,
       actions: [
         { choice: "fight", label: "Asalto directo" },
         { choice: "defensive", label: "Avanzar con guardia" },
-        { choice: "stealth", label: "Intentar infiltración" }
+        { choice: "stealth", label: "Intentar infiltración" },
+        ...(apoyo ? [{ choice: "port-support", label: "Pedir apoyo al puerto" }] : [])
       ]
     });
   }

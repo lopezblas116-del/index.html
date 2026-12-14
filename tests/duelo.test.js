@@ -3,9 +3,13 @@
 // lo pesado se esquiva, lo que carga se corta, lo rápido castiga.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createCharacter, liquidarCaidaJefe } from "../src/game.js";
+import { createCharacter, liquidarCaidaJefe, loadGame, saveGame } from "../src/game.js";
 import { createLocalWorld } from "../src/geopolitics.js";
 import { iniciarDuelo, responderDuelo, retirarDuelo } from "../src/duelo.js";
+import { islandEncountersFor } from "../src/island_encounters.js";
+import { marketStoryEffect } from "../src/combat_economy.js";
+import { beginIslandCrisis, resolveIslandCrisis } from "../src/narrative_engine.js";
+import { getMapIslands } from "../src/map.js";
 
 const AZAR_FIJO = () => 0.05; // siempre devastador y el primer renglón del telegraf
 
@@ -265,4 +269,87 @@ test("TÁCTICA QUE NO EXISTE NO ABRE DUELO: los candados del arquitecto se respe
   assert.equal(inicio.ok, false);
   assert.match(inicio.message, /táctica no está disponible/);
   assert.equal(captain.dueloEnCurso, undefined);
+});
+
+test("ayudar al puerto abre una alianza arriesgada que afecta el duelo y el mercado", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  captain.world.shared = { status: "local", world };
+  const island = getMapIslands(captain).find((entry) => entry.id === "dawn");
+  beginIslandCrisis(captain, island, () => 0);
+  assert.equal(resolveIslandCrisis(captain, "help").ok, true);
+  assert.equal(captain.world.story.islands.dawn.trust, 64);
+  assert.equal(marketStoryEffect(captain).buy, 0.95);
+  const card = islandEncountersFor(island, captain).find((entry) => entry.action === "boss");
+  assert.ok(card.actions.some((action) => action.choice === "port-support"));
+  assert.match(card.warning, /cuesta 15 de confianza incluso si te retiras/);
+
+  const health = captain.stats.health;
+  assert.equal(iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn", "port-support").ok, true);
+  assert.equal(captain.stats.health, health);
+  assert.equal(captain.dueloEnCurso.intencion.tipo, "vendado");
+  assert.equal(captain.world.story.islands.dawn.trust, 49);
+  assert.equal(marketStoryEffect(captain).buy, 1.05);
+  assert.match(captain.log.find((line) => /El puerto distrae/.test(line.message)).message, /49\/100/);
+  retirarDuelo(captain);
+  assert.equal(captain.world.story.islands.dawn.trust, 49);
+  assert.equal(world.bosses[0].status, "active");
+  assert.ok(!islandEncountersFor(island, captain).find((entry) => entry.action === "boss").actions.some((action) => action.choice === "port-support"));
+});
+
+test("el apoyo exige confianza y la isla correcta, sin consumir nada al rechazarlo", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  const island = getMapIslands(captain).find((entry) => entry.id === "dawn");
+  beginIslandCrisis(captain, island, () => 0);
+  assert.equal(resolveIslandCrisis(captain, "ignore").ok, true);
+  const health = captain.stats.health;
+  assert.match(iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn", "port-support").message, /Necesitas 60/);
+  assert.equal(captain.world.story.islands.dawn.trust, 42);
+  assert.equal(captain.stats.health, health);
+  assert.equal(captain.dueloEnCurso, undefined);
+  captain.world.story.islands.dawn.trust = 64;
+  world.bosses[0].island_id = "otra";
+  assert.match(iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn", "port-support").message, /isla del jefe/);
+  assert.equal(captain.world.story.islands.dawn.trust, 64);
+  assert.equal(captain.dueloEnCurso, undefined);
+});
+
+test("una victoria con apoyo derrota al jefe y recupera la confianza", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  captain.world.story = { islands: { dawn: { trust: 64, tension: 50 } } };
+  assert.equal(iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn", "port-support").ok, true);
+  let resultado;
+  for (let i = 0; i < 6 && !resultado; i++) resultado = responderDuelo(captain, "esquivar", AZAR_FIJO).resultado;
+  assert.equal(resultado, "victoria");
+  liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" });
+  assert.equal(world.bosses[0].status, "imprisoned");
+  assert.equal(captain.world.story.islands.dawn.trust, 64);
+  assert.equal(captain.captures, 1);
+});
+
+test("la confianza gastada y el duelo con apoyo sobreviven al guardado real", () => {
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const store = new Map();
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value)
+  } });
+  try {
+    const captain = makeCaptain();
+    const world = makeWorldConJefe();
+    captain.world.story = { islands: { dawn: { trust: 60, tension: 50 } } };
+    assert.equal(iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn", "port-support").ok, true);
+    assert.equal(saveGame(captain), true);
+    const restored = loadGame();
+    assert.equal(restored.world.story.islands.dawn.trust, 45);
+    assert.equal(restored.dueloEnCurso.intencion.tipo, "vendado");
+    assert.equal(retirarDuelo(restored).ok, true);
+    assert.equal(saveGame(restored), true);
+    assert.equal(loadGame().world.story.islands.dawn.trust, 45);
+  } finally {
+    if (originalStorage) Object.defineProperty(globalThis, "localStorage", originalStorage);
+    else delete globalThis.localStorage;
+  }
 });
