@@ -11,6 +11,8 @@ import { createHakiProfile, ensureHakiProfile, fruitNear } from "./power_systems
 import { maybeCaptureAtAuction } from "./politics.js";
 import missionData from "./data/missions_data.json" with { type: "json" };
 import { PULSE_MS, STORAGE_KEYS } from "./config.js";
+import { gainExperience } from "./progression.js";
+export { gainExperience } from "./progression.js";
 import { ensurePoliticalStance } from "./lore_engine.js";
 import { readStorage, writeJSON } from "./storage_adapter.js";
 import { advanceClock, MINUTES_PER_PULSE } from "./time_engine.js";
@@ -224,18 +226,6 @@ export function saveGame(character) {
 export function addLog(character, message) {
   character.log.unshift({ time: new Date().toISOString(), message });
   character.log = character.log.slice(0, 80);
-}
-export function gainExperience(character, amount) {
-  character.experience += amount;
-  let leveled = false;
-  while (character.experience >= character.level * 100) {
-    character.experience -= character.level * 100;
-    character.level += 1;
-    character.stats.maxHealth += 5;
-    character.stats.health = Math.min(character.stats.maxHealth, character.stats.health + 5);
-    leveled = true;
-  }
-  return leveled;
 }
 function updateRank(character) {
   if (character.faction === "Marine") {

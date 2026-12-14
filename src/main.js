@@ -14,8 +14,8 @@ import { sincronizarEstado } from "../js/state.js";
 import { generateRandomOrigin, isBiographyValid } from "./character_creation.js";
 import { ensureBlockOneData, initBlock1 } from "./block1.js";
 import {
-  draftTestament, ensureAdvancedSystems, performDockyardAction,
-  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo
+  cancelarEncargo, draftTestament, ensureAdvancedSystems, performDockyardAction,
+  setClimateZone, suggestNavigation, tavernAction, tablonDelPuerto, sugerirEncargo, tomarEncargo
 } from "./systems.js";
 import { pagarTributo, desoibirTributo, consultarFilosofo } from "./world_government.js";
 import { trade } from "./combat_economy.js";
@@ -485,6 +485,20 @@ listen(document, "onepiece:hud-tablon-suggest", (event) => {
   persistRender();
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
   document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
+});
+listen(document, "onepiece:hud-tablon-take", (event) => {
+  const result = tomarEncargo(character, event.detail?.encargoId);
+  if (result.ok) {
+    persistRender();
+    if (result.exito) recompensaFlotante(`+฿${result.pago}`, event.detail?.x, event.detail?.y);
+    document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
+  }
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+});
+listen(document, "onepiece:hud-tablon-cancel", () => {
+  const result = cancelarEncargo(character);
+  if (result.ok) persistRender();
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
 });
 listen(document, "onepiece:hud-tributo-action", (event) => {
   // el desfile celestial: la cortesía o la leyenda, con las consecuencias incluidas

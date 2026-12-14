@@ -1,5 +1,5 @@
 import { listChestItems } from "../block1.js";
-import { climateLabel, getTavernCandidates, hasNauticalCrew, enGrandLine, tablonDelPuerto } from "../systems.js";
+import { climateLabel, encargoIntentadoHoy, getTavernCandidates, hasNauticalCrew, enGrandLine, tablonDelPuerto } from "../systems.js";
 import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
 import { resumenGobierno, filosofoDeIsla, planosDeArquitecto, pagarTributo, desoibirTributo } from "../world_government.js";
 import { dominioDeMar } from "../geopolitics.js";
@@ -172,7 +172,7 @@ function renderTablonDelDia(container,c){
   if(c.location?.atSea||c.status==="dead")return;
       const tablon=document.createElement("section");tablon.className="one-hud-tablon";
       const tabH=document.createElement("h3");tabH.innerHTML=svgIcon("boards")+" Tablón de Puerto · encargos del día";tablon.append(tabH);
-      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent=`Elegí uno: tu avatar lo resuelve según su carácter — y cada encargo cambia la isla.`;
+      const tabIntro=document.createElement("p");tabIntro.className="one-hud-muted";tabIntro.textContent="Elegí un encargo: se resuelve al instante, con posibilidad de ganar o sufrir heridas. Cada uno puede intentarse una vez por día en este puerto.";
       tablon.append(tabIntro);
       const ENCARGOS=tablonDelPuerto(c);
       const nivelRiesgo={1:["Bajo","riesgo-bajo"],2:["Medio","riesgo-medio"],3:["Alto","riesgo-alto"]};
@@ -185,12 +185,13 @@ function renderTablonDelDia(container,c){
         head.append(badge,nombre);
         const texto=document.createElement("small");texto.textContent=`${encargo.texto} · Pago\u00A0฿${encargo.pago}`;
         info.append(head,texto);
-        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent="Sugerir";btn.setAttribute("aria-label",`Sugerir a ${c.name||"el avatar"}`);
-        btn.addEventListener("click",()=>emit("tablon-suggest",{encargoId:encargo.id}));
+        const intentado=encargoIntentadoHoy(c,encargo);
+        const btn=document.createElement("button");btn.type="button";btn.className="one-hud-action";btn.textContent=intentado?"Intentado hoy":"Tomar encargo";btn.disabled=intentado||Boolean(c.captured);btn.setAttribute("aria-label",`${intentado?"Ya intentado":"Tomar encargo"}: ${encargo.nombre}`);
+        btn.addEventListener("click",()=>{const r=btn.getBoundingClientRect();emit("tablon-take",{encargoId:encargo.id,x:r.left+r.width/2,y:r.top+r.height/2})});
         fila.append(info,btn);
         tablon.append(fila);
       }
-      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo pendiente: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} irá al tablón cuando pueda.`;tablon.append(pendiente)}
+      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo pendiente: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} irá al tablón cuando pueda.`;const cancelar=document.createElement("button");cancelar.type="button";cancelar.className="one-hud-action";cancelar.textContent="Cancelar encargo pendiente";cancelar.addEventListener("click",()=>emit("tablon-cancel"));tablon.append(pendiente,cancelar)}
   container.append(tablon);
 }
 
@@ -842,7 +843,7 @@ export function renderHud(character){
   renderBranch(character);
   // re-render del panel abierto SOLO cuando su contenido cambió de verdad:
   // antes se reconstruía todo el modal en cada paint (perdía scroll, detalles abiertos y foco)
-  const sig=JSON.stringify([currentPanel,character?.berries,character?.level,character?.status,(character?.log||[]).length,(character?.availableContracts||[]).length,(character?.crew||[]).length,character?.world?.day,character?.experience,character?.bounty]);
+  const sig=JSON.stringify([currentPanel,character?.berries,character?.level,character?.status,(character?.log||[]).length,(character?.availableContracts||[]).length,(character?.crew||[]).length,character?.world?.day,character?.experience,character?.bounty,currentPanel==="boards"?[character?.location?.island,character?.encargosPorPuerto,character?.encargoSugerido,character?.captured]:null]);
   const writingChat=["chat","quick"].includes(currentPanel)&&[...root.querySelectorAll(".one-hud-content textarea")].some(input=>input.value.trim());
   // Los paneles del nav deben sobrevivir a cada re-render del HUD: si el panel abierto
   // no está en esta lista, el overlay se reconstruye y el usuario lo ve "cerrarse solo".

@@ -24,7 +24,9 @@
   <script>
     // EL MUNDO NUNCA SE QUEDA VIEJO: GitHub Pages cachea los assets por un año —
     // sin este guardián, el jugador navega builds viejas mezcladas con HTML nuevo.
-    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=3') // cambia la URL ⇒ el navegador re-instala HOY, sin esperar 24 h.catch(() => {}));
+    if ('serviceWorker' in navigator) addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js?v=3').catch((error) => console.warn('[arranque] No se pudo registrar el modo sin conexión:', error));
+    });
     // EL GESTO DE INSTALAR: el navegador solo lo ofrece una vez — si se deja
     // caer, el botón de Ajustes nunca aparece. Lo capturamos y lo guardamos vivo.
     addEventListener('beforeinstallprompt', (e) => {
