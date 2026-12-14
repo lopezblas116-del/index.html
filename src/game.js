@@ -280,6 +280,33 @@ export function checkDeath(character, cause) { // exportada para el puente del B
   addLog(character, `${character.name} ha caído (${cause}). Su nombre entra en el Panteón de Leyendas; su linaje continúa.`);
   return true;
 }
+// EL DESPERTAR DEL HAKI, CONTADO (orden: «causa → efecto → consecuencia bien
+// escrita»): la misma aritmética que learnCombatTechnique usa para decidir,
+// expuesta para que la UI la muestre — el jugador ve POR QUÉ aún no despierta.
+export function estadoHaki(character) {
+  const ruta = routeFor(character.originSea);
+  const indiceReverse = ruta.indexOf("Reverse Mountain");
+  const enGrandLine = indiceReverse >= 0 && Number(character.location?.routeIndex) >= indiceReverse;
+  const haki = character.haki ?? {};
+  const maduro = Boolean(haki.grandLineSince) && Date.now() - haki.grandLineSince >= 30 * 24 * 60 * 60 * 1000;
+  const dias = haki.grandLineSince ? Math.floor((Date.now() - haki.grandLineSince) / (24 * 60 * 60 * 1000)) : 0;
+  const resonancia = Number(haki.resonance) || 0;
+  const cicatrices = Number(haki.survivalEvents) || 0;
+  const necesarias = Math.max(3, 5 - Math.floor(resonancia / 2));
+  const pendientes = ["busoshoku", "kenbunshoku"].filter((key) => !character.haki?.[key]);
+  const probabilidad = pendientes.length ? Math.round(10 * (resonancia >= 3 ? 2 : 1)) : 0;
+  const lineas = [];
+  if (!pendientes.length) lineas.push("Busoshoku y Kenbunshoku ya responden a tu voluntad: la carne y el instinto son tuyos.");
+  else if (!enGrandLine) lineas.push("El Haki duerme en los Cuatro Mares: solo la Grand Line lo despierta. Zarpa más allá de Reverse Mountain.");
+  else {
+    if (!maduro) lineas.push(`${dias} días en la Grand Line: el Haki exige madurar (30 desde tu primer combate allá).`);
+    if (cicatrices < necesarias) lineas.push(`${cicatrices} cicatrices de ${necesarias} que la voluntad exige: cada batalla al límite deja una.`);
+    else lineas.push(`Cicatrices ${cicatrices}/${necesarias}: tu cuerpo ya pagó el precio del despertar.`);
+    if (resonancia >= 3) lineas.push(`Resonancia ${resonancia}: las batallas reverberan en tu voluntad — la probabilidad del despertar se duplica (${probabilidad}%).`);
+    else lineas.push(`Resonancia ${resonancia}: a 3 se duplica la probabilidad del despertar (${probabilidad}% hoy). Los duelos la alimentan.`);
+  }
+  return { enGrandLine, dias, maduro, cicatrices, necesarias, resonancia, probabilidad, pendientes, lineas };
+}
 function learnCombatTechnique(character) {
   const isGrandLine = Number(character.location?.routeIndex) >= routeFor(character.originSea).indexOf("Reverse Mountain") && routeFor(character.originSea).indexOf("Reverse Mountain") >= 0;
   if (!isGrandLine) return " El entrenamiento extremo no despierta Haki en los Cuatro Mares.";

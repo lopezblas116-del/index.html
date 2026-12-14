@@ -1181,3 +1181,17 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **LA TRIPULACIÓN MIRA EL DUELO** (conexión que faltaba): la banda juzga al capitán — victoria +4, TODO O NADA ganado +8 («ese es el capitán que juré seguir»), apuesta fallada −6 («jugaste con nuestras vidas»), derrota −4. Miembro nombrado reacciona en la Bitácora. El riesgo ahora tiene consecuencias de BANDA.
 - **Roadmap en Issues**: #46 niebla de guerra, #47 cine en la apuesta, #48 la banda camina la isla, #49 flota compartida.
 - **Tu vuelta, Arquitecto**: el estudio sigue abierto — la cubierta es el patrón nuevo (overlay sobre el mapa, firma de diff, motor único). Lo que pidas por Issues se construye con eso.
+
+---
+
+## Entrada del 2026-12-14 (XXXIV) · LA VERDAD VISIBLE: causa → efecto → consecuencia, bien escrita · 453/453
+
+- **La orden**: «todo hay que innovarlo y profundizarlo; la interfaz tiene que tener sentido de causa y efecto, consecuencia, bien escrita.»
+- **El diagnóstico**: el juego ya tenía reglas riquísimas INVISIBLES — especialidad −25%, fama hasta −6%, mercado que respira por stock, trato por raza, guerra de la era en el contrabando, el Haki con su aritmética exacta (30 días, cicatrices máx(3,5−res/2), 10%→20%), el estrés náutico que quebra lealtades. El jugador pagaba precios sin saber por qué y esperaba un Haki sin saber qué le faltaba.
+- **Las cuatro verdades puestas en pantalla (todas desde el MISMO cálculo del motor — cero textos inventados)**:
+  1. **EL MERCADO EXPLICA SUS PRECIOS** (`analisisMercado` en combat_economy.js): el resumen del puerto («Isla Dawn produce Madera: la especialidad compra 25% más barato») y cada bueno con sus razones («puerto saturado: comprar barato, vender rinde poco», «fama del muelle (−6%)», «la Marina aprieta el contrabando (venta −10%)», «día movido en el mercado (−19%)»). Verificado en vivo en la tab Mercado del Puerto.
+  2. **EL ZARPE CON PRECIO** (panel Barco): sin navegante = +12 de estrés al zarpar, deriva diaria, y con estrés >70 la banda pierde fe (−2 lealtad/día, deserción <22); con navegante = +1 lealtad/día. El estrés ahora tiene medidor visible.
+  3. **EL DESPERTAR DEL HAKI, CONTADO** (`estadoHaki` en game.js + tracker en la Tarjeta del Alma): la misma aritmética que decide el despertar, expuesta — «El Haki duerme en los Cuatro Mares: solo la Grand Line lo despierta», «2 cicatrices de 5», «a 3 se duplica la chance (20% hoy)». Verificado en vivo.
+  4. **LA SOBERANÍA EXPLICADA**: el impuesto dice qué hace — «cada comercio paga tu impuesto a la tesorería; la defensa se arma sola: +4 por nivel, +8 por tripulante leal».
+- **La casa de los textos**: voseo, la coma de la causa («duele, pero estás de pie»), números concretos, cero jerga. La verdad no se decoró: se TRADUJO del motor.
+- **Tests**: 2 nuevos (precios idénticos entre análisis y cobro; las fórmulas del tracker = las del motor, Reverse Mountain índice 6 incluido). 453/453.

@@ -36,7 +36,10 @@ export function marketStoryEffect(character) {
   return { buy: 1 + relationship + scarcity, message: reasons.length ? `En este puerto, ${reasons.join(" y ")}.` : "" };
 }
 
-export function marketPrices(character) {
+// EL MERCADO EXPLICA SUS PRECIOS (orden: «causa → efecto → consecuencia, bien
+// escrita»): la misma función que fija los precios devuelve las RAZONES de cada
+// uno — cero números inventados, una sola fuente de verdad para motor y UI.
+export function analisisMercado(character) {
   const port = character.location?.island || "Puerto";
   const day = Number(character.world?.day) || 0;
   const island = getMapIslands(character).find((entry) => entry.name === port);
@@ -48,7 +51,15 @@ export function marketPrices(character) {
   // #27): quien comercio repetido conoce a los del muelle — mejor trato, hasta 6%.
   const famaComercios = Number(character.world?.famas?.[island?.id || port]?.comercios) || 0;
   const tratoFama = Math.min(0.06, famaComercios * 0.006);
-  return Object.fromEntries(Object.entries(GOODS).map(([id, good]) => {
+  const resumen = [];
+  if (island?.specialty) resumen.push(`${island.name} produce ${GOODS[island.specialty]?.label || island.specialty}: la especialidad compra 25% más barato.`);
+  if (tratoFama > 0) resumen.push(`Tu fama en este muelle (${famaComercios} tratos): cada operación sale ${Math.round(tratoFama * 100)}% a tu favor.`);
+  if (portPriceModifier > 1) resumen.push(`El puerto mira tu raza (${character.race || "desconocida"}) con desconfianza: te cobra ${Math.round((portPriceModifier - 1) * 100)}% más y te paga menos.`);
+  if (portPriceModifier < 1) resumen.push(`El puerto recibe bien tu raza (${character.race || "desconocida"}): trato preferente en cada precio.`);
+  if (political.buy < 1 || political.sell !== 1) resumen.push(`La política del mundo tuerce los precios a tu favor hoy.`);
+  if (story.message) resumen.push(story.message);
+  const porBueno = {};
+  const precios = Object.fromEntries(Object.entries(GOODS).map(([id, good]) => {
     const change = (hash(`${port}:${day}:${id}`) % 41 - 20) / 100;
     const specialty = island?.specialty === id ? 0.75 : 1;
     const discrimination = portPriceModifier;
@@ -59,8 +70,22 @@ export function marketPrices(character) {
     // Marina dominante aprieta el contrabando (ventas −10%), la piratería lo paga (+10%).
     // La era vive en el mundo que PULSA (shared.world) o, en pruebas, en el personal.
     const era = ajusteDeEra(character.world?.shared?.world || character.world, island?.sea);
+    const razones = [];
+    if (specialty < 1) razones.push(`especialidad de ${island.name} (−25%)`);
+    if (stock >= 3) razones.push(`puerto saturado: comprar barato, vender rinde poco`);
+    if (stock <= -3) razones.push(`desabastecido: comprar caro, vender caro`);
+    if (tratoFama > 0) razones.push(`fama del muelle (−${Math.round(tratoFama * 100)}%)`);
+    if (era.venta < 1) razones.push(`la Marina aprieta el contrabando (venta −10%)`);
+    if (era.venta > 1) razones.push(`la piratería manda en este mar (venta +10%)`);
+    if (discrimination > 1) razones.push(`impuesto de raza en el muelle`);
+    if (Math.abs(change) >= 0.12) razones.push(`día movido en el mercado (${change > 0 ? "+" : ""}${Math.round(change * 100)}%)`);
+    porBueno[id] = razones;
     return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * story.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * era.venta * (1 - venta + tratoFama))) }];
   }));
+  return { precios, resumen, porBueno };
+}
+export function marketPrices(character) {
+  return analisisMercado(character).precios;
 }
 export function trade(character, id, action, localWorld) {
   ensureBlockOneData(character);
