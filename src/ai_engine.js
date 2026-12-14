@@ -251,7 +251,7 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
     character.location.scenePosition = { ...target.position };
     character.location.localVenue = { id: target.id, name: target.name, type: target.type };
     delete character.location.localTarget;
-    delete character.localSuggestion;
+    if (character.localSuggestion === target.id) delete character.localSuggestion;
     const pistaNueva = recordStarterClueVisit(character, island, target);
     if (pistaNueva && typeof document !== "undefined") {
       // la pista aterriza con aviso: la caminata tarda un par de pulsos y el
@@ -263,7 +263,7 @@ export function resolveLocalActivity(character, random = Math.random, { advanceN
     // el tablón es negocio del puerto: si había encargo sugerido, el mundo responde
     const esTablon = target.type === "tablon";
     const experience = esTablon
-      ? resolverEncargo(character).message
+      ? resolverEncargo(character, random).message
       : satisfyLocalNeed(character, target);
     const corrected = esTablon
       ? `[BITÁCORA · ${psyche.mood}] ${character.name} se planta frente al Tablón de Puerto: ${experience}`

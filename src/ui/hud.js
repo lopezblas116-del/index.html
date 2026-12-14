@@ -190,7 +190,7 @@ function renderTablonDelDia(container,c){
         fila.append(info,btn);
         tablon.append(fila);
       }
-      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo en curso: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} va camino del tablón.`;tablon.append(pendiente)}
+      if(c.encargoSugerido){const pendiente=document.createElement("p");pendiente.className="one-hud-muted";pendiente.textContent=`Encargo pendiente: «${c.encargoSugerido.nombre}» — ${c.name||"el avatar"} irá al tablón cuando pueda.`;tablon.append(pendiente)}
   container.append(tablon);
 }
 
