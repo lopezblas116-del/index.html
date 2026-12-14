@@ -60,7 +60,7 @@ const STYLE = `
 
 `;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","El Mundo Vivo"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tu tripulación"],more:["more","Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Tu Rumbo"],tavern:["chat","El Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"],piedras:["scroll","Atlas de las Ocho Piedras"]};
-const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion",piedras:"modal-piedras"};
+const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion",piedras:"modal-piedras",duelo:"modal-duelo"};
 let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedTavernTab="reclutar";let selectedMundoTab="vivo";let __abrirMundoEnHook=null;globalThis.__abrirMundoEn=(tab)=>{if(__abrirMundoEnHook)__abrirMundoEnHook(tab);else{selectedMundoTab=tab||"vivo";if(currentPanel!=="mundo")openPanel("mundo")}};let toastTimer=null;let modalHistoryId=null;/* refs #36: el history.back() del cierre es ASYNC — en móviles tarda cientos de ms (coordina con el hilo de UI del navegador). Si el usuario reabre un panel antes de que aterrice, el popstate atrasado del cierre anterior MATA al panel nuevo (la queja repetida: «aprieto y no se ven los sub paneles»). El flag marca el back propio para consumirlo en el listener. */let backPendiente=false;
 /* EL TAP QUE NO MUERE (refs #36): el tap que el arranque se come — splash de era, espejo del mundo tardío, carrera de history — no puede dejar al jugador sin paneles «para siempre» (la queja de semanas: tocar y no ver nada). La intención se registra en CAPTURA, antes de cualquier binding, y un vigilante reintenta UNA sola vez si 750 ms después nada abrió. */let intencionPanel=null;
 let gmAuthorized=false;let gmGatePending=false;let panelSig="";let focoPrevio=null;const fmt=n=>new Intl.NumberFormat("es-ES").format(Number(n)||0);const esc=s=>String(s??"");
@@ -200,6 +200,62 @@ function renderTablonDelDia(container,c){
   container.append(tablon);
 }
 
+// EL DUELO EN PANTALLA: la revolución del combate se JUEGA leyendo — el jefe
+// telegrafía su intención arriba (grande, imposible de ignorar) y las tres
+// posturas esperan debajo. Barras de vida de los dos, relato de los últimos
+// intercambios, retirada legal. Todo cabe a 375px: es el momento más tenso
+// del juego y se ve como el momento más tenso del juego.
+function renderDuelo(container,c){
+  const duelo=c?.dueloEnCurso;
+  if(!duelo){
+    const vacio=document.createElement("p");vacio.className="one-hud-muted";
+    vacio.textContent="No hay duelo abierto. Los jefes de guarida se desafían tocando su popup en la isla — y la ley es una sola: lo pesado se esquiva, lo que carga se corta, lo rápido castiga.";
+    container.append(vacio);return;
+  }
+  const etiquetas={devastador:"DEVASTADOR · se esquiva",rapido:"RÁPIDO · apuesta o Haki",aliento:"CARGA · se corta",aturdido:"APABULLADO · golpe libre",vendado:"VENDADO · sigue veloz"};
+  const barras=document.createElement("section");barras.className="duelo-barras";
+  const barraJefe=document.createElement("div");barraJefe.className="duelo-barra";
+  const cabezaJefe=document.createElement("div");cabezaJefe.className="duelo-barra-head";
+  const nombreJefe=document.createElement("strong");nombreJefe.textContent=duelo.jefe;
+  const faseChip=document.createElement("span");faseChip.className="duelo-fase";faseChip.textContent=duelo.faseNombre;
+  cabezaJefe.append(nombreJefe,faseChip);
+  const trackJefe=document.createElement("div");trackJefe.className="duelo-track";trackJefe.setAttribute("role","img");trackJefe.setAttribute("aria-label",`Vida de ${duelo.jefe}: ${Math.round(duelo.hpJefe)}%`);
+  const fillJefe=document.createElement("div");fillJefe.className="duelo-fill jefe";fillJefe.style.width=`${Math.max(0,Math.min(100,duelo.hpJefe))}%`;
+  trackJefe.append(fillJefe);
+  barraJefe.append(cabezaJefe,trackJefe);
+  const barraAlma=document.createElement("div");barraAlma.className="duelo-barra";
+  const cabezaAlma=document.createElement("div");cabezaAlma.className="duelo-barra-head";
+  const nombreAlma=document.createElement("strong");nombreAlma.textContent=c.name||"Tu capitán";
+  const hpPct=Math.max(0,Math.min(100,((Number(c.stats?.health)||0)/(Number(c.stats?.maxHealth)||100))*100));
+  const hpTxt=document.createElement("small");hpTxt.textContent=`${Number(c.stats?.health)||0} HP`;
+  cabezaAlma.append(nombreAlma,hpTxt);
+  const trackAlma=document.createElement("div");trackAlma.className="duelo-track";trackAlma.setAttribute("role","img");trackAlma.setAttribute("aria-label",`Vida propia: ${Math.round(hpPct)}%`);
+  const fillAlma=document.createElement("div");fillAlma.className="duelo-fill alma";fillAlma.style.width=`${hpPct}%`;
+  trackAlma.append(fillAlma);
+  barraAlma.append(cabezaAlma,trackAlma);
+  barras.append(barraJefe,barraAlma);
+  // LA INTENCIÓN: lo que el jefe va a hacer, nombrado antes de llegar
+  const intencion=document.createElement("section");intencion.className="duelo-intencion";
+  const etiqueta=document.createElement("span");etiqueta.className=`duelo-etiqueta ${duelo.intencion?.tipo||"rapido"}`;etiqueta.textContent=etiquetas[duelo.intencion?.tipo]||"RÁPIDO";
+  const texto=document.createElement("p");texto.textContent=`${duelo.jefe} ${duelo.intencion?.texto||""}`;
+  intencion.append(etiqueta,texto);
+  // LAS TRES POSTURAS: leer y contestar — golpear es la CTA de oro
+  const posturas=document.createElement("div");posturas.className="duelo-posturas";
+  for(const [accion,label,ayuda,principal] of [["golpear","Golpear","interrumpe la carga",true],["esquivar","Esquivar","evita lo pesado",false],["haki","Haki","la Armadura frena lo veloz",false]]){
+    const button=document.createElement("button");button.type="button";button.className=principal?"one-hud-action":"one-hud-action one-hud-action-secundario";button.textContent=label;button.title=ayuda;button.setAttribute("aria-label",`${label} — ${ayuda}`);
+    if(accion==="haki"&&!c.haki?.busoshoku){button.disabled=true;button.textContent="Haki sin despertar";button.title="Necesitás despertar el Haki de Armadura";button.setAttribute("aria-label",button.title)}
+    button.addEventListener("click",()=>emit("duelo-responder",{accion}));
+    posturas.append(button);
+  }
+  // EL RELATO: los últimos intercambios, chico, abajo
+  const relato=document.createElement("div");relato.className="duelo-relato";
+  for(const linea of (duelo.relato||[]).slice(0,4)){const p=document.createElement("p");p.textContent=linea;relato.append(p)}
+  const salir=document.createElement("button");salir.type="button";salir.className="one-hud-action one-hud-action-secundario";salir.textContent="Retirarse de la guarida";
+  salir.addEventListener("click",()=>emit("duelo-retirar"));
+  const cierre=document.createElement("section");cierre.className="duelo-cierre";cierre.append(salir);
+  container.append(barras,intencion,posturas,relato,cierre);
+}
+
 // EL MERCADO VIVE EN LA TABERNA: era un panel separado al que solo se llegaba
 // con dos saltos (navegación → taberna → botón) — ahora es una tab del Puerto.
 function renderMercado(container,c,inventory){
@@ -275,7 +331,7 @@ function renderGlobalChat(container,character,sharedEvents){
 }
 function renderConsciousnessChat(container,character){stats(container,[["Sintonía",`${character.whisper?.affinity??55}%`],["Rebeldía",`${character.whisper?.rebellion??45}%`],["Estado",character.autonomy?.paused?"En pausa":"Reflexionando"]]);const history=document.createElement("div");history.className="one-hud-chat-feed";const entries=getWhisperHistory(character);if(!entries.length){const empty=document.createElement("p");empty.textContent="La bitácora aún no registra susurros.";history.append(empty)}for(const entry of entries){const card=document.createElement("article");card.className="one-hud-chat-message";const body=document.createElement("div");const badge=document.createElement("strong");badge.textContent=entry.status||"Registrado";const message=document.createElement("p");message.textContent=entry.message;body.append(badge,message);if(entry.response){const response=document.createElement("p");response.textContent=entry.response;body.append(response)}card.append(body);history.append(card)}container.append(history);const form=document.createElement("form");form.className="one-hud-form";const input=document.createElement("textarea");input.maxLength=160;input.placeholder="Escribe un consejo para tu avatar…";input.setAttribute("aria-label","Susurro al avatar");const send=document.createElement("button");send.type="submit";send.className="one-hud-action";send.textContent="Enviar Susurro";send.disabled=character.status==="dead";form.append(input,send);form.addEventListener("submit",event=>{event.preventDefault();const text=input.value.trim();if(!text)return;emit("whisper",{text});input.value="";openPanel("chat")});container.append(form)}
 function renderTerritoryControls(content,character){if(currentPanel!=="world")return;const shared=character.world?.shared;if(shared?.status!=="local"||character.status==="dead"||character.captured)return;const world=shared.world||{},section=document.createElement("section");section.className="one-hud-contract";const heading=document.createElement("h3");heading.textContent="Soberanía local";section.append(heading);if(!character.location?.atSea){const island=getMapIslands(character).find(entry=>entry.name===character.location?.island);if(!island)return;const control=world.islands_control?.find(entry=>entry.island_id===island.id);const status=document.createElement("p");status.textContent=control?.owner_name?`Controlada por ${control.owner_name} · Impuesto ${control.tax_rate||0}% · Tesorería ฿${fmt(control.treasury)}`:"Isla sin soberanía de jugador.";section.append(status);const form=document.createElement("form");form.className="one-hud-form";const rate=document.createElement("select");rate.setAttribute("aria-label","Impuesto portuario");for(const value of [0,5,10,15,20]){const option=document.createElement("option");option.value=String(value);option.textContent=`Impuesto ${value}%`;option.selected=Number(control?.tax_rate||0)===value;rate.append(option)}const claim=document.createElement("button");claim.type="submit";claim.className="one-hud-action";claim.textContent=control?.owner_id===character.id?"Actualizar impuesto":"Reclamar isla";claim.disabled=Boolean(control?.owner_id&&control.owner_id!==character.id);form.append(rate,claim);form.addEventListener("submit",event=>{event.preventDefault();emit("territory-claim",{islandId:island.id,taxRate:rate.value})});section.append(form)}else{const nearby=getMapIslands(character).filter(island=>Number.isFinite(character.mapPosition?.x)&&Math.hypot(island.x-character.mapPosition.x,island.y-character.mapPosition.y)<=100);if(!nearby.length){const note=document.createElement("p");note.textContent="Acércate a una isla para iniciar un bloqueo naval.";section.append(note)}for(const island of nearby){if(world.islands_control?.find(entry=>entry.island_id===island.id)?.owner_id===character.id)continue;const form=document.createElement("form");form.className="one-hud-form";const duration=document.createElement("select");duration.setAttribute("aria-label",`Duración del bloqueo de ${island.name}`);for(const value of [1,3,7]){const option=document.createElement("option");option.value=String(value);option.textContent=`${value} día${value===1?"":"s"} · ฿${100*value}`;duration.append(option)}const blockade=document.createElement("button");blockade.type="submit";blockade.className="one-hud-action";blockade.textContent=`Bloquear ${island.name}`;form.append(duration,blockade);form.addEventListener("submit",event=>{event.preventDefault();emit("territory-blockade",{islandId:island.id,durationDays:duration.value})});section.append(form)}}content.append(section)}
-async function openPanel(panel){const overlay=root?.querySelector(".one-hud-backdrop"),title=root?.querySelector(".one-hud-heading-title"),content=root?.querySelector(".one-hud-content");if(!overlay||!title||!content)return;const c=activeCharacter||{};if(panel==="adminGM"&&!isLocalGMAvailable(c)){showToast("El panel GM solo está disponible en una partida local desconectada.");return}if(panel==="adminGM"&&!gmAuthorized){if(gmGatePending)return;gmGatePending=true;try{const creating=!hasLocalGMPin();const pin=window.prompt(creating?"Creá un PIN local de 4 a 12 dígitos:":"Introducí el PIN del panel GM:");if(pin===null)return;if(creating){const confirmation=window.prompt("Confirmá el PIN:");if(confirmation===null)return;if(pin!==confirmation){showToast("Los PIN no coinciden.");return}const result=await setLocalGMPin(pin);if(!result.ok){showToast(result.message);return}}else if(!await verifyLocalGMPin(pin)){showToast("PIN incorrecto.");return}gmAuthorized=true}catch(error){showToast(error instanceof Error?error.message:"No se pudo verificar el PIN local.");return}finally{gmGatePending=false}}if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`;/* refs #36: si hay un back() propio pendiente, NO empujar ahora — Chromium puede coalescer el push con la navegación en vuelo y perder la entrada; el consumidor del popstate re-crea la entrada con ESTE id */if(!backPendiente)history.pushState({...history.state,onepieceModal:modalHistoryId},"");document.dispatchEvent(new CustomEvent("onepiece:modal-visibility",{detail:{open:true}}));ponInert(true);focoPrevio=document.activeElement}const world=c.world||{},lineage=c.lineage||{},inventory=c.inventory||{provisions:0,equipment:[],items:[]},traits=[...(c.soulCard?.traits?.pros||[]),...(c.soulCard?.traits?.cons||[])].map(x=>String(x).toLowerCase());const headers={profile:"Tarjeta del Alma",codex:"Enciclopedia del Mar",whispers:"Nexo de Conciencia",world:"Vista Mundial",news:"Bitácora del Mar",chat:"Chat Global y Nexo",boards:"Tablón de Puerto",chest:"Barco",tavern:"El Puerto",market:"Mercado del puerto",more:"Sistema",lineage:"Panteón y Árbol de Linaje",settings:"Ajustes del Sistema",quick:"Chat Global y Nexo",adminGM:"Game Master · Mundo local",navigation:"Tu Rumbo",mundo:"El Mundo Vivo",piedras:"Atlas de las Ocho Piedras"};title.textContent=headers[panel]||"Bitácora del Mar";content.replaceChildren();content.classList.remove("mil-entra");void content.offsetWidth;content.classList.add("mil-entra");overlay.id=PANEL_ID[panel]||`modal-${panel}`;currentPanel=panel;if(intencionPanel&&intencionPanel.panel===panel)intencionPanel.abrio=true;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");/* ABRE PRIMERO (refs #65): si un render lanza a mitad de camino, el panel queda VISIBLE con su título — jamás un botón muerto en silencio */root.querySelector(".one-hud-nav [data-hud-map]")?.removeAttribute("aria-current");
+async function openPanel(panel){const overlay=root?.querySelector(".one-hud-backdrop"),title=root?.querySelector(".one-hud-heading-title"),content=root?.querySelector(".one-hud-content");if(!overlay||!title||!content)return;const c=activeCharacter||{};if(panel==="adminGM"&&!isLocalGMAvailable(c)){showToast("El panel GM solo está disponible en una partida local desconectada.");return}if(panel==="adminGM"&&!gmAuthorized){if(gmGatePending)return;gmGatePending=true;try{const creating=!hasLocalGMPin();const pin=window.prompt(creating?"Creá un PIN local de 4 a 12 dígitos:":"Introducí el PIN del panel GM:");if(pin===null)return;if(creating){const confirmation=window.prompt("Confirmá el PIN:");if(confirmation===null)return;if(pin!==confirmation){showToast("Los PIN no coinciden.");return}const result=await setLocalGMPin(pin);if(!result.ok){showToast(result.message);return}}else if(!await verifyLocalGMPin(pin)){showToast("PIN incorrecto.");return}gmAuthorized=true}catch(error){showToast(error instanceof Error?error.message:"No se pudo verificar el PIN local.");return}finally{gmGatePending=false}}if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`;/* refs #36: si hay un back() propio pendiente, NO empujar ahora — Chromium puede coalescer el push con la navegación en vuelo y perder la entrada; el consumidor del popstate re-crea la entrada con ESTE id */if(!backPendiente)history.pushState({...history.state,onepieceModal:modalHistoryId},"");document.dispatchEvent(new CustomEvent("onepiece:modal-visibility",{detail:{open:true}}));ponInert(true);focoPrevio=document.activeElement}const world=c.world||{},lineage=c.lineage||{},inventory=c.inventory||{provisions:0,equipment:[],items:[]},traits=[...(c.soulCard?.traits?.pros||[]),...(c.soulCard?.traits?.cons||[])].map(x=>String(x).toLowerCase());const headers={profile:"Tarjeta del Alma",codex:"Enciclopedia del Mar",whispers:"Nexo de Conciencia",world:"Vista Mundial",news:"Bitácora del Mar",chat:"Chat Global y Nexo",boards:"Tablón de Puerto",chest:"Barco",tavern:"El Puerto",market:"Mercado del puerto",more:"Sistema",lineage:"Panteón y Árbol de Linaje",settings:"Ajustes del Sistema",quick:"Chat Global y Nexo",adminGM:"Game Master · Mundo local",navigation:"Tu Rumbo",mundo:"El Mundo Vivo",piedras:"Atlas de las Ocho Piedras",duelo:"El Duelo"};title.textContent=headers[panel]||"Bitácora del Mar";content.replaceChildren();content.classList.remove("mil-entra");void content.offsetWidth;content.classList.add("mil-entra");overlay.id=PANEL_ID[panel]||`modal-${panel}`;currentPanel=panel;if(intencionPanel&&intencionPanel.panel===panel)intencionPanel.abrio=true;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");/* ABRE PRIMERO (refs #65): si un render lanza a mitad de camino, el panel queda VISIBLE con su título — jamás un botón muerto en silencio */root.querySelector(".one-hud-nav [data-hud-map]")?.removeAttribute("aria-current");
   if(panel==="navigation"){
     // RECONEXIÓN: el botón central del nav quedó sin case al unificar la UI — sin esto el click no mostraba nada.
     title.textContent="Tu Rumbo";
@@ -562,6 +618,7 @@ async function openPanel(panel){const overlay=root?.querySelector(".one-hud-back
     renderTablonDelDia(content,c);
     renderContratos(content,c,traits)
   }
+  else if(panel==="duelo"){renderDuelo(content,c)}
   else if(panel==="more"){
     title.textContent="Sistema";
     const wrap=document.createElement("div");wrap.className="one-hud-settings-groups";
@@ -790,6 +847,7 @@ export function initHud(){
   // puente con la capa del mundo: la carta de isla manda cerrar el diálogo
   // principal al abrirse (las dos superficies nunca coexisten: cero solapamientos)
   document.addEventListener("onepiece:force-close-modal",()=>closePanel());
+  document.addEventListener("onepiece:hud-abrir",(event)=>{if(event.detail?.panel)openPanel(event.detail.panel)});
   root.querySelector(".one-hud-backdrop").addEventListener("click",event=>{if(event.target===event.currentTarget)closePanel()});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.querySelector("dialog[open]"))closePanel();if(event.altKey&&event.shiftKey&&event.code==="KeyG"){event.preventDefault();openPanel("adminGM")}});
   // FOCUS TRAP: con el panel abierto, Tab y Shift+Tab ciclan DENTRO del diálogo —
@@ -864,11 +922,12 @@ export function renderHud(character){
   renderBranch(character);
   // re-render del panel abierto SOLO cuando su contenido cambió de verdad:
   // antes se reconstruía todo el modal en cada paint (perdía scroll, detalles abiertos y foco)
-  const sig=JSON.stringify([currentPanel,character?.berries,character?.level,character?.status,(character?.log||[]).length,(character?.availableContracts||[]).length,(character?.crew||[]).length,character?.world?.day,character?.experience,character?.bounty,currentPanel==="boards"?[character?.location?.island,character?.encargosPorPuerto,character?.encargoSugerido,character?.captured]:null]);
+  // ambos intentos viven: los campos del tablón (arquitecto) y los del duelo (copilot)
+  const sig=JSON.stringify([currentPanel,character?.berries,character?.level,character?.status,(character?.log||[]).length,(character?.availableContracts||[]).length,(character?.crew||[]).length,character?.world?.day,character?.experience,character?.bounty,currentPanel==="boards"?[character?.location?.island,character?.encargosPorPuerto,character?.encargoSugerido,character?.captured]:null,character?.dueloEnCurso?.turno,character?.dueloEnCurso?.hpJefe,character?.stats?.health]);
   const writingChat=["chat","quick"].includes(currentPanel)&&[...root.querySelectorAll(".one-hud-content textarea")].some(input=>input.value.trim());
   // Los paneles del nav deben sobrevivir a cada re-render del HUD: si el panel abierto
   // no está en esta lista, el overlay se reconstruye y el usuario lo ve "cerrarse solo".
-  if(!writingChat&&currentPanel&&sig!==panelSig&&["chat","quick","chest","boards","tavern","market","profile","codex","world","more","lineage","networkStatus","settings","adminGM","news","navigation"].includes(currentPanel)){
+  if(!writingChat&&currentPanel&&sig!==panelSig&&["chat","quick","chest","boards","tavern","market","profile","codex","world","more","lineage","networkStatus","settings","adminGM","news","navigation","duelo"].includes(currentPanel)){
     const dialog=root.querySelector(".one-hud-dialog");
     const scrollTop=dialog?.scrollTop||0;
     const details=[...root.querySelectorAll(".one-hud-content details")].map(item=>item.open);

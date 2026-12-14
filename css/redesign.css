@@ -348,3 +348,26 @@ body.game-active #one-hud .one-hud-muted, body.game-active #mil-almas-ui .mil-mu
 /* ── 7 · MOVIMIENTO REDUCIDO: respeto total ── */
 body.reduced-motion .one-hud-dialog, body.reduced-motion .one-hud-nav, body.reduced-motion .one-hud-action { animation: none !important; transition: none !important; }
 body.reduced-motion .one-hud-content.mil-entra { animation: none !important; }
+
+/* ── 5 · EL DUELO POR FASES: el momento más tenso del juego se ve tenso ──
+   La revolución del combate: el jefe telegrafía, el capitán lee y responde.
+   La intención vive en un cajón con marco de oro; lo letal (devastador/aliento)
+   arde en rojo — la jerarquía visual enseña la ley del duelo sin tutorial. */
+body.game-active .duelo-barras { display: grid; gap: 12px; margin-bottom: 14px; }
+body.game-active .duelo-barra-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; font: 800 15px/1.2 'Manrope', system-ui, sans-serif; color: var(--r-texto); }
+body.game-active .duelo-barra-head small { color: var(--r-texto-2); font-weight: 600; }
+body.game-active .duelo-fase { font: 700 10.5px/1 'Manrope', system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--r-oro); border: 1px solid var(--r-borde-fuerte); border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+body.game-active .duelo-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; border: 1px solid var(--r-borde); }
+body.game-active .duelo-fill { height: 100%; border-radius: 999px; transition: width .3s ease; }
+body.game-active .duelo-fill.jefe { background: linear-gradient(90deg, #8f2d24, #e05a3a); }
+body.game-active .duelo-fill.alma { background: linear-gradient(90deg, var(--r-oro), #ffd97a); }
+body.game-active .duelo-intencion { border: 1px solid var(--r-oro); border-radius: var(--r-radio); background: var(--r-panel-2); padding: 13px 14px; margin-bottom: 14px; }
+body.game-active .duelo-etiqueta { display: inline-block; font: 800 11px/1 'Manrope', system-ui, sans-serif; letter-spacing: .05em; color: var(--r-oro-tinta); background: var(--r-oro); padding: 5px 9px; border-radius: 999px; }
+body.game-active .duelo-etiqueta.devastador, body.game-active .duelo-etiqueta.aliento { background: #e05a3a; color: #fff; }
+body.game-active .duelo-etiqueta.aturdido { background: #7ec8ff; color: #06263c; }
+body.game-active .duelo-intencion p { margin: 9px 0 0; font: 500 15px/1.5 'Manrope', system-ui, sans-serif; color: var(--r-texto); }
+body.game-active .duelo-posturas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+body.game-active .duelo-posturas .one-hud-action { padding: 11px 6px; font-size: 12.5px; white-space: normal; overflow-wrap: anywhere; }
+body.game-active .duelo-relato { display: grid; gap: 6px; padding: 10px 12px; border-left: 2px solid var(--r-borde-fuerte); background: var(--r-panel-2); border-radius: 0 10px 10px 0; margin-bottom: 12px; }
+body.game-active .duelo-relato p { margin: 0; font: 400 12.5px/1.45 'Manrope', system-ui, sans-serif; color: var(--r-texto-2); }
+body.game-active .duelo-cierre { display: flex; justify-content: center; }

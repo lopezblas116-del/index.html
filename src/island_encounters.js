@@ -64,7 +64,7 @@ export function islandEncountersFor(island, character) {
       action: "boss",
       title: `La guarida de ${jefe.name}`,
       description: `El tirano sigue en pie: ${Math.max(0, Number(jefe.troops) || 0)} tropas defienden su guarida. La recompensa pende de su cabeza: ฿${Number(jefe.reward || 0).toLocaleString("es")}.`,
-      warning: `Asalto: daño normal. Guardia: mitad del daño de tropas y 25% menos daño en el duelo, pero −8 de ataque. Sigilo (${sigilo}%): si funciona, evita la mayor parte de las tropas y da +6 de ataque; si falla, aumenta el daño de tropas y resta 6 de ataque. La muerte es permanente.${character.world?.shared?.status && character.world.shared.status !== "local" ? " Disponible solo en el mundo local." : ""}`,
+      warning: `Asalto: entrada directa. Guardia: mitad del daño de tropas y 15% menos daño durante el duelo. Sigilo (${sigilo}%): si funciona, evita la mayor parte de las tropas y sorprende al jefe; si falla, aumenta el daño de tropas y el jefe ataca primero. El duelo puede dejarte con 1 HP.${character.world?.shared?.status && character.world.shared.status !== "local" ? " Disponible solo en el mundo local." : ""}`,
       investigation: null,
       actions: [
         { choice: "fight", label: "Asalto directo" },

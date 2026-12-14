@@ -393,6 +393,32 @@ function resolveCombat(character, rivalType = "piratas rivales", dangerous = fal
   return { wins, damage, rivalLevel, dead: character.status === "dead", technique: style };
 }
 // ── EL JEFE DE LA GUARIDA (refs #34): en su isla, con sus tropas, cara a cara ──
+// LA CAÍDA DE UN JEFE, EN UN SOLO LUGAR (refs #34 + el duelo por fases): la
+// ruta instantánea (autonomía) y el duelo interactivo liquidan la victoria
+// por acá — el mundo responde igual en los dos caminos: recompensa, isla
+// liberada, confianza del pueblo, noticia en la Bitácora.
+export function liquidarCaidaJefe(character, world, boss, island) {
+  const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
+  boss.status = "imprisoned";
+  boss.troops = 0;
+  delete boss.secret_location;
+  delete boss.travel;
+  const control = world?.islands_control?.find((entry) => entry.island_id === island.id);
+  if (control && (control.faction === "Tirano" || control.faction === "Tiranos locales" || (!control.owner_id && (Number(control.chaos) || 0) >= 60))) {
+    control.owner_id = null;
+    control.owner_name = null;
+    control.faction = "Libre";
+    control.chaos = Math.max(0, (Number(control.chaos) || 0) - 40);
+  }
+  const estado = character.world.story?.islands?.[island.id];
+  if (estado) estado.trust = Math.min(100, (Number.isFinite(Number(estado.trust)) ? Number(estado.trust) : 50) + 15); // el pueblo recuerda quién vino
+  character.captures = (Number(character.captures) || 0) + 1;
+  character.world.news ??= [];
+  character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });
+  addLog(character, `${boss.name} cayó en su guarida. Recompensa: ฿${formatNum(earned)}.`);
+  return { earned };
+}
+
 // La guarida no se enfrenta limpio: las tropas cobran su peaje antes del duelo.
 export const probabilidadSigiloJefe = (character) =>
   clamp(0.35 + (Number(character.stats?.agility) || 0) / 200, 0.35, 0.8);
@@ -428,24 +454,7 @@ export function desafiarJefeDeIsla(character, world, tactic = "fight", random = 
     attackModifier: stealthSucceeded === null ? 0 : stealthSucceeded ? 6 : -6
   });
   if (result.wins) {
-    const earned = awardBerries(character, Math.max(0, Number(boss.reward) || 0));
-    boss.status = "imprisoned";
-    boss.troops = 0;
-    delete boss.secret_location;
-    delete boss.travel;
-    const control = world?.islands_control?.find((entry) => entry.island_id === island.id);
-    if (control && (control.faction === "Tirano" || control.faction === "Tiranos locales" || (!control.owner_id && (Number(control.chaos) || 0) >= 60))) {
-      control.owner_id = null;
-      control.owner_name = null;
-      control.faction = "Libre";
-      control.chaos = Math.max(0, (Number(control.chaos) || 0) - 40);
-    }
-    const estado = character.world.story?.islands?.[island.id];
-    if (estado) estado.trust = Math.min(100, (Number.isFinite(Number(estado.trust)) ? Number(estado.trust) : 50) + 15); // el pueblo recuerda quién vino
-    character.captures = (Number(character.captures) || 0) + 1;
-    character.world.news ??= [];
-    character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });
-    addLog(character, `${boss.name} cayó en su guarida. Recompensa: ฿${formatNum(earned)}.`);
+    liquidarCaidaJefe(character, world, boss, island);
   }
   const outcome = result.fled ? `Te replegaste antes del duelo contra ${boss.name}.` : result.wins ? `${boss.name} cayó en su guarida.` : `La guarida de ${boss.name} te expulsó.`;
   const approach = stealthSucceeded === null ? "" : stealthSucceeded ? " La infiltración sorprendió al jefe." : " La infiltración provocó una emboscada.";
