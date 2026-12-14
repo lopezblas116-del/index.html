@@ -1,7 +1,7 @@
 import "./mundo/sonido.js"; // el mundo suena: síntesis propia, cero assets
 import {
   SAVE_KEY, PULSE_MS, checkDeath, coliseoFight, confrontFugitive, createCharacter, createHeir,
-  desafiarJefeDeIsla, loadGame, resolveAutonomousBranch, resolveBranch, saveGame, setAutonomyPaused, simulateOffline, suggestSail
+  desafiarJefeDeIsla, liquidarCaidaJefe, loadGame, resolveAutonomousBranch, resolveBranch, saveGame, setAutonomyPaused, simulateOffline, suggestSail
 } from "./game.js";
 import {
   closeLegacyModal, closePantheon, HISTORIAS_DADO, initWizard, openPantheon,
@@ -40,6 +40,7 @@ import { syncCodex } from "./codex_engine.js";
 import { emitVfx, initVfx, recompensaFlotante, showDockyardWork, textoRecompensaDe, trackVisualChanges } from "./vfx_engine.js";
 import { celebrateAvatar } from "./island_renderer.js";
 import { sentirPorPago, lineaHumana } from "./human_state.js";
+import { iniciarDuelo, responderDuelo, retirarDuelo } from "./duelo.js";
 import { registerCharacter, retirarUser, susurrar, syncCharacter } from "./mundo/fusion.js";
 import "./mundo/index.js";
 
@@ -728,9 +729,28 @@ listen(document, "mil-encuentro", (event) => {
   else if (action === "noble") result = attackWorldNoble(character, world);
   else if (action === "sovereignty") result = aceptarSoberania(character, world); // la bandera que la isla ofrece (refs #28)
   else if (action === "boss") {
-    result = sharedState.status === "local"
-      ? desafiarJefeDeIsla(character, world, choice || "fight")
-      : { ok: false, message: "Los duelos de guarida solo están disponibles en el mundo local; la versión compartida aún no puede guardar el resultado." };
+    // LA COMPOSICIÓN DEL DUELO (capitán: «arriesguense con los jefes»): la
+    // táctica del arquitecto es CÓMO entrás a la guarida (sigilo, defensiva,
+    // pelear) y el duelo por fases es LA PELEA misma — el sigilo sorprende al
+    // jefe, la defensiva blinda el cuerpo, y la victoria liquida igual por
+    // liquidarCaidaJefe. El mundo local guarda el resultado; el compartido
+    // aún no (gate del arquitecto, se respeta).
+    if (sharedState.status !== "local") {
+      result = { ok: false, message: "Los duelos de guarida solo están disponibles en el mundo local; la versión compartida aún no puede guardar el resultado." };
+    } else {
+      const isla = getMapIslands(character).find((entry) => entry.name === character.location?.island);
+      const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.status === "active");
+      const inicio = jefe
+        ? iniciarDuelo(character, jefe, Math.random, isla?.id, choice || "fight")
+        : { ok: false, message: "Sin jefe en pie en esta isla." };
+      if (inicio.ok) {
+        persistRender();
+        document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: inicio.message } }));
+        document.dispatchEvent(new CustomEvent("onepiece:hud-abrir", { detail: { panel: "duelo" } }));
+      } else {
+        result = inicio; // el candado del duelo viaja al toast de siempre
+      }
+    }
   }
   if (result) {
     if (action === "boss" && result.ok) publishChanges(before, character);
@@ -739,6 +759,40 @@ listen(document, "mil-encuentro", (event) => {
     document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: persisted ? result.message : `${result.message} No se pudo guardar el mundo local.` } }));
     if (action === "boss" && result.ok) document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
   }
+});
+
+listen(document, "onepiece:hud-duelo-responder", (event) => {
+  // leer y responder: cada postura vive sus consecuencias — el panel re-renderiza
+  // solo (la firma del HUD vigila turno y vida del jefe); el final cierra y celebra
+  if (!character || character.status === "dead" || !character.dueloEnCurso) return;
+  const world = character.world?.shared?.world || character.world;
+  const dueloPrevio = character.dueloEnCurso; // el duelo muere al responder: su isla viaja con él
+  const result = responderDuelo(character, event.detail?.accion);
+  persistRender();
+  if (result.ok && result.resultado === "victoria") {
+    // LA ISLA DEL DUELO, NO LA DEL PASEO: si el capitán navegó a mitad del duelo,
+    // la victoria sigue liquidando al jefe que desafió (bug cazado jugando)
+    const islas = getMapIslands(character);
+    const isla = islas.find((entry) => entry.id === dueloPrevio.islaId) || islas.find((entry) => entry.name === character.location?.island);
+    const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.status === "active") || world?.bosses?.find((entry) => entry.name === dueloPrevio.jefe && entry.status === "active");
+    if (jefe && isla) {
+      const { earned } = liquidarCaidaJefe(character, world, jefe, isla);
+      recompensaFlotante(`+฿${earned}`);
+      sentirPorPago(character, earned);
+    }
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+    document.dispatchEvent(new CustomEvent("onepiece:force-close-modal"));
+    document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
+  } else if (result.ok && result.resultado === "derrota") {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+    document.dispatchEvent(new CustomEvent("onepiece:force-close-modal"));
+  }
+});
+listen(document, "onepiece:hud-duelo-retirar", () => {
+  if (!character) return;
+  const result = retirarDuelo(character);
+  persistRender();
+  document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
 });
 
 // EL MUNDO OSCURECE (refs #33/#35): el Buster Call tiene cara, peso y ceniza —
