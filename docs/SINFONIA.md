@@ -1239,3 +1239,18 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
   4. **La muerte en misión es el permadeath trabajando** — y llega con panteón, tumba, contrato de venganza y testamento.
 - **La lección del turno**: la promesa «causa → efecto» exige que la CAUSA se vea antes de jugarla — una mecánica que solo vive en logs no está vivida.
 - **Tests**: 3 nuevos E2E → **458/458**. El viaje completo queda guardado como guardián para siempre.
+
+---
+
+## Entrada del 2026-12-14 (XXXVIII) · CAPAS POR CAPAS: la interfaz deja de superponerse · 458/458
+
+- **La orden**: «demasiadas cosas que se superponen y demasiado ineficiente muestra interfaz — modernizarnos y hacer capas por capas y así donde corresponde.»
+- **El censo**: 19 superficies de panel con entradas dispersas — pero la mitad del camino ya estaba hecho por sinfonías previas (market→El Puerto/Mercado, whispers→Chat/Nexo, settings→Sistema). Los duplicados reales que quedaban: **boards** (Tablón de Puerto flotante + un botón que lo abría desde El Puerto) y **world** (Vista Mundial flotante que duplicaba la pestaña Soberanía de El Mundo Vivo).
+- **LA FUSIÓN POR CAPAS** — cada cosa donde corresponde, alias que conservan TODOS los puntos de entrada:
+  1. **CAPA PUERTO — El Puerto con 4 pestañas**: Reclutar · Mercado · Coliseo · **Tablón**. El Tablón de Puerto muere como panel aparte: los encargos son PUERTO. Verificado en vivo: 4 pestañas, Tablón activa, encargos visibles.
+  2. **CAPA MUNDO — El Mundo Vivo único**: la Vista Mundial muere como panel flotante (ya era la pestaña Soberanía en el hub); el botón «Sugerir rumbo» migra a vivir ahí, donde la soberanía se mira. Verificado en vivo con captura: pestaña Soberanía con las estadísticas del mundo.
+  3. **CAPA CAPITÁN — nombres sin contradicciones**: el Barco ya no se llama «Tu tripulación» en una esquina y «Barco» en otra — «Barco y tripulación».
+  4. **Los alias hacen el resto**: openPanel("boards") aterriza en El Puerto/Tablón; openPanel("world") en El Mundo Vivo/Soberanía — ningún caller viejo se rompe, ninguna superficie vive dos veces.
+- **El error honesto del turno**: una edición con prefijo truncado dejó un `ddEventListener` huérfano que tumbaba el render de El Puerto — cazado en la verificación viva (el panel mostraba los rumores y ninguna pestaña), reparado con los bytes exactos (`panelContent.append`, no `content.append`) y verificado el cero-huérfanos con grep duro.
+- **La lección del turno**: las capas no son más paneles, son MENOS superficies bien puestas — el reemplazo silencioso de un `replace` que no matcheó también se audita (assert en el script de edición).
+- **Tests**: 458/458 · build verde · verificado en local con capturas.

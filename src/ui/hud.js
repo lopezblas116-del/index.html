@@ -97,7 +97,7 @@ const STYLE = `
   @keyframes pulso-mas{0%,100%{box-shadow:0 0 0 0 rgba(244,180,26,.55)}60%{box-shadow:0 0 0 7px rgba(244,180,26,0)}}
   #one-hud .one-hud-nav [data-hud-menu].pulso{animation:pulso-mas 1.8s ease-out infinite;border-radius:12px}
 `;
-const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","El Mundo Vivo"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tu tripulación"],more:["more","Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Tu Rumbo"],tavern:["chat","El Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"],piedras:["scroll","Atlas de las Ocho Piedras"]};
+const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","El Mundo Vivo"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Barco y tripulación"],more:["more","Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Tu Rumbo"],tavern:["chat","El Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"],piedras:["scroll","Atlas de las Ocho Piedras"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion",piedras:"modal-piedras",duelo:"modal-duelo"};
 let root;let activeCharacter=null;let currentPanel=null;let selectedItem=null;let selectedPsych=null;let confirmingReset=false;let selectedBoardTab="commerce";let selectedChestTab="supplies";let selectedChatTab="global";let selectedTavernTab="reclutar";let selectedMundoTab="vivo";let __abrirMundoEnHook=null;globalThis.__abrirMundoEn=(tab)=>{if(__abrirMundoEnHook)__abrirMundoEnHook(tab);else{selectedMundoTab=tab||"vivo";if(currentPanel!=="mundo")openPanel("mundo")}};let toastTimer=null;let modalHistoryId=null;/* refs #36: el history.back() del cierre es ASYNC — en móviles tarda cientos de ms (coordina con el hilo de UI del navegador). Si el usuario reabre un panel antes de que aterrice, el popstate atrasado del cierre anterior MATA al panel nuevo (la queja repetida: «aprieto y no se ven los sub paneles»). El flag marca el back propio para consumirlo en el listener. */let backPendiente=false;
 /* EL TAP QUE NO MUERE (refs #36): el tap que el arranque se come — splash de era, espejo del mundo tardío, carrera de history — no puede dejar al jugador sin paneles «para siempre» (la queja de semanas: tocar y no ver nada). La intención se registra en CAPTURA, antes de cualquier binding, y un vigilante reintenta UNA sola vez si 750 ms después nada abrió. */let intencionPanel=null;
@@ -123,6 +123,9 @@ function renderVistaMundial(container,c){
   // la promesa async de openPanel se tragaba y el panel quedaba vacío.
   const cw=c.world||{};const travel=c.travel||{docked:true,logPoseCharge:0,climate:"normal",weather:"clear"};const shared=c.world?.shared||{};const island=getMapIslands(c).find(item=>item.name===c.location?.island);const control=shared.world?.islands_control?.find(item=>item.island_id===island?.id);const connection=shared.status==="online"?"Mundo compartido conectado":shared.status==="connecting"?"Conectando al mundo compartido":shared.status==="offline"?"Sin conexión; simulación local":"Simulación local (servidor no configurado)";stats(container,[["Día",cw.day||0],["Año",cw.year||1],["Era",cw.era||"Era de los Grandes Descubrimientos"],["Ubicación",c.location?.atSea?"Mar abierto":c.location?.island||"Mar abierto"],["Bioma",c.location?.atSea?"Mar abierto":island?.biome||"Desconocido"],["Control",c.location?.atSea?"—":`${control?.faction||island?.control||"Desconocido"}${control?.owner_name?` · ${control.owner_name}`:""}`],["Marea política",describePoliticalStance(c)],["Dominio del mar",dominioDeMar(c.world?.shared?.world||c.world,island?.sea)||"disputado"],["Red",connection],["Clima",climateLabel(travel.climate)],["Cielo",travel.weather==="storm"?"Tormenta":"Despejado"],["Carabela",`${c.ship?.health??100}%`]]);if(shared.error||shared.pending){const p=document.createElement("p");p.textContent=`${shared.error||""}${shared.pending?` · ${shared.pending} eventos pendientes en esta sesión`:""}`;container.append(p)}if(travel.docked)meter(container,"Carga de Log Pose",travel.logPoseCharge||0);const zones=document.createElement("div");zones.className="one-hud-climate-zones";for(const [zone,label] of [["normal","Mar Normal"],["calm-belt","Franja de Calma"],["grand-line","Grand Line"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.setAttribute("aria-pressed",String((c.climateZone||"normal")===zone));button.addEventListener("click",()=>emit("set-climate",{zone}));zones.append(button)}container.append(zones);
   const guidance=document.createElement("p");guidance.className="one-hud-muted";guidance.textContent=progressionGuide(c).territory;container.append(guidance);
+  // EL RUMBO ELEGIDO EN EL MAPA: si el capitán marcó una zona, el zarpe sugerido
+  // vive aquí — donde la soberanía se mira, no en un panel fantasma aparte.
+  if(Number.isFinite(c.navigationTarget?.x)&&Number.isFinite(c.navigationTarget?.y)&&c.status!=="dead"){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=`Sugerir rumbo: ${c.navigationTarget.name||"zona seleccionada"}`;button.addEventListener("click",()=>emit("redirect",{location:c.navigationTarget}));container.append(button)}
   if(currentPanel==="mundo"&&shared.status==="local"){const manage=document.createElement("button");manage.type="button";manage.className="one-hud-action";manage.textContent="Administrar soberanía local";manage.addEventListener("click",()=>openPanel("world"));container.append(manage)}
   // EL PULSO DEL ABISMO: rankings vivos del mundo simulado — mercados calientes,
   // frentes abiertos, el evento en curso, los más buscados y las tripulaciones fuertes.
@@ -586,12 +589,19 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
       if(!visitors.length){const empty=document.createElement("p");empty.className="one-hud-muted";empty.textContent="No quedan mercenarios disponibles en este puerto.";roster.append(empty)}panelContent.append(roster);
       // la lista de tripulación vive SOLO en Barco (única, con despedir)
       // EL TABLÓN REAL: antes este botón abría Navegación (círculo taverna→navegación→taberna)
-      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.innerHTML=svgIcon("boards")+"<span>Tablón de encargos</span>";tablonBtn.addEventListener("click",()=>openPanel("boards"));panelContent.append(tablonBtn);
+      const tablonBtn=document.createElement("button");tablonBtn.type="button";tablonBtn.className="one-hud-action";tablonBtn.innerHTML=svgIcon("boards")+"<span>Tablón de encargos</span>";tablonBtn.addEventListener("click",()=>{selectedTavernTab="tablon";openPanel("tavern")});panelContent.append(tablonBtn);
     };
     renderTabs(content,[
       {key:"reclutar",label:"Reclutar",render:renderReclutar},
       {key:"mercado",label:"Mercado",render:panelContent=>renderMercado(panelContent,c,inventory)},
-      {key:"coliseo",label:"Coliseo",render:panelContent=>renderColiseo(panelContent,c)}
+      {key:"coliseo",label:"Coliseo",render:panelContent=>renderColiseo(panelContent,c)},
+      /* EL TABLÓN VIVE EN EL PUERTO (orden: «capas por capas y donde corresponde»):
+         era un panel aparte que duplicaba superficie — los encargos son PUERTO. */
+      {key:"tablon",label:"Tablón",render:panelContent=>{
+        if(c.location?.atSea&&c.status!=="dead"){const mar=document.createElement("p");mar.className="one-hud-muted";mar.textContent="El tablón espera en el próximo puerto: los encargos del día se cuelgan al amarrar.";panelContent.append(mar)}
+        renderTablonDelDia(panelContent,c);
+        renderContratos(panelContent,c,traits)
+      }}
     ],selectedTavernTab,key=>{selectedTavernTab=key});
   }else if(panel==="market"){selectedTavernTab="mercado";return openPanel("tavern")}else if(panel==="news"){
     // UNA PUERTA, UN DESTINO (v2): la Bitácora reúne TODO lo narrativo en un solo
@@ -721,11 +731,7 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
     __abrirMundoEnHook=(tab)=>{selectedMundoTab=tab||"vivo";openPanel("mundo")};
   }
   else if(panel==="codex"){renderCodex(content,c,(p)=>openPanel(p))}
-  else if(panel==="boards"){
-    if(c.location?.atSea&&c.status!=="dead"){const mar=document.createElement("p");mar.className="one-hud-muted";mar.textContent="El tablón espera en el próximo puerto: los encargos del día se cuelgan al amarrar.";content.append(mar)}
-    renderTablonDelDia(content,c);
-    renderContratos(content,c,traits)
-  }
+  else if(panel==="boards"){selectedTavernTab="tablon";return openPanel("tavern")} // EL TABLÓN VIVE EN EL PUERTO: un solo lugar, la misma superficie
   else if(panel==="duelo"){renderDuelo(content,c)}
   else if(panel==="more"){
     title.textContent="Sistema";
@@ -806,12 +812,12 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
     const back=document.createElement("button");back.type="button";back.className="one-hud-action";back.textContent="← Volver a Ajustes";back.addEventListener("click",()=>openPanel("more"));content.append(back);const settings=readJSON(STORAGE_KEYS.settings,{});const label=document.createElement("label");label.className="one-hud-setting";const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=Boolean(settings.reducedMotion);toggle.addEventListener("change",()=>{settings.reducedMotion=toggle.checked;if(!writeJSON(STORAGE_KEYS.settings,settings)){showToast("No se pudieron guardar los ajustes.");return}document.body.classList.toggle("reduced-motion",toggle.checked)});label.append(toggle,document.createTextNode(" Reducir movimiento y animaciones"));content.append(label)
   }
   else if(panel==="whispers"){return openPanel("quick")} // el Nexo vive en el chat: el stub duplicaba 3 stats que la tab del Nexo ya muestra
-  else if(panel==="world"){renderVistaMundial(content,c)} // la Vista Mundial vive como tab del panel Mundo
+  else if(panel==="world"){selectedMundoTab="world";return openPanel("mundo")} // LA VISTA MUNDIAL ES LA PESTAÑA SOBERANÍA: un solo mundo, una sola superficie
   // la Taberna y el Mercado se abren desde el nav (Taberna) — nada de botones duplicados aquí
   else if(panel==="chat"||panel==="quick"){const sections=[{key:"global",label:"Chat Global",render:panelContent=>renderGlobalChat(panelContent,c,world.shared?.world?.global_events||[])},{key:"consciousness",label:"Nexo de Conciencia",render:panelContent=>renderConsciousnessChat(panelContent,c)}];const initial=panel==="quick"?"consciousness":selectedChatTab;renderTabs(content,sections,initial==="coliseo"?"global":initial,key=>{selectedChatTab=key})}
     else if(panel==="piedras")renderAtlasPiedras(content,c);
   renderTerritoryControls(content,c);
-  if(panel==="world"&&Number.isFinite(c.navigationTarget?.x)&&Number.isFinite(c.navigationTarget?.y)&&c.status!=="dead"){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=`Sugerir rumbo: ${c.navigationTarget.name||"zona seleccionada"}`;button.addEventListener("click",()=>emit("redirect",{location:c.navigationTarget}));content.append(button)}
+
   root.querySelectorAll("[data-hud-panel]").forEach(button=>button.setAttribute("aria-expanded",String(({tavern:"chat"}[button.dataset.hudPanel]||button.dataset.hudPanel)===panel)));animateHudPortraits();
   // el foco va AL FINAL, cuando el diálogo ya es visible: enfocar antes de que
   // el overlay tenga .open es un no-op silencioso (elemento aún no renderizado)
