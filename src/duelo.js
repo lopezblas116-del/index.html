@@ -16,7 +16,7 @@
 // El cuerpo del capitán paga de verdad (HP reales, piso 1): arriesgarse es
 // arriesgarse. El estado vive en character.dueloEnCurso y sobrevive la recarga.
 
-import { probabilidadSigiloJefe } from "./game.js";
+import { probabilidadSigiloJefe, routeFor } from "./game.js";
 import { getMapIslands } from "./map.js";
 
 const FASES = {
@@ -35,8 +35,75 @@ export function confianzaParaApoyo(character, islaId) {
   return confianza != null && Number.isFinite(Number(confianza)) ? Number(confianza) : 50;
 }
 
+// LA HISTORIA VIVE EN LOS GOLPES (capitán: «sentido de historia de One Piece»):
+// los jefes canon telegrafían SUS movimientos de firma — el duelo contra
+// Arlong se siente como Arlong, no como un stat block genérico
+const MOVIMIENTOS_CANON = {
+  "Arlong": {
+    devastador: ["arquea el cuerpo entero: el SHARK ON DARTS va a partirte en dos", "clava su hocico de sierra en el piso: la embestida del saw-fish llega entera"],
+    rapido: ["estira el diente largo hasta el filo: el naso corta antes que parpadees", "roza con la sierra en un arco corto: el corte del pez sierra"],
+    aliento: ["bebe del tanque de agua hasta el tope: la piscina de sangre que hundió a Nami se arma", "reúne a sus oficiales al grito: la avaricia de ocho años pesa como un tesoro"]
+  },
+  "Higuma": {
+    devastador: ["lanza el mosquete al hombro sin apuntar dos veces: la bala del bandido del monte", "carga con su banda entera detrás: la jauría del monte Corvo"],
+    rapido: ["clava el cuchillo con la zurda: el tajo del que se cree intocable", "escupe y corta de un tajo: la soberbia del bandido famoso"],
+    aliento: ["silba fuerte: la banda entera del monte baja a golpear juntos", "junta a los suyos alrededor: siete cobardes valen más que uno"]
+  },
+  "Capitán Morgan": {
+    devastador: ["alza la mandíbula de acero: la guadaña del hacha-brazo baja vertical", "pisa firme y junta todo el acero: MORGAN HOKIRA parte de arriba a abajo"],
+    rapido: ["arremete la mandíbula en un arco corto de acero", "gira el torso entero: el hacha roza antes de anunciar"],
+    aliento: ["recita su propio rango: «yo soy el Capitán Morgan» — la soberbia se arma", "pisa el suelo del 153 hasta que la piedra cruje: la guadaña se eleva"]
+  },
+  "Kuro": {
+    devastador: ["se ladea los lentes con la palma: el SHAKUSHI va a quedar invisible", "se desvanece entre los gatos: veinte siluetas, una sola hoja real"],
+    rapido: ["aparece a un palmo sin sonido: la garra de gato ya pasó", "corre en línea recta imposible de seguir: una sombra con hojas"],
+    aliento: ["ordena a los gatos negros rodear: la malla de Kuro se cierra", "recita el plan de tres años: la paciencia del mayordomo asesino"]
+  },
+  "Don Krieg": {
+    devastador: ["abre el manto y alza el lanza-dardos: el veneno llega en lluvia", "apunta el cañón de hombreras a boca de jarro: la andanada del Don"],
+    rapido: ["golpea con el guante de acero en un jab de toneladas", "lanza dos dardos venenosos en línea: la ciencia del Don"],
+    aliento: ["sonríe con la máscara puesta: el MH-5 se desliza entre sus dedos", "funda el escudo de hombreras: «el arma más grande del East Blue» se arma"]
+  },
+  "Buggy": {
+    devastador: ["se separa del cuerpo entero y vuela a por vos: el festival del cuarteador", "apunta la Bala Muggy al frente: el cañón de la ciruela explota en el piso"],
+    rapido: ["lanza los pies descalzos girando: patadas que vuelven solas", "aparece la daga flotando sin mano que la empuje"],
+    aliento: ["junta el corazón con las manos: «¡EL GRAN FESTIVAL DEL CUARTEADOR!»", "funde los cuernos de payaso con la Bala Muggy: el boom que arranca techos"]
+  },
+  "Capitán Smoker": {
+    devastador: ["exhala humo blanco por todo el cuerpo: el puño de niebla que no se esquiva a medias", "clava el jutte de piedra marina: el arma que le quita el aire a las frutas"],
+    rapido: ["se desliza como bruma y golpea con la punta del jutte", "el humo te rodea: un codo de niebla entra por el flanco"],
+    aliento: ["se toma la puro de la boca y sonríe: «no te escaparás, mocoso» — la cacería se arma", "llena la guarida entera de humo blanco: la niebla que atrapó piratas por años"]
+  },
+  "Vicealmirante Sakazuki": {
+    devastador: ["el brazo se vuelve magma: el DAI FUNKA cae como una erupción", "funde el puño en lava viva: la justicia absoluta llega ardiendo"],
+    rapido: ["salpica magma en un latigazo corto: la ceniza quema antes del golpe", "golpea con la roca fundida a medio enfriar"],
+    aliento: ["levanta los dos brazos al cielo: el RYUSEI KAZAN llueve meteoritos de magma", "el piso se derrite a sus pies: «la justicia es lo único que queda en pie»"]
+  },
+  "Magellan": {
+    devastador: ["abre la boca negra de veneno: la HYDRA de tres cabezas sube por la pared", "apoya las manos en el piso: el charco de veneno burbujea hacia vos"],
+    rapido: ["lanza un chorro corto de veneno azulado: el ácido que derretía celdas de Impel Down", "apunta la lanza de veneno en una estocada"],
+    aliento: ["se traga su propio té venenoso y sonríe: «DOKU GUMO» — la nube llena la guarida", "junta las palmas: el Venom Demon sube como una marea púrpura"]
+  }
+};
+
+// LA FAMILIA DE GUARDIAS (20 «Guardián de…» del roster): la causa está en el
+// nombre — cuidan la isla, y la isla pesa: defienden el umbral como su dueño
+const MOVIMIENTOS_GUARDIA = {
+  devastador: ["toma la posta de su templo: la guardia entera de la isla baja sobre vos", "alza el símbolo de su umbral: el peso de la isla entera en el brazo"],
+  rapido: ["aparece entre las sombras del umbral: la garra del custodio", "se desliza por la piedra sagrada: un corte de la vieja escuela"],
+  aliento: ["invoca a la isla entera: las campanas del umbral anuncian la defensa", "reúne la guardia local alrededor: la isla defiende a su guardián"]
+};
+
 // el telegraf: la intención se NOMBRA antes de llegar — leer es jugar
-function telegrafiar(tipo, rng, fase) {
+function telegrafiar(tipo, rng, fase, jefe = null) {
+  // el canon primero: si el jefe tiene movimientos de firma, esos se leen
+  const canon = jefe && MOVIMIENTOS_CANON[jefe];
+  // los «Guardián de…» comparten el alma del puesto: la isla defiende a su guardián
+  const guardia = !canon && jefe && jefe.startsWith("Guardián") ? MOVIMIENTOS_GUARDIA[tipo] : null;
+  const listaCanon = canon?.[tipo] || guardia;
+  if (listaCanon) {
+    return `${listaCanon[Math.floor(rng() * listaCanon.length)]} — ${fase === 2 ? "la furia lo acelera." : fase === 3 ? "es el final: la guarida entera lo alienta." : "se lee, se contesta."}`;
+  }
   const frases = {
     devastador: [
       "alza el brazo entero: el golpe parte va a partir el aire en dos",
@@ -63,16 +130,16 @@ function telegrafiar(tipo, rng, fase) {
   return `${lista[Math.floor(rng() * lista.length)]} — ${fase === 2 ? "la furia lo acelera." : fase === 3 ? "es el final: la guarida entera lo alienta." : "se lee, se contesta."}`;
 }
 
-function elegirIntencion(rng, fase, forzada = null) {
-  if (forzada) return { tipo: forzada, texto: telegrafiar(forzada, rng, fase) };
+function elegirIntencion(rng, fase, forzada = null, jefe = null) {
+  if (forzada) return { tipo: forzada, texto: telegrafiar(forzada, rng, fase, jefe) };
   const pesos = FASES[fase].peso;
   const r = rng();
   let acc = 0;
   for (const [tipo, p] of Object.entries(pesos)) {
     acc += p;
-    if (r < acc) return { tipo, texto: telegrafiar(tipo, rng, fase) };
+    if (r < acc) return { tipo, texto: telegrafiar(tipo, rng, fase, jefe) };
   }
-  return { tipo: "rapido", texto: telegrafiar("rapido", rng, fase) };
+  return { tipo: "rapido", texto: telegrafiar("rapido", rng, fase, jefe) };
 }
 
 // el golpe del capitán: fuerza, fruta y nivel pesan — el duelo premia el cuerpo entrenado
@@ -159,7 +226,7 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
   };
   // la táctica abre el duelo: el sigilo sorprendido deja al jefe vendado; la
   // emboscada llega con el golpe pesado ya en el aire
-  character.dueloEnCurso.intencion = elegirIntencion(rng, 1, tactic === "port-support" || sigiloSorprendio === true ? "vendado" : sigiloSorprendio === false ? "devastador" : null);
+  character.dueloEnCurso.intencion = elegirIntencion(rng, 1, tactic === "port-support" || sigiloSorprendio === true ? "vendado" : sigiloSorprendio === false ? "devastador" : null, boss.name);
   character.log.unshift({ time: new Date().toISOString(), message: `Duelo abierto contra ${boss.name}: ${character.dueloEnCurso.intencion.texto}` });
   return { ok: true, message: `El duelo contra ${boss.name} comienza. Leé al jefe.` };
 }
@@ -242,6 +309,16 @@ export function responderDuelo(character, accion, rng = Math.random) {
     lineas.push("La voluntad propia dobló la ajena: golpe libre, sin respuesta.");
   }
 
+  // EL DUELO ALIMENTA EL HAKI (causa canon): intercambiar con un tirano es
+  // batalla peligrosa — las mismas causas que resolveCombat, en el mismo mar
+  const ruta = routeFor(character.originSea);
+  const enGrandLine = ruta.indexOf("Reverse Mountain") >= 0 && Number(character.location?.routeIndex) >= ruta.indexOf("Reverse Mountain");
+  if (enGrandLine) {
+    character.haki.grandLineSince ??= Date.now();
+    character.haki.survivalEvents += 1;
+    character.haki.resonance = (Number(character.haki.resonance) || 0) + 3;
+  }
+
   // HP del jefe en 0 → la victoria es del que lee; devuelvo el veredicto
   if (duelo.hpJefe <= 0) {
     lineas.push(`${duelo.jefe} cae de rodillas: la guarida entera aguanta el aire.`);
@@ -267,14 +344,14 @@ export function responderDuelo(character, accion, rng = Math.random) {
       ? "El jefe se levanta distinto: la furia despierta y golpea más fuerte."
       : "La guarida entera contiene el aire: es el último aliento de tu enemigo.");
     if (nuevaFase === 3 && character.haki?.haoshoku && !duelo.haoshokuUsado) {
-      duelo.intencion = elegirIntencion(rng, nuevaFase, "aturdido");
+      duelo.intencion = elegirIntencion(rng, nuevaFase, "aturdido", duelo.jefe);
       duelo.relato = [...lineas, duelo.intencion.texto, ...(duelo.relato || [])].slice(0, 5);
       return { ok: true, resultado: null, relato: lineas, message: "La furia cambió el duelo." };
     }
   }
 
   // siguiente intención: vendado juega a lo veloz; si no, el peso de la fase manda
-  duelo.intencion = elegirIntencion(rng, duelo.fase, vendado ? "vendado" : null);
+  duelo.intencion = elegirIntencion(rng, duelo.fase, vendado ? "vendado" : null, duelo.jefe);
   duelo.relato = [...lineas, duelo.intencion.texto, ...(duelo.relato || [])].slice(0, 5);
   return { ok: true, resultado: null, relato: lineas, message: "El duelo sigue." };
 }
