@@ -400,7 +400,11 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
       ["Ubicación actual",c.location?.atSea?"Mar abierto":c.location?.island||"Desconocida"],
       ["Estado",travel.docked?"Amarrado en puerto":"Navegando"],
       ["Log Pose",`${Math.round(travel.logPoseCharge||0)}% cargado`],
-      ["Barco",c.ship?.acquired?`${c.ship.model||"Carabela"} · Integridad ${c.ship.health??100}%`:"Sin barco aún"]
+      ["Barco",c.ship?.acquired?`${c.ship.model||"Carabela"} · Integridad ${c.ship.health??100}%`:"Sin barco aún"],
+      /* LA MISIÓN VIVA (orden: «desde inicio hasta el final, sin tomarla a la ligera»):
+         la travesía E2E la destapó — el jugador alinea 1/3, 2/3 sin saber QUE ni
+         POR QUÉ; la misión vivía solo en los logs. Ahora se ve en su lugar. */
+      ["Misión",c.mission?.title?`${c.mission.title}${c.mission.status==="complete"?" · lista para zarpar":" · en curso"}`:"—"]
     ]);
     const intro=document.createElement("p");intro.className="one-hud-muted";
     intro.textContent="Sugerile zarpar a una isla: tu avatar decide con su carácter. El Log Pose se carga navegando: 3 tramos por isla.";
@@ -413,7 +417,11 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
     const spin=document.createElement("div");spin.className="ring-spin";ring.append(spin);
     const lpVal=document.createElement("span");lpVal.textContent=`${carga}%`;ring.append(lpVal);
     const lpText=document.createElement("div");
-    const lpFrase=carga>=100?"El registro está completo: el rumbo apunta a la próxima isla. Zarpar es seguro."
+    // el ritmo real del zarpe contado antes de vivirlo: 3 alineaciones y el
+    // registro lleno invoca la pelea de la misión — sin sorpresas mudas
+    const lpFrase=(Number(lp.alignment)||0)+0>=(Number(lp.required)||3)-0&&c.mission?.status==="active"
+      ?`El Log Pose está alineado: el próximo zarpe enfrenta la pelea de «${c.mission.title}». Gánala y la ruta avanza.`
+      :carga>=100?"El registro está completo: el rumbo apunta a la próxima isla. Zarpar es seguro."
       :carga>=50?`El magnetismo se acumula: tramo ${Math.floor(carga/34)+1} de ${lp.required||3} fijándose. Navegar con carga parcial rinde la mitad.`
       :"El Log Pose apenas susurra: cada tramo de mar graba el magnetismo de la isla en su núcleo.";
     lpText.innerHTML=`<h4>Log Pose del destino</h4><p>${lpFrase}</p><small>Isla registrada: ${c.location?.atSea?"mar abierto":c.location?.island||"—"} · Alineamientos completados: ${Math.floor(lp.alignment||0)}/${lp.required||3}</small>`;

@@ -1225,3 +1225,17 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
   4. EL CONTRASTE (refs #52): auditado con matemática real — el muted vigente rinde **7.33:1** (AA holgado, casi AAA). La regla muerta se retiró con el auditómetro escrito en el CSS: sin peleas a ciegas contra la cascada.
 - **Lección aplicada de la XXXV**: esta vez el CSS entró al string correcto a la primera, y cada fix se verificó con el DOM medido + capturas — no con el «✓» del script.
 - **Tests**: 2 nuevos (la estructura del Libro + los umbrales exactos: fama 4/5 abre, 5/5 cumple; Reverse Mountain índice 6). 455/455.
+
+---
+
+## Entrada del 2026-12-14 (XXXVII) · LA TRAVESÍA COMPLETA: del nacimiento al panteón · 458/458
+
+- **La orden**: «desde inicio de personaje hasta el final, sin tomarla a la ligera.»
+- **El método**: la travesía entera convertida en TEST E2E (`tests/viaje.test.js`, 3 pruebas): las DOS vidas — la común (nace con chalupa: `acquired: !starterChallenge`) y el desafío del grumete (sin barco, sin navegante: gather 3 tablones → comprar → la compuerta «Sin navegante no se zarpa» → reclutar → zarpar) — y el ciclo completo: nacer → zarpar (ritmo real del Log Pose: 3 alineaciones → pelea de misión → llegada) → encargo del tablón (sugerir + resolver) → coliseo → jefe de la guarida → caída (panteón + contrato de venganza con depósito en puerto) → heredero (impuesto del Gobierno 30%, barco, banda, mundo con memoria) → segunda vida → dos generaciones en el panteón.
+- **Lo que la travesía destapó**:
+  1. **El ritmo de la mar era invisible**: el Log Pose se alinea por etapas (3 zarpes por tramo) y el registro lleno invoca la pelea de la misión — pero el jugador solo veía toasts transitorios y la MISIÓN no aparecía en ningún panel. **LA MISIÓN VIVE AHORA EN «TU RUMBO»**: fila `Misión · «título» · en curso/lista para zarpar` + la frase que lo cuenta ANTES de vivirlo: «el próximo zarpe enfrenta la pelea de „título“. Gánala y la ruta avanza». Verificado en vivo.
+  2. **La aritmética honesta del impuesto**: `berries − floor(berries·0.3)` ≠ `floor(berries·0.7)` — el test ahora usa la fórmula exacta del motor.
+  3. **El azar tiene dos caras**: rueda alta (0.99) gana jefes pero FALLA encargos (0.92 de éxito) y pierde peleas de misión — el test lo documenta con dados separados (laborioso/venturoso/bueno).
+  4. **La muerte en misión es el permadeath trabajando** — y llega con panteón, tumba, contrato de venganza y testamento.
+- **La lección del turno**: la promesa «causa → efecto» exige que la CAUSA se vea antes de jugarla — una mecánica que solo vive en logs no está vivida.
+- **Tests**: 3 nuevos E2E → **458/458**. El viaje completo queda guardado como guardián para siempre.
