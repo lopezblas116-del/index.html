@@ -1211,3 +1211,17 @@ Suite 378/378. Verificación visual: globo con remolino (crop), islas apoyadas (
 - **La lección del turno**: dos replaces silenciosos (el bloque CSS cayó en el string equivocado y perdió la especificidad contra `#one-hud .one-hud-tabs` de sao.css) — verificado con medición real del DOM, no con «✓» del script. La cascada de CSS ganó dos batallas antes de rendirse.
 - **Roadmap de prolijidad en Issues**: #50 tokens de diseño, #51 onboarding interactivo, #52 contraste AA.
 - **Tests**: 453/453 — los fixes de UI se verificaron jugando (medición del DOM + capturas), no con tests falsos.
+
+---
+
+## Entrada del 2026-12-14 (XXXVI) · EL LIBRO DE HITOS + el primer minuto + los tokens · 455/455
+
+- **La orden**: «innová y mejorá en general, luego la interfaz: moderna, entendible, accesible, prolija.»
+- **LA INNOVACIÓN GENERAL — EL LIBRO DE HITOS** (`hitosDe(character)` en game.js): la travesía convertida en ocho objetivos legibles, cada uno computado de campos REALES del estado (nada inventado): el primer barco (tablones 3), el muelle te conoce (fama 5 → la misma fórmula del mercado), la voluntad despierta (vía estadoHaki: cicatrices reales), tu bandera en un puerto (islands_control), la cabeza que asusta (bounty ฿100.000), la banda al completo (5 leales → +8 defensa), la primera fortuna (฿10.000), el paso del Rey (Reverse Mountain — la misma puerta del Haki). Cada hito con su línea causa→efecto en la voz de la casa: «Batallas al límite dejan cicatrices: el Haki solo despierta allá, y solo en un cuerpo que pagó».
+- **LA INTERFAZ**:
+  1. El Libro en la Tarjeta del Alma (YO): filas prolijas, avance dorado en cifras del idioma (0/100.000), hecho en oro. Verificado en vivo: «El Libro de Hitos · 0/8».
+  2. EL PRIMER MINUTO (refs #51): el MÁS respira (pulso dorado) hasta la primera apertura — nadie queda sin saber que hay más puertas. Respeta reduced-motion; el primer toque lo apaga para siempre. Verificado en captura.
+  3. LOS TOKENS (refs #50): `--one-*` definidos en #one-hud — lo nuevo se viste con ellos; el legado migra a su tiempo.
+  4. EL CONTRASTE (refs #52): auditado con matemática real — el muted vigente rinde **7.33:1** (AA holgado, casi AAA). La regla muerta se retiró con el auditómetro escrito en el CSS: sin peleas a ciegas contra la cascada.
+- **Lección aplicada de la XXXV**: esta vez el CSS entró al string correcto a la primera, y cada fix se verificó con el DOM medido + capturas — no con el «✓» del script.
+- **Tests**: 2 nuevos (la estructura del Libro + los umbrales exactos: fama 4/5 abre, 5/5 cumple; Reverse Mountain índice 6). 455/455.

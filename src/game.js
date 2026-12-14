@@ -307,6 +307,83 @@ export function estadoHaki(character) {
   }
   return { enGrandLine, dias, maduro, cicatrices, necesarias, resonancia, probabilidad, pendientes, lineas };
 }
+// EL LIBRO DE HITOS (orden: «innovar en general» + «causa → efecto bien escrita»):
+// la travesía convertida en objetivos legibles. Cada hito se computa de campos
+// REALES del estado (fama, haki, barco, bandera, recompensa, banda, tesorería,
+// rumbo) — nada inventado — y su línea dice por qué importa. La UI lo dibuja,
+// el motor lo cumple: una sola aritmética.
+export function hitosDe(character) {
+  const islaFama = Object.values(character.world?.famas || {});
+  const tratos = Math.max(0, ...islaFama.map((f) => Number(f?.comercios) || 0));
+  const bandera = Boolean((character.world?.islands_control || []).some((isla) => isla.owner_id === character.id));
+  const ruta = routeFor(character.originSea);
+  const indiceReverse = ruta.indexOf("Reverse Mountain");
+  const enGrandLine = indiceReverse >= 0 && Number(character.location?.routeIndex) >= indiceReverse;
+  const voluntad = estadoHaki(character);
+  const desperto = Boolean(character.haki?.busoshoku || character.haki?.kenbunshoku || character.haki?.haoshoku);
+  const tablones = Math.min(3, Number(character.inventory?.timber) || 0);
+  const tripulacion = character.crew?.length || 0;
+  const recompensa = Number(character.bounty) || 0;
+  const tesoreria = Number(character.berries) || 0;
+  return [
+    {
+      id: "barco", titulo: "El primer barco",
+      cumplido: Boolean(character.ship?.acquired),
+      progreso: character.ship?.acquired ? [3, 3] : [tablones, 3],
+      linea: "Tres tablones y el astillero te arman un barco: sin él no hay mar, y la mar es donde empieza todo."
+    },
+    {
+      id: "muelle", titulo: "El muelle te conoce",
+      cumplido: tratos >= 5, progreso: [Math.min(tratos, 5), 5],
+      linea: tratos >= 5
+        ? `Con ${tratos} tratos en un muelle, los vecinos ya te conocen: cada operación sale hasta 6% a tu favor.`
+        : "5 tratos en un mismo muelle y la fama local paga: hasta 6% a tu favor en cada precio."
+    },
+    {
+      id: "haki", titulo: "La voluntad despierta",
+      cumplido: desperto,
+      progreso: desperto && !voluntad.pendientes.length ? [1, 1] : [voluntad.cicatrices, voluntad.necesarias],
+      linea: desperto
+        ? "El Haki responde a tu voluntad: cada batalla al límite lo afila un poco más."
+        : `Batallas al límite en la Grand Line dejan cicatrices (${voluntad.cicatrices}/${voluntad.necesarias}): el Haki solo despierta allá, y solo en un cuerpo que pagó.`
+    },
+    {
+      id: "bandera", titulo: "Tu bandera en un puerto",
+      cumplido: bandera, progreso: bandera ? [1, 1] : [0, 1],
+      linea: bandera
+        ? "La isla es tuya: cada comercio del puerto paga tu impuesto a la tesorería, y la defensa se arma sola."
+        : "Visitá una isla, parate en su puerto y reclamá soberanía: el comercio del puerto pasa a alimentar tu tesorería."
+    },
+    {
+      id: "recompensa", titulo: "La cabeza que asusta",
+      cumplido: recompensa >= 100000, progreso: [Math.min(recompensa, 100000), 100000],
+      linea: recompensa >= 100000
+        ? `฿${recompensa.toLocaleString("es")} sobre tu cabeza: el mar ya sabe tu nombre, y los marines también.`
+        : "Reuní ฿100.000 de recompensa: cada hazaña sube el cartel, y el cartel abre puertas y trae problemas."
+    },
+    {
+      id: "banda", titulo: "La banda al completo",
+      cumplido: tripulacion >= 5, progreso: [Math.min(tripulacion, 5), 5],
+      linea: tripulacion >= 5
+        ? `${tripulacion} leales a bordo: guardias tranquilas en la mar y un puerto que se defiende solo (+8 de defensa por tripulante).`
+        : "Reuní 5 tripulantes leales en la taberna: cada uno suma guardias en la mar y defensa del puerto (+8)."
+    },
+    {
+      id: "fortuna", titulo: "La primera fortuna",
+      cumplido: tesoreria >= 10000, progreso: [Math.min(tesoreria, 10000), 10000],
+      linea: tesoreria >= 10000
+        ? `฿${tesoreria.toLocaleString("es")} en la bolsa: la tesorería que aguanta un naufragio y un equipamiento nuevo.`
+        : "Reuní ฿10.000: la colchoneta que aguanta un naufragio, un casco roto o una compra grande en el mercado."
+    },
+    {
+      id: "grandline", titulo: "El paso del Rey",
+      cumplido: enGrandLine, progreso: enGrandLine ? [1, 1] : [0, 1],
+      linea: enGrandLine
+        ? "Detrás de Reverse Mountain la regla cambia: el Haki puede despertar, los precios y las guerras aprietan."
+        : "Zarpá hasta Reverse Mountain y entrá en la Grand Line: la travesía seria empieza ahí — y el Haki solo despierta allá."
+    }
+  ];
+}
 function learnCombatTechnique(character) {
   const isGrandLine = Number(character.location?.routeIndex) >= routeFor(character.originSea).indexOf("Reverse Mountain") && routeFor(character.originSea).indexOf("Reverse Mountain") >= 0;
   if (!isGrandLine) return " El entrenamiento extremo no despierta Haki en los Cuatro Mares.";

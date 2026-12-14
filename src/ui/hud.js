@@ -5,7 +5,7 @@ import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
 import { resumenGobierno, filosofoDeIsla, planosDeArquitecto, pagarTributo, desoibirTributo } from "../world_government.js";
 import { dominioDeMar } from "../geopolitics.js";
 import { analisisMercado, marketStoryEffect } from "../combat_economy.js";
-import { estadoHaki } from "../game.js";
+import { estadoHaki, hitosDe } from "../game.js";
 import { renderNewspaper, renderPsychology, drawFlag } from "./ui.js";
 import { progressionGuide } from "./progression-guide.js";
 import { fichaHumana } from "../human_state.js";
@@ -76,6 +76,26 @@ const STYLE = `
   .one-hud-toast{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px)!important}
   /* 4. TARGETS DE PULGAR: nada por debajo de 44px donde se toca. */
   #one-hud .one-hud-nav button{min-height:48px}
+  /* 5. LOS TOKENS (refs #50): la paleta y el ritmo en variables — lo nuevo del
+     HUD se viste con ellas; el legado migra a su tiempo. */
+  #one-hud{
+    --one-tinta:#0b1329;--one-tinta-2:#111c38;--one-oropa:#f4b41a;--one-perla:#f2f5fa;
+    --one-tinta-suave:#9fb0cf;--one-borde:rgba(255,255,255,.1);--one-radio:14px;
+    --one-espacio:12px}
+  /* 6. EL CONTRASTE (refs #52): auditado — el muted vigente (#9aa4b5 sobre la
+     tinta #0b1329) rinde ~6.7:1, AA holgado. Sin CSS fantasma: los tokens
+     quedan para lo nuevo y el legado no se pelea a ciegas. */
+  /* 7. EL LIBRO DE HITOS: filas prolijas, el hecho se luce sin gritar. */
+  .one-libro-fila{padding:8px 0;border-top:1px solid var(--one-borde)}
+  .one-libro-fila:first-of-type{border-top:none}
+  .one-libro-titulo{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--one-perla)}
+  .one-libro-titulo b{color:var(--one-oropa);font-variant-numeric:tabular-nums}
+  .one-libro-fila.hecho .one-libro-titulo{color:var(--one-oropa)}
+  .one-libro-fila small{display:block;margin-top:3px;line-height:1.45}
+  /* 8. EL PRIMER MINUTO (refs #51): el MÁS respira hasta que lo abrís — nadie
+     se queda sin saber que hay más puertas. Respeta reduced-motion. */
+  @keyframes pulso-mas{0%,100%{box-shadow:0 0 0 0 rgba(244,180,26,.55)}60%{box-shadow:0 0 0 7px rgba(244,180,26,0)}}
+  #one-hud .one-hud-nav [data-hud-menu].pulso{animation:pulso-mas 1.8s ease-out infinite;border-radius:12px}
 `;
 const ACTIONS={profile:["captain","Tarjeta del Alma"],whispers:["radio","Nexo de Conciencia"],world:["globe","El Mundo Vivo"],news:["news","Bitácora del Mar"],chat:["chat","Chat Global y Nexo"],boards:["boards","Tablón de Puerto"],chest:["chest","Tu tripulación"],more:["more","Sistema"],quick:["radio","Chat Global y Nexo"],navigation:["compass","Tu Rumbo"],tavern:["chat","El Puerto"],ship:["chest","Barco"],codex:["codex","Enciclopedia del Mar"],piedras:["scroll","Atlas de las Ocho Piedras"]};
 const PANEL_ID={news:"modal-noticias",mundo:"modal-mundo",chest:"modal-cofre",profile:"modal-perfil",codex:"modal-codex",tavern:"modal-taberna",market:"modal-mercado",chat:"modal-chat",quick:"modal-chat",more:"modal-ajustes",lineage:"modal-linaje",networkStatus:"modal-red",settings:"modal-ajustes",adminGM:"modal-admin-gm",navigation:"modal-navegacion",piedras:"modal-piedras",duelo:"modal-duelo"};
@@ -612,6 +632,26 @@ if(!currentPanel){modalHistoryId=globalThis.crypto?.randomUUID?.()||`${Date.now(
       content.append(tracker);
     }catch(e){/* el tracker no tumba la tarjeta */}
     for(const [title,text] of [["Cómo encuentra una fruta",powerGuide.fruit]]){const details=document.createElement("details");details.className="one-hud-contract";const summary=document.createElement("summary");summary.textContent=title;const p=document.createElement("p");p.textContent=text;details.append(summary,p);content.append(details)}
+    // EL LIBRO DE HITOS (orden: «innovar en general»): la travesía como objetivos
+    // legibles — cada hito computado del estado REAL (hitosDe) con su causa→efecto.
+    try{
+      const hitos=hitosDe(c);
+      const cumplidos=hitos.filter((h)=>h.cumplido).length;
+      const libro=document.createElement("details");libro.className="one-hud-contract one-libro";
+      const libroSum=document.createElement("summary");
+      libroSum.textContent=`El Libro de Hitos · ${cumplidos}/${hitos.length}`;
+      libro.append(libroSum);
+      for(const hito of hitos){
+        const fila=document.createElement("div");fila.className="one-libro-fila"+(hito.cumplido?" hecho":"");
+        const cabeza=document.createElement("p");cabeza.className="one-libro-titulo";
+        const [n,meta]=hito.progreso;
+        cabeza.textContent=`${hito.cumplido?"✓":"○"} ${hito.titulo}`;
+        const avance=document.createElement("b");avance.textContent=`${Number(n).toLocaleString("es")}/${Number(meta).toLocaleString("es")}`;
+        const causa=document.createElement("small");causa.className="one-hud-muted";causa.textContent=hito.linea;
+        fila.append(cabeza,causa);cabeza.append(avance);libro.append(fila);
+      }
+      content.append(libro);
+    }catch(e){/* el libro no tumba la tarjeta */}
     // las brújulas morales también con su barra: números desnudos no se leen
     stats(content,[["Ánimo",c.psyche?.mood||"Eufórico"]]);
     // TU CUERPO HOY (refs: emociones + ánimo + cansancio + interés): el humano
@@ -874,7 +914,9 @@ export function initHud(){
   // EL MENÚ FLOTANTE: máximo 4 botones en la barra — el resto vive aquí, a un
   // toque, sin aturdir. Se cierra al elegir, con Escape o tocando afuera.
   const menuBtn=root.querySelector("[data-hud-menu]"),quickMenu=root.querySelector("#hud-quickmenu");
-  const setMenu=open=>{quickMenu.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",String(open))};
+  const setMenu=open=>{quickMenu.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",String(open));
+    if(open){try{localStorage.setItem("one_mas_visto","1")}catch(e){}menuBtn.classList.remove("pulso")}};
+  if(!currentPanel){try{if(!localStorage.getItem("one_mas_visto"))menuBtn.classList.add("pulso")}catch(e){}}
   menuBtn.addEventListener("click",()=>{if(currentPanel){closePanel();return}setMenu(!quickMenu.classList.contains("open"))});
   quickMenu.addEventListener("click",e=>{if(e.target.closest("[data-hud-panel]"))setMenu(false)});
   root.addEventListener("keydown",e=>{if(e.key==="Escape"&&quickMenu.classList.contains("open"))setMenu(false)});
