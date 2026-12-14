@@ -327,7 +327,7 @@ function startQuickAdventure() {
   ensureBlockOneData(character);
   persistRender(true);
   document.dispatchEvent(new CustomEvent("onepiece:systems-toast", {
-    detail: { message: `La isla está en conflicto: investiga el muelle y decide. Al resolverlo recibirás 3 tablones y los Berries necesarios para la chalupa (฿${CHALUPA_COST}).` }
+    detail: { message: `La isla está en conflicto: investiga el muelle y decide. Si ayudas, el puerto aportará materiales para tu chalupa (฿${CHALUPA_COST}); también puedes trabajar en el astillero.` }
   }));
 }
 listen(document, "onepiece:quick-start", startQuickAdventure);
@@ -765,26 +765,40 @@ listen(document, "onepiece:hud-duelo-responder", (event) => {
   // leer y responder: cada postura vive sus consecuencias — el panel re-renderiza
   // solo (la firma del HUD vigila turno y vida del jefe); el final cierra y celebra
   if (!character || character.status === "dead" || !character.dueloEnCurso) return;
+  if (sharedState.status !== "local") {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: "El duelo solo puede resolverse en el mundo local." } }));
+    return;
+  }
   const world = character.world?.shared?.world || character.world;
   const dueloPrevio = character.dueloEnCurso; // el duelo muere al responder: su isla viaja con él
+  const before = publicSnapshot(character);
   const result = responderDuelo(character, event.detail?.accion);
-  persistRender();
+  let message = result.message;
+  let worldChanged = false;
   if (result.ok && result.resultado === "victoria") {
-    // LA ISLA DEL DUELO, NO LA DEL PASEO: si el capitán navegó a mitad del duelo,
-    // la victoria sigue liquidando al jefe que desafió (bug cazado jugando)
     const islas = getMapIslands(character);
-    const isla = islas.find((entry) => entry.id === dueloPrevio.islaId) || islas.find((entry) => entry.name === character.location?.island);
-    const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.status === "active") || world?.bosses?.find((entry) => entry.name === dueloPrevio.jefe && entry.status === "active");
+    const isla = dueloPrevio.islaId ? islas.find((entry) => entry.id === dueloPrevio.islaId) : islas.find((entry) => entry.name === character.location?.island);
+    const jefe = world?.bosses?.find((entry) => entry.island_id === isla?.id && entry.name === dueloPrevio.jefe && entry.status === "active");
     if (jefe && isla) {
       const { earned } = liquidarCaidaJefe(character, world, jefe, isla);
       recompensaFlotante(`+฿${earned}`);
       sentirPorPago(character, earned);
-    }
-    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
+      worldChanged = true;
+    } else message = "El jefe del duelo ya no está disponible; no se ha entregado recompensa.";
+  }
+  if (result.ok && result.resultado) {
+    publishChanges(before, character);
+    network.publish("battle", { island: character.location?.island, reward: Math.max(0, character.berries - before.berries) }, character);
+  }
+  persistRender(Boolean(result.resultado));
+  if (worldChanged && !network.persistLocalWorld()) message += " No se pudo guardar el mundo local.";
+  if (!result.ok || result.resultado) {
+    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message } }));
+  }
+  if (result.ok && result.resultado === "victoria") {
     document.dispatchEvent(new CustomEvent("onepiece:force-close-modal"));
     document.dispatchEvent(new CustomEvent("onepiece:hud-island-repaint"));
   } else if (result.ok && result.resultado === "derrota") {
-    document.dispatchEvent(new CustomEvent("onepiece:systems-toast", { detail: { message: result.message } }));
     document.dispatchEvent(new CustomEvent("onepiece:force-close-modal"));
   }
 });

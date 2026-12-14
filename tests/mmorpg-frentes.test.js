@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createCharacter, createHeir, checkDeath, performAction } from "../src/game.js";
 import { performDockyardAction } from "../src/systems.js";
-import { trade, marketPrices, seaEncounter } from "../src/combat_economy.js";
+import { trade, marketPrices, marketStoryEffect, seaEncounter } from "../src/combat_economy.js";
+import { beginStarterIslandAdventure, recordStarterClueVisit, resolveIslandCrisis } from "../src/narrative_engine.js";
+import { getMapIslands } from "../src/map.js";
 import { advanceLocalWorld, createLocalWorld } from "../src/geopolitics.js";
 
 // ── MMORPG frentes #25/#26/#27/#29/#30: cada sumidero y cada decisión, con prueba ──
@@ -85,6 +87,46 @@ test("#25 mercado: vender mucho satura el puerto y deprime el precio de venta", 
   assert.ok(despues < base, `vender 15 maderas deprime el precio: ${base} → ${despues}`);
 });
 
+test("comprar agota existencias y las operaciones rechazadas no alteran el mercado", () => {
+  const captain = capitan({ berries: 100000 });
+  captain.location.island = "Isla Dawn";
+  const base = marketPrices(captain).reinforcedHull.buy;
+  assert.equal(trade(captain, "reinforcedHull", "buy").ok, true);
+  assert.ok(marketPrices(captain).reinforcedHull.buy > base);
+  const fama = structuredClone(captain.world.famas);
+  const stock = structuredClone(captain.world.market_stock);
+  assert.equal(trade(captain, "no-existe", "buy").ok, false);
+  assert.equal(trade(captain, "reinforcedHull", "sell").ok, false);
+  captain.berries = 0;
+  assert.equal(trade(captain, "reinforcedHull", "buy").ok, false);
+  assert.deepEqual(captain.world.famas, fama);
+  assert.deepEqual(captain.world.market_stock, stock);
+});
+
+test("las decisiones de la historia afectan los precios del puerto, no de otras islas", () => {
+  const captain = createCharacter({ name: "Navegante", originSea: "East Blue", starterChallenge: true });
+  const island = getMapIslands(captain).find((entry) => entry.name === captain.location.island);
+  beginStarterIslandAdventure(captain, island);
+  const poi = island.pois.find((entry) => entry.id === captain.world.story.starterAdventure.cluePoiId);
+  captain.location.localVenue = { id: poi.id };
+  recordStarterClueVisit(captain, island, poi);
+  const helped = structuredClone(captain);
+  const ignored = structuredClone(captain);
+  assert.equal(resolveIslandCrisis(helped, "help").ok, true);
+  assert.equal(resolveIslandCrisis(ignored, "ignore").ok, true);
+  assert.ok(marketPrices(helped).reinforcedHull.buy < marketPrices(ignored).reinforcedHull.buy);
+  assert.match(marketStoryEffect(helped).message, /confianza ganada/);
+  assert.match(marketStoryEffect(ignored).message, /desconfianza/);
+  const other = getMapIslands(helped).find((entry) => entry.id !== island.id);
+  helped.location.island = other.name;
+  assert.equal(marketStoryEffect(helped).buy, 1);
+  assert.equal(performDockyardAction(ignored, "work").ok, true);
+  assert.equal(performDockyardAction(ignored, "gather", () => 0).ok, true);
+  assert.equal(performDockyardAction(ignored, "gather", () => 0).ok, true);
+  assert.equal(performDockyardAction(ignored, "craft").ok, true);
+  assert.equal(ignored.ship.acquired, true);
+});
+
 test("#27 memoria NPC: la isla recuerda los tratos del capitán", () => {
   const captain = capitan();
   captain.inventory.items.push("Madera", "Madera");
@@ -102,7 +144,7 @@ test("#25 tributo: el Gobierno drena el 10% de la tesorería de cada isla gobern
   isla.owner_name = "Capitana Sumidero";
   isla.treasury = 1000;
   world.gobierno_tesoro = 0;
-  advanceLocalWorld(world, 1);
+  advanceLocalWorld(world, 1, () => 0.5);
   assert.equal(isla.treasury, 900);
   assert.equal(world.gobierno_tesoro, 100);
 });

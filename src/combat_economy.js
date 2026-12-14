@@ -21,12 +21,28 @@ const log = (character, message) => {
 };
 const hash = (value) => [...String(value)].reduce((result, char) => (result * 31 + char.charCodeAt(0)) >>> 0, 7);
 
+export function marketStoryEffect(character) {
+  const island = getMapIslands(character).find((entry) => entry.name === character.location?.island);
+  const state = character.world?.story?.islands?.[island?.id];
+  if (!state) return { buy: 1, message: "" };
+  const trust = Number.isFinite(Number(state.trust)) ? Number(state.trust) : 50;
+  const tension = Number.isFinite(Number(state.tension)) ? Number(state.tension) : 50;
+  const relationship = trust >= 60 ? -0.05 : trust < 50 ? 0.05 : 0;
+  const scarcity = tension >= 70 ? 0.1 : 0;
+  const reasons = [];
+  if (relationship < 0) reasons.push("la confianza ganada abarata las compras un 5%");
+  if (relationship > 0) reasons.push("la desconfianza encarece las compras un 5%");
+  if (scarcity) reasons.push("la tensión del puerto encarece los suministros un 10%");
+  return { buy: 1 + relationship + scarcity, message: reasons.length ? `En este puerto, ${reasons.join(" y ")}.` : "" };
+}
+
 export function marketPrices(character) {
   const port = character.location?.island || "Puerto";
   const day = Number(character.world?.day) || 0;
   const island = getMapIslands(character).find((entry) => entry.name === port);
   const { portPriceModifier } = raceTreatmentAtPort(character.race, island);
   const political = politicalTradeAdjustment(character);
+  const story = marketStoryEffect(character);
   // EL MERCADO RESPIRA (refs #25): vender mucho satura el puerto (baja el precio de
   // venta); comprar mucho lo desabastece (sube el de compra). Y LA FAMA LOCAL (refs
   // #27): quien comercio repetido conoce a los del muelle — mejor trato, hasta 6%.
@@ -37,13 +53,13 @@ export function marketPrices(character) {
     const specialty = island?.specialty === id ? 0.75 : 1;
     const discrimination = portPriceModifier;
     const stock = Number(character.world?.market_stock?.[island?.id || port]?.[id]) || 0;
-    const compra = Math.min(0.3, stock * 0.015); // desabastecimiento: comprar encarece
-    const venta = Math.min(0.35, stock * 0.02); // saturación: vender deprecia
+    const compra = Math.max(-0.15, Math.min(0.3, -stock * 0.015));
+    const venta = Math.max(-0.15, Math.min(0.35, stock * 0.02));
     // LA GUERRA DE LA ERA (refs #31): el dominio del mar toca los precios — la
     // Marina dominante aprieta el contrabando (ventas −10%), la piratería lo paga (+10%).
     // La era vive en el mundo que PULSA (shared.world) o, en pruebas, en el personal.
     const era = ajusteDeEra(character.world?.shared?.world || character.world, island?.sea);
-    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * era.venta * (1 - venta + tratoFama))) }];
+    return [id, { ...good, buy: Math.max(1, Math.round(good.price * (1 + change) * specialty * discrimination * political.buy * story.buy * (1 + compra - tratoFama))), sell: Math.max(1, Math.round(good.price * (1 + change) * specialty / discrimination * 0.6 * political.sell * era.venta * (1 - venta + tratoFama))) }];
   }));
 }
 export function trade(character, id, action, localWorld) {
@@ -59,16 +75,19 @@ export function trade(character, id, action, localWorld) {
   // — persiste entre capitanes (la isla recuerda, el capitán muere). Y EL STOCK
   // (refs #25): vender satura el puerto; comprar lo desabastece.
   const claveIsla = island?.id || character.location.island;
-  const famas = (character.world.famas ??= {});
-  const fama = (famas[claveIsla] ??= { comercios: 0, ultimoDia: 0 });
-  fama.comercios += 1;
-  fama.ultimoDia = Number(character.world?.day) || 0;
-  const stocks = (character.world.market_stock ??= {});
-  const stockBien = (stocks[claveIsla] ??= {});
-  stockBien[id] = action === "buy" ? Math.max(0, (Number(stockBien[id]) || 0) - 1) : (Number(stockBien[id]) || 0) + 1;
-  const teConocen = fama.comercios >= 5 ? ` (los de ${character.location.island} ya te conocen: ${fama.comercios} tratos)` : "";
   if (!Object.hasOwn(prices, id) || !["buy", "sell"].includes(action)) return { ok: false, message: "Operación de mercado inválida." };
   const good = prices[id];
+  if (action === "sell" && good.kind === "ship") return { ok: false, message: "La mejora del casco no se puede vender por separado." };
+  const recordTrade = () => {
+    const famas = (character.world.famas ??= {});
+    const fama = (famas[claveIsla] ??= { comercios: 0, ultimoDia: 0 });
+    fama.comercios += 1;
+    fama.ultimoDia = Number(character.world?.day) || 0;
+    const stocks = (character.world.market_stock ??= {});
+    const stockBien = (stocks[claveIsla] ??= {});
+    stockBien[id] = Math.max(-30, Math.min(30, (Number(stockBien[id]) || 0) + (action === "buy" ? -1 : 1)));
+    return fama.comercios >= 5 ? ` (los de ${character.location.island} ya te conocen: ${fama.comercios} tratos)` : "";
+  };
   const inv = character.inventory;
   const carried = inv.items.length + inv.equipment.length + inv.provisions;
   if (action === "buy" && carried >= cargoCapacity(character.race)) return { ok: false, message: "La capacidad de carga de esta raza está completa." };
@@ -84,6 +103,7 @@ export function trade(character, id, action, localWorld) {
     else if (good.kind === "water") inv.water = (Number(inv.water) || 0) + 1;
     else if (good.kind === "provision") inv.provisions = (Number(inv.provisions) || 0) + 1; // LA COMIDA EXISTE: el hambre ya es evitable comprando (refs #25)
     else inv[good.kind].push(good.label);
+    const teConocen = recordTrade();
     log(character, `Compra ${good.label} por ฿${good.buy}${tax.tax ? ` + ฿${tax.tax} de impuesto` : ""} en ${character.location.island}.${teConocen}`);
     return { ok: true, message: `Compraste ${good.label} por ฿${total}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
   }
@@ -104,6 +124,7 @@ export function trade(character, id, action, localWorld) {
   }
   const tax = localWorld ? assessPortTax(localWorld, island?.id, good.sell, character.id) : { net: good.sell, tax: 0 };
   const earned = awardBerries(character, tax.net);
+  const teConocen = recordTrade();
   log(character, `Vende ${good.label} por ฿${earned} en ${character.location.island}.${teConocen}`);
   return { ok: true, message: `Vendiste ${good.label} por ฿${earned}${tax.tax ? ` (impuesto: ฿${tax.tax})` : ""}.` };
 }

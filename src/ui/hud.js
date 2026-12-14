@@ -3,7 +3,7 @@ import { climateLabel, encargoIntentadoHoy, getTavernCandidates, hasNauticalCrew
 import { CARAVEL_COST, CHALUPA_COST } from "../config.js";
 import { resumenGobierno, filosofoDeIsla, planosDeArquitecto, pagarTributo, desoibirTributo } from "../world_government.js";
 import { dominioDeMar } from "../geopolitics.js";
-import { marketPrices } from "../combat_economy.js";
+import { marketPrices, marketStoryEffect } from "../combat_economy.js";
 import { renderNewspaper, renderPsychology, drawFlag } from "./ui.js";
 import { progressionGuide } from "./progression-guide.js";
 import { fichaHumana } from "../human_state.js";
@@ -241,8 +241,9 @@ function renderDuelo(container,c){
   intencion.append(etiqueta,texto);
   // LAS TRES POSTURAS: leer y contestar — golpear es la CTA de oro
   const posturas=document.createElement("div");posturas.className="duelo-posturas";
-  for(const [accion,label,ayuda,principal] of [["golpear","Golpear","interrumpe la carga",true],["esquivar","Esquivar","la Observación lee lo pesado",false],["haki","Haki","la Armadura frena lo veloz",false]]){
+  for(const [accion,label,ayuda,principal] of [["golpear","Golpear","interrumpe la carga",true],["esquivar","Esquivar","evita lo pesado",false],["haki","Haki","la Armadura frena lo veloz",false]]){
     const button=document.createElement("button");button.type="button";button.className=principal?"one-hud-action":"one-hud-action one-hud-action-secundario";button.textContent=label;button.title=ayuda;button.setAttribute("aria-label",`${label} — ${ayuda}`);
+    if(accion==="haki"&&!c.haki?.busoshoku){button.disabled=true;button.textContent="Haki sin despertar";button.title="Necesitás despertar el Haki de Armadura";button.setAttribute("aria-label",button.title)}
     button.addEventListener("click",()=>emit("duelo-responder",{accion}));
     posturas.append(button);
   }
@@ -259,6 +260,7 @@ function renderDuelo(container,c){
 // con dos saltos (navegación → taberna → botón) — ahora es una tab del Puerto.
 function renderMercado(container,c,inventory){
     const intro=document.createElement("p");intro.textContent=`${c.location?.island||"Puerto"} · ฿${fmt(c.berries)} · Agua: ${inventory.water||0}`;container.append(intro);
+    const efecto=marketStoryEffect(c);if(efecto.message){const nota=document.createElement("p");nota.className="one-hud-muted";nota.textContent=efecto.message;container.append(nota)}
     for(const [id,good] of Object.entries(marketPrices(c))){const card=document.createElement("article");card.className="one-hud-contract";const heading=document.createElement("h3");heading.textContent=good.label;const info=document.createElement("p");info.textContent=`Compra: ฿${good.buy} · Venta: ฿${good.sell}`;const actions=document.createElement("div");actions.className="one-hud-contract-actions";for(const [action,label] of [["buy","Comprar"],["sell","Vender"]]){const button=document.createElement("button");button.type="button";button.className="one-hud-action";button.textContent=label;button.disabled=Boolean(c.location?.atSea)||c.status==="dead";button.addEventListener("click",()=>emit("trade",{id,action}));actions.append(button)}card.append(heading,info,actions);container.append(card)}
 }
 function renderColiseo(container,character){

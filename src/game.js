@@ -411,7 +411,7 @@ export function liquidarCaidaJefe(character, world, boss, island) {
     control.chaos = Math.max(0, (Number(control.chaos) || 0) - 40);
   }
   const estado = character.world.story?.islands?.[island.id];
-  if (estado) estado.trust = Math.min(100, (Number(estado.trust) || 50) + 15); // el pueblo recuerda quién vino
+  if (estado) estado.trust = Math.min(100, (Number.isFinite(Number(estado.trust)) ? Number(estado.trust) : 50) + 15); // el pueblo recuerda quién vino
   character.captures = (Number(character.captures) || 0) + 1;
   character.world.news ??= [];
   character.world.news.unshift({ type: "boss_defeated", text: `${boss.name} cayó en su guarida de ${island.name}. El puerto respira por primera vez en años.`, day: character.world.day, location: island.name });

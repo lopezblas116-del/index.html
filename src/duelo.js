@@ -17,6 +17,7 @@
 // arriesgarse. El estado vive en character.dueloEnCurso y sobrevive la recarga.
 
 import { probabilidadSigiloJefe } from "./game.js";
+import { getMapIslands } from "./map.js";
 
 const FASES = {
   1: { nombre: "El anteojelador", mult: 1, peso: { devastador: 0.3, rapido: 0.5, aliento: 0.2 } },
@@ -129,7 +130,7 @@ export function iniciarDuelo(character, boss, rng = Math.random, islaId = null, 
     intencion: null,
     relato: [
       tactic === "defensive" ? "Entraste en guardia: menos peaje en las tropas y el cuerpo aguanta más cada golpe."
-      : sigiloSorprendio ? "La infiltración funcionó: llegás al duelo con ${boss.name} a medio vestir." 
+      : sigiloSorprendio ? `La infiltración funcionó: sorprendiste a ${boss.name} antes de que pudiera prepararse.`
       : sigiloSorprendio === false ? "La emboscada te recibió: llegás al duelo sangrando y él ya sabía que venías."
       : `${boss.name} te reconoce y sonríe con la boca llena de años de impunidad.`,
       "Ley del duelo: lo pesado se esquiva, lo que carga se corta, lo rápido castiga."
@@ -148,6 +149,12 @@ export function responderDuelo(character, accion, rng = Math.random) {
   if (!duelo) return { ok: false, message: "No hay duelo abierto." };
   if (!["esquivar", "golpear", "haki"].includes(accion)) return { ok: false, message: "Esa postura no existe en este duelo." };
   if (character.status === "dead") return { ok: false, message: "El duelo terminó con el capitán." };
+  if (character.captured || character.location?.atSea || (duelo.islaId && !getMapIslands(character).some((isla) => isla.id === duelo.islaId && isla.name === character.location?.island))) {
+    return { ok: false, message: "Debes estar libre en la isla del duelo; también puedes retirarte." };
+  }
+  if (accion === "haki" && !character.haki?.busoshoku) {
+    return { ok: false, message: "Todavía no has despertado el Haki de Armadura." };
+  }
 
   const intencion = duelo.intencion?.tipo || "rapido";
   // EL JEFE VENDADO juega a lo veloz pero desarmado: misma lectura que «rápido»,

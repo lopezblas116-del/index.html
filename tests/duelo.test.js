@@ -86,6 +86,7 @@ test("LA LEY DEL DUELO: lo rápido castiga la esquiva arriesgada y el Haki frena
   assert.ok(captain.stats.health < 92, "la esquiva a lo loco paga con el cuerpo");
   // el Haki siempre frena: devastador a 30% es menos que el 100% de golpear
   const capitan2 = makeCaptain();
+  capitan2.haki.busoshoku = true;
   iniciarDuelo(capitan2, world.bosses[0], AZAR_FIJO);
   const hpAntes = capitan2.stats.health;
   responderDuelo(capitan2, "haki", AZAR_FIJO);
@@ -193,22 +194,37 @@ test("POSTURAS QUE NO EXISTEN AVISAN: sin efecto fantasma en el duelo", () => {
   assert.equal(captain.dueloEnCurso.turno, 0, "el turno no avanza con una postura inventada");
 });
 
-test("EL DUELO SE ANCLA A SU ISLA: la victoria liquida AL JEFE DESAFIADO aunque el capitán navegue (bug cazado jugando)", () => {
+test("EL DUELO SE ANCLA A SU ISLA: no se pelea desde otra isla o el mar", () => {
   const captain = makeCaptain();
   const world = makeWorldConJefe();
   const inicio = iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn");
   assert.equal(inicio.ok, true);
   assert.equal(captain.dueloEnCurso.islaId, "dawn", "la isla del duelo viaja en el estado");
-  // el capitán navega a mitad del duelo: la liquidación no puede caer en otra isla
   captain.location.island = "Otra Isla";
+  assert.equal(responderDuelo(captain, "esquivar", AZAR_FIJO).ok, false);
+  assert.equal(captain.dueloEnCurso.turno, 0);
+  captain.location.island = "Isla Dawn";
+  captain.location.atSea = true;
+  assert.equal(responderDuelo(captain, "esquivar", AZAR_FIJO).ok, false);
+  captain.location.atSea = false;
   let veredicto = null;
   for (let i = 0; i < 6 && !veredicto; i++) {
     veredicto = responderDuelo(captain, "esquivar", AZAR_FIJO).resultado || null;
   }
   assert.equal(veredicto, "victoria");
-  const { earned } = liquidarCaidaJefe(captain, world, world.bosses[0], { id: captain.location.island, name: "Otra Isla" });
-  assert.equal(world.bosses[0].status, "imprisoned", "Arlong cae aunque el capitán esté en otra isla");
+  const { earned } = liquidarCaidaJefe(captain, world, world.bosses[0], { id: "dawn", name: "Isla Dawn" });
+  assert.equal(world.bosses[0].status, "imprisoned");
   assert.ok(earned > 0);
+});
+
+test("el Haki de Armadura exige haberlo despertado y no consume turno si falta", () => {
+  const captain = makeCaptain();
+  const world = makeWorldConJefe();
+  iniciarDuelo(captain, world.bosses[0], AZAR_FIJO, "dawn");
+  const result = responderDuelo(captain, "haki", AZAR_FIJO);
+  assert.equal(result.ok, false);
+  assert.match(result.message, /no has despertado/);
+  assert.equal(captain.dueloEnCurso.turno, 0);
 });
 
 test("LA TÁCTICA DEL ARQUITECTO ENTRA AL DUELO: sigilo sorprendido deja al jefe vendado", () => {
